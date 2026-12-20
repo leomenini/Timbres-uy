@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiosco Orión: valores de timbres, 2º semestre 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F2F7;--surface:#FFFFFF;--ink:#1A1B2E;--muted:#5A5D78;--line:#D8DAE6;--line-strong:#B5B8CD;
+  --orion:#352F8C;--warn:#9A5800;--warn-bg:#FCEFD8;--err:#B42318;--err-bg:#FBE5E2;--ok:#17614D;--ok-bg:#DCEFE6;
+  --prof-bg:#DCEFE6;--prof-fg:#145846;--jud-bg:#E2E0F7;--jud-fg:#2E2980;
+  --not-bg:#F4DFE8;--not-fg:#6D2343;--reg-bg:#F1E7D1;--reg-fg:#664610;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14152A;--surface:#1D1F3B;--ink:#E8E8F3;--muted:#A2A5C3;--line:#2F3258;--line-strong:#4A4D7C;
+  --orion:#BAB5FF;--warn:#F2B35B;--warn-bg:#3A2A10;--err:#FF8A7A;--err-bg:#3D1B18;--ok:#7FD3B5;--ok-bg:#163A30;
+  --prof-bg:#163A30;--prof-fg:#93DABF;--jud-bg:#25235A;--jud-fg:#C7C3FF;
+  --not-bg:#3D1E2C;--not-fg:#F2B2CB;--reg-bg:#372D16;--reg-fg:#E9D199;}}
+:root[data-theme="dark"]{
+  --bg:#14152A;--surface:#1D1F3B;--ink:#E8E8F3;--muted:#A2A5C3;--line:#2F3258;--line-strong:#4A4D7C;
+  --orion:#BAB5FF;--warn:#F2B35B;--warn-bg:#3A2A10;--err:#FF8A7A;--err-bg:#3D1B18;--ok:#7FD3B5;--ok-bg:#163A30;
+  --prof-bg:#163A30;--prof-fg:#93DABF;--jud-bg:#25235A;--jud-fg:#C7C3FF;
+  --not-bg:#3D1E2C;--not-fg:#F2B2CB;--reg-bg:#372D16;--reg-fg:#E9D199;}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+a{color:var(--orion)}
+:focus-visible{outline:3px solid var(--orion);outline-offset:2px;border-radius:4px}
+
+/* Encabezado */
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.kiosk{margin:0 0 6px;font-stretch:112%;font-weight:600;color:var(--orion);font-size:1rem}
+h1{margin:0;font-stretch:125%;font-weight:800;font-size:clamp(1.9rem,6.2vw,3.1rem);line-height:1.02;letter-spacing:-.01em}
+.sub{margin:10px 0 0;color:var(--muted);max-width:60ch}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;color:var(--muted);cursor:pointer;user-select:none;padding:6px 0}
+.switch input{width:18px;height:18px;accent-color:var(--orion)}
+
+/* Plancha de timbres: el elemento protagonista */
+.plancha{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:0 0 22px;padding:0;list-style:none}
+.stamp{position:relative;padding:14px 14px 12px;background:var(--sbg);color:var(--sfg);min-height:118px;display:flex;flex-direction:column;gap:2px}
+.stamp::before{content:"";position:absolute;inset:-4px;pointer-events:none;background:
+  radial-gradient(circle,var(--bg) 3px,transparent 3.6px) top left/10px 8px repeat-x,
+  radial-gradient(circle,var(--bg) 3px,transparent 3.6px) bottom left/10px 8px repeat-x,
+  radial-gradient(circle,var(--bg) 3px,transparent 3.6px) top left/8px 10px repeat-y,
+  radial-gradient(circle,var(--bg) 3px,transparent 3.6px) top right/8px 10px repeat-y}
+.stamp .l{font-size:.82rem;font-weight:600;line-height:1.2}
+.stamp .v{font-stretch:118%;font-weight:800;font-size:1.55rem;line-height:1.1;margin-top:auto}
+.stamp .v small{font-size:.62em;font-weight:600;margin-right:2px}
+.stamp .n{font-size:.76rem;line-height:1.3;opacity:.85}
+.stamp.tbc .v{text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:4px}
+.k-prof{--sbg:var(--prof-bg);--sfg:var(--prof-fg)}
+.k-jud{--sbg:var(--jud-bg);--sfg:var(--jud-fg)}
+.k-not{--sbg:var(--not-bg);--sfg:var(--not-fg)}
+.k-reg{--sbg:var(--reg-bg);--sfg:var(--reg-fg)}
+@media (prefers-reduced-motion:no-preference){
+  .stamp{animation:press .38s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i)*45ms)}
+  @keyframes press{from{opacity:0;transform:scale(1.08) rotate(-1.5deg)}to{opacity:1;transform:none}}
+}
+
+/* Buscador y pestañas */
+.search{position:relative;margin-bottom:12px}
+.search input{width:100%;font:inherit;font-size:1.05rem;padding:13px 44px 13px 14px;border:2px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink)}
+.search input:focus{border-color:var(--orion);outline:none}
+.search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font:inherit;font-size:1.3rem;width:36px;height:36px;cursor:pointer;border-radius:6px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font:inherit;font-weight:600;border:0;background:none;color:var(--muted);padding:10px 14px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--orion)}
+.tab.rv{color:var(--err)}
+
+/* Paneles */
+h2{font-stretch:115%;font-weight:800;font-size:1.5rem;margin:0 0 6px}
+h3{font-weight:700;font-size:1.08rem;margin:26px 0 8px}
+.lede{margin:0 0 12px;color:var(--muted);max-width:68ch}
+.legend{font-size:.85rem;color:var(--muted);margin:0 0 14px}
+.scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.tbl thead th{font-weight:600;color:var(--muted);font-size:.82rem;border-bottom:2px solid var(--line-strong);white-space:nowrap;position:sticky;top:0;background:var(--surface)}
+.tbl tbody th{font-weight:600;min-width:210px}
+.tbl tr:last-child>*{border-bottom:0}
+.num{text-align:right!important;white-space:nowrap}
+.ij{min-width:220px;color:var(--muted);font-size:.86rem}
+.m{font-weight:600;color:var(--ink)}
+.m.tbc{text-decoration:underline dotted var(--warn);text-decoration-thickness:2px;text-underline-offset:3px}
+.old{text-decoration:line-through;color:var(--muted);font-weight:400;margin-right:6px;font-size:.88em}
+.dash{color:var(--line-strong)}
+sup{font-size:.7em;margin-left:1px}
+.rev{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--err-bg);color:var(--err);font-size:.72rem;font-weight:700;text-decoration:none;vertical-align:2px}
+.notes{list-style:none;padding:0;margin:10px 0 0;font-size:.85rem;color:var(--muted)}
+.notes li{margin:3px 0}
+.src{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:8px}
+.minis h3{margin-top:12px}
+.hint{margin-top:14px;padding:12px 14px;border-left:4px solid var(--orion);background:var(--surface);border-radius:0 8px 8px 0;font-size:.92rem}
+
+/* Calculadoras */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tool h3{margin:0 0 4px}
+.tool p{margin:0 0 12px;font-size:.88rem;color:var(--muted)}
+.tool label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
+.tool input,.tool select{width:100%;font:inherit;font-size:1.05rem;padding:10px 12px;border:2px solid var(--line-strong);border-radius:8px;background:var(--bg);color:var(--ink)}
+.tool input:focus,.tool select:focus{border-color:var(--orion);outline:none}
+.check{display:flex!important;align-items:center;gap:8px;font-weight:400!important}
+.check input{width:18px;height:18px;accent-color:var(--orion)}
+.out{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-strong);min-height:48px}
+.big{font-stretch:118%;font-weight:800;font-size:1.7rem;line-height:1.1}
+.out .why{font-size:.84rem;color:var(--muted);margin-top:4px}
+.pile{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:0;list-style:none}
+.pile li{padding:4px 9px;border-radius:6px;background:var(--sbg);color:var(--sfg);font-weight:700;font-size:.9rem}
+
+/* Resultados de búsqueda */
+.results{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.results li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.results .hoja{display:block;font-size:.78rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{padding:3px 8px;border-radius:6px;background:var(--sbg);color:var(--sfg);font-size:.84rem;font-weight:600}
+.empty{padding:22px;background:var(--surface);border:1px dashed var(--line-strong);border-radius:10px}
+
+/* Revisión y fuentes */
+.group{margin:0 0 22px}
+.group h3{margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.group h3 .count{font-size:.8rem;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--gbg);color:var(--gfg)}
+.g-err{--gbg:var(--err-bg);--gfg:var(--err)}
+.g-warn{--gbg:var(--warn-bg);--gfg:var(--warn)}
+.g-jud{--gbg:var(--jud-bg);--gfg:var(--jud-fg)}
+.items{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.items li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gfg);border-radius:0 10px 10px 0;padding:10px 14px;scroll-margin-top:16px}
+.items li:target{box-shadow:0 0 0 3px var(--gbg)}
+.items strong{display:block;margin-bottom:2px}
+.items .id{font-size:.75rem;font-weight:700;color:var(--gfg);margin-right:6px}
+.items p{margin:0;font-size:.92rem;max-width:75ch}
+.sources{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.sources li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.sources span{display:block;font-size:.86rem;color:var(--muted)}
+
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+footer p{margin:4px 0;max-width:72ch}
+@media (max-width:560px){.wrap{padding:16px 12px 32px}.tbl tbody th{min-width:170px}.stamp{min-height:108px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="kiosk">Salón / Kiosco Orión</p>
+      <h1>Valores de timbres<br>2º semestre 2026</h1>
+      <p class="sub">Rigen del 1 de julio al 31 de diciembre de 2026, salvo la tasa judicial, que cambia cada cuatro meses. Revisado el 7 de octubre de 2026.</p>
+    </div>
+    <label class="switch"><input type="checkbox" id="revToggle"> Modo revisión</label>
+  </header>
+
+  <ul class="plancha" id="plancha" aria-label="Valores más usados"></ul>
+
+  <div class="search">
+    <input id="q" type="search" placeholder="Buscá un trámite: demanda, carta poder, declaración jurada…" aria-label="Buscar trámite" autocomplete="off">
+    <button id="qClear" type="button" aria-label="Borrar búsqueda" hidden>×</button>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Hojas"></nav>
+  <main id="panel" aria-live="polite"></main>
+
+  <footer>
+    <p>Valores orientativos para comprar timbres. Si el trámite que necesitás no figura, consultá con el organismo o con tu profesional, o pasá por el local y te orientamos.</p>
+    <p>Juncal 1303, Montevideo. Cel. 095 987 499. kiosco.orion@gmail.com</p>
+  </footer>
+</div>
+
+<script>
+/* ---------- Constantes del semestre ---------- */
+const UR = 1921.36;              // UR vigente en junio 2026 (Decreto 139/026): la que usa la Caja Notarial
+const UR_TXT = '1.921,36';
+const TABLA_CAJA = {0.5:183, 1:365, 2:730, 6:2191, 12:4381}; // Caja Notarial / AEU
+const NOTE_TASA = 'Setiembre a diciembre según la AEU. La circular oficial de este cuatrimestre no está publicada; en mayo–agosto rigió $ 730 (circular 47/2026).';
+const NOTE_VIC = '5 % sobre 3 BPC. Falta ubicar la norma que reemplaza «salarios mínimos» por BPC.';
+const T = 'T', VIC = 'VIC';
+
+/* ---------- Datos de la planilla ---------- */
+const PLANCHA = [
+  {k:'jud', l:'Tasa judicial', v:'742', n:'Setiembre a diciembre (mayo–agosto fue $ 730). Ventanilla Única Judicial.', tbc:true},
+  {k:'jud', l:'Impuesto judicial', v:'789 / 130', n:'Sin monto: Letrados y superiores / Juzgado de Paz.'},
+  {k:'prof', l:'Timbre profesional', v:'270 / 44', n:'Escrito o declaración jurada / escrito judicial sin IJ.'},
+  {k:'prof', l:'Vicésima mínima', v:'1.030', n:'5 % del honorario, con mínimo.', tbc:true},
+  {k:'not', l:'Montepío notarial', v:'730 / 183', n:'2 UR / 0,5 UR, con la UR de junio.'},
+  {k:'jud', l:'Legalización', v:'2.757', n:'Solo pago electrónico desde 2026.'},
+  {k:'prof', l:'Libros de comercio', v:'1.690', n:'Certificación o presentación.'},
+  {k:'prof', l:'Ingeniero, agrónomo, veterinario, químico', v:'650', n:'Por documento.'}
+];
+
+// [proceso, tasa, impuesto judicial, profesional, vicésima, ítem de revisión]
+const FRENTE = [
+  ['Demandas letradas, civil, familia', T, 'tabla', 270, VIC],
+  ['Contestación de demanda', T, 'tabla', 270, VIC],
+  ['Sucesiones', T, 'tabla', 270, VIC],
+  ['Apelaciones', T, 'tabla', 270, VIC],
+  ['Juzgados de paz departamental', T, 'tabla', 270, VIC],
+  ['Desalojo precarios', T, 'tabla', 270, VIC],
+  ['Desalojos', T, 'tabla', 270, VIC],
+  ['Conciliaciones', T, null, 44, null],
+  ['Alguacilatos', T, null, 270, null],
+  ['Ejecuciones', T, null, 44, VIC, 'R6'],
+  ['Demandas firmadas por escribano', T, null, null, null],
+  ['Comparecencias de audiencias', null, 'tabla', 270, null],
+  ['Completos sin vicésimas', T, 'tabla', 270, null],
+  ['Escritos en general', null, null, 44, null],
+  ['Escritos del TCA', null, null, 270, null],
+  ['Escritos en Suprema Corte', null, null, 270, null],
+  ['Laborales (exentos; solo timbre profesional chico)', null, null, 44, null],
+  ['Intimaciones de pago comunes', T, null, 44, null, 'R8'],
+  ['Diligencias preparatorias', T, null, 44, null],
+  ['Inspecciones oculares', T, null, 44, null],
+  ['Casaciones', T, 'tabla', 270, VIC],
+  ['Inconstitucionalidad', T, 'tabla', 270, VIC, 'R7'],
+  ['Excepciones o procesos extraordinarios', T, 'tabla', 270, VIC],
+  ['Separaciones de bienes', T, 'tabla', 270, VIC],
+  ['Pensiones alimenticias', null, null, 44, VIC]
+];
+
+const SUP = 'SCJ, Trib. de Apelaciones y J. Letrados: $ 789';
+const DORSO = [
+  ['Conciliaciones previas: petición de citación', T, null, 44, null],
+  ['Audiencia de conciliación', null, null, 44, null],
+  ['Intimación de pago (solicitud al juzgado)', T, 'Según monto (escala)', 270, VIC, 'R8'],
+  ['Intimación de pago (petición de alguacilato)', T, null, 270, null],
+  ['Diligencias preparatorias', T, null, 44, null],
+  ['Jactancias (demandas)', T, SUP, 270, VIC],
+  ['Medidas cautelares', T, null, 44, VIC],
+  ['Escrito de iniciación de procesos voluntarios', T, SUP, [270,'**'], [1030,'**']],
+  ['Demanda principal y contestación', T, 'Según monto (escala). Sin monto: ' + SUP, [270,'**'], VIC],
+  ['Demanda incidental y contestación', T, 'Sin monto: ídem demanda principal', 270, VIC],
+  ['Demanda de desalojo y oposición de excepciones', T, 'Comodatorio, precario, pensiones y huéspedes: $ 388. Demás desalojos: escala sobre 1 año de arriendo', 270, VIC],
+  ['Demanda ejecutiva por créditos', T, 'No paga IJ: paga el 1 % del impuesto a las ejecuciones', 44, VIC, 'R6'],
+  ['Otras demandas ejecutivas y monitorias', T, 'Ídem demanda principal', 270, VIC],
+  ['Demanda de ejecución de crédito', T, 'No paga IJ: paga el 1 % del impuesto a las ejecuciones', 270, VIC, 'R6'],
+  ['Demanda de ejecución de laudo', T, 'Ídem demanda principal', 270, VIC],
+  ['Demanda de inconstitucionalidad', T, 'Suprema Corte: $ 789', 270, null, 'R7'],
+  ['Excepción de inconstitucionalidad', null, SUP + '. Juzgado de Paz: $ 130 **', [270,'***'], null],
+  ['Reconvención', null, SUP + '. Juzgado de Paz: $ 130 **', [270,'***'], null],
+  ['Contestación de la reconvención', null, 'Ídem demanda principal', 270, null],
+  ['Audiencia preliminar y complementaria', T, 'Ídem demanda principal', 270, [1030,'****']],
+  ['Recurso de apelación y contestación', T, 'Ídem demanda principal', 270, null],
+  ['Segunda instancia: primera comparecencia', null, 'Ídem demanda principal', 270, [1030,'****']],
+  ['Recurso de casación y contestación', T, 'Ídem demanda principal', 270, VIC],
+  ['Intervención de un tercero (tercerías)', T, 'Ídem demanda principal', 270, VIC],
+  ['Escritos en general', null, 'Ídem demanda principal', 44, null, 'R9'],
+  ['Concurso de acreedores (quiebra de empresas)', T, 'Según monto (escala), art. 89', 270, VIC]
+];
+
+// [artículo, acto, UR, montepío que figura en la planilla impresa]
+const ESC = [
+  ['2F','Carta poder motos',3,1050],
+  ['2F','Carta poder automotor',4,1400],
+  ['I','Certificado carta poder BPS, máx. 30 UR',0.5,183],
+  ['6B','Certificado carta poder BPS y entes',1,350],
+  ['6D-6E','Certificado de firma persona física y jurídica, y bienes',2,730],
+  ['20C','Certificado de firma prenda de automotores',3,1050],
+  ['20N','Título de motos',6,2100],
+  ['20Ñ','Título automotor (valor menor a 200 UR)',6,2100],
+  ['20Ñ','Título automotor (valor entre 201 y 400 UR)',8,2800],
+  ['20Ñ','Título automotor (valor superior a 401 UR)',12,4199],
+  ['1-II-A','Título automotor',12,4199],
+  ['8','Testimonio por exhibición (2 fojas)',0.5,183],
+  ['','Testimonio por exhibición (cada foja siguiente)',0.1,35]
+];
+for (let f = 3; f <= 17; f++) {
+  const ur = Math.round((0.5 + 0.1 * (f - 2)) * 10) / 10;
+  ESC.push(['', `Testimonio por exhibición (${f} fojas)`, ur, ur === 2 ? 730 : Math.round(ur * 350)]);
+}
+
+const REGISTRALES = [['Tasa única (certificado común)',1265],['Documento (inscripción)',2530],['Ampliación',422],['Urgentísimo',3812]];
+const PROF_ESC = [['Pago de ITP (declaración jurada)',270],['Firma de abogado',44],['Vicésima',1030,true],['Libros',1690]];
+const JUD_ESC = [
+  ['Audiencia','Impuesto judicial'],['Conciliación','Tasa judicial'],
+  ['Tasa judicial',742,true],['Letrado de Familia',789],['Juzgado de Paz',130],
+  ['Legalizaciones (solo pago electrónico)',2757,false,2680]
+];
+
+// [trámite, importe, ítem de revisión]
+const PUBLICO = [
+  ['Declaraciones juradas (ante cualquier organismo)',270],
+  ['Certificados médicos',170],
+  ['Certificados médicos (empleados públicos)',44,'R10'],
+  ['Licencias médicas',170],
+  ['Certificaciones de receta ópticas',44],
+  ['Certificaciones de receta médicas',170,'R10'],
+  ['Inscripción de infantes en el Registro Civil',170,'R10'],
+  ['Apertura o cierre de empresas',270],
+  ['Escritos',44,'R10']
+];
+
+const ESCALA = [[115969,130],[227802,388],[574899,575],[1161396,789],[2312769,901],[5798630,1190]];
+
+const REVIEW = [
+  {g:'err', id:'R1', t:'Montepío en la hoja de escribanos', p:'La columna de montepío usa $ 350 por UR, que es el valor del 1er semestre. Con la UR vigente en junio ($ ' + UR_TXT + ') el montepío de 1 UR es $ 365. Solo coinciden las filas de 0,5 UR ($ 183) y 2 UR ($ 730). Los honorarios usan $ 1.922,68 en vez de $ ' + UR_TXT + ' (ver R14): $ 1,32 de más por UR, hasta $ 16 en los actos de 12 UR. En la hoja Escribanos se ve el valor viejo tachado al lado del nuevo.'},
+  {g:'err', id:'R2', t:'Legalizaciones', p:'$ 2.680 era el valor del 1er semestre. Del 1/7 al 31/12/2026 rige $ 2.757 (decreto del MEF del 8/7/2026, comunicado por la circular 76/2026 del Poder Judicial). Desde el 1/1/2026 este timbre solo se paga en forma electrónica (circular 84/2025).'},
+  {g:'err', id:'R3', t:'Nota de la tasa judicial', p:'La hoja de escribanos dice que $ 742 rige «de mayo a setiembre». En mayo–agosto rigió $ 730 (circular 47/2026). $ 742 es el valor de setiembre–diciembre que publica la AEU.'},
+  {g:'err', id:'R4', t:'Nota sobre el impuesto judicial', p:'La planilla dice que el IJ se actualiza en enero y julio. Se actualiza una vez por año, el 1 de enero (Ley 16.134, art. 95; Decreto 3/026). El que cambia en enero y julio es el timbre de Testamentos y Legalizaciones.'},
+  {g:'err', id:'R5', t:'Escala del impuesto judicial incompleta', p:'El último tramo dice «más de $ 2.312.769 en adelante: $ 1.190». El Decreto 3/026 corta ese tramo en $ 5.798.630; por encima se suman $ 309 por cada $ 2.312.769 o fracción.'},
+  {g:'warn', id:'R6', t:'Ejecuciones', p:'Frente: timbre profesional $ 44. Dorso: «Demanda ejecutiva por créditos» $ 44 y «Demanda de ejecución de crédito» $ 270. Hay que unificar.'},
+  {g:'warn', id:'R7', t:'Inconstitucionalidad', p:'Frente: vicésima $ 1.030. Dorso, «Demanda de inconstitucionalidad»: sin vicésima.'},
+  {g:'warn', id:'R8', t:'Intimaciones de pago', p:'Frente, «comunes»: sin IJ, $ 44 y sin vicésima. Dorso, «solicitud al juzgado»: IJ según monto, $ 270 y vicésima. Si son actos distintos, conviene que el nombre lo diga en las dos hojas.'},
+  {g:'warn', id:'R9', t:'Escritos en general (dorso)', p:'Figura IJ «ídem demanda principal» con timbre profesional de $ 44. Según la DGI, el de $ 44 corresponde a escritos judiciales no gravados por el IJ (no comprendidos en el art. 88 de la Ley 16.134).'},
+  {g:'warn', id:'R10', t:'Hoja de público', p:'«Certificación de receta médica» a $ 170: la DGI fija $ 44 para recetas y $ 170 para certificados médicos, así que el nombre o el valor no cierran. «Escritos» a $ 44 vale para escritos judiciales sin IJ; un escrito ante una oficina pública lleva $ 270. «Certificados médicos (empleados públicos)» a $ 44 e «Inscripción de infantes» a $ 170 no aparecen así en la tabla de la DGI: confirmar en qué caso caen.'},
+  {g:'jud', id:'R11', t:'Tasa judicial $ 742', p:'Solo la publica la AEU. La circular del Poder Judicial para setiembre–diciembre no está en su web. Desde setiembre la tasa es digital en todo el país.'},
+  {g:'jud', id:'R12', t:'Tasas registrales', p:'$ 1.265, $ 2.530, $ 422 y $ 3.812 coinciden con la AEU, pero no encontré la resolución oficial.'},
+  {g:'jud', id:'R13', t:'Vicésima mínima $ 1.030', p:'Sale de 5 % sobre 3 BPC ($ 6.864). La ley habla de «tres salarios mínimos nacionales»; falta ubicar la norma que lo pasa a BPC.'},
+  {g:'err', id:'R14', t:'Qué UR usar para el arancel notarial', p:'IMPO publica dos valores con el nombre «de junio»: la UR vigente en junio ($ 1.921,36, Decreto 139/026) y la UR correspondiente a junio, que rige en julio ($ 1.922,68, Decreto 187/026). La Caja Notarial calcula el 2º semestre con la vigente en junio, y la planilla usa la otra. La hoja de abogados muestra $ 1.940,77, que es la UR vigente en setiembre y no se usa en esa hoja.'}
+];
+const GROUPS = {err:'Corregir en la planilla (verificado)', warn:'Decidir (la planilla se contradice)', jud:'Confirmar (sin fuente oficial todavía)'};
+
+const FUENTES = [
+  ['DGI: valor de los timbres profesionales 2026','https://www.gub.uy/direccion-general-impositiva/datos-y-estadisticas/datos/valor-timbres','$ 44, $ 170, $ 270, $ 650, $ 1.690. Vigentes del 1/1 al 31/12/2026.'],
+  ['Ley 20.410 (IMPO)','https://www.impo.com.uy/bases/leyes/20410-2025','Desde 2026 los timbres de la Caja de Profesionales se ajustan una vez por año.'],
+  ['Ley 17.738, art. 71 (IMPO)','https://www.impo.com.uy/bases/leyes/17738-2004/71','Crea los timbres profesionales y la vicésima.'],
+  ['Decreto 3/026: impuesto judicial 2026 (IMPO)','https://www.impo.com.uy/bases/decretos/3-2026','Escala del impuesto judicial, vigente todo 2026.'],
+  ['Circular 47/2026 del Poder Judicial','https://www.poderjudicial.gub.uy/sites/default/files/2026-04/47-2026.pdf','Tasa judicial de mayo–agosto 2026: $ 730.'],
+  ['Circular 7/2026 del Poder Judicial','https://www.poderjudicial.gub.uy/sites/default/files/2026-02/7-2026_1.pdf','Tasa por Ventanilla Única; una tasa vencida cuenta como escrito sin tasa.'],
+  ['Decreto del MEF del 8/7/2026: testamentos y legalizaciones','https://medios.presidencia.gub.uy/legal/2026/decretos/07/mef_412.pdf','$ 2.757 del 1/7 al 31/12/2026.'],
+  ['Circular 84/2025 del Poder Judicial','https://www.poderjudicial.gub.uy/documentos/download/13067/9573/19.html','Legalizaciones solo con pago electrónico desde el 1/1/2026.'],
+  ['IMPO: valores de la UR por mes de vigencia','https://www.impo.com.uy/valores','UR vigente en junio 2026: $ ' + UR_TXT + ' (Decreto 139/026), base del arancel notarial del semestre.'],
+  ['Caja Notarial: actualización semestral del arancel','https://www.cajanotarial.org.uy/innovaportal/v/1064/1/innova.front/actualizacion_semestral_del_arancel.html','Tabla oficial del montepío del semestre.'],
+  ['AEU: valores de los timbres','https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012','Tasa judicial y tasas registrales (fuente gremial).'],
+  ['BPS: valores de referencia (BPC, UI, IPC)','https://www.bps.gub.uy/bps/valores.jsp?contentid=5478','Base de la vicésima mínima.']
+];
+
+/* ---------- Utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const fmt = n => '$\u00a0' + miles(n);
+const honorario = ur => Math.round(ur * UR);
+const montepio = ur => (TABLA_CAJA[ur] !== undefined ? TABLA_CAJA[ur] : Math.round(ur * UR * 0.19));
+const urTxt = ur => String(ur).replace('.', ',');
+
+let state = {tab:'abogados', rev:false, q:''};
+try { state.rev = localStorage.getItem('orion-rev') === '1'; } catch (e) {}
+if (location.hash === '#revision') state.rev = true;
+
+function money(v, o = {}) {
+  const t = o.note ? ` title="${esc(o.note)}"` : '';
+  const old = (state.rev && o.old !== undefined && o.old !== v) ? `<span class="old">${fmt(o.old)}</span>` : '';
+  return `${old}<span class="m${o.tbc ? ' tbc' : ''}"${t}>${fmt(v)}</span>`;
+}
+const DASH = '<span class="dash" aria-label="No corresponde">—</span>';
+const revTag = id => (state.rev && id) ? `<a class="rev" href="#${id}" data-rev="${id}">${id}</a>` : '';
+function cellTasa(x) { return x === T ? money(742, {tbc:true, note:NOTE_TASA}) : DASH; }
+function cellIJ(x) {
+  if (!x) return DASH;
+  if (x === 'tabla') return '<a href="#escala">Ver escala</a>';
+  return esc(x);
+}
+function cellNum(x) {
+  if (x == null) return DASH;
+  if (Array.isArray(x)) return money(x[0]) + `<sup>${x[1]}</sup>`;
+  return money(x);
+}
+function cellVic(x) {
+  if (x == null) return DASH;
+  if (x === VIC) return money(1030, {tbc:true, note:NOTE_VIC});
+  return money(x[0], {tbc:true, note:NOTE_VIC}) + `<sup>${x[1]}</sup>`;
+}
+function abogTable(rows) {
+  return `<div class="scroll"><table class="tbl"><thead><tr><th>Proceso</th><th class="num">Tasa</th><th>Impuesto judicial</th><th class="num">Profesional</th><th class="num">Vicésima</th></tr></thead><tbody>${
+    rows.map(r => `<tr><th scope="row">${esc(r[0])}${revTag(r[5])}</th><td class="num">${cellTasa(r[1])}</td><td class="ij">${cellIJ(r[2])}</td><td class="num">${cellNum(r[3])}</td><td class="num">${cellVic(r[4])}</td></tr>`).join('')
+  }</tbody></table></div>`;
+}
+const LEGEND = `<p class="legend"><span class="m tbc">$&nbsp;742</span> subrayado punteado: valor sin circular o decreto oficial publicado todavía.</p>`;
+
+/* ---------- Paneles ---------- */
+function pAbogados() {
+  const escala = ESCALA.map((e, i) => {
+    const desde = i === 0 ? 'Hasta ' + fmt(e[0]) : `Más de ${fmt(ESCALA[i-1][0])} hasta ${fmt(e[0])}`;
+    return `<tr><th scope="row">${desde}</th><td class="num">${money(e[1])}</td></tr>`;
+  }).join('');
+  return `<h2>Abogados</h2>
+  <p class="lede">Timbres por tipo de proceso ante el Poder Judicial. El impuesto judicial depende del monto del asunto; la escala está al final.</p>
+  ${LEGEND}
+  <h3>Resumen (frente)</h3>${abogTable(FRENTE)}
+  <h3>Detalle por acto procesal (dorso)</h3>${abogTable(DORSO)}
+  <ul class="notes">
+    <li><sup>**</sup> Escribanos están exentos.</li>
+    <li><sup>***</sup> Si la excepción va en el mismo escrito que la contestación de la demanda, no se tributa dos veces.</li>
+    <li><sup>****</sup> La vicésima grava todas las instancias de cada procedimiento contencioso (Ley 17.738, art. 71, B).</li>
+  </ul>
+  <h3 id="escala">Escala del impuesto judicial 2026${revTag('R5')}</h3>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Monto del asunto</th><th class="num">Impuesto</th></tr></thead><tbody>
+    ${escala}
+    <tr><th scope="row">Más de ${fmt(5798630)}</th><td class="num">${fmt(1190)} + ${fmt(309)} por cada ${fmt(2312769)} o fracción</td></tr>
+    <tr><th scope="row">Sin monto, Juzgado de Paz</th><td class="num">${money(130)}</td></tr>
+    <tr><th scope="row">Sin monto, J. Letrados, Trib. de Apelaciones y SCJ</th><td class="num">${money(789)}</td></tr>
+    <tr><th scope="row">Intimación de pago de alquiler (hasta ${fmt(13835)} / más)</th><td class="num">${fmt(130)} / ${fmt(388)}</td></tr>
+    <tr><th scope="row">Intimación de desalojo</th><td class="num">${money(388)}</td></tr>
+  </tbody></table></div>
+  <p class="src">Fuente: Decreto 3/026. Rige del 1 de enero al 31 de diciembre de 2026.${revTag('R4')}</p>
+  <p class="hint">La tasa judicial se paga en la Ventanilla Única Judicial, asociada al expediente. Un timbre de un cuatrimestre anterior se considera vencido y el escrito cuenta como presentado sin tasa.</p>`;
+}
+
+function pEscribanos() {
+  const rows = ESC.map(r => {
+    const [art, acto, ur, old] = r;
+    const m = montepio(ur);
+    const flag = state.rev && old !== m ? revTag('R1') : '';
+    return `<tr><td>${esc(art)}</td><th scope="row">${esc(acto)}${flag}</th><td class="num">${urTxt(ur)}</td><td class="num">${fmt(honorario(ur))}</td><td class="num">${money(m, {old})}</td></tr>`;
+  }).join('');
+  const mini = (title, list, k, rv) => `<div><h3>${title}${rv ? revTag(rv) : ''}</h3><div class="scroll"><table class="tbl"><tbody>${
+    list.map(x => `<tr><th scope="row">${esc(x[0])}</th><td class="num">${typeof x[1] === 'number' ? money(x[1], {tbc: k === 'reg' || x[2], old: x[3]}) : esc(x[1])}</td></tr>`).join('')
+  }</tbody></table></div></div>`;
+  return `<h2>Escribanos</h2>
+  <p class="lede">Arancel con la UR vigente en junio de 2026: $ ${UR_TXT}. El montepío es el 19 % del honorario de arancel. Rige hasta el 31 de diciembre.</p>
+  ${LEGEND}
+  <div class="scroll"><table class="tbl"><thead><tr><th>Art.</th><th>Acto</th><th class="num">UR</th><th class="num">Honorario</th><th class="num">Montepío</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <ul class="notes">
+    <li>Montepío de 0,5, 1, 2, 6 y 12 UR según la tabla de la Caja Notarial. El resto se calcula como 19 % del honorario y puede diferir en $ 1 del redondeo de la Caja.</li>
+    <li>Planchas de montepío en el local: grande $ 730 y chica $ 183, más valores fijos ($ 1 a $ 50) para completar.</li>
+  </ul>
+  <div class="minis">
+    ${mini('Timbres registrales', REGISTRALES, 'reg', 'R12')}
+    ${mini('Timbres profesionales', PROF_ESC, 'prof')}
+    ${mini('Timbres judiciales', JUD_ESC, 'jud', 'R2')}
+  </div>`;
+}
+
+function pPublico() {
+  return `<h2>Público en general</h2>
+  <p class="lede">Los timbres profesionales más pedidos. Si el trámite pide un importe, se compran valores hasta cubrirlo.</p>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Trámite</th><th class="num">Importe</th><th>Timbre</th></tr></thead><tbody>${
+    PUBLICO.map(r => `<tr><th scope="row">${esc(r[0])}${revTag(r[2])}</th><td class="num">${money(r[1])}</td><td>Profesional</td></tr>`).join('')
+  }</tbody></table></div>
+  <p class="hint">¿No está tu trámite? Consultá con el organismo o con tu profesional, o pasá por el local y te orientamos.</p>`;
+}
+
+function pCalcular() {
+  return `<h2>Calcular</h2>
+  <p class="lede">Para resolver en el mostrador cuánto corresponde y con qué timbres armarlo.</p>
+  <div class="tools">
+    <section class="tool k-jud"><h3>Impuesto judicial</h3><p>Según el monto del asunto (Decreto 3/026).</p>
+      <label for="ijMonto">Monto del asunto en pesos</label><input id="ijMonto" inputmode="numeric" placeholder="Ej.: 350000">
+      <label class="check"><input type="checkbox" id="ijSin"> El asunto no tiene monto</label>
+      <label for="ijSede">Sede</label><select id="ijSede"><option value="789">J. Letrados, Trib. de Apelaciones o SCJ</option><option value="130">Juzgado de Paz</option></select>
+      <div class="out" id="ijOut"></div></section>
+    <section class="tool k-not"><h3>Montepío notarial</h3><p>Honorario de arancel y montepío del 19 % con la UR vigente en junio.</p>
+      <label for="mpUR">UR del acto</label><input id="mpUR" inputmode="decimal" placeholder="Ej.: 3 o 0,5">
+      <div class="out" id="mpOut"></div></section>
+    <section class="tool k-prof"><h3>Vicésima</h3><p>5 % del honorario de arancel, con mínimo de $ 1.030.</p>
+      <label for="vcH">Honorario en pesos</label><input id="vcH" inputmode="numeric" placeholder="Ej.: 40000">
+      <div class="out" id="vcOut"></div></section>
+    <section class="tool k-reg"><h3>Armar un importe</h3><p>Combinación con la menor cantidad de timbres, con las planchas del local.</p>
+      <label for="arTipo">Tipo de timbre</label><select id="arTipo"><option value="not">Montepío notarial</option><option value="jud">Impuesto judicial</option></select>
+      <label for="arMonto">Importe en pesos</label><input id="arMonto" inputmode="numeric" placeholder="Ej.: 1096">
+      <div class="out" id="arOut"></div></section>
+  </div>`;
+}
+
+function pFuentes() {
+  return `<h2>Fuentes</h2>
+  <p class="lede">Dónde se publica cada valor. Antes de cada cambio de período conviene mirar la fuente oficial.</p>
+  <ul class="sources">${FUENTES.map(f => `<li><a href="${f[1]}" target="_blank" rel="noopener">${esc(f[0])}</a><span>${esc(f[2])}</span></li>`).join('')}</ul>
+  <h3>Cuándo cambian los valores</h3>
+  <div class="scroll"><table class="tbl"><tbody>
+    <tr><th scope="row">1 de enero</th><td>Timbres profesionales (anual), impuesto judicial (anual), montepío con la UR de diciembre, legalizaciones, tasa judicial.</td></tr>
+    <tr><th scope="row">1 de mayo</th><td>Tasa judicial.</td></tr>
+    <tr><th scope="row">1 de julio</th><td>Montepío con la UR de junio, legalizaciones. Los timbres profesionales no cambian.</td></tr>
+    <tr><th scope="row">1 de setiembre</th><td>Tasa judicial.</td></tr>
+  </tbody></table></div>`;
+}
+
+function pRevision() {
+  return `<h2>Revisión de la planilla</h2>
+  <p class="lede">Cruce de la planilla impresa con las fuentes oficiales. Los números R aparecen junto a las filas afectadas en cada hoja.</p>
+  ${['err','warn','jud'].map(g => {
+    const its = REVIEW.filter(r => r.g === g);
+    return `<section class="group g-${g}"><h3>${GROUPS[g]} <span class="count">${its.length}</span></h3><ul class="items">${
+      its.map(r => `<li id="${r.id}"><strong><span class="id">${r.id}</span>${esc(r.t)}</strong><p>${esc(r.p)}</p></li>`).join('')
+    }</ul></section>`;
+  }).join('')}`;
+}
+
+/* ---------- Búsqueda ---------- */
+function searchIndex() {
+  const chipIJ = x => !x ? null : (x === 'tabla' ? 'IJ según escala' : 'IJ: ' + x);
+  const chipVal = (x, label) => x == null ? null : label + ' ' + fmt(Array.isArray(x) ? x[0] : (x === VIC ? 1030 : x));
+  const abog = (rows, hoja) => rows.map(r => ({hoja, name:r[0], chips:[
+    r[1] === T ? ['k-jud','Tasa ' + fmt(742)] : null,
+    chipIJ(r[2]) ? ['k-jud', chipIJ(r[2])] : null,
+    r[3] != null ? ['k-prof', chipVal(r[3], 'Profesional')] : null,
+    r[4] != null ? ['k-prof', chipVal(r[4], 'Vicésima')] : null
+  ].filter(Boolean)}));
+  return [
+    ...abog(FRENTE, 'Abogados, frente'),
+    ...abog(DORSO, 'Abogados, dorso'),
+    ...ESC.map(r => ({hoja:'Escribanos' + (r[0] ? ', art. ' + r[0] : ''), name:r[1], chips:[['k-not', urTxt(r[2]) + ' UR'], ['k-not','Honorario ' + fmt(honorario(r[2]))], ['k-not','Montepío ' + fmt(montepio(r[2]))]]})),
+    ...REGISTRALES.map(r => ({hoja:'Escribanos, registrales', name:r[0], chips:[['k-reg', fmt(r[1])]]})),
+    ...JUD_ESC.filter(r => typeof r[1] === 'number').map(r => ({hoja:'Escribanos, judiciales', name:r[0], chips:[['k-jud', fmt(r[1])]]})),
+    ...PUBLICO.map(r => ({hoja:'Público', name:r[0], chips:[['k-prof', 'Profesional ' + fmt(r[1])]]}))
+  ];
+}
+const INDEX = searchIndex();
+function pResultados() {
+  const words = norm(state.q).split(/\s+/).filter(Boolean);
+  const hits = INDEX.filter(it => { const h = norm(it.name + ' ' + it.hoja); return words.every(w => h.includes(w)); });
+  if (!hits.length) return `<div class="empty"><strong>No hay trámites con «${esc(state.q)}».</strong><br>Probá con otra palabra, por ejemplo «demanda», «certificado» o «título».</div>`;
+  return `<h2>${hits.length} resultado${hits.length > 1 ? 's' : ''}</h2><ul class="results">${
+    hits.map(it => `<li><span class="hoja">${esc(it.hoja)}</span><strong>${esc(it.name)}</strong><span class="chips">${it.chips.map(c => `<span class="chip ${c[0]}">${esc(c[1])}</span>`).join('')}</span></li>`).join('')
+  }</ul>`;
+}
+
+/* ---------- Calculadoras ---------- */
+const parseNum = s => { const v = parseFloat(String(s).replace(/\./g, '').replace(',', '.')); return isFinite(v) ? v : NaN; };
+const parseUR = s => { const v = parseFloat(String(s).replace(',', '.')); return isFinite(v) ? v : NaN; };
+function ijFor(monto) {
+  for (const [tope, v] of ESCALA) if (monto <= tope) return v;
+  return 1190 + 309 * Math.ceil((monto - 5798630) / 2312769);
+}
+const DENOM = {not:[730,183,50,20,10,5,2,1], jud:[789,130,100,50,20,10,5,2,1]};
+function armar(monto, dens) {
+  monto = Math.round(monto);
+  if (!(monto > 0) || monto > 200000) return null;
+  const dp = new Array(monto + 1).fill(Infinity), pick = new Array(monto + 1).fill(0);
+  dp[0] = 0;
+  for (let a = 1; a <= monto; a++) for (const d of dens) if (d <= a && dp[a - d] + 1 < dp[a]) { dp[a] = dp[a - d] + 1; pick[a] = d; }
+  const out = new Map(); let a = monto;
+  while (a > 0) { const d = pick[a]; out.set(d, (out.get(d) || 0) + 1); a -= d; }
+  return out;
+}
+const pileHTML = (map, k) => `<ul class="pile ${k}">${[...map].sort((x, y) => y[0] - x[0]).map(([d, n]) => `<li>${n} × ${fmt(d)}</li>`).join('')}</ul>`;
+
+function bindCalc() {
+  const ij = () => {
+    const sin = $('#ijSin').checked;
+    $('#ijMonto').disabled = sin; $('#ijSede').disabled = !sin;
+    let v, why;
+    if (sin) { v = +$('#ijSede').value; why = 'Asunto sin monto.'; }
+    else {
+      const m = parseNum($('#ijMonto').value);
+      if (!(m > 0)) { $('#ijOut').innerHTML = '<span class="why">Ingresá el monto o marcá «sin monto».</span>'; return; }
+      v = ijFor(m); why = 'Tramo para ' + fmt(m) + '.';
+    }
+    $('#ijOut').innerHTML = `<div class="big">${fmt(v)}</div><div class="why">${why}</div>${pileHTML(armar(v, DENOM.jud), 'k-jud')}`;
+  };
+  const mp = () => {
+    const ur = parseUR($('#mpUR').value);
+    if (!(ur > 0) || ur > 1000) { $('#mpOut').innerHTML = '<span class="why">Ingresá las UR del acto según el arancel.</span>'; return; }
+    const m = montepio(ur), h = honorario(ur);
+    const origen = TABLA_CAJA[ur] !== undefined ? 'tabla de la Caja Notarial' : '19 % del honorario, calculado';
+    $('#mpOut').innerHTML = `<div class="big">${fmt(m)}</div><div class="why">Montepío (${origen}). Honorario de arancel ${fmt(h)}.</div>${pileHTML(armar(m, DENOM.not), 'k-not')}`;
+  };
+  const vc = () => {
+    const h = parseNum($('#vcH').value);
+    if (!(h > 0)) { $('#vcOut').innerHTML = `<div class="big">${fmt(1030)}</div><div class="why">Mínimo, sin honorario cargado.</div>`; return; }
+    const v = Math.max(Math.round(h * 0.05), 1030);
+    $('#vcOut').innerHTML = `<div class="big">${fmt(v)}</div><div class="why">${v === 1030 ? 'Se aplica el mínimo.' : '5 % de ' + fmt(h) + '.'}</div>`;
+  };
+  const ar = () => {
+    const k = $('#arTipo').value, m = parseNum($('#arMonto').value);
+    const r = armar(m, DENOM[k]);
+    if (!r) { $('#arOut').innerHTML = '<span class="why">Ingresá un importe en pesos.</span>'; return; }
+    const n = [...r.values()].reduce((s, x) => s + x, 0);
+    $('#arOut').innerHTML = `<div class="big">${n} timbre${n > 1 ? 's' : ''}</div><div class="why">Para ${fmt(m)} exactos.</div>${pileHTML(r, 'k-' + k)}`;
+  };
+  ['#ijMonto','#ijSin','#ijSede'].forEach(s => $(s).addEventListener('input', ij));
+  $('#mpUR').addEventListener('input', mp);
+  $('#vcH').addEventListener('input', vc);
+  ['#arTipo','#arMonto'].forEach(s => $(s).addEventListener('input', ar));
+  ij(); mp(); vc(); ar();
+}
+
+/* ---------- Render ---------- */
+const PANELS = {abogados:['Abogados', pAbogados], escribanos:['Escribanos', pEscribanos], publico:['Público', pPublico], calcular:['Calcular', pCalcular], fuentes:['Fuentes', pFuentes], revision:['Revisión', pRevision]};
+function renderTabs() {
+  const keys = Object.keys(PANELS).filter(k => k !== 'revision' || state.rev);
+  if (!keys.includes(state.tab)) state.tab = 'abogados';
+  $('#tabs').innerHTML = keys.map(k => `<button class="tab${k === 'revision' ? ' rv' : ''}" role="tab" data-tab="${k}" aria-selected="${!state.q && state.tab === k}">${PANELS[k][0]}</button>`).join('');
+}
+function render() {
+  renderTabs();
+  $('#panel').innerHTML = state.q ? pResultados() : PANELS[state.tab][1]();
+  if (!state.q && state.tab === 'calcular') bindCalc();
+}
+function renderPlancha() {
+  $('#plancha').innerHTML = PLANCHA.map((s, i) => `<li class="stamp k-${s.k}${s.tbc ? ' tbc' : ''}" style="--i:${i}"><span class="l">${esc(s.l)}</span><span class="v"><small>$</small>${s.v}</span><span class="n">${esc(s.n)}</span></li>`).join('');
+}
+
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  state.tab = b.dataset.tab; state.q = ''; $('#q').value = ''; $('#qClear').hidden = true; render();
+});
+$('#panel').addEventListener('click', e => {
+  const a = e.target.closest('[data-rev]'); if (!a) return;
+  e.preventDefault(); state.tab = 'revision'; state.q = ''; $('#q').value = ''; render();
+  const el = document.getElementById(a.dataset.rev); if (el) { el.scrollIntoView({block:'center'}); history.replaceState(null, '', '#' + a.dataset.rev); }
+});
+$('#q').addEventListener('input', e => { state.q = e.target.value.trim(); $('#qClear').hidden = !state.q; render(); });
+$('#qClear').addEventListener('click', () => { state.q = ''; $('#q').value = ''; $('#qClear').hidden = true; render(); $('#q').focus(); });
+$('#revToggle').checked = state.rev;
+$('#revToggle').addEventListener('change', e => {
+  state.rev = e.target.checked;
+  try { localStorage.setItem('orion-rev', state.rev ? '1' : '0'); } catch (err) {}
+  if (state.rev) state.tab = 'revision';
+  render();
+});
+if (state.rev && location.hash === '#revision') state.tab = 'revision';
+renderPlancha();
+render();
+</script>
+</body>
+</html>

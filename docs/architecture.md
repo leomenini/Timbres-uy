@@ -1,0 +1,90 @@
+# Arquitectura: por qué estático, qué alternativas hay y cuándo cambiar
+
+Lo que separa una arquitectura de otra se reduce a dos preguntas:
+- ¿Cuándo y dónde se arma el HTML que ve la persona?
+- ¿Quién consulta la base de datos, y en qué momento?
+
+## La elegida: estática (D-001)
+
+```
+publicación (CI)                         visita
+data/*.yaml → Postgres efímero → JSON → build → CDN  ←── navegador pide la página
+                (valida y exporta)                        recibe HTML ya armado
+```
+
+El HTML se arma una vez, al publicar. En cada visita el CDN entrega archivos ya hechos, sin servidor que piense ni base que consultar. Encaja con este proyecto porque los valores cambian 4 o 5 veces por año, el código es abierto (no hay secretos que proteger en el servidor) y cualquiera puede hacer un fork y publicar su instancia.
+
+## Alternativas
+
+| | Dónde se arma el HTML | Cuándo se consulta Postgres | Qué queda prendido | Costo típico |
+|---|---|---|---|---|
+| **Estática** | Al publicar, en el CI | Solo al publicar | Nada | $ 0 + dominio |
+| **SSR** (renderizado en el servidor) | En el servidor, en cada visita | En cada visita | Servidor y base, 24 horas | Plan gratuito con limitaciones o un VPS chico |
+| **SPA + API** | En el navegador, con JavaScript | En cada visita (vía API) | API y base, 24 horas | Igual que SSR |
+| **Híbrida** | Páginas al publicar; algunas rutas en funciones | Solo en esas rutas | Funciones bajo demanda | Casi $ 0 con poco uso |
+
+**SSR.** Un programa (Node con Astro en modo servidor, Next.js o Express) consulta Postgres y arma el HTML en cada visita.
+- A favor: los datos siempre frescos sin volver a publicar, y un panel de administración resulta natural.
+- En contra:
+  - Hay que mantener un servidor, monitoreo, actualizaciones y credenciales de la base expuestas.
+  - En los planes gratuitos aparecen arranques en frío.
+  - Si el harness escribiera directo en la base, se perdería la revisión por PR.
+
+**SPA + API.** El navegador baja una página casi vacía con JavaScript, que le pide los datos a una API (`/api/valores`) y arma la pantalla.
+- A favor: frontend y backend bien separados, y la API sirve a otros clientes (por ejemplo, una planilla que tome los valores automáticamente).
+- En contra: primera carga lenta, peor indexación en buscadores, dos despliegues y una API prendida todo el tiempo.
+
+**Un caso real en Uruguay: Uruleyes.** Su frontend está en Vercel y le pide todo por HTTP a una API Express que corre en un contenedor Docker en un servidor propio, detrás de un proxy inverso, con Postgres en el mismo host. Necesita esa arquitectura porque busca sobre todo el corpus legal en cada consulta. Lo que paga a cambio está documentado en su repo: límite de 30 búsquedas por minuto por IP, caché de respuestas, CORS restringido a su frontend, secreto de cliente, tope de consultas simultáneas, límites de memoria y CPU para el contenedor, y un procedimiento de despliegue. Nada de eso existe en un sitio estático.
+
+**Híbrida.** Las páginas siguen siendo estáticas, pero ciertas rutas corren como funciones bajo demanda (por ejemplo, Cloudflare Pages Functions) y consultan Postgres solo para lo que cambia en vivo.
+- A favor: se mantiene la velocidad de lo estático y se paga complejidad solo donde hace falta.
+- En contra:
+  - Hay que manejar dos modelos mentales.
+  - Las funciones necesitan un driver o un pool de conexiones preparado para conectarse a Postgres (Hyperdrive, el driver serverless de Neon).
+
+## Harness (fase 3)
+
+Un cron de GitHub Actions que vigila las fuentes oficiales y propone cambios de valores por PR:
+
+```
+adaptador por fuente → foto del documento + sha256 → parseo → validación → PR con evidencia
+```
+
+- **Determinista.** Sin LLM en el camino crítico (D-004). Un LLM solo puede usarse como respaldo cuando un parser falla, y únicamente para proponer un PR con estado `proposed`.
+- **Interfaz por adaptador:** `detect()` (hay un documento nuevo), `fetch()` (bytes + sha256), `extract()` (monto, vigencia, norma y extracto) y `validate()`.
+- **Validaciones:**
+  - El monto en números coincide con el monto en letras (circulares y decretos lo traen).
+  - La variación respecto del valor anterior queda dentro de una banda razonable para el índice de ajuste.
+  - Las vigencias son contiguas.
+  - Si hay dos fuentes, coinciden entre sí.
+- **Falla ruidosa:** si cambia el formato de una fuente, o una vigencia vence sin valor nuevo, se abre un issue y el sitio marca el valor como `unconfirmed`.
+- **Tests:** cada ciclo pasado documentado en `sources.md` se convierte en un fixture.
+- **Red:** ver "Convenciones de red" en `sources.md`.
+
+## Por qué la base "puede ser lenta" y cómo lo evita lo estático
+
+Hay tres causas típicas:
+- **La base se duerme y tarda en despertar.** El plan gratuito de Neon suspende el cómputo a los 5 minutos sin uso; la reanudación tarda cientos de milisegundos. Supabase pausa los proyectos inactivos y hay que reactivarlos a mano.
+- **Distancia.** Una base en Estados Unidos en vez de São Paulo suma latencia en cada consulta.
+- **Conexión nueva por request.**
+
+En la arquitectura estática nada de esto ocurre durante una visita: la base solo se usa al publicar. Con unos cien trámites, el índice de búsqueda pesa pocos KB y corre en el navegador.
+
+## Hosting
+
+**Sitio:** Cloudflare Pages o GitHub Pages, ambos gratis para este tráfico. La elección depende del dominio (D-006, D-007).
+
+**Postgres, cuando haga falta uno persistente** (opciones evaluadas el 7/10/2026):
+
+| Opción | A favor | En contra |
+|---|---|---|
+| Neon (São Paulo) | Gratis; se despierta solo con cada consulta | Arranque en frío |
+| Supabase | Postgres con extras | Pausa por inactividad, con reactivación manual |
+| Oracle Always Free (VM) | Mucha capacidad | Puede recuperar instancias ociosas; poca disponibilidad; reportes de recorte de cuota en junio de 2026 |
+| Self-hosting (mini PC en casa) | Control total, $ 0 de nube | Disponibilidad doméstica; backups propios |
+
+Si se usa self-hosting: no abrir puertos, administrar por Tailscale y hacer un `pg_dump` diario cifrado fuera de casa. **Este repo es público: no se usan runners propios** (un PR de un fork podría ejecutar código en esa máquina).
+
+## Cuándo cambiar
+
+El criterio es qué parte del sitio tiene que estar viva en cada visita. Hoy, ninguna. El paso natural, si algún día aparece estado propio (por ejemplo, un panel para que un no técnico apruebe valores), es pasar a **híbrida**. Astro permite marcar rutas puntuales para que se rendericen en el servidor sin reescribir el resto del sitio, y es uno de los argumentos a favor de ese stack (D-005).

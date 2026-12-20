@@ -1,0 +1,175 @@
+# Decisiones
+
+Estados posibles:
+- **Aceptada:** no se cambia sin hablarlo con Leo.
+- **Propuesta:** se discute con alternativas antes de implementar.
+- **Abierta:** falta información o decisión.
+
+## D-001 Sitio estático (Aceptada, 7/10/2026)
+
+En cada merge se generan HTML y JSON y se publican en un CDN. El público nunca consulta una base de datos.
+
+**Motivos:**
+- Los valores cambian 4 o 5 veces por año.
+- Carga instantánea y hosting gratis.
+- No hay servidor que mantener.
+- Es el primer sitio que Leo publica.
+
+## D-002 Git como fuente de verdad, cambios por PR (Aceptada)
+
+Los valores viven en `data/*.yaml`. Todo cambio, humano o del harness, entra por un PR con evidencia, y git es el historial auditable. Un panel de administración queda descartado para la versión 1: solo se justificaría si alguien no técnico tuviera que aprobar cambios.
+
+## D-003 PostgreSQL (Aceptada: Postgres. Propuesta: efímero en la versión 1)
+
+Postgres valida la integridad (`EXCLUDE` sobre vigencias, claves foráneas a normas) y genera las vistas para el build.
+
+| Opción | A favor | En contra |
+|---|---|---|
+| **A. Efímero en CI** (service container de GitHub Actions) | $ 0, cero mantenimiento, sin arranques en frío que se noten | Sin estado entre corridas (no lo necesitamos: el estado vive en git) |
+| B. Neon, región São Paulo | Persistente, consultable desde cualquier lado | Se suspende a los 5 minutos de inactividad; otra credencial más que cuidar |
+| C. Homelab (M910q) | Control total, $ 0 de nube | Disponibilidad de la casa; backups a cargo de Leo |
+
+Recomendación: A en la versión 1, y pasar a B o C cuando aparezca estado persistente (por ejemplo, un panel de administración).
+
+**Desarrollo local** (Propuesta):
+
+| Opción | A favor | En contra |
+|---|---|---|
+| Docker (`postgres` oficial) | Misma imagen que el service container del CI | Requiere Docker instalado y corriendo |
+| **Cluster descartable** (`scripts/with-ephemeral-pg.sh`: `initdb` + `pg_ctl` en un directorio temporal, borrado con `trap EXIT`) | Sin Docker ni privilegios; arranca en segundos; es el patrón probado de Uruleyes (`scripts/con-pg-efimero.sh`) | Necesita los binarios de Postgres instalados (`apt install postgresql`) |
+
+Recomendación: el cluster descartable. Si se adapta el script de Uruleyes, va con atribución, y conviene que nuestra licencia sea compatible con su AGPL-3.0-only (ver D-012).
+
+## D-004 Harness determinista, sin LLM en el camino crítico (Aceptada)
+
+Los parsers son específicos por fuente y se validan contra los documentos reales de 2024–2026. Un LLM solo puede usarse como respaldo cuando un parser falla, y siempre terminando en un PR con estado `proposed`.
+
+## D-005 Stack del frontend (Propuesta, a confirmar con Leo)
+
+| Opción | A favor | En contra |
+|---|---|---|
+| **Astro** | Estático por defecto; publica 0 KB de JS salvo en las "islas" interactivas; las calculadoras se escriben en TSX (lo que Leo ve en el bootcamp); lee JSON y YAML sin intermediarios | Un framework más para aprender (su sintaxis es parecida a HTML) |
+| Next.js con exportación estática | Mucho material, React completo | Más conceptos (router, server components) que no se usan en un sitio estático |
+| Vite + React (SPA) | Lo más cercano al bootcamp | Todo se dibuja en el navegador: primera carga más lenta y peor para buscadores |
+| Eleventy | Muy simple, HTML puro | Las calculadoras se escriben en JS a mano, sin TSX |
+
+Recomendación: Astro. Antes de fijarlo hay que confirmarlo con Leo.
+
+## D-006 Hosting estático (Abierta)
+
+Las opciones son Cloudflare Pages y GitHub Pages. Depende del dominio: si el dominio se compra en Cloudflare, Pages queda en el mismo lugar que el DNS.
+
+## D-007 Dominio (Abierta)
+
+| Opción | Costo de referencia | Nota |
+|---|---|---|
+| .com en Cloudflare | ~ USD 10 por año, renovación al mismo precio | El más barato |
+| .uy o .com.uy en nic.uy / ANTEL | Tarifa en pesos no confirmada | Requiere presencia local. Por registradores extranjeros sale ~ € 58–62 + IVA por año |
+| Subdominio gratuito (`*.pages.dev`, `*.github.io`) | $ 0 | Menos presentable impreso en el mostrador |
+
+Antes de comprar hay que decidir a nombre de quién queda: Leo o el kiosco.
+
+## D-008 Convención de la UR (Aceptada)
+
+Se guardan `effective_month` (mes de vigencia) y `reference_month` (mes correspondiente) para cada valor. El arancel notarial usa la UR **vigente** en junio o diciembre, que es la convención de la Caja Notarial; en el 2º semestre 2026 es $ 1.921,36. Ver "La trampa de la UR" en `legal-framework.md`.
+
+## D-009 Reparto entre agentes (Aceptada)
+
+Claude Code se encarga de la arquitectura y el núcleo; Codex, de los adaptadores, tests y carga de datos; agy, de revisar y auditar. Ningún agente revisa su propio PR y ninguno mergea.
+
+## D-010 Contexto compartido entre agentes (Aceptada; reestructurada el 20/12/2026)
+
+Desde el 20/12/2026, el brief sigue la plantilla fusionada de Leo, que combina sus dos plantillas y se aplica con la skill `context-dump`:
+- **`CLAUDE.md` y `AGENTS.md` son idénticos, byte por byte.** Claude Code lee el primero; Codex y los demás, el segundo. Se cambian siempre juntos.
+- **El brief está en inglés**, por elección de Leo. Los docs y la interfaz siguen en español (D-016).
+- **Estructura:** 8 secciones (qué es, stack, estructura, cómo se corre, decisiones, reglas, estado, aprendizajes). Las reglas de trabajo de los agentes van como subsecciones 6.1 a 6.8, y las del proyecto en la 6.9.
+- **El detalle vive en `docs/`** y no se repite en el brief.
+
+Reemplaza la versión anterior, en la que `AGENTS.md` era un brief único de unas 250 líneas y `CLAUDE.md` solo lo importaba.
+
+Falta configurar agy para que lea `AGENTS.md`. Si se basa en Gemini CLI, tiene una opción para cambiar el nombre del archivo de contexto: verificar el nombre exacto.
+
+## D-011 Proyecto de código abierto (Aceptada, 7/10/2026)
+
+El repo es público porque todo el contenido sale de fuentes públicas. Las reglas que se derivan de esto están en el brief (`AGENTS.md` = `CLAUDE.md`), sección 6.9, "Repository". El registro de compra y venta del kiosco es un script privado de la empresa y queda fuera del proyecto.
+
+## D-012 Licencias (código: Aceptada; datos y docs: Abierta)
+
+**Código: AGPL-3.0** (aceptada el 7/10/2026). Quien publique una versión modificada tiene que liberar sus cambios, así que cualquier copia alterada queda auditable. Se proponen tres términos adicionales del §7:
+- **(b)** Conservar la atribución y el aviso de que el sitio no es fuente oficial.
+- **(c)** Marcar las versiones modificadas como distintas del original y prohibir que se presenten como la versión oficial.
+- **(e)** No otorgar derechos sobre el nombre del proyecto.
+
+La AGPL no garantiza que una copia esté actualizada ni que sus datos sean correctos: una copia sin modificar, abandonada en un servidor, cumple la licencia y muestra valores vencidos. Para eso está D-015. Además, en un sitio estático la cláusula de red de la AGPL aporta poco frente a la GPL; empieza a pesar si alguna vez se agregan funciones del lado del servidor.
+
+| Qué | Opciones | Nota |
+|---|---|---|
+| Datos (`data/`) | CC BY 4.0 o Licencia de Datos Abiertos Uruguay | CC BY 4.0 exige indicar si se modificó el material y no permite sugerir respaldo del autor. Falta verificar la compatibilidad con la licencia de IMPO |
+| Docs | CC BY 4.0 | Uso libre con atribución |
+| Nombre del proyecto | Falta elegirlo | Registrar la marca en la DNPI es opcional y tiene costo; sin registro, el término (e) es difícil de hacer valer |
+| Variante del código | AGPL-3.0-only o AGPL-3.0-or-later | `-or-later` permite pasar a una versión futura de la AGPL. Uruleyes usa `-only`: si algún día se reutiliza código suyo, la parte combinada queda en `-only` |
+
+## D-013 Proyecto e instancia separados (Propuesta)
+
+| Opción | A favor | En contra |
+|---|---|---|
+| **A. Config de instancia en el mismo repo** (`instances/orion/`) | Simple; un solo deploy por instancia | Los datos de cada local quedan en el repo público |
+| B. La instancia es un fork | Cada local controla lo suyo | Los forks se desactualizan y hay que sincronizarlos |
+| C. Repo aparte que consume el JSON publicado | Separación total | Dos repos y dos pipelines para mantener |
+
+Recomendación: A en la versión 1. Lo que va en la config del kiosco (dirección, teléfono, planchas) ya es público, porque está impreso en la planilla.
+
+## D-014 Valores sin fuente estatal (Propuesta)
+
+| Opción | A favor | En contra |
+|---|---|---|
+| **A. Mostrarlos como `unconfirmed`** ("a confirmar" en la interfaz), con la fuente secundaria visible | Es lo que la gente necesita en el mostrador | Muestra un dato sin respaldo oficial, aunque marcado |
+| B. Ocultarlos hasta tener fuente oficial | Rigor máximo | El sitio queda incompleto justo en lo que más se consulta |
+| C. Mostrarlos en una sección aparte, "referencias no oficiales" | Separa claramente lo verificado | Más navegación para el usuario |
+
+Recomendación: A.
+
+## D-015 Protección contra copias desactualizadas o falsas (Propuesta)
+
+| Mecanismo | Qué cubre | Límite |
+|---|---|---|
+| **Chequeo de vigencia en el navegador.** Cada valor lleva su fecha de vencimiento; si ya pasó, la página lo muestra como "vencido, verificá en la fuente oficial" | Copias abandonadas, que son el caso más común, y también el sitio oficial si el harness falla | Una copia maliciosa puede borrarlo, pero bajo AGPL tendría que publicar ese cambio |
+| **Sello de build visible**: fecha de la última verificación y commit | Que se vea qué tan fresco es cada dato | Ninguno relevante |
+| **Enlace a la fuente oficial en cada valor** (ya previsto) | Verificación en un clic | Depende de que el usuario lo use |
+| **Política de nombre** (AGPL §7 e) | Confusión con la versión oficial | Para hacerla valer hace falta registrar la marca |
+| **Aviso fijo "no es fuente oficial"** en el pie | Protege al proyecto si alguien se apoya en un dato vencido | No impide nada |
+
+Recomendación: los cinco. El chequeo de vigencia es el que más rinde y cuesta pocas líneas de JS.
+
+## D-016 Identificadores en inglés (Aceptada, 11/12/2026)
+
+Código, esquema, claves de datos, carpetas y nombres de archivo van en inglés, con las traducciones fijas de `glossary.md`. En español va solo lo que lee una persona: la interfaz, los docs y los mensajes de PR. Reemplaza la convención anterior, que dejaba las entidades del dominio en español.
+
+**Por qué ahora:** antes de escribir la primera línea, cambiar cuesta un buscar y reemplazar en los docs. Uruleyes muestra el costo de hacerlo tarde: su esquema y su API quedaron en español y tienen que renombrarlos de una vez, junto con su frontend.
+
+**Por qué una tabla fija:** "gravamen" admite varias traducciones (`levy`, `tax`, `charge`, `fee`). Si cada agente elige la suya, el código mezcla nombres para lo mismo. La tabla es la única fuente; un concepto nuevo se agrega ahí en el mismo PR que lo usa.
+
+## D-017 Relación con Uruleyes (Propuesta)
+
+Uruleyes (https://github.com/nievasdev/uruleyes) es un buscador de legislación y jurisprudencia uruguaya, con la misma licencia y varias fuentes en común. Detalle en `docs/sources.md`, sección 8.
+
+| Opción | A favor | En contra |
+|---|---|---|
+| **A. Proyectos separados, con enlaces cruzados** (por ejemplo, "ver jurisprudencia en Uruleyes" en el popover de un artículo) | Cero dependencia; cada uno con su alcance | Ninguno relevante |
+| B. Consumir su API en el build (texto de artículos, fallos citados) | Ahorra escribir el cliente de IMPO | Dependencia de un tercero con CORS restringido, secreto de cliente y límite de consultas; además no es fuente oficial (jerarquía de fuentes, sección 6.9 del brief) |
+| C. Contribuir el módulo de timbres a Uruleyes | Un solo proyecto más grande | Fuera de su alcance (buscar texto legal); su flujo exige TDD con 100 % de mutation testing, caro para el tiempo disponible |
+
+Recomendación: A, y escribirle al mantenedor para compartir lo aprendido sobre fuentes que ellos no cubren (circulares del Poder Judicial, PDF de Presidencia) y preguntarle por el comportamiento del `?json=true` de IMPO.
+
+## D-018 Rigor del flujo de trabajo (Propuesta)
+
+Uruleyes trabaja con un flujo muy estricto. Qué conviene adoptar, ordenado por costo:
+
+| Práctica | Costo | Recomendación |
+|---|---|---|
+| Escaneo de secretos (gitleaks) y commits convencionales (commitlint) en hooks y CI | Bajo | Adoptar desde el primer commit |
+| Requisitos numerados (`R-xx`) con criterios de aceptación (`CA-xx`, Dado / Cuando / Entonces) que nombran el test que los cubre | Bajo a medio | Adoptar para el harness: cada validación es un requisito con su fixture |
+| "El agente nunca pushea": entrega el comando exacto y la persona lo ejecuta | Bajo | Ya cubierto por "ningún agente mergea ni pushea a `main`" |
+| TDD con un commit por ciclo (rojo, verde, refactor) | Medio | Adoptar en el núcleo del harness (parsers y validadores) |
+| 100 % de mutation testing (Stryker) | Alto | Posponer. Si se adopta, solo sobre los validadores, que son los que deciden si un monto entra |
+| Límites de ESLint (complejidad, líneas por función) | Bajo | Adoptar con valores menos estrictos que los suyos |
