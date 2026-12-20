@@ -1,0 +1,37 @@
+levy: court-fee
+amounts:
+  - from: 2026-05-01
+    to: 2026-08-31
+    amount: 730
+    source_norm: pj-circular-47-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-04/47-2026.pdf
+      sha256: cfc5ee0f3a20688e8adc81963d266714137cb328e718fe49d72385d98e04a024
+      excerpt: el valor de la "Tasa Judicial" a regir para el cuatrimestre mayo-agosto del año en curso asciende a $ 730 (pesos uruguayos setecientos treinta)
+      captured_at: 2026-12-20T21:41:16Z
+      validation_code: 008000031618DF4D26C2
+
+  - from: 2026-09-01
+    to: 2026-12-31
+    amount: 742
+    source_norm: pj-circular-88-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-08/88-2026.pdf
+      sha256: d89f8b92c738be681c7c8982c2e64702bc0c19ed692160188ffc8edafe0f80c8
+      excerpt: el valor de la "Tasa Judicial" a regir para el cuatrimestre setiembre - diciembre del año en curso asciende a $ 742 (pesos uruguayos setecientos cuarenta y dos)
+      captured_at: 2026-12-20T21:20:18Z
+      validation_code: 0080000316685B34EE1B
+
+  - from: 2027-01-01
+    to: 2027-04-30
+    amount: 754
+    source_norm: pj-circular-146-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-12/146-2026.pdf
+      sha256: 6142566809f931bf68ee434131653bcb8f8b9bd4ff1cfca762532bf69d58a506
+      excerpt: el valor de la "Tasa Judicial" a regir para el cuatrimestre enero – abril del año 2027 asciende a $ 754 (pesos uruguayos setecientos cincuenta y cuatro)
+      captured_at: 2026-12-20T21:20:19Z
+      validation_code: "00800003172840610173"

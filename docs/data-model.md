@@ -1,6 +1,6 @@
 # Modelo de datos (borrador)
 
-Es un borrador para la fase 1: todavía no existe como código. Se cierra antes de escribir `db/schema.sql`. Los nombres siguen las traducciones fijas de `glossary.md`.
+Las 4 preguntas de abajo se cerraron el 20/12/2026: Leo aceptó las cuatro recomendaciones. El esquema real es `db/schema.sql`; el SQL de este archivo queda como historia del diseño. Los nombres siguen las traducciones fijas de `glossary.md`.
 
 ## Para qué sirve cada tabla
 
@@ -80,7 +80,11 @@ create table economic_index (
 
 ## Preguntas abiertas
 
-Se cierran antes de escribir `schema.sql`. Las recomendaciones están en negrita.
+**Cerradas el 20/12/2026: se aceptaron las recomendaciones en negrita.** Así quedaron en `db/schema.sql`:
+1. `source_norm_id` es opcional y un `CHECK` exige norma para `verified`.
+2. `levy_bracket`, con un `EXCLUDE` que impide tramos superpuestos en la misma vigencia.
+3. No tiene tabla propia: lo resuelve el export. Para el montepío, la fuente publicada es la AEU, que incluye 0,5, 1, 2, 3, 6 y 12 UR.
+4. `procedure` y `procedure_item`.
 
 1. **Valores sin norma**, como la tasa que solo publica la AEU.
    - (a) Una tabla `source` aparte de `norm`.

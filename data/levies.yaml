@@ -1,0 +1,7 @@
+- id: court-fee
+  name: Tasa judicial
+  agency: poder-judicial
+  legal_nature: fee
+  basis: { norm: law-16462, article: "149" }
+  adjustment_period: four_monthly
+  payment_method: electronic

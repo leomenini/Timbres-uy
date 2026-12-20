@@ -1,0 +1,23 @@
+{
+  "name": "timbres-uy",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "scripts/with-ephemeral-pg.sh node --test \"db/**/*.test.ts\"",
+    "load": "scripts/with-ephemeral-pg.sh node db/load.ts"
+  },
+  "dependencies": {
+    "pg": "8.23.1",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,38 @@
+- id: law-16462
+  kind: law
+  number: "16462"
+  year: 1994
+  date: 1994-01-11
+  title: Rendición de Cuentas y Balance de Ejecución Presupuestal. Ejercicio 1992
+  url: https://www.impo.com.uy/bases/leyes/16462-1994
+  articles:
+    - article: "149"
+      url: https://www.impo.com.uy/bases/leyes/16462-1994/149
+      excerpt: Créase, a valores de 1 de enero de 1993, una tasa de $ 20 (pesos uruguayos veinte) [...] El monto de dicha tasa deberá ser actualizado cuatrimestralmente
+
+- id: pj-circular-47-2026
+  kind: circular
+  number: "47"
+  year: 2026
+  date: 2026-04-29
+  title: Tasa judicial - Cuatrimestre Mayo-Agosto 2026
+  url: https://www.poderjudicial.gub.uy/circulares/0472026-tasa-judicial-cuatrimestre-mayo-agosto-2026
+  validation_code: 008000031618DF4D26C2
+
+- id: pj-circular-88-2026
+  kind: circular
+  number: "88"
+  year: 2026
+  date: 2026-08-10
+  title: Tasa Judicial (cuatrimestre setiembre-diciembre/2026)
+  url: https://www.poderjudicial.gub.uy/circulares/0882026-tasa-judicial-cuatrimestre-setiembre-diciembre2026
+  validation_code: 0080000316685B34EE1B
+
+- id: pj-circular-146-2026
+  kind: circular
+  number: "146"
+  year: 2026
+  date: 2026-12-14
+  title: Tasa Judicial
+  url: https://www.poderjudicial.gub.uy/circulares/1462026-tasa-judicial
+  validation_code: "00800003172840610173"

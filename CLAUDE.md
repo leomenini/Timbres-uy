@@ -21,9 +21,9 @@
 
 ## 2. Stack
 - **Language / framework:**
-  - TypeScript on Node for loading, export and the harness *(to confirm)*.
-  - The site in Astro *(proposed, D-005)*.
-- **Database:** PostgreSQL. In v1 it is ephemeral: it only lives while CI runs, validates the data and generates the JSON (D-003). For local development, a disposable cluster without Docker is proposed.
+  - TypeScript on Node 24 LTS (`.nvmrc`), run natively with no build step, for loading, export, the harness and the site. npm.
+  - The site in Astro *(proposed, D-005)*. Astro 6 needs Node ≥ 22.12, and Node 24 covers it.
+- **Database:** PostgreSQL 17. In v1 it is ephemeral: it only lives while CI runs, validates the data and generates the JSON (D-003). Locally and in CI it runs through the same script, `scripts/with-ephemeral-pg.sh`, with no Docker.
 - **Where it runs (server, cloud):**
   - GitHub Actions: CI and the harness cron.
   - The static site, on a CDN: Cloudflare Pages or GitHub Pages *(open, D-006)*.
@@ -59,9 +59,12 @@ Docs that already exist (in Spanish), and when to read them:
 - `docs/architecture.md`: why static, the alternatives, hosting and the harness design.
 
 ## 4. How to run it
-- **Install:** — (pending: filled in once `package.json` exists)
-- **Run locally:** — (pending: the idea is to start Postgres with `scripts/with-ephemeral-pg.sh` and load `data/`)
-- **Run the tests:** — (pending)
+- **Install:**
+  - Node 24 through `nvm` (`nvm install`, which reads `.nvmrc`). Debian 13 packages Node 20, which doesn't work.
+  - Postgres: `sudo apt install postgresql`, then `sudo systemctl disable --now postgresql`, since the system service isn't used.
+  - Then `npm ci`.
+- **Run locally:** `npm run load` starts a throwaway Postgres, applies `db/schema.sql`, loads `data/` and prints what it loaded. If a constraint fails, it says which file and row.
+- **Run the tests:** `npm test` (database tests on a throwaway Postgres) and `npm run typecheck`. CI (`.github/workflows/ci.yml`) runs those three on every PR.
 - **Deploy:** — (pending: phase 4)
 
 ## 5. Decisions (and why)
@@ -193,13 +196,11 @@ File manipulation must be done using available, built-in tooling. Avoid using sc
      - [x] Find the GET parameters behind the filters of the Poder Judicial circulars list.
      - [x] Download the documents listed in `docs/sources.md` into `harness/fixtures/` (index with hashes: `harness/fixtures/manifest.tsv`).
      - Results: "spike 20/12" in `docs/sources.md`.
-  2. Close the 4 questions in `docs/data-model.md`.
-  3. Write `db/schema.sql`, load the second semester of 2026 into `data/`, and set up CI.
-  4. The JSON export.
+  2. [x] Close the 4 questions in `docs/data-model.md` (recommendations accepted on 2026-12-20).
+  3. [x] `db/schema.sql`, `db/load.ts` and CI. `data/` has only the court fee as a seed.
+  4. Load the rest of the printed sheet into `data/` (mechanical, by levy).
+  5. The JSON export.
 - **Stuck on:**
-  - The 4 schema questions.
-  - Confirming TypeScript.
-  - Local Postgres: disposable cluster or Docker.
   - Not blocking the backend: D-005, D-006, D-007 and D-013 to D-018.
 - **Phases:** 0 (done) → 1 backend (now) → 2 frontend → 4 deploy → 5 first real cycle → 3 harness.
   - On 2027-01-01 almost every amount changes: that is phase 5's real cycle.

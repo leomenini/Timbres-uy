@@ -19,7 +19,7 @@ En cada merge se generan HTML y JSON y se publican en un CDN. El público nunca 
 
 Los valores viven en `data/*.yaml`. Todo cambio, humano o del harness, entra por un PR con evidencia, y git es el historial auditable. Un panel de administración queda descartado para la versión 1: solo se justificaría si alguien no técnico tuviera que aprobar cambios.
 
-## D-003 PostgreSQL (Aceptada: Postgres. Propuesta: efímero en la versión 1)
+## D-003 PostgreSQL (Aceptada: Postgres 17, efímero, mismo script en local y CI)
 
 Postgres valida la integridad (`EXCLUDE` sobre vigencias, claves foráneas a normas) y genera las vistas para el build.
 
@@ -39,6 +39,10 @@ Recomendación: A en la versión 1, y pasar a B o C cuando aparezca estado persi
 | **Cluster descartable** (`scripts/with-ephemeral-pg.sh`: `initdb` + `pg_ctl` en un directorio temporal, borrado con `trap EXIT`) | Sin Docker ni privilegios; arranca en segundos; es el patrón probado de Uruleyes (`scripts/con-pg-efimero.sh`) | Necesita los binarios de Postgres instalados (`apt install postgresql`) |
 
 Recomendación: el cluster descartable. Si se adapta el script de Uruleyes, va con atribución, y conviene que nuestra licencia sea compatible con su AGPL-3.0-only (ver D-012).
+
+**Decidido el 20/12/2026 (Leo):** cluster descartable, y **el mismo script en local y en CI**, en lugar del service container. `scripts/with-ephemeral-pg.sh` se escribió desde cero, no se adaptó el de Uruleyes, así que no lleva atribución.
+- Versión: PostgreSQL 17 en los dos lados. Debian 13 lo trae; en CI se instala `postgresql-17` desde el repositorio oficial de PostgreSQL, porque el que viene en la imagen del runner lo elige GitHub y puede cambiar.
+- Node 24 LTS: Node 20 terminó su soporte el 30/4/2026, Node 22 lo termina el 30/4/2027 y Astro 6 pide ≥ 22.12.
 
 ## D-004 Harness determinista, sin LLM en el camino crítico (Aceptada)
 
