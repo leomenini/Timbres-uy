@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<!-- Required meta tags -->
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+	<link rel="stylesheet" href="./assets/libs/swiper/swiper-bundle.min.css" />
+	<link rel="stylesheet" href="./assets/libs/glightbox/dist/css/glightbox.min.css" />
+
+	<!-- Favicon icon-->
+	<link rel="apple-touch-icon" sizes="180x180" href="./assets/images/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="./assets/images/favicon-16x16.png">
+	<link rel="mask-icon" href="./assets/images/block-safari-pinned-tab.svg" color="#8b3dff">
+	<link rel="shortcut icon" href="./assets/images/favicon.ico">
+
+	<!-- Color modes -->
+	<script src="./assets/js/vendors/color-modes.js"></script>
+
+	<!-- Libs CSS -->
+	<link href="./assets/libs/simplebar/dist/simplebar.min.css" rel="stylesheet">
+	<link href="./assets/libs/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet">
+
+	<!-- Scroll Cue -->
+	<link rel="stylesheet" href="./assets/libs/scrollcue/scrollCue.css">
+
+	<!-- Box icons -->
+	<!-- <link rel="stylesheet" href="./assets/fonts/css/boxicons.min.css"> -->
+
+	<!-- Theme CSS -->
+	<link rel="stylesheet" href="./assets/css/theme.min.css">
+
+	<!-- <script src="./assets/fontawesome/js/all.js"></script>
+    <link rel="stylesheet" href="./assets/fontawesome/css/fontawesome.css">
+    <link href="./assets/fontawesome/css/fontawesome.css" rel="stylesheet" />
+    <link href="./assets/fontawesome/css/all.css" rel="stylesheet" />
+    <link href="./assets/fontawesome/css/regular.css" rel="stylesheet" /> -->
+
+	<link rel="stylesheet" href="./assets/css/modal.css">
+
+	<!-- Calendario -->
+	<link rel="stylesheet" href="./assets/css/calendario.css">
+	<link rel="stylesheet" href="./assets/css/style.css">
+
+	<title>Caja de Profesionales Universitarios</title>
+
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-67731805-1"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+
+		function gtag() {
+			dataLayer.push(arguments);
+		}
+		gtag('js', new Date());
+		gtag('config', 'UA-67731805-1');
+	</script>
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-JT4FEK3T1F"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+
+		function gtag() {
+			dataLayer.push(arguments);
+		}
+		gtag('js', new Date());
+		gtag('config', 'G-JT4FEK3T1F');
+	</script>
+
+</head>
+<body>
+
+	
+<!-- Navbar -->
+<header>
+   <nav class="navbar navbar-expand-lg navbar-light w-100">
+      <div class="container px-3">
+         <a class="navbar-brand" href="./index.php" aria-label="Inicio"></a>
+         <button class="navbar-toggler offcanvas-nav-btn" type="button" aria-label="Abrir menú">
+            <i class="bi bi-list"></i>
+         </button>
+         <div class="offcanvas offcanvas-start offcanvas-nav" style="width: 20rem">
+            <div class="offcanvas-header">
+               <a href="index.php" class="text-inverse"></a>
+               <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body pt-0 align-items-center">
+               <ul class="navbar-nav mx-auto align-items-lg-center">
+
+                  <li class="nav-item dropdown">
+                     <a class="nav-link dropdown-toggle" href="caja.php" role="button">La Caja</a>
+                  </li>
+
+                  <li class="nav-item dropdown">
+                     <a class="nav-link dropdown-toggle" href="https://online.cjppu.org.uy/webcafi/loginC.php" target="_blank" role="button">Servicios en línea</a>
+                  </li>
+
+                  <li class="nav-item dropdown">
+                     <a class="nav-link dropdown-toggle" href="pagos.php" role="button">Pagos en línea</a>
+                  </li>
+
+                  <li class="nav-item dropdown dropdown-fullwidth">
+                     <a class="nav-link dropdown-toggle" href="https://online.cjppu.org.uy/agendaweb/servlet/hreserva09?0" target="_blank" role="button">Agenda</a>
+                  </li>
+
+                  <li class="nav-item dropdown">
+                     <a class="nav-link dropdown-toggle" href="https://online.cjppu.org.uy/crm/contactoCRM.php" data-bs-toggle="tooltip" data-bs-trigger="manual" data-bs-title="Acceso limitado a Uruguay" data-bs-custom-class="tooltip-acceso" data-bs-container="body" data-bs-delay="0" data-bs-animation="false" target="_blank" id="navbarDropdown" role="button">Contacto</a>
+                  </li>
+
+               </ul>
+               <div class="mt-3 mt-lg-0 d-flex align-items-center">
+
+
+
+
+                  <form action="busqueda_sitio.php" class="position-relative">
+                     <label for="searchInput" class="form-label visually-hidden">Buscar</label>
+                     <input name="busqueda" type="search" class="form-control ps-6" id="searchInput" value="">
+                     <button type="submit" class="btn position-absolute top-0">
+                        <div class="lupa">
+                           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                              <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"></path>
+                           </svg>
+                        </div>
+                     </button>
+                  </form>
+
+
+               </div>
+            </div>
+         </div>
+      </div>
+      <div class="linea-roja"></div>
+   </nav>
+</header>
+
+
+
+	<main>
+		<div class="fondo-gris"></div>
+
+
+
+
+		<!--Featured start-->
+		<section class="py-5 py-lg-7">
+
+
+			<div class="container">
+
+
+
+				<div class="row">
+
+					<div class="col-12" data-cues="slideInDown" data-group="page-title" data-delay="700" data-disabled="true">
+						<div class="text-center text-lg-start" data-cue="zoomIn" data-group="page-title" data-delay="700" data-show="true" style="animation-name: zoomIn; animation-duration: 600ms; animation-timing-function: ease; animation-delay: 700ms; animation-direction: normal; animation-fill-mode: both;">
+							<div class="text-center mb-3">
+								<h1 class="mb-3">Timbres profesionales</h1>
+							</div>
+							<div data-cues="slideInDown" data-group="page-title-buttons" data-delay="800" data-disabled="true"></div>
+						</div>
+					</div>
+
+					<div class="col-12 justify-content-between align-items-center mb-8">
+						 <div class="text-center mb-3">
+							<!--<h2 class="mb-5">Agentes oficiales de venta de valores</h2>-->
+						</div> 
+						<div id="mapa" class="m-0-auto shadow-lg card" style="background-color: #2f312f;">
+							<iframe src="https://www.google.com/maps/d/embed?mid=1LqoecJ1m4MvnYRt-9gktMfypbGgOPyw&ehbc=2E312F" width="100%" height="480" style="margin-bottom: 30px"></iframe>
+						</div>
+
+					</div>
+
+
+
+
+					<div class="col-lg-4 col-12 d-flex flex-column gap-3 mt-4 pe-lg-8">
+						<!-- <form class="position-relative">
+                     <label for="searchInput" class="form-label visually-hidden">Buscar</label>
+                     <input type="search" class="form-control ps-6  borde-botonera" id="searchInput" />
+                     <button type="submit" class="btn position-absolute top-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                           class="bi bi-search" viewBox="0 0 16 16">
+                           <path
+                              d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                        </svg>
+                     </button>
+                  </form> -->
+
+
+
+						<div class="accordion" id="accordionExample">
+
+
+																<div class="d-flex flex-column gap-2 border rounded-3 p-3 my-4 borde-botonera">
+										<h2 class="h5 mb-0">
+											<a href="#!" class="d-flex justify-content-between align-items-center"
+												data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false"
+												aria-controls="collapse2">
+												Agentes oficiales de venta de valores												<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+											</a>
+										</h2>
+										<div id="collapse2" class="accordion-collapse collapse "
+											data-bs-parent="#accordionExample">
+											<div class="mt-3">
+																									<p><a href="timbres.php?t=timgr&i=2&is=5#ancla_contenido" class="">Listado de agentes</a></p>
+																									<p><a href="timbres.php?t=timgr&i=2&is=6#ancla_contenido" class="">Admisión para venta de timbres</a></p>
+																									<p><a href="timbres.php?t=timgr&i=2&is=7#ancla_contenido" class="">Solicitud de venta de valores (si ya sos agente)</a></p>
+																									<p><a href="timbres.php?t=timgr&i=2&is=8#ancla_contenido" class="">Reglamento</a></p>
+																							</div>
+										</div>
+									</div>
+																<div class="d-flex flex-column gap-2 border rounded-3 p-3 my-4 borde-botonera">
+										<h2 class="h5 mb-0">
+											<a href="#!" class="d-flex justify-content-between align-items-center"
+												data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false"
+												aria-controls="collapse4">
+												Valores de los timbres												<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+											</a>
+										</h2>
+										<div id="collapse4" class="accordion-collapse collapse "
+											data-bs-parent="#accordionExample">
+											<div class="mt-3">
+																									<p><a href="timbres.php?t=timgr&i=4&is=2#ancla_contenido" class="">Valores 2026 - 2027</a></p>
+																									<p><a href="timbres.php?t=timgr&i=4&is=3#ancla_contenido" class="">Reglamentación </a></p>
+																							</div>
+										</div>
+									</div>
+																<div class="d-flex flex-column gap-2 border rounded-3 p-3 my-4 borde-botonera">
+										<h2 class="h5 mb-0">
+											<a href="timbres.php?t=timgr&i=5#ancla_contenido" class="d-flex justify-content-between align-items-center ">
+												Valores históricos											</a>
+										</h2>
+									</div>
+																	<div class="d-flex flex-column gap-2 border rounded-3 p-3 my-4 borde-botonera">
+										<h2 class="h5 mb-0">
+											<a href="#!" class="d-flex justify-content-between align-items-center"
+												data-bs-toggle="collapse" data-bs-target="#collapse8" aria-expanded="false"
+												aria-controls="collapse8">
+												Materiales de difusión												<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+											</a>
+										</h2>
+										<div id="collapse8" class="accordion-collapse collapse "
+											data-bs-parent="#accordionExample">
+											<div class="mt-3">
+																									<p><a href="timbres.php?t=timgr&i=8&is=9#ancla_contenido" class="">Recetas</a></p>
+																									<p><a href="timbres.php?t=timgr&i=8&is=10#ancla_contenido" class="">Resultados de análisis clínicos</a></p>
+																									<p><a href="timbres.php?t=timgr&i=8&is=11#ancla_contenido" class="">Resultados de exámenes</a></p>
+																									<p><a href="timbres.php?t=timgr&i=8&is=12#ancla_contenido" class="">Vicésimas​</a></p>
+																									<p><a href="timbres.php?t=timgr&i=8&is=13#ancla_contenido" class="">Trámites ante DI.CO.SE</a></p>
+																									<p><a href="timbres.php?t=timgr&i=8&is=14#ancla_contenido" class="">Solicitudes y Presentaciones</a></p>
+																									<p><a href="timbres.php?t=timgr&i=8&is=15#ancla_contenido" class="">Declaraciones Juradas - Impuesto al Patrimonio</a></p>
+																									<p><a href="timbres.php?t=timgr&i=8&is=16#ancla_contenido" class="">Escritos o actas otorgados por profesionales</a></p>
+																									<p><a href="timbres.php?t=timgr&i=8&is=17#ancla_contenido" class="">Declaraciones juradas ante oficinas públicas o instituciones de intermediación financiera</a></p>
+																									<p><a href="timbres.php?t=timgr&i=8&is=18#ancla_contenido" class="">Certificación médica u odontológica</a></p>
+																									<p><a href="timbres.php?t=timgr&i=8&is=19#ancla_contenido" class="">Cirugía particular</a></p>
+																									<p><a href="timbres.php?t=timgr&i=8&is=20#ancla_contenido" class="">Proyectos de inversión, informes de auditoría, y estudios actuariales</a></p>
+																							</div>
+										</div>
+									</div>
+																<div class="d-flex flex-column gap-2 border rounded-3 p-3 my-4 borde-botonera">
+										<h2 class="h5 mb-0">
+											<a href="#!" class="d-flex justify-content-between align-items-center"
+												data-bs-toggle="collapse" data-bs-target="#collapse6" aria-expanded="false"
+												aria-controls="collapse6">
+												Guías de aplicación de timbres y gravámenes												<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+											</a>
+										</h2>
+										<div id="collapse6" class="accordion-collapse collapse "
+											data-bs-parent="#accordionExample">
+											<div class="mt-3">
+																									<p><a href="timbres.php?t=timgr&i=6&is=21#ancla_contenido" class="">Información general</a></p>
+																									<p><a href="timbres.php?t=timgr&i=6&is=22#ancla_contenido" class="">Timbre en Declaraciones Juradas</a></p>
+																									<p><a href="timbres.php?t=timgr&i=6&is=28#ancla_contenido" class="">Agrimensores - Actos Gravados</a></p>
+																									<p><a href="timbres.php?t=timgr&i=6&is=27#ancla_contenido" class="">Contadores - Actos Gravados </a></p>
+																									<p><a href="timbres.php?t=timgr&i=6&is=26#ancla_contenido" class="">Específicos de uso humano y especialidades vegetales</a></p>
+																									<p><a href="timbres.php?t=timgr&i=6&is=25#ancla_contenido" class="">Exámenes y técnicas de diagnóstico odontológico</a></p>
+																									<p><a href="timbres.php?t=timgr&i=6&is=23#ancla_contenido" class="">Gravamen a la Importación y Venta </a></p>
+																							</div>
+										</div>
+									</div>
+																<div class="d-flex flex-column gap-2 border rounded-3 p-3 my-4 borde-botonera">
+										<h2 class="h5 mb-0">
+											<a href="#!" class="d-flex justify-content-between align-items-center"
+												data-bs-toggle="collapse" data-bs-target="#collapse9" aria-expanded="true"
+												aria-controls="collapse9">
+												Timbre digital												<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+											</a>
+										</h2>
+										<div id="collapse9" class="accordion-collapse collapse show"
+											data-bs-parent="#accordionExample">
+											<div class="mt-3">
+																									<p><a href="timbres.php?t=timgr&i=9&is=30#ancla_contenido" class="">Compra de Timbre Digital</a></p>
+																									<p><a href="timbres.php?t=timgr&i=9&is=31#ancla_contenido" class="">Validación de Timbre Digital</a></p>
+																									<p><a href="timbres.php?t=timgr&i=9&is=29#ancla_contenido" class="active">Organismos Adheridos</a></p>
+																							</div>
+										</div>
+									</div>
+							
+						</div>
+
+					</div>
+					<div class="col-lg-8 col-12">
+						<span id="ancla_contenido" style="position: relative; top: -75px;"></span>
+						<div class="row gy-4 mb-lg-5 mb-3  mt-xs-5 mt-lg-0">
+							<div class="col-md-12">
+								<h2 class="mb-0 ">Timbre digital</h2>
+							</div>
+
+							<div class="col-12">
+																	<h4 class="mb-5 texto_destacado_timbres_gravamenes">Organismos Adheridos</h4>
+																<p>Se pueden comprar timbres digitales &uacute;nicamente para adjuntar a tr&aacute;mites ante los siguientes organismos adheridos:</p><p>&nbsp;</p><ul><li>Caja de Profesionales Universitarios (&uacute;nicamente para tr&aacute;mites a realizar ante la propia Caja)</li></ul><p>Lista actualizada al 30/09/2026</p><p>&nbsp;</p><p>Si desea adquirir un timbre digital para adjuntar a un tr&aacute;mite de un organismo no adherido o si pertenece a un organismo que desea incorporarse, puede plantear su inter&eacute;s a <a href="mailto:fiscalizacion@cjppu.org.uy?subject=Timbre%20Digital">fiscalizacion@cjppu.org.uy</a></p>							</div>
+
+						</div>
+
+						
+																			
+					</div>
+
+				</div>
+			</div>
+		</section>
+		<!--Featured end-->
+
+		
+		<!--Question answer start-->
+		<section class="py-xl-9  py-5 bg-light">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-6 offset-lg-3">
+						<div class="text-center mb-lg-7 mb-5">
+							<h2 class="mb-3">Preguntas frecuentes</h2>
+							<p class="mb-0">
+								Encuentrá respuestas rápidas a tus preguntas más comunes. Si no encontrás lo que buscás, enviá tu consulta<a href="#!"> aquí.</a>
+							</p>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-8 offset-lg-2">
+						<div class="accordion" id="accordion_faqs">
+															<div class="border-top2 p-3">
+									<h2 class="h5 mb-0">
+										<a href="#!" class="d-flex justify-content-between align-items-center"
+											data-bs-toggle="collapse" data-bs-target="#faqs_item_12" aria-expanded="false"
+											aria-controls="faqs_item_12">
+											¿Cómo puedo regularizar mis deudas?											<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+										</a>
+									</h2>
+									<div id="faqs_item_12" class="accordion-collapse collapse"
+										data-bs-parent="#accordion_faqs">
+										<div class="mt-3">
+
+											<p><strong>En cumplimiento del art&iacute;culo 21 de la Ley N&deg;20.410</strong>, la Caja de Profesionales Universitarios (CJPPU) pone en marcha el R&eacute;gimen de Reincorporaci&oacute;n de Deudores, que permite a los afiliados regularizar obligaciones previsionales en condiciones especialmente favorables.&nbsp;</p><p><strong>Con este r&eacute;gimen, los profesionales podr&aacute;n ponerse al d&iacute;a con sus deudas en condiciones in&eacute;ditas, con un inter&eacute;s anual de 1% y plazo de adhesi&oacute;n hasta junio de 2026.</strong></p><p>&nbsp;</p><p><strong>&iquest;Qui&eacute;nes pueden adherirse?</strong></p><p>Pueden adherirse todos los profesionales con deudas de aportes directos que cuenten con Declaraci&oacute;n Jurada de Ejercicio.</p><p>Quienes hoy est&eacute;n en No Ejercicio tienen la oportunidad declarar el Ejercicio al momento de adherirse y, para conservar los beneficios del plan, deber&aacute;n mantenerlo al menos 90 d&iacute;as, y hasta cancelar la deuda.</p><p><strong>&iquest;Qu&eacute; beneficios obtengo al adherirme?</strong></p><p>- Rec&aacute;lculo de la deuda</p><p>La deuda se recalcula con una f&oacute;rmula m&aacute;s favorable, en Unidades Reajustables al valor vigente de cada periodo adeudado, sin multas ni recargos.</p><p>- Certificado de estar al d&iacute;a</p><p>Con la adhesi&oacute;n pod&eacute;s obtener el certificado de estar al d&iacute;a, siempre que no tengas deudas por otros conceptos (pr&eacute;stamos, timbres profesionales o Fondo de Solidaridad, etc.).</p><p>- Prestaciones</p><p>Con la adhesi&oacute;n retom&aacute;s la cobertura de la Caja.<br />Podr&aacute;s acceder a subsidios por incapacidad temporal, maternidad y adopci&oacute;n, siempre que te mantengas al d&iacute;a con los aportes corrientes.<br />Los periodos de aportes abonados mediante este r&eacute;gimen computan para tu futura jubilaci&oacute;n.</p><p><strong>&iquest;C&oacute;mo me adhiero?</strong></p><p>Complet&aacute; el formulario de solicitud disponible<a href="https://cjppu.org.uy/pdf/adhesion_web_art_21.pdf">&nbsp;AQU&Iacute;.</a><br />&nbsp;<br />Envi&aacute; el formulario a trav&eacute;s del canal de Contacto, con copia de tu c&eacute;dula de identidad.<br />Recib&iacute;s el convenio con el detalle de montos y condiciones, que deb&eacute;s firmar y devolver.</p><p><em>Nota: </em>al solicitar la adhesi&oacute;n, si ten&eacute;s un convenio anterior, se proceder&aacute; a su anulaci&oacute;n.</p><p><strong>&iquest;Hasta cu&aacute;ndo puedo adherirme?</strong></p><p>El plazo para adherir vence el 30 de junio de 2026.</p><p><strong>&iquest;Es necesario hacer una entrega inicial?</strong></p><p>No. Pod&eacute;s comenzar sin entrega inicial, abonando &uacute;nicamente los aportes mensuales que venzan despu&eacute;s de la adhesi&oacute;n.</p><p><strong>&iquest;Debo pagar una cuota fija mensual o puedo ir haciendo entregas?</strong></p><p>No es necesario fijar una cuota mensual. La deuda permanece en Unidades Reajustables, con una tasa de inter&eacute;s del 1 % anual calculado desde la fecha de amparo.</p><p>Para mantener los beneficios del r&eacute;gimen deb&eacute;s mantener los aportes corrientes al d&iacute;a.</p><p>Pod&eacute;s realizar entregas en cualquier momento y por el importe que te resulte conveniente. No obstante, cuanto antes hagas pagos en favor del convenio menor ser&aacute; el saldo equivalente en pesos.</p><p><strong>&iquest;Qu&eacute; pasa si no cumplo con el pago de los aportes corrientes?</strong></p><p>Mantenerte al d&iacute;a te permite conservar todos los beneficios de este r&eacute;gimen.</p><p>Si el atraso supera los 90 d&iacute;as, el acuerdo se considera incumplido. Entonces se anula el convenio y se reactivan los montos originales con sus multas y recargos.</p><p>Mientras cumplas con los pagos corrientes, tu convenio se mantiene vigente, incluso si no realiz&aacute;s entregas en UR para amortizar la deuda convenida.</p><p>&nbsp;</p>
+																							<a href="https://www.cjppu.org.uy/download.php?m=n&i=329" target="_blank" class="icon-link icon-link-hover text-primary fs-6">
+													Ver más información
+													<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+														class="bi bi-arrow-right" viewBox="0 0 16 16">
+														<path fill-rule="evenodd"
+															d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
+													</svg>
+												</a>
+											
+
+										</div>
+									</div>
+								</div>
+															<div class="border-top2 p-3">
+									<h2 class="h5 mb-0">
+										<a href="#!" class="d-flex justify-content-between align-items-center"
+											data-bs-toggle="collapse" data-bs-target="#faqs_item_14" aria-expanded="false"
+											aria-controls="faqs_item_14">
+											Ley 20.410 - Escalas y categorías de aportes											<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+										</a>
+									</h2>
+									<div id="faqs_item_14" class="accordion-collapse collapse"
+										data-bs-parent="#accordion_faqs">
+										<div class="mt-3">
+
+											<p><strong>&iquest;Qu&eacute; carreras de categor&iacute;as existen actualmente en la Caja?</strong></p><p>Existen dos carreras de categor&iacute;as de aportes:</p><ul><li>Carrera de 10 categor&iacute;as: Cada categor&iacute;a tiene un sueldo ficto mensual asignado. Se permanece 3 a&ntilde;os en cada categor&iacute;a, y luego se asciende autom&aacute;ticamente a la siguiente, salvo que se opte por permanecer o descender, si la normativa lo permite.</li></ul><ul><li>Carrera de 15 categor&iacute;as: Se permanece 2 a&ntilde;os en cada categor&iacute;a, con ascenso autom&aacute;tico al finalizar ese per&iacute;odo, salvo que el afiliado ejerza alguna opci&oacute;n legal para mantenerse o descender de categor&iacute;a.</li></ul><p><strong>&iquest;Qu&eacute; carrera de categor&iacute;as de aportes se aplica a los profesionales&nbsp;</strong><strong>habilitados hasta el 31/12/2025?</strong></p><p>Los profesionales que obtengan su habilitaci&oacute;n para ejercer la profesi&oacute;n hasta el 31 de diciembre de 2025 inclusive, continuar&aacute;n comprendidos en la carrera de diez categor&iacute;as de aportes, con cambios autom&aacute;ticos cada tres a&ntilde;os, salvo que realicen alguna de las opciones previstas en la normativa vigente</p><p><strong>&iquest;Qu&eacute; carrera de categor&iacute;as se aplica a quienes se habiliten a partir del 1/1/2026?</strong></p><p>A quienes se habiliten para el ejercicio profesional a partir del 1&deg; de enero de 2026, se les aplicar&aacute; la carrera de 15 categor&iacute;as. Esto incluye egresos o habilitaciones por parte del MSP, MEC, Suprema Corte de Justicia, u otros organismos competentes.</p><p><strong>Si me habilit&eacute; antes del 1/1/2026 y estoy en la carrera de 10 categor&iacute;as, &iquest;puedo pasarme a la de 15?</strong></p><p>S&iacute;. Los afiliados nacidos despu&eacute;s del 31 de diciembre de 1984 podr&aacute;n optar, a partir del 1/1/2026, por ingresar a la carrera de 15 categor&iacute;as. Podr&aacute;n elegir entre aportar por el sueldo ficto de la cuarta o quinta categor&iacute;a.</p><p>Esta opci&oacute;n es &uacute;nica e irrevocable.</p><p><strong>&iquest;Debo subir de categor&iacute;a obligatoriamente o puedo mantenerme o descender?</strong></p><p>En la carrera de 10 categor&iacute;as, desde la segunda en adelante, se puede optar por permanecer o bajar hasta la segunda categor&iacute;a.</p><p>En la carrera de 15 categor&iacute;as, desde la cuarta en adelante, se puede optar por permanecer o bajar hasta la cuarta categor&iacute;a.</p><p>En ambos casos, no habr&aacute; devoluci&oacute;n de aportes por esta opci&oacute;n.</p><p><strong>&iquest;Cu&aacute;l es el plazo para realizar estas opciones?</strong></p><p>Pod&eacute;s realizar la opci&oacute;n dentro de los 90 d&iacute;as anteriores y hasta 60 d&iacute;as posteriores al vencimiento del trienio (carrera de 10) o bienio (carrera de 15).</p><p><strong>&iquest;Puedo subir de categor&iacute;a sin haber cumplido el tiempo m&iacute;nimo en la anterior?</strong></p><p>S&iacute;. Si est&aacute;s en la carrera de 15 categor&iacute;as y aport&aacute;s por una categor&iacute;a inferior a la cuarta, pod&eacute;s optar en cualquier momento por subir a la cuarta categor&iacute;a, sin necesidad de cumplir el plazo m&iacute;nimo de permanencia en las categor&iacute;as previas.</p><p><strong>Si estoy en no ejercicio, &iquest;debo retomar en la misma categor&iacute;a al declarar actividad?</strong></p><p>No necesariamente. Quienes est&eacute;n en situaci&oacute;n de no ejercicio al 1/8/2025 podr&aacute;n retomar su carrera aportando por la categor&iacute;a en la que se encontraban o por una inferior, siempre que no sea menor a la segunda categor&iacute;a de la escala de 10.</p><p>Este beneficio se podr&aacute; ejercer por &uacute;nica vez, dentro de los 180 d&iacute;as a partir del 1/8/2025.</p><p><strong>Si aumentan las tasas de aportaci&oacute;n, &iquest;puedo bajar de categor&iacute;a?</strong></p><p>S&iacute;. Luego de cada aumento en la tasa de aportes, ten&eacute;s 90 d&iacute;as para optar por bajar hasta la segunda categor&iacute;a, sin derecho a devoluci&oacute;n de aportes.</p><p><strong>Si hay un aumento de tasa, &iquest;puedo mantener mi categor&iacute;a con un sueldo ficto menor?</strong></p><p>S&iacute;. Los habilitados hasta el 31/12/2025 podr&aacute;n mantenerse en su categor&iacute;a actual pero con un sueldo ficto menor, de acuerdo a una nueva escala. Esta opci&oacute;n solo puede ejercerse una vez y es irrevocable.</p><p>Los descuentos sobre el sueldo ficto vigente ser&iacute;an 9,7561% si la tasa sube 2 puntos en 2026 4,6512% por un punto adicional en 2027 4,4444% por otro punto adicional en 2028</p><p><strong>&iquest;Tener deudas con la Caja afecta mi carrera de categor&iacute;as?</strong></p><p>S&iacute;.</p><p>En la escala de 10 categor&iacute;as, si al terminar un trienio ten&eacute;s una deuda mayor a un a&ntilde;o, no ascender&aacute;s y deber&aacute;s permanecer un nuevo trienio en la misma categor&iacute;a.</p><p>En la escala de 15 categor&iacute;as, se aplica lo mismo si al finalizar el bienio ten&eacute;s un atraso mayor a un a&ntilde;o.</p><p><strong>&iquest;Mantenerme o bajar de categor&iacute;a puede afectar mis futuras prestaciones?</strong></p><p>S&iacute;. Las prestaciones como jubilaciones, pensiones o subsidios se calculan en base al promedio de los sueldos fictos que hayas tenido. Cuanto m&aacute;s avances en tu carrera de categor&iacute;as, mayor ser&aacute; el monto potencial de tus beneficios.</p>
+											
+
+										</div>
+									</div>
+								</div>
+															<div class="border-top2 p-3">
+									<h2 class="h5 mb-0">
+										<a href="#!" class="d-flex justify-content-between align-items-center"
+											data-bs-toggle="collapse" data-bs-target="#faqs_item_10" aria-expanded="false"
+											aria-controls="faqs_item_10">
+											¿Cómo accedo a mi usuario web?											<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+										</a>
+									</h2>
+									<div id="faqs_item_10" class="accordion-collapse collapse"
+										data-bs-parent="#accordion_faqs">
+										<div class="mt-3">
+
+											<p>Para acceder a los servicios en l&iacute;nea (certificados, aportes, fecha de cambio de categor&iacute;a, simulador de jubilaci&oacute;n, etc.), debe remitir completo y firmado el<a href="https://www.cjppu.org.uy/download.php?m=act&amp;i=22">&nbsp;Formulario 1.1.2 Contrato de acceso a la informaci&oacute;n</a> a trav&eacute;s de https://consultas.cjppu.org.uy/crm/contactoCRM.php , seleccionando SOLICITUD DE SERVICIO / REGISTRO, DECLARACION Y ACTUALIZACION DE DATOS &ndash; AFILIADOS &ndash; SOLICITUD DE SERVICIO / Cambio de domicilio/Contrato web_Solicitud</p><p>&nbsp;</p>
+											
+
+										</div>
+									</div>
+								</div>
+															<div class="border-top2 p-3">
+									<h2 class="h5 mb-0">
+										<a href="#!" class="d-flex justify-content-between align-items-center"
+											data-bs-toggle="collapse" data-bs-target="#faqs_item_4" aria-expanded="false"
+											aria-controls="faqs_item_4">
+											¿Qué es el ejercicio libre de la profesión?											<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+										</a>
+									</h2>
+									<div id="faqs_item_4" class="accordion-collapse collapse"
+										data-bs-parent="#accordion_faqs">
+										<div class="mt-3">
+
+											<p>El ejercicio libre de la profesi&oacute;n est&aacute; amparado en el art&iacute;culo 43 de la Ley Org&aacute;nica de la Caja de Profesionales Universitarios (Ley 17.738):</p><p>Art&iacute;culo 43. (Actividad profesional amparada).- Quedan personal y obligatoriamente sujetos al r&eacute;gimen establecido en la presente ley, los profesionales universitarios que ejerzan en el pa&iacute;s en forma libre en nombre propio y para terceros, las profesiones incluidas o incorporadas seg&uacute;n se determina en el art&iacute;culo precedente.</p><p>Se considera que un profesional con t&iacute;tulo universitario ejerce su profesi&oacute;n en forma libre, no solo cuando realiza actos concretos relativos a la misma, sino tambi&eacute;n cuando est&aacute; en disponibilidad de realizarlos, a&uacute;n en los per&iacute;odos de inactividad que ordinariamente se producen durante el transcurso de las actuaciones profesionales.</p><p>El ejercicio de la profesi&oacute;n para terceros puede ser individual o, reparti&eacute;ndose los beneficios que de ello provengan, en sociedad con otros profesionales o no profesionales o en cooperativas de profesionales, sin perjuicio de las afiliaciones a otros institutos de seguridad social que pudieran corresponder.</p><p>Si est&aacute; realizando ejercicio libre tiene la obligaci&oacute;n de declararlo. En caso de no realizarlo, igualmente puede declarar ejercicio libre a efectos de aportes jubilatorios.</p>
+											
+
+										</div>
+									</div>
+								</div>
+															<div class="border-top2 p-3">
+									<h2 class="h5 mb-0">
+										<a href="#!" class="d-flex justify-content-between align-items-center"
+											data-bs-toggle="collapse" data-bs-target="#faqs_item_9" aria-expanded="false"
+											aria-controls="faqs_item_9">
+											¿Cómo actualizo mis datos?											<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+										</a>
+									</h2>
+									<div id="faqs_item_9" class="accordion-collapse collapse"
+										data-bs-parent="#accordion_faqs">
+										<div class="mt-3">
+
+											<p>Es responsabilidad del jubilado mantener sus datos de contacto actualizados. Para actualizar tel&eacute;fono o correo electr&oacute;nico puede remitir una nota escaneada en formato PDF y&nbsp;firmada a pu&ntilde;o y letra a <a href="mailto:prestaciones@cjppu.org.uy">prestaciones@cjppu.org.uy</a></p><p>Para actualizar el domicilio constituido debe remitir completo,&nbsp;firmado y escaneado en formato PDF, el <a href="https://sodiotest.com/cjppu2/cadm/download.php?m=fa&amp;i=369">Formulario 1.4.3</a>&nbsp; junto su c&eacute;dula escaneada, a la misma direcci&oacute;n de correo.</p>
+											
+
+										</div>
+									</div>
+								</div>
+															<div class="border-top2 p-3">
+									<h2 class="h5 mb-0">
+										<a href="#!" class="d-flex justify-content-between align-items-center"
+											data-bs-toggle="collapse" data-bs-target="#faqs_item_6" aria-expanded="false"
+											aria-controls="faqs_item_6">
+											¿Qué plazo tengo para hacer las Declaraciones Juradas?											<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+										</a>
+									</h2>
+									<div id="faqs_item_6" class="accordion-collapse collapse"
+										data-bs-parent="#accordion_faqs">
+										<div class="mt-3">
+
+											<p>El plazo es de 90 d&iacute;as tanto para las declaraciones de ejercicio libre como de no ejercicio.</p><p>Si la retroactividad de la declaraci&oacute;n es mayor a los 90 d&iacute;as desde su presentaci&oacute;n deber&aacute; presentar documentaci&oacute;n probatoria de la referida situaci&oacute;n.</p><p>Para declarar ejercicio fuera de plazo debe remitir completos y firmados los formularios&nbsp;<a target="_blank" href="https://www.cjppu.org.uy/download.php?m=fa&amp;i=520">1.1.13 y 1.1.C</a>&nbsp;junto a una nota explicativa, historia laboral nominada de BPS, consulta de actividades por persona de BPS y facturas profesionales.</p><p>Para declarar no ejercicio fuera de plazo debe remitir completos y firmados los formulario&nbsp;<a target="_blank" href="https://www.cjppu.org.uy/download.php?m=fa&amp;i=414">1.1.6 y 1.1.C</a>&nbsp;&nbsp;junto a una nota explicativa, historia laboral nominada de BPS, consulta de actividades por persona de BPS y facturas profesionales.</p><p>Estas declaraciones fuera del plazo legal pueden generar multas y/o gastos de administraci&oacute;n y fiscalizaci&oacute;n.</p>
+											
+
+										</div>
+									</div>
+								</div>
+															<div class="border-top2 p-3">
+									<h2 class="h5 mb-0">
+										<a href="#!" class="d-flex justify-content-between align-items-center"
+											data-bs-toggle="collapse" data-bs-target="#faqs_item_5" aria-expanded="false"
+											aria-controls="faqs_item_5">
+											¿Cómo declaro el ejercicio libre o el no ejercicio libre de mi profesión?											<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+										</a>
+									</h2>
+									<div id="faqs_item_5" class="accordion-collapse collapse"
+										data-bs-parent="#accordion_faqs">
+										<div class="mt-3">
+
+											<p>Para cambiar de situaci&oacute;n en su relaci&oacute;n con la CJPPU debe realizar una Declaraci&oacute;n Jurada en la sede del Instituto con la c&eacute;dula de identidad original y vigente, o v&iacute;a correo electr&oacute;nico remitiendo completos y firmados los formularios&nbsp;&nbsp;<a target="_blank" href="https://www.cjppu.org.uy/download.php?m=fa&amp;i=529">1.1.4 y 1.1.C</a>&nbsp;o&nbsp;<a target="_blank" href="https://www.cjppu.org.uy/download.php?m=fa&amp;i=532">1.1.5 y 1.1.C</a>,&nbsp;seg&uacute;n cu&aacute;l sea la declaraci&oacute;n que quiere realizar.</p>
+											
+
+										</div>
+									</div>
+								</div>
+															<div class="border-top2 p-3">
+									<h2 class="h5 mb-0">
+										<a href="#!" class="d-flex justify-content-between align-items-center"
+											data-bs-toggle="collapse" data-bs-target="#faqs_item_8" aria-expanded="false"
+											aria-controls="faqs_item_8">
+											¿Qué derechos pierdo cuando estoy bajo declaración de no ejercicio?											<span class="chevron-arrow"><i class="bi bi-chevron-down"></i></span>
+										</a>
+									</h2>
+									<div id="faqs_item_8" class="accordion-collapse collapse"
+										data-bs-parent="#accordion_faqs">
+										<div class="mt-3">
+
+											<p>Para obtener los beneficios que otorga la CJPPU es necesario estar con declaraci&oacute;n de ejercicio.</p><p>Los a&ntilde;os aportados previos a la declaraci&oacute;n de no ejercicio no se pierden y se sumar&aacute;n a los que realice el profesional una vez que se reintegre al ejercicio.</p><p>En el caso del fallecimiento de un profesional con declaraci&oacute;n de no ejercicio durante m&aacute;s de 12 meses, no generar&aacute; derecho a pensi&oacute;n, salvo que acredite 10 a&ntilde;os de ejercicio como m&iacute;nimo y sus causahabientes no fueran beneficiarios de pensi&oacute;n en otro Instituto (art. 82 de la ley 17.738).</p>
+											
+
+										</div>
+									</div>
+								</div>
+													</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!--Question answer end-->
+
+
+		<!--Our articles start-->
+		<section class="my-xl-9 my-5">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-6 offset-lg-3" data-cue="fadeIn">
+						<div class="text-center mb-xl-7 mb-5">
+							<h2 class="h1 mb-3">Últimas novedades</h2>
+							<!-- <p class="mb-0">Mantente al día con nuestras últimas noticias, eventos y actualizaciones.</p> -->
+						</div>
+					</div>
+				</div>
+				<!-- Blog Card -->
+				<div class="table-responsive-lg">
+					<div class="row g-5 flex-nowrap pb-4 pb-lg-0 me-5 me-lg-0">
+
+						<article class="col-lg-4 col-md-6 col-12" data-cue="zoomIn">
+	<figure class="mb-4 zoom-img">
+		<a href="novedad.php?i=444">
+							<img src="./assets/images/novedad_vacia.png" alt="blog" class="img-fluid rounded-3" />
+					</a>
+	</figure>
+
+	<div class="d-flex align-items-center flex-wrap gap-1">
+									<a href="novedad.php?i=444" class="badge bg-primary rounded-pill text-uppercase">Activos</a>
+							<a href="novedad.php?i=444" class="badge bg-amarillo rounded-pill text-uppercase">Egresados Recientes</a>
+							<a href="novedad.php?i=444" class="badge bg-purple rounded-pill text-uppercase">Empresas</a>
+							<a href="novedad.php?i=444" class="badge bg-orange rounded-pill text-uppercase">Jubilados</a>
+							<a href="novedad.php?i=444" class="badge bg-pink rounded-pill text-uppercase">Pensionistas</a>
+						</div>
+
+	<h3 class="my-3 lh-base h4">
+		<a href="novedad.php?i=444" class="text-reset">LA CAJA DE PROFESIONALES A LA OPINIÓN PÚBLICA</a>
+	</h3>
+
+	<p>En relación con los hechos de público conocimiento,
+y en el marco de las competencias que corresponden a esta Institución,
+se entiende oportuno realizar las siguientes consideraciones. </p>
+	<div class="ms-0 fs-6">
+		18 de junio, 2026	</div>
+</article><article class="col-lg-4 col-md-6 col-12" data-cue="zoomIn">
+	<figure class="mb-4 zoom-img">
+		<a href="novedad.php?i=440">
+							<img src="./imagenes/n_440.jpg" alt="blog" class="img-fluid rounded-3" />
+					</a>
+	</figure>
+
+	<div class="d-flex align-items-center flex-wrap gap-1">
+									<a href="novedad.php?i=440" class="badge bg-primary rounded-pill text-uppercase">Activos</a>
+							<a href="novedad.php?i=440" class="badge bg-amarillo rounded-pill text-uppercase">Egresados Recientes</a>
+							<a href="novedad.php?i=440" class="badge bg-purple rounded-pill text-uppercase">Empresas</a>
+							<a href="novedad.php?i=440" class="badge bg-orange rounded-pill text-uppercase">Jubilados</a>
+							<a href="novedad.php?i=440" class="badge bg-pink rounded-pill text-uppercase">Pensionistas</a>
+						</div>
+
+	<h3 class="my-3 lh-base h4">
+		<a href="novedad.php?i=440" class="text-reset">Informe Final de la Comisión de Expertos </a>
+	</h3>
+
+	<p>Días pasados culminó la tarea de la Comisión de Expertos abocada a la reforma de la Caja de Profesionales.</p>
+	<div class="ms-0 fs-6">
+		29 de mayo, 2026	</div>
+</article>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-12" data-cue="zoomIn">
+						<div class="mt-lg-8 mt-5 mb-5">
+							<a href="novedades.php" class="icon-link icon-link-hover text-primary">
+								Ver más novedades
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+									class="bi bi-arrow-right" viewBox="0 0 16 16">
+									<path fill-rule="evenodd"
+										d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" />
+								</svg>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!--Our articles end-->
+
+
+
+		<section>
+         <div class="container" data-cue="fadeIn" data-show="true" style="animation-name: fadeIn; animation-duration: 600ms; animation-timing-function: ease; animation-delay: 0ms; animation-direction: normal; animation-fill-mode: both;">
+            <div class="row border-top border-bottom">
+
+
+
+               <a href="https://online.cjppu.org.uy/webcafi/loginC.php" target="_blank" class="col-md-4 border-end-md border-bottom2 border-bottom-md-0 link-servicios" data-cue="zoomIn" data-show="true" style="animation-name: zoomIn; animation-duration: 600ms; animation-timing-function: ease; animation-delay: 0ms; animation-direction: normal; animation-fill-mode: both;">
+                  <div class="text-center py-lg-5 p-4">
+                     <div class="mb-4">
+                        <img src="./assets/images/laptop.svg" alt="" width="40">
+                     </div>
+
+                     <h4>Servicios en línea</h4>
+                     <p class="mb-0">Bienvenido a nuestra plataforma de servicios en línea, diseñada exclusivamente para nuestros afiliados.</p>
+                  </div>
+               </a>
+
+
+               <a href="pagos.php" class="col-md-4 border-end-md border-bottom2 border-bottom-md-0 link-servicios" data-cue="zoomIn" data-show="true" style="animation-name: zoomIn; animation-duration: 600ms; animation-timing-function: ease; animation-delay: 200ms; animation-direction: normal; animation-fill-mode: both;">
+                  <div class="text-center py-lg-5 p-4">
+                     <div class="mb-4">
+                        <img src="./assets/images/pagos.svg" alt="" width="40">
+                     </div>
+
+                     <h4>Pagos en línea</h4>
+                     <p class="mb-0">Para tu comodidad, ofrecemos diversas opciones para realizar pagos en línea de manera segura y rápida.</p>
+                  </div>
+               </a>
+
+
+
+               <a href="https://online.cjppu.org.uy/agendaweb/servlet/hreserva09?0" target="_blank" class="col-md-4 link-servicios" data-cue="zoomIn" data-show="true" style="animation-name: zoomIn; animation-duration: 600ms; animation-timing-function: ease; animation-delay: 400ms; animation-direction: normal; animation-fill-mode: both;">
+                  <div class="text-center py-lg-5 p-4">
+                     <div class="mb-4">
+                        <img src="./assets/images/agenda.svg" alt="" width="40">
+                     </div>
+
+                     <h4>Agenda web</h4>
+                     <p class="mb-0">Bienvenido al sistema de agenda en línea, diseñado para facilitar y optimizar la organización de tus trámites presenciales.</p>
+                  </div>
+               </a>
+
+
+            </div>
+         </div>
+      </section>
+
+
+	</main>
+
+	<footer class="pt-7 bg-gray-900">
+	<div class="container">
+		<!-- Footer 4 column -->
+		<div class="row" id="ft-links">
+			<div class="col-lg-9 col-12">
+				<div class="row">
+					<div class="col-lg-3 col-12">
+						<div class="position-relative">
+							<div class="mb-3 pb-2 d-flex justify-content-between border-bottom border-bottom-lg-0">
+								<h4>De Interés</h4>
+								<a class="d-block d-lg-none stretched-link text-body" data-bs-toggle="collapse" href="#collapse1" role="button" aria-expanded="true" aria-controls="collapse1" aria-label="Desplegar sección De Interés">
+									<i class="bi bi-chevron-down"></i>
+								</a>
+							</div>
+							<div class="d-lg-block collapse show" id="collapse1" data-bs-parent="#ft-links">
+								<ul class="list-unstyled mb-0 py-3 py-lg-0">
+									<li class="mb-2">
+										<a href="caja.php" class="text-decoration-none text-reset">La Caja</a>
+									</li>
+									<li class="mb-2">
+										<a href="novedades.php" class="text-decoration-none text-reset">Novedades</a>
+									</li>
+									<li class="mb-2">
+										<a href="https://online.cjppu.org.uy/webcafi/loginC.php" class="text-decoration-none text-reset">Servicios en línea</a>
+									</li>
+									<li class="mb-2">
+										<a href="pagos.php" class="text-decoration-none text-reset">Pagos en línea</a>
+									</li>
+									<li class="mb-2">
+										<a href="https://online.cjppu.org.uy/agendaweb/servlet/hreserva09?0" class="text-decoration-none text-reset">Agenda web</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+
+
+
+
+
+
+					<div class="col-lg-3 col-12">
+						<div>
+							<div class="mb-3 pb-2 d-flex justify-content-between border-bottom border-bottom-lg-0 position-relative">
+								<h4>Gestión</h4>
+								<a class="d-block d-lg-none stretched-link text-body collapsed" data-bs-toggle="collapse" href="#collapse2" role="button" aria-expanded="false" aria-controls="collapse2" aria-label="Desplegar sección Gestión">
+									<i class="bi bi-chevron-down"></i>
+								</a>
+							</div>
+							<div class="collapse d-lg-block" id="collapse2" data-bs-parent="#ft-links">
+								<ul class="list-unstyled mb-0 py-3 py-lg-0">
+
+									<li class="mb-2">
+										<a href="vencimientos.php" class="text-decoration-none text-reset">Vencimientos</a>
+									</li>
+									<li class="mb-2">
+										<a href="pasividades.php" class="text-decoration-none text-reset">Calendario de pagos</a>
+									</li>
+									<li class="mb-2">
+										<a href="timbres.php" class="text-decoration-none text-reset">Timbres y gravámenes</a>
+									</li>
+									<li class="mb-2">
+										<a href="activos.php?t=act&i=10&is=11#ancla_contenido" class="text-decoration-none text-reset">Subsidios y compensaciones</a>
+									</li>
+									<li class="mb-2">
+										<a href="https://online.cjppu.org.uy/crm/contactoCRM.php" data-bs-toggle="tooltip" data-bs-trigger="manual" data-bs-title="Acceso limitado a Uruguay" data-bs-custom-class="tooltip-acceso" data-bs-container="body" data-bs-delay="0" data-bs-animation="false" target="_blank" class="text-decoration-none text-reset">Contacto</a>
+									</li>
+
+
+
+								</ul>
+							</div>
+						</div>
+					</div>
+
+
+					<div class="col-lg-3 col-12">
+						<div>
+							<div class="mb-3 pb-2 d-flex justify-content-between border-bottom border-bottom-lg-0 position-relative">
+								<h4>Categorías</h4>
+								<a class="d-block d-lg-none stretched-link text-body collapsed" data-bs-toggle="collapse" href="#collapse3" role="button" aria-expanded="false" aria-controls="collapse3" aria-label="Desplegar sección Categorías">
+									<i class="bi bi-chevron-down"></i>
+								</a>
+							</div>
+							<div class="collapse d-lg-block" id="collapse3" data-bs-parent="#ft-links">
+								<ul class="list-unstyled mb-0 py-3 py-lg-0">
+									<li class="mb-2">
+										<a href="activos.php" class="text-decoration-none text-reset footer-category-link footer-category-activos">Activos</a>
+									</li>
+									<li class="mb-2">
+										<a href="jubilados.php" class="text-decoration-none text-reset footer-category-link footer-category-jubilados">Jubilados</a>
+									</li>
+									<li class="mb-2">
+										<a href="pensionistas.php" class="text-decoration-none text-reset footer-category-link footer-category-pensionistas">Pensionistas</a>
+									</li>
+									<li class="mb-2">
+										<a href="egresados.php" class="text-decoration-none text-reset footer-category-link footer-category-egresados">Recién egresados</a>
+									</li>
+									<li class="mb-2">
+										<a href="empresas.php" class="text-decoration-none text-reset footer-category-link footer-category-empresas">Empresas</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+
+				</div>
+			</div>
+
+
+
+			<div class="col-lg-3 col-12">
+				<div>
+					<div class="mb-3 pb-2 d-flex justify-content-between border-bottom border-bottom-lg-0 position-relative">
+						<h4>Enlaces</h4>
+						<a class="d-block d-lg-none stretched-link text-body collapsed" data-bs-toggle="collapse" href="#collapse4" role="button" aria-expanded="false" aria-controls="collapse4" aria-label="Desplegar sección Enlaces">
+							<i class="bi bi-chevron-down"></i>
+						</a>
+					</div>
+					<div class="collapse d-lg-block" id="collapse4" data-bs-parent="#ft-links">
+						<ul class="list-unstyled mb-0 py-3 py-lg-0">
+							<li class="mb-2">
+								<a href="profesionales.php?t=aso" class="text-decoration-none text-reset">Asociaciones profesionales</a>
+							</li>
+							<li class="mb-2">
+								<a href="profesionales.php?t=col" class="text-decoration-none text-reset">Colegiaturas profesionales </a>
+							</li>
+							<li class="mb-2">
+								<a href="https://online.cjppu.org.uy/webcafi/loginF.php" target="_blank" class="text-decoration-none text-reset">Acceso funcionarios</a>
+							</li>
+							<li class="mb-2">
+								<a href="consulta_cef.php" class="text-decoration-none text-reset">Facturación electrónica</a>
+							</li>
+							<li class="mb-2">
+								<a href="https://online.cjppu.org.uy/webcafi/consulta_libre.php" target="_blank" class="text-decoration-none text-reset">Padrón de afiliados</a>
+							</li>
+							<li class="mb-2">
+								<a href="https://online.cjppu.org.uy/CertificadosWeb-validacion_7/" target="_blank" class="text-decoration-none text-reset">Validación de certificados</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="container mt-7 pt-lg-7 pb-4">
+		<div class="row align-items-center">
+
+
+			<div class="col-md-4">
+				<div class="text-lg-center d-flex align-items-center justify-content-lg-start mb-4">
+					<div class="small text-lg-start">Descargá la App:</div>
+					<div class="ms-3 d-flex gap-2">
+						<a href="https://play.google.com/store/apps/details?id=uy.org.cjppu&amp;hl=es_UY" target="_blank" class="btn btn-instagram btn-icon" aria-label="Instagram">
+							<img src="./assets/images/google-play.svg" alt="" width="20" height="20">
+						</a>
+						<a href="https://apps.apple.com/uy/app/caja-de-profesionales/id6744414830" target="_blank" class="btn btn-twitter btn-icon" aria-label="Apple App Store">
+							<img src="./assets/images/apple.svg" alt="" width="20" height="20">
+						</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4"></div>
+			<div class="col-md-4">
+				<div class="text-lg-end d-flex align-items-center justify-content-lg-end mb-4">
+
+					<div class="dropdown">
+						<button class="btn btn-light btn-icon rounded-circle d-flex align-items-center" type="button" aria-expanded="false" data-bs-toggle="dropdown" aria-label="Toggle theme (light)">
+							<i class="bi theme-icon-active lh-1"><i class="bi theme-icon bi-sun-fill"></i></i>
+							<span class="visually-hidden bs-theme-text">Modo Oscuro</span>
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bs-theme-text">
+							<li>
+								<button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="light" aria-pressed="true">
+									<i class="bi theme-icon bi-sun-fill"></i>
+									<span class="ms-2">Claro</span>
+								</button>
+							</li>
+							<li>
+								<button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
+									<i class="bi theme-icon bi-moon-stars-fill"></i>
+									<span class="ms-2">Oscuro</span>
+								</button>
+							</li>
+							<!-- <li>
+                           <button type="button" class="dropdown-item d-flex align-items-center"
+                              data-bs-theme-value="auto" aria-pressed="false">
+                              <i class="bi theme-icon bi-circle-half"></i>
+                              <span class="ms-2">Auto</span>
+                           </button>
+                        </li> -->
+						</ul>
+					</div>
+
+
+					<div class="ms-3 d-flex gap-2">
+						<a href="https://online.cjppu.org.uy/crm/contactoCRM.php" data-bs-toggle="tooltip" data-bs-trigger="manual" data-bs-title="Acceso limitado a Uruguay" data-bs-custom-class="tooltip-acceso" data-bs-container="body" data-bs-delay="0" data-bs-animation="false" target="_blank" class="btn btn-instagram btn-icon">
+							<img src="./assets/images/sobre.svg" alt="" width="20" height="20">
+						</a>
+						<a href="https://x.com/profesionalcaja" target="_blank" class="btn btn-facebook btn-icon" aria-label="Twitter / X">
+							<img src="./assets/images/x-twitter.svg" alt="" width="20" height="20">
+						</a>
+						<a href="https://www.instagram.com/profesionalcaja/" target="_blank" class="btn btn-twitter btn-icon" aria-label="Instagram">
+							<img src="./assets/images/instagram.svg" alt="" width="20" height="20">
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="container mt-3 pt-lg-7 pb-4">
+		<div class="row align-items-center">
+			<div class="col-md-4 logo-pie">
+				<a class="mb-4 mb-lg-0 d-block" href="index.php" aria-label="Inicio"><img src="./assets/images/logo2.svg" alt=""></a>
+			</div>
+			<div class="col-md-6">
+				<div class="small mb-4 mb-lg-0 text-lg-start">Horario de atención al público: 09:30 a 15:25 horas (de lunes a viernes)<br>
+					<span class="text-primary"><a href="https://maps.app.goo.gl/fbyNXWhgZUk5gkkC9" target="_blank">Andes 1521 - Montevideo - Uruguay |</a></span>
+					<span class="text-primary"><a href="tel:59829028941"> Tel: (598) 2902 8941</a></span>
+				</div>
+			</div>
+			<div class="col-md-2">
+				<a href="https://www.sodio.com.uy/" target="_blank" class="sodio"></a>
+			</div>
+		</div>
+	</div>
+
+
+</footer>
+
+
+
+<!-- Scroll top -->
+<div class="btn-scroll-top">
+	<svg class="progress-square svg-content" width="100%" height="100%" viewBox="0 0 40 40">
+		<path
+			d="M8 1H32C35.866 1 39 4.13401 39 8V32C39 35.866 35.866 39 32 39H8C4.13401 39 1 35.866 1 32V8C1 4.13401 4.13401 1 8 1Z" />
+	</svg>
+</div>
+
+<!-- Libs JS -->
+<script src="./assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./assets/libs/simplebar/dist/simplebar.min.js"></script>
+<script src="./assets/libs/headhesive/dist/headhesive.min.js"></script>
+
+<!-- Theme JS -->
+<script src="./assets/js/theme.min.js"></script>
+
+<script src="./assets/js/modal.js"></script>
+
+<script src="./assets/libs/jarallax/dist/jarallax.min.js"></script>
+<script src="./assets/js/vendors/jarallax.js"></script>
+<script src="./assets/libs/scrollcue/scrollCue.min.js"></script>
+<script src="./assets/js/vendors/scrollcue.js"></script>
+<script src="./assets/libs/parallax-js/dist/parallax.min.js"></script>
+<script src="./assets/js/vendors/parallax.js"></script>
+
+<!-- Swiper JS -->
+<script src="./assets/libs/swiper/swiper-bundle.min.js"></script>
+<script src="./assets/js/vendors/swiper.js"></script>
+<script src="./assets/libs/glightbox/dist/js/glightbox.min.js"></script>
+<script src="./assets/js/vendors/glight.js"></script>
+<script src="./assets/libs/scrollcue/scrollCue.min.js"></script>
+<script src="./assets/js/vendors/scrollcue.js"></script>
+<script src="./assets/js/vendors/tab-to-dropdown.js"></script>
+
+</body>
+
+</html>
