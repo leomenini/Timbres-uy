@@ -128,7 +128,7 @@ create table levy_rate (
 
 -- The printed sheet: each sheet's columns, in order. Fixed by the sheet, not by data.
 create table sheet_heading (
-  sheet text not null check (sheet in ('lawyers-front','lawyers-back','notaries','public')),
+  sheet text not null check (sheet in ('lawyers','notaries','public')),
   heading text not null,
   position int not null,
   label text not null,
@@ -137,14 +137,10 @@ create table sheet_heading (
 );
 
 insert into sheet_heading (sheet, heading, position, label) values
-  ('lawyers-front', 'court-fee', 1, 'Tasa'),
-  ('lawyers-front', 'court-tax', 2, 'Impuesto judicial'),
-  ('lawyers-front', 'professional-stamp', 3, 'Profesional'),
-  ('lawyers-front', 'vicesima', 4, 'Vicésima'),
-  ('lawyers-back', 'court-fee', 1, 'Tasa'),
-  ('lawyers-back', 'court-tax', 2, 'Impuesto judicial'),
-  ('lawyers-back', 'professional-stamp', 3, 'Profesional'),
-  ('lawyers-back', 'vicesima', 4, 'Vicésima'),
+  ('lawyers', 'court-fee', 1, 'Tasa'),
+  ('lawyers', 'court-tax', 2, 'Impuesto judicial'),
+  ('lawyers', 'professional-stamp', 3, 'Profesional'),
+  ('lawyers', 'vicesima', 4, 'Vicésima'),
   ('notaries', 'montepio', 1, 'Montepío'),
   ('notaries', 'stamp', 2, 'Timbre'),
   ('public', 'stamp', 1, 'Timbre');
@@ -152,7 +148,7 @@ insert into sheet_heading (sheet, heading, position, label) values
 -- Q4: the printed sheet's rows. Added rows (origin 'added') go after the printed ones and are flagged.
 create table procedure (
   id text primary key,
-  sheet text not null check (sheet in ('lawyers-front','lawyers-back','notaries','public')),
+  sheet text not null check (sheet in ('lawyers','notaries','public')),
   section text,
   position int not null,
   name text not null,

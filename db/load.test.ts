@@ -80,20 +80,20 @@ test('procedures take their sheet from the file name and their order from the fi
     await cp('data', dir, { recursive: true })
     await mkdir(join(dir, 'procedures'), { recursive: true })
     const sheet = '- id: a\n  name: A\n  items:\n    - { heading: court-fee, levy: court-fee }\n    - { heading: court-tax, note: Ídem }\n- id: b\n  name: B\n  items:\n    - { heading: vicesima, note: x }\n'
-    await writeFile(join(dir, 'procedures', 'lawyers-front.yaml'), sheet)
+    await writeFile(join(dir, 'procedures', 'lawyers.yaml'), sheet)
     await db.query('begin')
     await load(db, await readData(dir))
     const { rows } = await db.query(
       `select p.id, p.sheet, p.position, i.position as item, i.levy_id, i.note
-       from procedure p join procedure_item i on i.procedure_id = p.id where p.sheet = 'lawyers-front'
+       from procedure p join procedure_item i on i.procedure_id = p.id where p.sheet = 'lawyers'
        order by p.position, i.position`,
     )
     assert.deepEqual(
       rows.map((r) => [r.id, r.sheet, r.position, r.item, r.levy_id, r.note]),
       [
-        ['a', 'lawyers-front', 1, 1, 'court-fee', null],
-        ['a', 'lawyers-front', 1, 2, null, 'Ídem'],
-        ['b', 'lawyers-front', 2, 1, null, 'x'],
+        ['a', 'lawyers', 1, 1, 'court-fee', null],
+        ['a', 'lawyers', 1, 2, null, 'Ídem'],
+        ['b', 'lawyers', 2, 1, null, 'x'],
       ],
     )
   } finally {
@@ -152,7 +152,7 @@ test('an exemption cites a loaded article, and a sheet cell can point to it', ()
   loadAndRollback({
     ...data,
     exemptions: [exemption],
-    procedures: [{ id: 'p', name: 'Amparo', sheet: 'lawyers-front', position: '1', where: 'test', items: [{ heading: 'court-fee', exemption: 'e' }] }],
+    procedures: [{ id: 'p', name: 'Amparo', sheet: 'lawyers', position: '1', where: 'test', items: [{ heading: 'court-fee', exemption: 'e' }] }],
   }))
 
 test('an exemption citing an article that is not loaded is rejected', () =>
