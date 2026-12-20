@@ -199,6 +199,16 @@ Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8
 - La vicésima no está: depende de la BPC 2027 (sección 7).
 - La CJPPU publicó antes que la DGI: al 20/12 la página de la DGI sigue en 2026. Para enero, la CJPPU dispara el cambio y la DGI confirma.
 
+**Diario Oficial: publicación oficial de los valores CJPPU** (20/12/2026). Es la norma (`source_norm`) de cada año; el PDF de la CJPPU queda como `evidence`, porque es el único que dice qué acto paga cada monto.
+- La CJPPU publica cada noviembre, en la sección Avisos, bajo "Personas públicas no estatales", un aviso "Valores a regir para el año N de los gravámenes fijos del art. 71 de la ley 17.738". Trae una tabla **por inciso, no por acto**.
+  - 2026: **Nº 31.802, 24/11/2025**, pág. 122 (página 72 del PDF), `https://www.impo.com.uy/diariooficial/2025/11/24/avisos.pdf`, sha256 `9284e03ed7011184426cbc3cf5501e89f44e597a9b1b6ebff197653094b738fa`.
+  - 2027: **Nº 32.045, 20/11/2026**, pág. 211 (página 69 del PDF), `https://www.impo.com.uy/diariooficial/2026/11/20/avisos.pdf`, sha256 `b0a66953b017184ceb39ad4eb89c10f29b9dd12fcafba5b577de39c68754b994`.
+  - Los montos coinciden con los PDF de la CJPPU. El PDF de 2027 lo dice ("Publicado en Diario Oficial N° 32045"); el de 2026 no.
+- **Formato de IMPO:** la página `/diariooficial/AAAA/MM/DD` es un visor. Los PDF son `/diariooficial/AAAA/MM/DD/{indice,documentos,avisos}.pdf`, con capa de texto, y `pdftotext` sin `-layout` sirve para buscar. **El índice no lista los avisos por organismo**: hay que buscar en `avisos.pdf`. `robots.txt` bloquea algunos `avisos.pdf` puntuales: se saltean.
+- **Los `avisos.pdf` no se commitean:** están llenos de datos personales (sucesiones, divorcios, nombres). Solo URL, página, extracto y hash, como con las fuentes privadas.
+- **"Mín. Inc. A"**: el aviso trae un mínimo del inciso A ($ 43 en 2026 y $ 46 en 2027) que no está en el PDF de la CJPPU, y no dice a qué se aplica. No se cargó. Pregunta abierta para la CJPPU.
+- Para el harness: recorrer los `avisos.pdf` de noviembre buscando "PROFESIONALES UNIVERSITARIOS" + "gravámenes fijos". En 2025 y 2026 salió entre el 20 y el 24 de noviembre.
+
 **Exoneraciones vistas al pasar (verificar en la fase 1):**
 - Ley 18.078, art. 1: exonera "de toda clase de timbres judiciales y profesionales" a cierto grupo que el extracto no deja ver. Leer el artículo completo en IMPO.
 - Circular PJ 60/07: las actuaciones de profesionales que representan al INAU están exoneradas del timbre profesional y de la vicésima.

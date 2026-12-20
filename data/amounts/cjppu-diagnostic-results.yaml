@@ -25,21 +25,29 @@ amounts:
   - from: 2026-01-01
     to: 2026-12-31
     amount: 170
-    source_norm: cjppu-table-2026
+    source_norm: diario-oficial-31802
     status: verified
     evidence:
       url: https://www.cjppu.org.uy/download.php?m=timgrs&i=98
       sha256: d00905536c9f7786439bbb81eb451034b9affd51ca4eb5be7dc537b2728a6d1b
       excerpt: "RESULTADOS DE EXÁMENES: radiológicos, electrocardiológicos, tomográficos, electroencefalográficos de resonancia magnética, así como cualquier otro resultado de técnicas de diagnóstico."
       captured_at: 2026-12-20T21:54:51Z
+      official_publication:
+        url: https://www.impo.com.uy/diariooficial/2025/11/24/avisos.pdf#page=72
+        page: "122"
+        sha256: 9284e03ed7011184426cbc3cf5501e89f44e597a9b1b6ebff197653094b738fa
 
   - from: 2027-01-01
     to: 2027-12-31
     amount: 180
-    source_norm: cjppu-table-2027
+    source_norm: diario-oficial-32045
     status: verified
     evidence:
       url: https://www.cjppu.org.uy/download.php?m=timgrs&i=102
       sha256: 5d077e9a36491402d06f18407d54b0b8c4f4ceed9504623730d863bb0ab9161e
       excerpt: "RESULTADOS DE EXÁMENES: radiológicos, electrocardiológicos, tomográficos, electroencefalográficos de resonancia magnética, así como cualquier otro resultado de técnicas de diagnóstico."
       captured_at: 2026-12-20T21:54:51Z
+      official_publication:
+        url: https://www.impo.com.uy/diariooficial/2026/11/20/avisos.pdf#page=69
+        page: "211"
+        sha256: b0a66953b017184ceb39ad4eb89c10f29b9dd12fcafba5b577de39c68754b994

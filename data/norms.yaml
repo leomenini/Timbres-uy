@@ -55,8 +55,18 @@
   title: CJPPU, Comparativo 2026 - valores de los gravámenes fijos del art. 71 de la Ley 17.738 (2025 semestral, 2026 anual)
   url: https://www.cjppu.org.uy/download.php?m=timgrs&i=98
 
-- id: cjppu-table-2027
+- id: diario-oficial-31802
   kind: official_table
-  year: 2027
-  title: CJPPU, Comparativo 2027 - valores de los gravámenes fijos del art. 71 de la Ley 17.738 (2026 y 2027 anuales)
-  url: https://www.cjppu.org.uy/download.php?m=timgrs&i=102
+  number: "31802"
+  year: 2025
+  date: 2025-11-24
+  title: Diario Oficial Nº 31.802, Avisos (pág. 122) - CJPPU, valores a regir para el año 2026 de los gravámenes fijos del art. 71 de la Ley 17.738
+  url: https://www.impo.com.uy/diariooficial/2025/11/24/avisos.pdf#page=72
+
+- id: diario-oficial-32045
+  kind: official_table
+  number: "32045"
+  year: 2026
+  date: 2026-11-20
+  title: Diario Oficial Nº 32.045, Avisos (pág. 211) - CJPPU, valores a regir para el año 2027 de los gravámenes fijos del art. 71 de la Ley 17.738
+  url: https://www.impo.com.uy/diariooficial/2026/11/20/avisos.pdf#page=69
