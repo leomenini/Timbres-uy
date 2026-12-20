@@ -157,3 +157,43 @@
   basis: { norm: law-17707, article: "21" }
   adjustment_period: semiannual
   payment_method: electronic
+
+- id: court-tax
+  name: Impuesto judicial
+  agency: poder-judicial
+  legal_nature: tax
+  basis: { norm: law-16134, article: "87" }
+  adjustment_period: annual
+  payment_method: electronic
+
+- id: court-tax-no-estimate-peace-court
+  name: Impuesto judicial, asuntos sin estimación pecuniaria, Juzgados de Paz
+  agency: poder-judicial
+  legal_nature: tax
+  basis: { norm: law-16134, article: "87" }
+  adjustment_period: annual
+  payment_method: electronic
+
+- id: court-tax-no-estimate
+  name: Impuesto judicial, asuntos sin estimación pecuniaria, Suprema Corte, Tribunales de Apelaciones y Juzgados Letrados
+  agency: poder-judicial
+  legal_nature: tax
+  basis: { norm: law-16134, article: "87" }
+  adjustment_period: annual
+  payment_method: electronic
+
+- id: court-tax-rent-demand
+  name: Impuesto judicial, intimación de pago de alquileres
+  agency: poder-judicial
+  legal_nature: tax
+  basis: { norm: law-16134, article: "90" }
+  adjustment_period: annual
+  payment_method: electronic
+
+- id: court-tax-eviction
+  name: Impuesto judicial, intimación de desalojo
+  agency: poder-judicial
+  legal_nature: tax
+  basis: { norm: law-16134, article: "90" }
+  adjustment_period: annual
+  payment_method: electronic

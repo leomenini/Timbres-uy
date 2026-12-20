@@ -1,0 +1,18 @@
+levy: court-tax
+periods:
+  - from: 2026-01-01
+    source_norm: decree-3-2026
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/decretos/3-2026?json=true
+      sha256: 1bd93995c001b8f4fc23eaad5127edf4bea4098040e7211f1a7e225e5554eae6
+      excerpt: "ARTÍCULO 87. Hasta 115.969: 130. De más de 115.969 a 227.802: 388. De más de 227.802 a 574.899: 575. De más de 574.899 a 1:161.396: 789. De más de 1:161.396 a 2:312.769: 901. De más de 2:312.769 a 5:798.630: 1.190. Desde 5:798.630 en adelante: 1.190. Aumento a razón de $ 309 cada $ 2:312.769 o fracción excedente."
+      captured_at: 2026-12-20T21:42:00Z
+    rows:
+      - { lower: 0, upper: 115969, amount: 130 }
+      - { lower: 115969, upper: 227802, amount: 388 }
+      - { lower: 227802, upper: 574899, amount: 575 }
+      - { lower: 574899, upper: 1161396, amount: 789 }
+      - { lower: 1161396, upper: 2312769, amount: 901 }
+      - { lower: 2312769, upper: 5798630, amount: 1190 }
+      - { lower: 5798630, amount: 1190, step: 2312769, step_amount: 309 }

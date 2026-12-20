@@ -266,3 +266,29 @@
   date: 2026-11-25
   title: "FIJACION DE UR, URA, IPC, CRA. OCTUBRE 2026"
   url: https://www.impo.com.uy/bases/decretos/299-2026
+
+- id: law-16134
+  kind: law
+  number: "16134"
+  year: 1990
+  date: 1990-09-24
+  title: Aprobación de Rendición de Cuentas y Balance de Ejecución Presupuestal. Ejercicio 1989
+  url: https://www.impo.com.uy/bases/leyes/16134-1990
+  articles:
+    - article: "87"
+      url: https://www.impo.com.uy/bases/leyes/16134-1990/87
+      excerpt: Los actos procesales que se indican en el artículo siguiente y que se realicen ante el Poder Judicial tributarán un impuesto cuyo valor se regulará de acuerdo a la siguiente escala
+    - article: "90"
+      url: https://www.impo.com.uy/bases/leyes/16134-1990/90
+      excerpt: En la intimación de pago de alquileres se deberá pagar
+    - article: "95"
+      url: https://www.impo.com.uy/bases/leyes/16134-1990/95
+      excerpt: El Poder Ejecutivo actualizará anualmente la escala de montos y tributos correspondientes, con vigencia al 1º de enero de cada año
+
+- id: decree-3-2026
+  kind: decree
+  number: "3"
+  year: 2026
+  date: 2026-01-14
+  title: ACTUALIZACION DE MONTOS DEL IMPUESTO JUDICIAL. 1° DE ENERO DE 2026
+  url: https://www.impo.com.uy/bases/decretos/3-2026

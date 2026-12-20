@@ -1,0 +1,14 @@
+levy: court-tax-rent-demand
+periods:
+  - from: 2026-01-01
+    source_norm: decree-3-2026
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/decretos/3-2026?json=true
+      sha256: 1bd93995c001b8f4fc23eaad5127edf4bea4098040e7211f1a7e225e5554eae6
+      excerpt: "ARTÍCULO 90. Literal A) Intimación de pago de alquiler: Alquiler de hasta 4.688: 130. De más de 4.688 hasta 13.835: 130. De más de 13.835: 388."
+      captured_at: 2026-12-20T21:42:00Z
+    rows:
+      - { lower: 0, upper: 4688, amount: 130 }
+      - { lower: 4688, upper: 13835, amount: 130 }
+      - { lower: 13835, amount: 388 }

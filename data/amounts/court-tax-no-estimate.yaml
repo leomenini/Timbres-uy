@@ -1,0 +1,11 @@
+levy: court-tax-no-estimate
+amounts:
+  - from: 2026-01-01
+    amount: 789
+    source_norm: decree-3-2026
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/decretos/3-2026?json=true
+      sha256: 1bd93995c001b8f4fc23eaad5127edf4bea4098040e7211f1a7e225e5554eae6
+      excerpt: "Los asuntos no susceptibles de estimación pecuniaria: Suprema Corte de Justicia, Tribunales de Apelaciones y Juzgados Letrados 789"
+      captured_at: 2026-12-20T21:42:00Z
