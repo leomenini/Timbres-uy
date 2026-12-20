@@ -70,8 +70,8 @@ create table economic_index (
   series text not null check (series in ('UR','BPC','IPC','IMS')),
   effective_month date not null check (extract(day from effective_month) = 1),
   reference_month date check (extract(day from reference_month) = 1),
-  value numeric(14,4) not null,
-  norm_id text references norm,
+  value numeric(14,4) not null check (value > 0),
+  norm_id text not null references norm,
   primary key (series, effective_month)
 );
 

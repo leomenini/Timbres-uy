@@ -8,24 +8,52 @@ import { parse } from 'yaml'
 
 // YAML is untyped on purpose: Postgres constraints are the validation.
 type Row = Record<string, any>
-export type Data = { agencies: Row[]; norms: Row[]; levies: Row[]; amounts: Row[] }
+export type Data = {
+  agencies: Row[]
+  norms: Row[]
+  levies: Row[]
+  amounts: Row[]
+  brackets: Row[]
+  indices: Row[]
+  procedures: Row[]
+}
 
 // failsafe: every scalar stays a string, so amounts never pass through a float.
 const readYaml = async (path: string) => parse(await readFile(path, 'utf8'), { schema: 'failsafe' })
 
-export async function readData(dir: string): Promise<Data> {
-  const amounts: Row[] = []
-  for (const file of (await readdir(join(dir, 'amounts'))).filter((f) => f.endsWith('.yaml')).sort()) {
-    const { levy, amounts: rows } = await readYaml(join(dir, 'amounts', file))
-    rows.forEach((row: Row, i: number) => amounts.push({ ...row, levy, where: `amounts/${file} #${i + 1}` }))
+const ifMissing = <T>(fallback: T) => (err: any): T => {
+  if (err.code === 'ENOENT') return fallback
+  throw err
+}
+
+const yamlFiles = async (dir: string) =>
+  (await readdir(dir).catch(ifMissing<string[]>([]))).filter((f) => f.endsWith('.yaml')).sort()
+
+// Each file in `sub` yields rows; `where` points back to the file and row for error messages.
+async function readEach(dir: string, sub: string, rowsOf: (doc: any, file: string) => Row[]) {
+  const out: Row[] = []
+  for (const file of await yamlFiles(join(dir, sub))) {
+    const rows = rowsOf(await readYaml(join(dir, sub, file)), file)
+    rows.forEach((row, i) => out.push({ ...row, where: `${sub}/${file} #${i + 1}` }))
   }
+  return out
+}
+
+export async function readData(dir: string): Promise<Data> {
   return {
     agencies: await readYaml(join(dir, 'agencies.yaml')),
     norms: await readYaml(join(dir, 'norms.yaml')),
     levies: await readYaml(join(dir, 'levies.yaml')),
-    amounts,
+    amounts: await readEach(dir, 'amounts', (doc) => doc.amounts.map((row: Row) => ({ ...row, levy: doc.levy }))),
+    brackets: await readEach(dir, 'brackets', (doc) => doc.periods.map((row: Row) => ({ ...row, levy: doc.levy }))),
+    indices: await readYaml(join(dir, 'indices.yaml')).catch(ifMissing([])),
+    procedures: await readEach(dir, 'procedures', (doc, file) =>
+      doc.map((row: Row, i: number) => ({ ...row, sheet: file.slice(0, -'.yaml'.length), position: String(i + 1) })),
+    ),
   }
 }
+
+const validity = (from: string, to?: string) => `[${from},${to ?? ''}]`
 
 async function insert(db: pg.ClientBase, table: string, row: Row, where: string) {
   const cols = Object.keys(row)
@@ -51,8 +79,30 @@ export async function load(db: pg.ClientBase, data: Data) {
     await insert(db, 'levy', row, `levies.yaml ${levy.id}`)
   }
   for (const { levy, from, to, source_norm, where, ...amount } of data.amounts) {
-    const row = { ...amount, levy_id: levy, validity: `[${from},${to ?? ''}]`, source_norm_id: source_norm }
+    const row = { ...amount, levy_id: levy, validity: validity(from, to), source_norm_id: source_norm }
     await insert(db, 'levy_amount', row, where)
+  }
+  for (const { levy, from, to, source_norm, rows = [], where, ...period } of data.brackets) {
+    for (const [i, bracket] of rows.entries()) {
+      const row = { ...period, ...bracket, levy_id: levy, validity: validity(from, to), source_norm_id: source_norm }
+      await insert(db, 'levy_bracket', row, `${where} row ${i + 1}`)
+    }
+  }
+  for (const { effective_month, reference_month, norm, ...index } of data.indices) {
+    const row = {
+      ...index,
+      effective_month: `${effective_month}-01`,
+      reference_month: reference_month && `${reference_month}-01`,
+      norm_id: norm,
+    }
+    await insert(db, 'economic_index', row, `indices.yaml ${index.series} ${effective_month}`)
+  }
+  for (const { items = [], where, ...procedure } of data.procedures) {
+    await insert(db, 'procedure', procedure, where)
+    for (const [i, { levy, ...item }] of items.entries()) {
+      const row = { ...item, procedure_id: procedure.id, position: String(i + 1), levy_id: levy }
+      await insert(db, 'procedure_item', row, `${where} item ${i + 1}`)
+    }
   }
 }
 

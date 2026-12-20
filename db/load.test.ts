@@ -2,6 +2,9 @@
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
 import assert from 'node:assert/strict'
+import { cp, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import pg from 'pg'
 import { type Data, load, readData } from './load.ts'
@@ -35,3 +38,65 @@ test('unconfirmed without a source norm loads', () =>
 
 test('unknown keys in data/ are rejected', () =>
   assert.rejects(loadAndRollback(withAmount({ from: '2030-01-01', to: '2030-04-30', amout: '1' })), /column "amout"/))
+
+const withBrackets = (rows: object[]): Data => ({
+  ...data,
+  brackets: [
+    { levy: 'court-fee', from: '2026-01-01', to: '2026-12-31', status: 'unconfirmed', evidence: { url: 'test' }, rows, where: 'test' },
+  ],
+})
+
+test('brackets load, the last one open-ended', () =>
+  loadAndRollback(withBrackets([{ lower: '0', upper: '100', amount: '10' }, { lower: '100', amount: '20' }])))
+
+test('overlapping brackets in the same period are rejected', () =>
+  assert.rejects(
+    loadAndRollback(withBrackets([{ lower: '0', upper: '100', amount: '10' }, { lower: '50', upper: '200', amount: '20' }])),
+    /exclusion constraint/,
+  ))
+
+const withIndices = (...indices: object[]): Data => ({ ...data, indices })
+const ur = { series: 'UR', effective_month: '2026-06', value: '1921.36', norm: 'law-16462' }
+
+test('an index loads with its norm', () => loadAndRollback(withIndices(ur)))
+
+test('an index without a norm is rejected', () =>
+  assert.rejects(loadAndRollback(withIndices({ ...ur, norm: undefined })), /null value in column "norm_id"/))
+
+test('the same series and month twice is rejected', () =>
+  assert.rejects(loadAndRollback(withIndices(ur, { ...ur, value: '1922.68' })), /duplicate key/))
+
+test('procedures take their sheet from the file name and their order from the file', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'data-'))
+  try {
+    await cp('data', dir, { recursive: true })
+    await mkdir(join(dir, 'procedures'), { recursive: true })
+    const sheet = '- id: a\n  name: A\n  items:\n    - levy: court-fee\n    - note: Ídem\n- id: b\n  name: B\n  items:\n    - note: x\n'
+    await writeFile(join(dir, 'procedures', 'lawyers-front.yaml'), sheet)
+    await db.query('begin')
+    await load(db, await readData(dir))
+    const { rows } = await db.query(
+      `select p.id, p.sheet, p.position, i.position as item, i.levy_id, i.note
+       from procedure p join procedure_item i on i.procedure_id = p.id order by p.position, i.position`,
+    )
+    assert.deepEqual(
+      rows.map((r) => [r.id, r.sheet, r.position, r.item, r.levy_id, r.note]),
+      [
+        ['a', 'lawyers-front', 1, 1, 'court-fee', null],
+        ['a', 'lawyers-front', 1, 2, null, 'Ídem'],
+        ['b', 'lawyers-front', 2, 1, null, 'x'],
+      ],
+    )
+  } finally {
+    await db.query('rollback')
+    await rm(dir, { recursive: true })
+  }
+})
+
+const withProcedure = (procedure: object): Data => ({ ...data, procedures: [{ id: 'p', name: 'P', position: '1', where: 'test', ...procedure }] })
+
+test('an item with neither levy nor note is rejected', () =>
+  assert.rejects(loadAndRollback(withProcedure({ sheet: 'public', items: [{}] })), /check constraint/))
+
+test('a sheet file name outside the 4 sheets is rejected', () =>
+  assert.rejects(loadAndRollback(withProcedure({ sheet: 'abogados', items: [] })), /check constraint/))

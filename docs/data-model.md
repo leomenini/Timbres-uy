@@ -28,6 +28,25 @@ Cada valor del sitio muestra dos links:
 
 Si alguien carga una tercera fila que se pisa en el tiempo con estas, el `EXCLUDE` la rechaza antes de publicar. Hasta el spike del 20/12/2026, la segunda fila solo tenía a la AEU como respaldo. Eso mostraba un hueco del borrador: `source_norm_id` es obligatorio, y la AEU no es una norma (pregunta 1, abajo).
 
+## Formato de `data/`
+
+El loader (`db/load.ts`) lee todo como texto (YAML `failsafe`) y Postgres lo convierte. Una clave desconocida hace fallar la carga.
+
+**Convenciones comunes**
+- Las fechas son inclusivas: `from: 2026-09-01`, `to: 2026-12-31`. Sin `to`, la vigencia queda abierta.
+- `evidence` es obligatoria y lleva al menos `url`.
+- `verified` exige `source_norm`.
+
+| Archivo | Contenido |
+|---|---|
+| `agencies.yaml` | Lista de `id`, `name`, `url` |
+| `norms.yaml` | Lista de normas. Cada una puede traer `articles` (`article`, `url`, `excerpt`) |
+| `levies.yaml` | Lista de gravámenes, con `agency` y `basis: { norm, article }` |
+| `amounts/<levy>.yaml` | `levy` y `amounts`: lista de `from`, `to`, `amount`, `source_norm`, `status`, `evidence` |
+| `brackets/<levy>.yaml` | `levy` y `periods`: cada período lleva `from`, `to`, `source_norm`, `status`, `evidence` y `rows`, una lista de `lower`, `upper`, `amount`. Sin `upper`, el último tramo queda abierto. Los tramos de un mismo período no se pueden pisar |
+| `indices.yaml` | Lista de `series` (`UR`, `BPC`, `IPC`, `IMS`), `effective_month` (`2026-06`), `reference_month`, `value` y `norm`. La norma es obligatoria |
+| `procedures/<hoja>.yaml` | El nombre del archivo es la hoja: `lawyers-front`, `lawyers-back`, `notaries`, `public`. Es una lista de trámites con `id`, `name` e `items`. Cada item lleva `levy`, `note` o los dos. **El orden del archivo es el orden de la planilla:** no se numera a mano |
+
 ## SQL del borrador
 
 ```sql
