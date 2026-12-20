@@ -1,0 +1,12 @@
+levy: cjppu-human-use-medicines
+rates:
+  - from: 2026-01-01
+    rate: 0.02
+    base: precio de venta neto del fabricante o importador a los distribuidores
+    source_norm: law-17738
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/leyes/17738-2004/71
+      sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+      excerpt: "La venta de específicos de uso humano estará gravada con una tasa del 2% (dos por ciento) aplicable sobre el precio de venta neto del fabricante o importador a los distribuidores."
+      captured_at: 2026-12-20T23:45:00Z

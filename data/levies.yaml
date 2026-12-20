@@ -261,3 +261,107 @@
   basis: { norm: law-10062, article: "18" }
   adjustment_period: computed
   payment_method: mixed
+
+- id: cjppu-net-worth-return
+  name: Prestación sobre el activo fiscalmente ajustado
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: cjppu-construction-plans-architecture
+  name: Planos de obra, principalmente de arquitectura
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: cjppu-construction-plans-other
+  name: Planos de obra, demás casos
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: cjppu-survey-plans-real-value
+  name: Planos de mensura, general
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: cjppu-survey-plans-horizontal-property
+  name: Planos de mensura, incorporación al régimen de propiedad por pisos
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: cjppu-survey-plans-other-buildings
+  name: Planos de mensura, edificios en propiedad por pisos, demás casos
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: cjppu-survey-plans-transfer
+  name: Inscripción de traslación de dominio con referencia a plano de mensura
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: cjppu-human-use-medicines
+  name: Venta de específicos de uso humano
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: cjppu-medical-instruments
+  name: Importación de instrumental médico
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: cjppu-dental-instruments
+  name: Importación de instrumental, equipos o material odontológico
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: cjppu-medical-instruments-manufacturer
+  name: Venta por su fabricante de instrumental médico
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: cjppu-dental-instruments-manufacturer
+  name: Venta por su fabricante de instrumental, equipos o material odontológico
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: enforcement-tax
+  name: Impuesto a las ejecuciones
+  agency: poder-judicial
+  legal_nature: tax
+  basis: { norm: law-16170, article: "480" }
+  adjustment_period: computed
+  payment_method: physical_stamp

@@ -1,0 +1,12 @@
+levy: cjppu-construction-plans-architecture
+rates:
+  - from: 2026-01-01
+    rate: 0.04
+    base: monto de mano de obra (decreto-ley 14.411), planos presentados ante dependencias estatales, obra principalmente de arquitectura
+    source_norm: law-17738
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/leyes/17738-2004/71
+      sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+      excerpt: "Los planos presentados ante dependencias estatales y que estén relacionados con la ejecución de obras de arquitectura o ingeniería públicas o privadas realizadas por particulares, estarán gravados con el 4% del monto de mano de obra correspondiente por aplicación del decreto-ley Nº 14.411 de 7 de agosto de 1975, si dicha obra es principalmente de arquitectura, o con el 2% en los demás casos."
+      captured_at: 2026-12-20T23:45:00Z

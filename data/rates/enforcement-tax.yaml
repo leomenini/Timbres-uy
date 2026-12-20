@@ -1,0 +1,12 @@
+levy: enforcement-tax
+rates:
+  - from: 2026-01-01
+    rate: 0.01
+    base: capital e intereses
+    source_norm: law-16170
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/leyes/16170-1990/480
+      sha256: ec2cf773d6c1217b306e03c791dda9e224235c87adbb141f1d3c19759ada46ba
+      excerpt: "Grávase toda demanda que promueva ejecución judicial por créditos documentarios comunes, prendarios o hipotecarios, con un impuesto del 1% (uno por ciento) sobre el monto del capital e intereses objeto de la ejecución."
+      captured_at: 2026-12-20T23:45:00Z

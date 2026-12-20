@@ -1,0 +1,12 @@
+levy: cjppu-survey-plans-real-value
+rates:
+  - from: 2026-01-01
+    rate: 0.001
+    base: valor real del inmueble a los efectos fiscales (plano de mensura suscrito por agrimensor)
+    source_norm: law-17738
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/leyes/17738-2004/71
+      sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+      excerpt: "Cada plano de mensura que se presente ante cualquier autoridad nacional o departamental suscrito por agrimensor, estará gravado con el 1%o (uno por mil) del valor real del inmueble a los efectos fiscales."
+      captured_at: 2026-12-20T23:45:00Z

@@ -1,0 +1,12 @@
+levy: cjppu-medical-instruments
+rates:
+  - from: 2026-01-01
+    rate: 0.02
+    base: valor CIF de la importación de instrumental médico
+    source_norm: law-17738
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/leyes/17738-2004/71
+      sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+      excerpt: "La importación de instrumental médico, estará gravada con una prestación del 2% (dos por ciento) del valor CIF."
+      captured_at: 2026-12-20T23:45:00Z

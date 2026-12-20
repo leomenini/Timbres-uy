@@ -316,3 +316,18 @@
     - article: "1"
       url: https://www.impo.com.uy/bases/leyes/17856-2004/1
       excerpt: Serán sustituidas por la Base de Prestaciones y Contribuciones que se crea en el artículo siguiente, todas las referencias al salario mínimo nacional establecidas en el ordenamiento jurídico vigente
+
+- id: law-16170
+  kind: law
+  number: "16170"
+  year: 1990
+  date: 1990-12-28
+  title: Presupuesto Nacional de Sueldos, Gastos e Inversiones. Ejercicio 1990 - 1994
+  url: https://www.impo.com.uy/bases/leyes/16170-1990
+  articles:
+    - article: "480"
+      url: https://www.impo.com.uy/bases/leyes/16170-1990/480
+      excerpt: Grávase toda demanda que promueva ejecución judicial por créditos documentarios comunes, prendarios o hipotecarios, con un impuesto del 1% (uno por ciento) sobre el monto del capital e intereses objeto de la ejecución
+    - article: "482"
+      url: https://www.impo.com.uy/bases/leyes/16170-1990/482
+      excerpt: El impuesto se pagará con Timbre de Ejecución Judicial

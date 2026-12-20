@@ -1,0 +1,12 @@
+levy: cjppu-survey-plans-transfer
+rates:
+  - from: 2026-01-01
+    rate: 0.05
+    base: impuesto a las transmisiones patrimoniales de la traslación de dominio inscripta con referencia a un plano de mensura
+    source_norm: law-17738
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/leyes/17738-2004/71
+      sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+      excerpt: "En ocasión de solicitarse la inscripción de traslaciones de dominio de inmuebles que se hagan con referencia a un plano de mensura, se devengará una prestación del 5% (cinco por ciento) del impuesto a las transmisiones patrimoniales"
+      captured_at: 2026-12-20T23:45:00Z

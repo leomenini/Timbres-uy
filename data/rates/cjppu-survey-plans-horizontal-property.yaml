@@ -1,0 +1,12 @@
+levy: cjppu-survey-plans-horizontal-property
+rates:
+  - from: 2026-01-01
+    rate: 0.0015
+    base: valor real del inmueble considerado como un bien único (incorporación de un edificio al régimen de propiedad por pisos o departamentos)
+    source_norm: law-17738
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/leyes/17738-2004/71
+      sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+      excerpt: "La cuantía será de 1,5%o (uno y medio por mil) en los casos de incorporación de un edificio al régimen de propiedad por pisos o departamentos y del 0,5%o (medio por mil) en los demás casos."
+      captured_at: 2026-12-20T23:45:00Z
