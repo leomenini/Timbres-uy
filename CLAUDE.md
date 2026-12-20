@@ -101,10 +101,10 @@ Docs that already exist (in Spanish), and when to read them:
 
 | Model | Use for |
 |-------|---------|
-| gpt-5.6-luna | Mechanical tasks and edits |
-| gpt-5.6-terra | Investigations |
-| gpt-5.6-sol | Debugging, cross-file refactors, architecture, tricky verification |
-| gpt-6-astra | Extremely complex work, judgement and validation. |
+| claude-sonnet-5.5 | Mechanical tasks and edits |
+| claude-Opus-5.5 | Investigations |
+| Gemini-Neon_or_carbon | Debugging, cross-file refactors, architecture, tricky verification |
+| Claude-Opus-5.5 | Extremely complex work, judgement and validation. |
 
 - Every subagent must be the most efficient in its writing. Respond always in Caveman's wenyan-ultra form. Subagents must INVOKE the skill and understand it to write the final output. Only the invoker agent will see subagent output—the user will not see it.
 
@@ -191,7 +191,7 @@ File manipulation must be done using available, built-in tooling. Avoid using sc
      - [x] IMPO `?json=true` with a norm that doesn't exist and with an unpublished law: does it return JSON, the login page with status 200, or "Acceso no válido"?
      - [x] Walk `/bases/decretos/{N}-2026` by number and measure how long a decree takes to reach IMPO from Presidencia. First data point: about 20 days (Decreto 157/026).
      - [x] Find the GET parameters behind the filters of the Poder Judicial circulars list.
-     - [ ] Download the documents listed in `docs/sources.md` into `harness/fixtures/` (only PJ 88/2026 and 146/2026 so far).
+     - [x] Download the documents listed in `docs/sources.md` into `harness/fixtures/` (index with hashes: `harness/fixtures/manifest.tsv`).
      - Results: "spike 20/12" in `docs/sources.md`.
   2. Close the 4 questions in `docs/data-model.md`.
   3. Write `db/schema.sql`, load the second semester of 2026 into `data/`, and set up CI.

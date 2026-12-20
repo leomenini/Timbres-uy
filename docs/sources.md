@@ -183,6 +183,7 @@ Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8
 - `download.php?m=timgrs&i=102`: "Valores timbres profesionales_2027.pdf", "COMPARATIVO 2027", fechado "Montevideo, diciembre de 2026". Trae columnas 1/1/2026–31/12/2026 y **1/1/2027–31/12/2027**. sha256 `5d077e9a36491402d06f18407d54b0b8c4f4ceed9504623730d863bb0ab9161e`.
 - `download.php?m=timgrs&i=98`: "Valores timbres profesionales_2026.pdf", "COMPARATIVO 2026", con los dos semestres de 2025 y el anual 2026. sha256 `d00905536c9f7786439bbb81eb451034b9affd51ca4eb5be7dc537b2728a6d1b`.
 - Cita la misma base legal que la DGI.
+- **La CJPPU emite los timbres profesionales: es fuente oficial y tiene la última palabra sobre el precio** (Leo, 20/12/2026). Los PDF están en `harness/fixtures/cjppu/`.
 - El `i` no es predecible: se lee del link de la página, nunca se construye.
 - Capa de texto limpia, una fila por acto: `GRUPO | $ 2026 | $ 2027 | INCISO`.
 - **Valores 2027 por grupo** (2026 → 2027):
@@ -264,7 +265,7 @@ Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8
 
 **Diseño propuesto para el harness:**
 1. Mensual (el día 2): tabla actual del BPS. Las filas se identifican por nombre normalizado, nunca por posición. Los montos se pasan a decimal, nunca a float.
-2. Diario del 1 al 31 de enero: recorrido de decretos en IMPO buscando "BASE DE PRESTACIONES Y CONTRIBUCIONES" en `nombreNorma`, y regex del art. 1.
+2. Cada 15 días (ver "Convenciones de red"): recorrido de decretos en IMPO buscando "BASE DE PRESTACIONES Y CONTRIBUCIONES" en `nombreNorma`, y regex del art. 1.
 3. Validaciones:
    - Monto del decreto = BPS actual = primera fila del histórico.
    - Mes de inicio del decreto = mes del histórico.
@@ -306,6 +307,7 @@ Adoptadas de la experiencia de Uruleyes con fuentes estatales uruguayas; se conf
 - **Ritmo:** como máximo 1 request por segundo por fuente, y respeto de `robots.txt`. Spike 20/12: el de IMPO solo bloquea `/bases/avisos/...`, algunos PDF del Diario Oficial y carpetas de assets; `/bases/leyes`, `/bases/decretos` y `/valores` están permitidos. La Caja Notarial no tiene `robots.txt`.
 - **Tiempos de IMPO:** de 3 a 4 s por artículo en JSON y unos 15 s por una ley entera. El timeout de 30 s alcanza, pero no sobra.
 - **Charset:** decodificar según el charset declarado. IMPO y la BJN usan ISO-8859-1.
+- **Recorrido de IMPO: cada 15 días**, también en enero (Leo, 20/12/2026). Los decretos salen de a pocos y tardan de 6 a 21 días en publicarse, así que pedirlos todos los días no adelanta nada. Las ventanas diarias del resumen de abajo valen para las otras fuentes (circulares del PJ, CJPPU, DGI); el disparador temprano es la circular, no IMPO.
 - **Compresión:** aceptar y descomprimir gzip siempre. El BPS lo manda aunque no se pida (sección 7).
 - **Validar el contenido, no solo el status** (sección 2): título, `Content-Type` y que el cuerpo parsee.
 
