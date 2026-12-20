@@ -53,7 +53,7 @@ create table levy_amount (
 );
 
 -- Q2: impuesto judicial scale, one row per bracket of the claim's value.
--- An open-ended last bracket may grow: amount + step_amount for each step (or fraction) above lower.
+-- Brackets are (lower, upper], as in the decrees' "hasta". An open-ended last bracket may grow: amount + step_amount for each step (or fraction) above lower.
 create table levy_bracket (
   levy_id text not null references levy,
   validity daterange not null check (not isempty(validity) and lower_inf(validity) is false),
@@ -68,7 +68,7 @@ create table levy_bracket (
   status text not null check (status in ('verified','unconfirmed','proposed')),
   evidence jsonb not null check (evidence ? 'url'),
   check (status <> 'verified' or source_norm_id is not null),
-  exclude using gist (levy_id with =, validity with &&, numrange(lower, upper) with &&)
+  exclude using gist (levy_id with =, validity with &&, numrange(lower, upper, '(]') with &&)
 );
 
 create table economic_index (
