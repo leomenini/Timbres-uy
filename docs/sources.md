@@ -15,7 +15,8 @@ Spike del 20/12/2026: `curl` directo desde la máquina de Leo, con User-Agent `T
 | DGI: timbres CJPPU | Timbres profesionales (anual) | HTML de gub.uy con tablas | Probado por extracto |
 | Caja Notarial | Montepío y Fondo Gremial (semestral) | innovaportal, HTML | **Detrás de login** (spike 20/12) |
 | AEU | Contraste: tasa, registrales, montepío | HTML | Responde; texto plano, sin tablas (spike 20/12) |
-| BPS | BPC (base de la vicésima mínima) | HTML | El HTML no trae la BPC; probablemente la carga JS (spike 20/12) |
+| BPS | BPC (base de la vicésima mínima) | HTML con gzip forzado + POST de histórico | Probado (spike 20/12); norma: Decreto 11/026 en IMPO |
+| CJPPU | Timbres profesionales, ya con 2027 | PDF "comparativo" anual | Probado (spike 20/12) |
 
 ## 1. Poder Judicial: circulares
 
@@ -66,7 +67,7 @@ https://validaciones.poderjudicial.gub.uy
 |---|---|---|
 | 062/2025 | Tasa mayo–agosto 2025 | $ 712 |
 | 118/2025 | Tasa setiembre–diciembre 2025 ("se mantiene") | $ 712 |
-| 001/2026 | Tasa enero–abril 2026 | Sin leer; Baygarde informa $ 718 |
+| 001/2026 | Tasa enero–abril 2026, CVE `008000031559DCDA7389` | $ 718 (leído el 20/12; coincide con Baygarde) |
 | 047/2026 | Tasa mayo–agosto 2026 | $ 730 |
 | 088/2026 | Tasa setiembre–diciembre 2026. PDF `2026-08/88-2026.pdf`, CVE `0080000316685B34EE1B`. En `harness/fixtures/poder-judicial/` | $ 742 |
 | 146/2026 | Tasa enero–abril 2027. PDF `2026-12/146-2026.pdf`, CVE `00800003172840610173`. En `harness/fixtures/poder-judicial/` | $ 754 |
@@ -178,6 +179,25 @@ Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8
 - Es anual desde 2026, así que se revisa en enero.
 - Contraste: la CJPPU publica "Valores de los timbres vigentes" en PDF (también en el Diario Oficial). Hay copias de años anteriores en poderjudicial.gub.uy.
 
+**CJPPU, spike 20/12.** `https://www.cjppu.org.uy/timbres.php?t=timgr&i=4&is=2` ("Valores 2026 - 2027"): el HTML no trae montos, solo links de descarga.
+- `download.php?m=timgrs&i=102`: "Valores timbres profesionales_2027.pdf", "COMPARATIVO 2027", fechado "Montevideo, diciembre de 2026". Trae columnas 1/1/2026–31/12/2026 y **1/1/2027–31/12/2027**. sha256 `5d077e9a36491402d06f18407d54b0b8c4f4ceed9504623730d863bb0ab9161e`.
+- `download.php?m=timgrs&i=98`: "Valores timbres profesionales_2026.pdf", "COMPARATIVO 2026", con los dos semestres de 2025 y el anual 2026. sha256 `d00905536c9f7786439bbb81eb451034b9affd51ca4eb5be7dc537b2728a6d1b`.
+- Cita la misma base legal que la DGI.
+- El `i` no es predecible: se lee del link de la página, nunca se construye.
+- Capa de texto limpia, una fila por acto: `GRUPO | $ 2026 | $ 2027 | INCISO`.
+- **Valores 2027 por grupo** (2026 → 2027):
+  - 1: $ 270 → $ 290 (escritos, declaraciones juradas)
+  - 2: $ 170 → $ 180
+  - 3: $ 44 → $ 47
+  - 4: $ 3.690 → $ 3.920
+  - 5: $ 650 → $ 690
+  - 6: $ 4.320 → $ 4.590
+  - 7: $ 6.540 → $ 6.940
+  - 8: $ 1.690 → $ 1.790
+  - 9: máx. $ 16.870 → máx. $ 17.910
+- La vicésima no está: depende de la BPC 2027 (sección 7).
+- La CJPPU publicó antes que la DGI: al 20/12 la página de la DGI sigue en 2026. Para enero, la CJPPU dispara el cambio y la DGI confirma.
+
 **Exoneraciones vistas al pasar (verificar en la fase 1):**
 - Ley 18.078, art. 1: exonera "de toda clase de timbres judiciales y profesionales" a cierto grupo que el extracto no deja ver. Leer el artículo completo en IMPO.
 - Circular PJ 60/07: las actuaciones de profesionales que representan al INAU están exoneradas del timbre profesional y de la vicésima.
@@ -192,7 +212,7 @@ Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8
 - No hay `robots.txt` (404).
 - Lo público y relacionado: `/innovaportal/file/3523/5/arancel_notarial_oficial_actualizado_a_octubre_de_2025.pdf`, el Arancel Oficial en UR (art. 27 Fondo Gremial; sha256 `880da854bf8c633169b19bd6ce1f12e781331c5a52b6807276fa602d7150142e`), y las "Preguntas frecuentes sobre arancel" (`/innovaportal/v/5070/1/caja2026/...`). Ninguno trae el montepío del semestre en pesos.
 - El arancel lo sanciona la AEU, así que se trata como fuente gremial: solo valor, URL, fecha y hash, no el PDF.
-- **Queda el plan B como camino normal** para el montepío: cálculo propio en `unconfirmed` y contraste con la AEU, hasta encontrar una publicación oficial abierta (¿Diario Oficial?).
+- **No hace falta la Caja para los timbres notariales:** la AEU los publica abiertos (sección 6). El camino es la tabla de la AEU contrastada con el cálculo propio sobre la UR de IMPO.
 
 **Lo que se sabe por la investigación:**
 - El 2º semestre usa la UR vigente en junio ($ 1.921,36) y el 1er semestre la vigente en diciembre ($ 1.841,56 en 2026).
@@ -210,11 +230,54 @@ Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8
 **Uso:**
 - Contraste general.
 - Única fuente actual para las tasas registrales ($ 1.265 / $ 2.530 / $ 422 / $ 3.812).
+- **Timbres notariales (montepío), spike 20/12.** La página trae una sección "Timbres notariales": 12 UR $ 4.381, 6 UR $ 2.191, **3 UR $ 1.095** (no estaba en nuestros docs), 2 UR $ 730, 1 UR $ 365 y 0,5 UR $ 183.
+  - Contraste con $M = \mathrm{round}(0{,}19 \cdot n_{UR} \cdot UR_{\text{vig}})$, con la UR de junio 2026 ($ 1.921,36): coinciden 5 de 6.
+  - El de 6 UR da 2.190,35 → $ 2.190, pero la AEU dice $ 2.191.
+  - Hipótesis sin confirmar: lo sacan de la mitad del de 12 UR (4.381 / 2 = 2.190,5 → 2.191). Queda para preguntar a la AEU o a la Caja.
+  - Estado: `unconfirmed` mientras la única fuente sea la AEU (sección 6.9 del brief), aunque el cálculo coincida.
 - Tasa judicial de setiembre–diciembre 2026: la AEU decía $ 742, y la circular 088/2026 lo confirmó (spike 20/12).
 
 ## 7. BPS: BPC
 
-**URL.** `https://www.bps.gub.uy/bps/valores.jsp?contentid=5478`, el link que ya tiene la planilla. Lo necesita la vicésima mínima ($5\% \cdot 3 \cdot BPC$). Spike 20/12: responde 200, 22 KB, pero el HTML no trae la BPC, ni `<title>`, ni tablas. Falta encontrar el endpoint que carga los valores, o tomar la BPC del decreto anual en IMPO.
+**URL.** `https://www.bps.gub.uy/bps/valores.jsp?contentid=5478`, el link que ya tiene la planilla. Lo necesita la vicésima mínima ($5\% \cdot 3 \cdot BPC$).
+
+**Trampa: el BPS manda gzip aunque no se lo pidan.** Sin `--compressed`, `curl` guarda 22 KB comprimidos que parecen un HTML vacío. Descomprimido son 104 KB, `<title>Valores actuales - BPS`, renderizado en el servidor, con una `<table class="tablasimple">`. `fetch` de Node descomprime solo. Los hashes se calculan siempre sobre el texto decodificado, nunca sobre los bytes crudos.
+
+**Valores actuales** (spike 20/12):
+- Columnas `Noviembre | Diciembre`, **sin año**.
+- Montos `$ 1.234,56` en `td.celda-numero`, con notas `<sup>(n)</sup>`. Una celda vacía significa pendiente, no error.
+- BPC: $ 6.864,00. Además trae BFC, SMN, UR, UI, cuota mutual, topes y otros.
+- **No cita decretos**: para la norma es fuente secundaria.
+- La UR de diciembre figura en $ 1.951,01, mientras IMPO `/valores` tiene diciembre vacío. Puede ser la UR "correspondiente" y no la vigente (la trampa de la UR). **La UR no se toma del BPS.**
+
+**Histórico por variable.**
+- `POST https://www.bps.gub.uy/bps/uy.gub.bps.valores.ProcesoValores`, `x-www-form-urlencoded`, cuerpo `cmdaction=getValoresHistoricos&id=<N>&anio=<YYYY|0=todos>&incluirsuspendidos=0`.
+- Devuelve un fragmento HTML con una tabla `Vigencia | Valor`.
+- ids estables: BPC 20, UR 9, UI 31, SMN 21, BFC 29.
+- BPC, `anio=0`: 23 filas, de "Enero/2026 $ 6.864,00" hasta 2005. La primera fila es la última.
+- El prototipo lo pidió con `Referer`; sin `Referer` no se probó.
+
+**Norma: Decreto 11/026** (`/bases/decretos/11-2026`), "Fijación del valor de la BPC. Enero 2026". Promulgado el 20/1/2026, publicado el 29/1/2026.
+- Art. 1: "a partir del 1° de enero de 2026, en $ 6.864".
+- Lo dicta la Ley 17.856, art. 2. El anterior fue el Decreto 5/025, con $ 6.576.
+- Verificado en IMPO el 20/12/2026. La vigencia sale del decreto: desde el 1/1, hasta el próximo decreto anual.
+
+**Diseño propuesto para el harness:**
+1. Mensual (el día 2): tabla actual del BPS. Las filas se identifican por nombre normalizado, nunca por posición. Los montos se pasan a decimal, nunca a float.
+2. Diario del 1 al 31 de enero: recorrido de decretos en IMPO buscando "BASE DE PRESTACIONES Y CONTRIBUCIONES" en `nombreNorma`, y regex del art. 1.
+3. Validaciones:
+   - Monto del decreto = BPS actual = primera fila del histórico.
+   - Mes de inicio del decreto = mes del histórico.
+   - Monto nuevo mayor que el anterior.
+   - El decreto anterior y su monto, citados en el CONSIDERANDO, coinciden con `data/`.
+4. Estados:
+   - Solo BPS, sin decreto en IMPO: PR con estado `unconfirmed`.
+   - Decreto y validaciones OK: `verified`.
+   - La vigencia siempre sale del decreto.
+5. Detección de cambio: el par (período más reciente, monto), no el hash de la página, porque las columnas de meses corren todos los meses.
+6. Si cambia la estructura (encabezado o nombre de fila), falla fuerte, sin plan B posicional.
+
+Prototipo (Python, solo para el spike, fuera del repo): extrajo las 18 filas, el histórico y el decreto, y los tres chequeos dieron OK.
 
 **DGI (sección 4), spike 20/12:** responde 200, 45 KB, 3 `<table>`, con el encabezado "1º.01.2026 a 31.12.2026" en cada una. Se puede parsear directamente.
 
@@ -243,6 +306,7 @@ Adoptadas de la experiencia de Uruleyes con fuentes estatales uruguayas; se conf
 - **Ritmo:** como máximo 1 request por segundo por fuente, y respeto de `robots.txt`. Spike 20/12: el de IMPO solo bloquea `/bases/avisos/...`, algunos PDF del Diario Oficial y carpetas de assets; `/bases/leyes`, `/bases/decretos` y `/valores` están permitidos. La Caja Notarial no tiene `robots.txt`.
 - **Tiempos de IMPO:** de 3 a 4 s por artículo en JSON y unos 15 s por una ley entera. El timeout de 30 s alcanza, pero no sobra.
 - **Charset:** decodificar según el charset declarado. IMPO y la BJN usan ISO-8859-1.
+- **Compresión:** aceptar y descomprimir gzip siempre. El BPS lo manda aunque no se pida (sección 7).
 - **Validar el contenido, no solo el status** (sección 2): título, `Content-Type` y que el cuerpo parsee.
 
 ## Resumen de la estrategia por gravamen

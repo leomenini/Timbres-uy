@@ -1,0 +1,25 @@
+path	url	fetched_at	sha256	content_type
+poder-judicial/62-2025.pdf	https://www.poderjudicial.gub.uy/sites/default/files/2025-08/062-2025.pdf	2026-12-20T21:41:09Z	6b659f44f62f0b2a069d5056bc333fbfae26990c61b9672d0ef75594d7e2e888	application/pdf
+poder-judicial/118-2025.pdf	https://www.poderjudicial.gub.uy/sites/default/files/2025-12/118-2025.pdf	2026-12-20T21:41:12Z	bd640c5974135ba1c0393fbc3543acd59874e8da8ae95b68f396d100e217a7ea	application/pdf
+poder-judicial/1-2026.pdf	https://www.poderjudicial.gub.uy/sites/default/files/2026-01/1-2026.pdf	2026-12-20T21:41:14Z	a9a7906cda00fe2fb698e55c105a4872d362a5295d8595e06210d1b4a11bd5d3	application/pdf
+poder-judicial/47-2026.pdf	https://www.poderjudicial.gub.uy/sites/default/files/2026-04/47-2026.pdf	2026-12-20T21:41:16Z	cfc5ee0f3a20688e8adc81963d266714137cb328e718fe49d72385d98e04a024	application/pdf
+poder-judicial/3-2026.pdf	https://www.poderjudicial.gub.uy/sites/default/files/2026-01/3-2026.pdf	2026-12-20T21:41:19Z	5a0bca22af74a5c680bc59107f18985648db3501d80a3e2e1c87a0774f118a31	application/pdf
+poder-judicial/76-2026.pdf	https://www.poderjudicial.gub.uy/sites/default/files/2026-07/76-2026.pdf	2026-12-20T21:41:22Z	4cbd3b2c058a72693b7e2378f170c0ea462f316a6b3c86cefd35ec146fca5c40	application/pdf
+poder-judicial/4-2026.pdf	https://www.poderjudicial.gub.uy/sites/default/files/2026-01/4-2026.pdf	2026-12-20T21:41:25Z	b1cefc2e7e1f65c122215cec151d93d6cc4aa348f36cf069b347147aa185d137	application/pdf
+poder-judicial/7-2026.pdf	https://www.poderjudicial.gub.uy/sites/default/files/2026-02/7-2026_1.pdf	2026-12-20T21:41:27Z	b7f5743af4d48b6d85402c41c6c50259483b37eece95c648b2592aa605fd077c	application/pdf
+poder-judicial/84-2025.pdf	https://www.poderjudicial.gub.uy/sites/default/files/2025-08/084-2025.pdf	2026-12-20T21:41:30Z	4347fc140b4d6c0269d6d9e6f91c54bef7ba37064941240721bea973eb9fd7c9	application/pdf
+poder-judicial/96-2026.pdf	https://www.poderjudicial.gub.uy/sites/default/files/2026-09/96-2026.pdf	2026-12-20T21:41:33Z	419ed8f88081e4492b589d7c006f6d9f51cde88e2c1d8d9e411cec57a492e9d1	application/pdf
+presidencia/2026-07-mef_412.pdf	https://medios.presidencia.gub.uy/legal/2026/decretos/07/mef_412.pdf	2026-12-20T21:41:50Z	83b3867b4a305e62a11317c99510e14c4e95fd0d1b307331374b815bd138accd	application/pdf
+presidencia/2026-01-mef_242.pdf	https://medios.presidencia.gub.uy/legal/2026/decretos/01/mef_242.pdf	2026-12-20T21:41:51Z	f5fa24576db9a6e39a34ddfd0400b47d4ec62daff23e0e934e16b521273942e4	application/pdf
+presidencia/2025-07-mef_78.pdf	https://medios.presidencia.gub.uy/legal/2025/decretos/07/mef_78.pdf	2026-12-20T21:41:52Z	096bfda2ee313f1ba44c0c7f4c505c41c139bf53b2de14741ead93c6bf7f7104	application/pdf
+presidencia/2026-01-mef_240.pdf	https://medios.presidencia.gub.uy/legal/2026/decretos/01/mef_240.pdf	2026-12-20T21:41:54Z	024cf8fd78aea22bf8d28d03bb871f9c028b16ef8830fa7ddd2c7b79ff4e195e	application/pdf
+presidencia/2026-08-mef_438.pdf	https://medios.presidencia.gub.uy/legal/2026/decretos/08/mef_438.pdf	2026-12-20T21:41:55Z	824a8d4d7fe3ec414c50b6d7272248fdee0c7eacb4edfc81b3dbf8af28dbe45b	application/pdf
+impo/decreto-3-2026.json	https://www.impo.com.uy/bases/decretos/3-2026?json=true	2026-12-20T21:42:00Z	1bd93995c001b8f4fc23eaad5127edf4bea4098040e7211f1a7e225e5554eae6	application/json; charset=ISO-8859-1
+impo/decreto-157-2026.json	https://www.impo.com.uy/bases/decretos/157-2026?json=true	2026-12-20T21:42:06Z	b9bc09c44c6aae066ff5af1744fcea71974b481a06453c2f36eb21df5947a83f	application/json; charset=ISO-8859-1
+impo/ley-17738-2004.json	https://www.impo.com.uy/bases/leyes/17738-2004?json=true	2026-12-20T21:42:25Z	b4e771da105bfe1735b9b8fb36b4f49a93e3b8f338594a787ca9901797fa8745	application/json; charset=ISO-8859-1
+impo/ley-17738-2004-art71.json	https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true	2026-12-20T21:42:30Z	c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0	application/json; charset=ISO-8859-1
+impo/negative-login-decretos-9999-2026.html	https://www.impo.com.uy/bases/decretos/9999-2026?json=true	2026-12-20T21:42:35Z	3fb221a81095ee915808d29c31fb2b07a7e7426646fa546c7dca773de6bf3f27	text/html; charset=ISO-8859-1
+impo/valores.html	https://www.impo.com.uy/valores	2026-12-20T21:42:38Z	635955fbe02d59cfaf93e7ce6906b50e11e3487f0bd06d93a72b32432a16b534	text/html; charset=iso-8859-1
+dgi/valor-timbres.html	https://www.gub.uy/direccion-general-impositiva/datos-y-estadisticas/datos/valor-timbres	2026-12-20T21:42:40Z	0012cac08ee4dd0f6ba3526fd96ed1ebdc4677807a1506d733e36b104df5474d	text/html; charset=UTF-8
+poder-judicial/88-2026.pdf	https://www.poderjudicial.gub.uy/sites/default/files/2026-08/88-2026.pdf	2026-12-20T21:20:18Z	d89f8b92c738be681c7c8982c2e64702bc0c19ed692160188ffc8edafe0f80c8	application/pdf
+poder-judicial/146-2026.pdf	https://www.poderjudicial.gub.uy/sites/default/files/2026-12/146-2026.pdf	2026-12-20T21:20:19Z	6142566809f931bf68ee434131653bcb8f8b9bd4ff1cfca762532bf69d58a506	application/pdf
