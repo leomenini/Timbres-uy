@@ -1,3 +1,7 @@
 - id: poder-judicial
   name: Poder Judicial
   url: https://www.poderjudicial.gub.uy
+
+- id: cjppu
+  name: Caja de Jubilaciones y Pensiones de Profesionales Universitarios
+  url: https://www.cjppu.org.uy

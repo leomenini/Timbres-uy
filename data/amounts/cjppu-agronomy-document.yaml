@@ -1,0 +1,45 @@
+levy: cjppu-agronomy-document
+amounts:
+  - from: 2025-01-01
+    to: 2025-06-30
+    amount: 600
+    source_norm: cjppu-table-2026
+    status: verified
+    evidence:
+      url: https://www.cjppu.org.uy/download.php?m=timgrs&i=98
+      sha256: d00905536c9f7786439bbb81eb451034b9affd51ca4eb5be7dc537b2728a6d1b
+      excerpt: "TODO DOCUMENTO OTORGADO POR: Ingenieros Agrónomos, Químicos Industriales, Veterinarios, Ingenieros Químicos e Ingenieros Industriales, no comprendidos en los documentos anteriores."
+      captured_at: 2026-12-20T21:54:51Z
+
+  - from: 2025-07-01
+    to: 2025-12-31
+    amount: 620
+    source_norm: cjppu-table-2026
+    status: verified
+    evidence:
+      url: https://www.cjppu.org.uy/download.php?m=timgrs&i=98
+      sha256: d00905536c9f7786439bbb81eb451034b9affd51ca4eb5be7dc537b2728a6d1b
+      excerpt: "TODO DOCUMENTO OTORGADO POR: Ingenieros Agrónomos, Químicos Industriales, Veterinarios, Ingenieros Químicos e Ingenieros Industriales, no comprendidos en los documentos anteriores."
+      captured_at: 2026-12-20T21:54:51Z
+
+  - from: 2026-01-01
+    to: 2026-12-31
+    amount: 650
+    source_norm: cjppu-table-2026
+    status: verified
+    evidence:
+      url: https://www.cjppu.org.uy/download.php?m=timgrs&i=98
+      sha256: d00905536c9f7786439bbb81eb451034b9affd51ca4eb5be7dc537b2728a6d1b
+      excerpt: "TODO DOCUMENTO OTORGADO POR: Ingenieros Agrónomos, Químicos Industriales, Veterinarios, Ingenieros Químicos e Ingenieros Industriales, no comprendidos en los documentos anteriores."
+      captured_at: 2026-12-20T21:54:51Z
+
+  - from: 2027-01-01
+    to: 2027-12-31
+    amount: 690
+    source_norm: cjppu-table-2027
+    status: verified
+    evidence:
+      url: https://www.cjppu.org.uy/download.php?m=timgrs&i=102
+      sha256: 5d077e9a36491402d06f18407d54b0b8c4f4ceed9504623730d863bb0ab9161e
+      excerpt: "TODO DOCUMENTO OTORGADO POR: Ingenieros Agrónomos, Químicos Industriales, Veterinarios, Ingenieros Químicos e Ingenieros Industriales, no comprendidos en los documentos anteriores."
+      captured_at: 2026-12-20T21:54:51Z

@@ -5,3 +5,147 @@
   basis: { norm: law-16462, article: "149" }
   adjustment_period: four_monthly
   payment_method: electronic
+
+- id: cjppu-tax-return-filing
+  name: Declaraciones juradas ante oficinas públicas o instituciones financieras
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-general-filing
+  name: Escrito o acta de profesional, general
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-medical-certificate
+  name: Certificados médicos y odontológicos
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-psychological-certificate
+  name: Certificados psicológicos y de otros profesionales de la salud
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-certifier-medical-certificate
+  name: Certificados médicos y odontológicos de quien certifica por función
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-lab-results
+  name: Resultados de análisis de laboratorio
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-diagnostic-results
+  name: Resultados de exámenes de diagnóstico
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-livestock-declaration
+  name: Declaraciones juradas de guías de propiedad y tránsito de semovientes
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-agronomy-document
+  name: Documento de ingenieros agrónomos, químicos industriales, veterinarios e ingenieros químicos o industriales
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-court-filing
+  name: Escritos o actas ante órganos jurisdiccionales (art. 88 Ley 16.134) y alimentos de menores
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-prescription
+  name: Recetas de productos medicamentosos
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-pharmacy-prescription-book
+  name: Prestación mensual del libro recetario de farmacia
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-major-surgery
+  name: Intervención de cirugía mayor
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-minor-surgery
+  name: Intervención de cirugía menor o corriente
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-childbirth
+  name: Partos en sanatorio, clínica o IAMC
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-investment-audit-actuarial
+  name: Proyectos de inversión, informes de auditoría y estudios actuariales
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-accounting-filing
+  name: Solicitudes de inspecciones contables y presentación de estados contables
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed
+
+- id: cjppu-commerce-books
+  name: Certificación de libros de comercio y registros contables
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: annual
+  payment_method: mixed

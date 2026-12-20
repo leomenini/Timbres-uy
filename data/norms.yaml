@@ -36,3 +36,27 @@
   title: Tasa Judicial
   url: https://www.poderjudicial.gub.uy/circulares/1462026-tasa-judicial
   validation_code: "00800003172840610173"
+
+- id: law-17738
+  kind: law
+  number: "17738"
+  year: 2004
+  date: 2004-01-07
+  title: Aprobación de la estructura orgánica de la Caja de Jubilaciones y Pensiones de Profesionales Universitarios
+  url: https://www.impo.com.uy/bases/leyes/17738-2004
+  articles:
+    - article: "71"
+      url: https://www.impo.com.uy/bases/leyes/17738-2004/71
+      excerpt: (Recursos).- Los recursos indirectos de la Caja estarán conformados por lo que ésta reciba en función de lo dispuesto en los literales siguientes
+
+- id: cjppu-table-2026
+  kind: official_table
+  year: 2026
+  title: CJPPU, Comparativo 2026 - valores de los gravámenes fijos del art. 71 de la Ley 17.738 (2025 semestral, 2026 anual)
+  url: https://www.cjppu.org.uy/download.php?m=timgrs&i=98
+
+- id: cjppu-table-2027
+  kind: official_table
+  year: 2027
+  title: CJPPU, Comparativo 2027 - valores de los gravámenes fijos del art. 71 de la Ley 17.738 (2026 y 2027 anuales)
+  url: https://www.cjppu.org.uy/download.php?m=timgrs&i=102
