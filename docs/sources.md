@@ -4,24 +4,29 @@ Pruebas hechas el 7/10/2026 en la fase 0. Cada sección dice qué se probó y qu
 
 Actualizado el 11/12/2026 con lo que documenta el proyecto Uruleyes (sección 8), que scrapea IMPO y el Parlamento a diario. Esos datos están marcados **"según Uruleyes"**: son observaciones de otro proyecto, no pruebas nuestras, y se confirman en el spike.
 
+Spike del 20/12/2026: `curl` directo desde la máquina de Leo, con User-Agent `TimbresUY/0.1 (+https://github.com/leomenini/Timbres-uy)` y 1 request por segundo. Ninguna fuente rechazó ese User-Agent. Los resultados están marcados **"spike 20/12"**.
+
 | Fuente | Qué aporta | Formato | Estado de la prueba |
 |---|---|---|---|
 | Poder Judicial: circulares | Tasa judicial, avisos de IJ y legalizaciones, normas de pago | Drupal 10, HTML + PDF con capa de texto | Probado |
-| IMPO: normas | Texto de leyes, decretos y Constitución por artículo | JSON oficial (`?json=true`), ISO-8859-1 | Probado |
+| IMPO: normas | Texto de leyes, decretos y Constitución por artículo | JSON oficial (`?json=true`), ISO-8859-1 | Probado (spike 20/12) |
 | IMPO: UR | UR mensual con su decreto | HTML, tabla por año | Probado |
 | Presidencia: decretos del MEF | Legalizaciones (semestral) e impuesto judicial (anual) | PDF con OCR ruidoso | Probado por extracto |
 | DGI: timbres CJPPU | Timbres profesionales (anual) | HTML de gub.uy con tablas | Probado por extracto |
-| Caja Notarial | Montepío y Fondo Gremial (semestral) | innovaportal, HTML | **No accesible desde mi entorno** |
-| AEU | Contraste: tasa, registrales, montepío | HTML | No probado |
-| BPS | BPC (base de la vicésima mínima) | HTML | No probado |
+| Caja Notarial | Montepío y Fondo Gremial (semestral) | innovaportal, HTML | **Detrás de login** (spike 20/12) |
+| AEU | Contraste: tasa, registrales, montepío | HTML | Responde; texto plano, sin tablas (spike 20/12) |
+| BPS | BPC (base de la vicésima mínima) | HTML | El HTML no trae la BPC; probablemente la carga JS (spike 20/12) |
 
 ## 1. Poder Judicial: circulares
 
 **Listado.** `https://www.poderjudicial.gub.uy/circulares`
 - Drupal 10, tabla de dos columnas: `Año | título enlazado`. 20 filas por página y paginación con `?page=N`; al 7/10/2026 eran unas 4.238 circulares en 212 páginas.
 - Orden aproximado por número descendente, pero no estricto (108/2026 aparece debajo de 105/2026). No hay que asumir orden: hay que leer el número del título.
-- Formato del título: `NNN/YYYY - Asunto`. Al 7/10/2026 la última publicada era la 114/2026.
-- Filtros expuestos "Tema o Número" y "Año": falta descubrir los nombres de los parámetros GET.
+- Formato del título: `NNN/YYYY - Asunto`, con el número rellenado con ceros (`088/2026`). Al 20/12/2026 la última es la 148/2026.
+- Filtros (spike 20/12), formulario `views-exposed-form-circulares-page-1`, método GET:
+  - `title`: texto libre. Matchea **cualquier** palabra: `?title=tasa+judicial` también trae circulares que solo dicen "judicial". `?title=47%2F2026` trae la 047/2026 y la 147/2026. Siempre se filtra después por el título.
+  - `created`: año. `?created=2026`.
+  - Ejemplo útil para el harness: `/circulares?title=tasa+judicial&created=2026`.
 
 **Nodo de circular.** `/circulares/{NNN}{YYYY}-{slug}`, por ejemplo `/circulares/1182025-tasa-judicial-cuatrimestre-setiembre-diciembre-2025`.
 - Campo **"Bajada"**: un resumen que a veces ya trae el monto. Por ejemplo, la 118/2025 dice "se mantiene en $ 712 (pesos uruguayos setecientos doce)".
@@ -49,7 +54,10 @@ https://validaciones.poderjudicial.gub.uy
 
 **Trampas.**
 - Las circulares de Testamentos y Legalizaciones (por ejemplo, la 76/2026) **no traen el monto en el texto**: solo comunican el decreto, que viene adjunto como imagen escaneada. El monto se saca del PDF de Presidencia (sección 3).
-- **Al 20/12/2026 sigue sin aparecer la circular de tasa judicial de setiembre–diciembre 2026.** La 96/2026 trata del cobro por la Ventanilla Única (Resolución DGSA 1379/2026, del 31/8/2026), no del monto. El harness tiene que tolerar una circular faltante: abrir un issue, dejar el valor en `unconfirmed` y contrastar con la AEU.
+- **La circular de setiembre–diciembre 2026 existía:** es la 088/2026, del 10/8/2026, y fija $ 742 (spike 20/12). La búsqueda anterior no la encontró. Igual, el harness tiene que tolerar una circular faltante: abrir un issue, dejar el valor en `unconfirmed` y contrastar con la AEU.
+- **La línea `REF:` no siempre trae el período.** La 146/2026 dice solo `REF: TASA JUDICIAL.-`; el período ("cuatrimestre enero – abril del año 2027") está en el cuerpo. Clasificar por `REF:` y sacar el período del cuerpo.
+- **Erratas en las fechas del texto:** la 088/2026 dice "10 de agoto de 2026". No hay que exigir un parseo exacto de la fecha de la circular.
+- La 96/2026 trata del cobro por la Ventanilla Única (Resolución DGSA 1379/2026, del 31/8/2026), no del monto.
 - **El período que dice una circular puede estar mal.** La circular 4/2026 comunica el Decreto 3/026 "para el período comprendido entre el 1º de enero y el 30 de junio de 2026", pero el propio decreto dice que el art. 95 de la Ley 16.134 manda actualizar el impuesto judicial **una vez por año, con vigencia al 1º de enero** (RESULTANDO I, leído en IMPO el 20/12/2026). La vigencia se toma siempre de la ley o del decreto, nunca del texto de la circular. Si difieren, el harness lo anota en la evidencia del PR.
 
 **Fixtures conocidos.**
@@ -60,6 +68,8 @@ https://validaciones.poderjudicial.gub.uy
 | 118/2025 | Tasa setiembre–diciembre 2025 ("se mantiene") | $ 712 |
 | 001/2026 | Tasa enero–abril 2026 | Sin leer; Baygarde informa $ 718 |
 | 047/2026 | Tasa mayo–agosto 2026 | $ 730 |
+| 088/2026 | Tasa setiembre–diciembre 2026. PDF `2026-08/88-2026.pdf`, CVE `0080000316685B34EE1B`. En `harness/fixtures/poder-judicial/` | $ 742 |
+| 146/2026 | Tasa enero–abril 2027. PDF `2026-12/146-2026.pdf`, CVE `00800003172840610173`. En `harness/fixtures/poder-judicial/` | $ 754 |
 | 003/2026 | Legalizaciones, 1er semestre 2026 (comunica el Decreto 4/026) | En el decreto: $ 2.680 |
 | 076/2026 | Legalizaciones, 2º semestre 2026 (comunica el decreto del 8/7/2026) | En el decreto: $ 2.757 |
 | 004/2026 | Impuesto judicial 2026 (comunica el Decreto 3/026) | Escala |
@@ -94,7 +104,10 @@ Probado con `http://www.impo.com.uy/bases/constitucion/1967-1967?json=true`:
 - **Encoding ISO-8859-1** (`Content-Type: application/json; charset=ISO-8859-1`). Hay que decodificar como latin-1, porque si no, aparecen caracteres de reemplazo.
 - `textoArticulo` trae `\r\n` y sangría: normalizar.
 - `notasArticulo` es HTML con links a otras normas: sirve para armar el grafo de referencias. Las normas derogadas aparecen marcadas con `ALT="Derogada/o"`.
-- La norma completa es pesada: la Constitución entera son cientos de KB. **Probar en el spike si `/bases/leyes/17738-2004/71?json=true` devuelve solo el artículo**; si no, cachear la norma completa una vez y cortar localmente.
+- La norma completa es pesada: la Ley 17.738 entera son 204 KB y 152 artículos, y tardó 15 s.
+- **Por artículo sí funciona** (spike 20/12): `/bases/leyes/17738-2004/71?json=true` devuelve 13 KB en 3,6 s. Ojo: el formato es **plano, sin el array `articulos`**. Claves: `tipoNorma`, `nroNorma`, `anioNorma`, `nombreNorma`, `leyenda`, `urlTodaLaNorma`, `urlVerImagen`, `fechaPromulgacion`, `fechaPublicacion` (`dd/mm/aaaa`), `RNLD`, `referenciasNorma`, `urlReferenciasTodaLaNorma`, `tituloArticulo`, `nombreArticulo`, `textoArticulo`, `notasArticulo`, `urlReferenciasAlArticulo`. El adaptador necesita dos parsers, uno por forma.
+- **Norma inexistente, ley no publicada o par número–año equivocado: la misma respuesta** (spike 20/12). Status 200, `Content-Type: text/html`, `<title>Ingreso - IMPO` y el texto "Acceso no válido". Probado con `decretos/9999-2026`, `leyes/99999-2026`, `leyes/20549-2026` (la siguiente a la última publicada, la 20.548) y `leyes/20446-2026` (año equivocado). No se pueden distinguir. Regla: `Content-Type` `application/json` y cuerpo que parsea = existe; cualquier otra cosa = "sin acceso", se reintenta más tarde y nunca es un error.
+- Ley 10.062 (montepío, 1941): el JSON responde con texto actualizado, 70 artículos.
 - Hay dos bases: `leyes` (texto actualizado) y `leyes-originales` (texto promulgado). Para los popovers se usa `leyes`.
 
 **Trampas de IMPO, según Uruleyes** (ellos scrapean el HTML, no el `?json=true`; falta ver si el JSON se comporta igual):
@@ -109,7 +122,7 @@ Probado con `http://www.impo.com.uy/bases/constitucion/1967-1967?json=true`:
 **UR por mes.** `https://www.impo.com.uy/valores`
 - HTML en ISO-8859-1, con una tabla por año desde 1974 hasta hoy. Columnas: `Mes | U.R. | U.R.A. | CRA | Nº Decreto UR-CRA | Nº Decreto URA`.
 - Nota de la página: "Los valores consignados corresponden al **mes de vigencia** de la U.R.". Esto es la trampa de la UR descrita en `legal-framework.md`.
-- 2026 hasta hoy: junio $ 1.921,36 (Dto. 139/026), julio $ 1.922,68 (Dto. 187/026), agosto $ 1.923,44 (Dto. 195/026), setiembre $ 1.940,77 (Dto. 229/026).
+- 2026 hasta hoy: junio $ 1.921,36 (Dto. 139/026), julio $ 1.922,68 (Dto. 187/026), agosto $ 1.923,44 (Dto. 195/026), setiembre $ 1.940,77 (Dto. 229/026), octubre $ 1.946,95 (Dto. 256/026), noviembre $ 1.948,97 (Dto. 299/026). Diciembre está vacío al 20/12/2026. Las celdas vacías llegan como `$` solo: no son un error.
 - La página es muy larga: parsear solo la tabla del año en curso y la del anterior.
 
 **Licencia.** Licencia de Datos Abiertos Uruguay. El Decreto 54/017 exige identificarla en el sitio que usa los datos.
@@ -137,7 +150,25 @@ Probado con `http://www.impo.com.uy/bases/constitucion/1967-1967?json=true`:
 
 Pendiente del spike: medir cuántos días tarda un decreto en aparecer en IMPO después de su PDF en Presidencia. Si tarda mucho, (a) sirve como disparador y (b) como extracción.
 
-Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8/7/2026, la circular PJ 76/2026 que lo comunica es del 17/7 y IMPO lo muestra con fecha de publicación 28/7. Son unos 20 días entre la promulgación y la publicación, así que la circular llegó antes que IMPO. Falta ver cuándo apareció efectivamente la página en IMPO.
+Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8/7/2026, la circular PJ 76/2026 que lo comunica es del 17/7 y IMPO lo muestra con fecha de publicación 28/7. Son unos 20 días entre la promulgación y la publicación, así que la circular llegó antes que IMPO.
+
+**Medición del spike 20/12** (`fechaPromulgacion` → `fechaPublicacion` del JSON):
+
+| Decreto | Promulgación | Publicación | Días |
+|---|---|---|---|
+| 3/026 (impuesto judicial) | 14/01 | 21/01 | 7 |
+| 157/026 (legalizaciones) | 08/07 | 28/07 | 20 |
+| 200/026 | 19/08 | 28/08 | 9 |
+| 240/026 | 08/10 | 20/10 | 12 |
+| 260/026 | 26/10 | 16/11 | 21 |
+| 280/026 | 13/11 | 20/11 | 7 |
+| 290/026 | 25/11 | 02/12 | 7 |
+| 295/026 | 25/11 | 15/12 | 20 |
+| 300/026 | 01/12 | 07/12 | 6 |
+
+- Entre 6 y 21 días. La circular del PJ suele llegar antes, así que (a) sirve de disparador y (b) de extracción.
+- **IMPO no publica en orden:** la 295 salió después que la 300. Al 20/12 la última es la 300/026 y de la 302 a la 310 devuelven login. El recorrido no puede cortar en el primer login: hay que seguir unos 20 números más y volver a pedir los huecos en las corridas siguientes.
+- `fechaPublicacion` es la fecha del Diario Oficial, no la fecha en que la página apareció en IMPO. Esa fecha solo se mide pidiendo la página todos los días.
 
 ## 4. DGI: timbres de la CJPPU
 
@@ -155,7 +186,13 @@ Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8
 
 **URL.** `https://www.cajanotarial.org.uy/innovaportal/v/1064/1/innova.front/actualizacion_semestral_del_arancel.html`, CMS innovaportal.
 
-**No pude acceder:** el buscador no la indexa y la herramienta no deja bajar URLs que no aparecieron en una búsqueda. **Primera tarea del spike:** `curl -A "<UA con contacto>" <url>`, para ver si responde, si bloquea bots y qué estructura tiene la tabla.
+**Spike 20/12: la página está detrás de login.**
+- Responde 200 con 352 bytes: un `window.location.replace` a `https://www.cajanotarial.org.uy:9443/innovasafe/Login?return=...`. Pasa lo mismo con un User-Agent de navegador, así que no es un bloqueo de bots: es contenido solo para afiliados.
+- El sitio cambió de plantilla (`innova.front` → `caja2026`). La URL nueva, `/innovaportal/v/1064/1/caja2026/actualizacion_semestral_del_arancel.html`, también pide login.
+- No hay `robots.txt` (404).
+- Lo público y relacionado: `/innovaportal/file/3523/5/arancel_notarial_oficial_actualizado_a_octubre_de_2025.pdf`, el Arancel Oficial en UR (art. 27 Fondo Gremial; sha256 `880da854bf8c633169b19bd6ce1f12e781331c5a52b6807276fa602d7150142e`), y las "Preguntas frecuentes sobre arancel" (`/innovaportal/v/5070/1/caja2026/...`). Ninguno trae el montepío del semestre en pesos.
+- El arancel lo sanciona la AEU, así que se trata como fuente gremial: solo valor, URL, fecha y hash, no el PDF.
+- **Queda el plan B como camino normal** para el montepío: cálculo propio en `unconfirmed` y contraste con la AEU, hasta encontrar una publicación oficial abierta (¿Diario Oficial?).
 
 **Lo que se sabe por la investigación:**
 - El 2º semestre usa la UR vigente en junio ($ 1.921,36) y el 1er semestre la vigente en diciembre ($ 1.841,56 en 2026).
@@ -166,18 +203,20 @@ Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8
 
 ## 6. AEU (Asociación de Escribanos del Uruguay), fuente secundaria
 
-**URL.** `https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012`. No se probó el HTML en esta fase.
+**URL.** `https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012`. Spike 20/12: responde 200, 34 KB, **sin `<table>`**. Los valores vienen como texto, "Tasa judicial: $ 742." o "Certificados comunes: $ 1.265.", agrupados bajo títulos ("Timbres registrales", "Timbres judiciales", "Timbres profesionales"). Se parsea por etiqueta y monto.
 
 **En el repo público** no se guarda el HTML de la AEU: solo valor, URL, fecha de captura y hash, porque es una fuente privada (ver la sección 6.9 del brief, "Repository").
 
 **Uso:**
 - Contraste general.
 - Única fuente actual para las tasas registrales ($ 1.265 / $ 2.530 / $ 422 / $ 3.812).
-- Única fuente para la tasa judicial de setiembre–diciembre 2026 ($ 742). El valor cambió de $ 730 a $ 742, lo que encaja con el cambio de cuatrimestre.
+- Tasa judicial de setiembre–diciembre 2026: la AEU decía $ 742, y la circular 088/2026 lo confirmó (spike 20/12).
 
 ## 7. BPS: BPC
 
-**URL.** `https://www.bps.gub.uy/bps/valores.jsp?contentid=5478`, el link que ya tiene la planilla. No probado. Lo necesita la vicésima mínima ($5\% \cdot 3 \cdot BPC$).
+**URL.** `https://www.bps.gub.uy/bps/valores.jsp?contentid=5478`, el link que ya tiene la planilla. Lo necesita la vicésima mínima ($5\% \cdot 3 \cdot BPC$). Spike 20/12: responde 200, 22 KB, pero el HTML no trae la BPC, ni `<title>`, ni tablas. Falta encontrar el endpoint que carga los valores, o tomar la BPC del decreto anual en IMPO.
+
+**DGI (sección 4), spike 20/12:** responde 200, 45 KB, 3 `<table>`, con el encabezado "1º.01.2026 a 31.12.2026" en cada una. Se puede parsear directamente.
 
 ## 8. Referencia: Uruleyes (proyecto hermano, no es fuente)
 
@@ -201,7 +240,8 @@ Adoptadas de la experiencia de Uruleyes con fuentes estatales uruguayas; se conf
 - **Rechazos de clientes que no son navegador.** Según Uruleyes, desde octubre de 2026 el Parlamento devuelve 403 a cualquier User-Agent que no sea de navegador, y ellos pasaron a usar uno de navegador. No consultamos el Parlamento, pero si otra fuente hace lo mismo, se documenta acá y se decide en un issue; no se cambia el User-Agent en silencio.
 - **Timeout** de 30 s por request, con `AbortController`.
 - **Reintentos:** hasta 3 con espera exponencial para errores de red, 5xx y 429. Un 4xx no se reintenta.
-- **Ritmo:** como máximo 1 request por segundo por fuente, y respeto de `robots.txt`.
+- **Ritmo:** como máximo 1 request por segundo por fuente, y respeto de `robots.txt`. Spike 20/12: el de IMPO solo bloquea `/bases/avisos/...`, algunos PDF del Diario Oficial y carpetas de assets; `/bases/leyes`, `/bases/decretos` y `/valores` están permitidos. La Caja Notarial no tiene `robots.txt`.
+- **Tiempos de IMPO:** de 3 a 4 s por artículo en JSON y unos 15 s por una ley entera. El timeout de 30 s alcanza, pero no sobra.
 - **Charset:** decodificar según el charset declarado. IMPO y la BJN usan ISO-8859-1.
 - **Validar el contenido, no solo el status** (sección 2): título, `Content-Type` y que el cuerpo parsee.
 

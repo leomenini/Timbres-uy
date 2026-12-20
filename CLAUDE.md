@@ -186,12 +186,13 @@ File manipulation must be done using available, built-in tooling. Avoid using sc
 - **Working on:** phase 1, the backend: the schema, loading the printed sheet with its norms, CI with ephemeral Postgres, and the JSON export.
 - **Next step:**
   1. Spike: a Claude Code session run from my machine, because the sources need direct network access.
-     - [ ] Caja Notarial with `curl` and the project's User-Agent: does it respond? Does it return 403 to non-browser clients? What does the table look like?
-     - [ ] IMPO `?json=true` at article level: `/bases/leyes/17738-2004/71?json=true`.
-     - [ ] IMPO `?json=true` with a norm that doesn't exist and with an unpublished law: does it return JSON, the login page with status 200, or "Acceso no válido"?
-     - [ ] Walk `/bases/decretos/{N}-2026` by number and measure how long a decree takes to reach IMPO from Presidencia. First data point: about 20 days (Decreto 157/026).
-     - [ ] Find the GET parameters behind the filters of the Poder Judicial circulars list.
-     - [ ] Download the documents listed in `docs/sources.md` into `harness/fixtures/`.
+     - [x] Caja Notarial with `curl` and the project's User-Agent: does it respond? Does it return 403 to non-browser clients? What does the table look like?
+     - [x] IMPO `?json=true` at article level: `/bases/leyes/17738-2004/71?json=true`.
+     - [x] IMPO `?json=true` with a norm that doesn't exist and with an unpublished law: does it return JSON, the login page with status 200, or "Acceso no válido"?
+     - [x] Walk `/bases/decretos/{N}-2026` by number and measure how long a decree takes to reach IMPO from Presidencia. First data point: about 20 days (Decreto 157/026).
+     - [x] Find the GET parameters behind the filters of the Poder Judicial circulars list.
+     - [ ] Download the documents listed in `docs/sources.md` into `harness/fixtures/` (only PJ 88/2026 and 146/2026 so far).
+     - Results: "spike 20/12" in `docs/sources.md`.
   2. Close the 4 questions in `docs/data-model.md`.
   3. Write `db/schema.sql`, load the second semester of 2026 into `data/`, and set up CI.
   4. The JSON export.
@@ -199,7 +200,6 @@ File manipulation must be done using available, built-in tooling. Avoid using sc
   - The 4 schema questions.
   - Confirming TypeScript.
   - Local Postgres: disposable cluster or Docker.
-  - The court fee (tasa judicial) for September–December 2026, which still has no circular as of 2026-12-20.
   - Not blocking the backend: D-005, D-006, D-007 and D-013 to D-018.
 - **Phases:** 0 (done) → 1 backend (now) → 2 frontend → 4 deploy → 5 first real cycle → 3 harness.
   - On 2027-01-01 almost every amount changes: that is phase 5's real cycle.

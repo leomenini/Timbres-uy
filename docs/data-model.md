@@ -24,9 +24,9 @@ Cada valor del sitio muestra dos links:
 | validity | amount | source_norm_id | status |
 |---|---|---|---|
 | [2026-05-01, 2026-09-01) | 730 | `pj-circular-47-2026` | `verified` |
-| [2026-09-01, 2027-01-01) | 742 | ? (solo la AEU) | `unconfirmed` |
+| [2026-09-01, 2027-01-01) | 742 | `pj-circular-88-2026` | `verified` |
 
-Si alguien carga una tercera fila que se pisa en el tiempo con estas, el `EXCLUDE` la rechaza antes de publicar. La segunda fila muestra un hueco del borrador: `source_norm_id` es obligatorio, y la AEU no es una norma (pregunta 1, abajo).
+Si alguien carga una tercera fila que se pisa en el tiempo con estas, el `EXCLUDE` la rechaza antes de publicar. Hasta el spike del 20/12/2026, la segunda fila solo tenía a la AEU como respaldo. Eso mostraba un hueco del borrador: `source_norm_id` es obligatorio, y la AEU no es una norma (pregunta 1, abajo).
 
 ## SQL del borrador
 

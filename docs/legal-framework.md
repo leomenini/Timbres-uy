@@ -30,7 +30,7 @@ Los arts. 2 (legalidad), 10 (tributo), 11 (impuesto), 12 (tasa) y 13 (contribuci
 | Agrónomo, veterinario, químico, ingeniero químico o industrial | Ley 17.738, art. 71 A | ídem | $ 650 | ídem | Verificado |
 | Vicésima (mínimo) | Ley 17.738, art. 71 B | ídem | $ 1.030 | 5 % de 3 BPC | **A confirmar** la base BPC |
 | Montepío notarial | Ley 10.062, art. 18 A; Ley 17.437, arts. 29–30; Ley 19.826 (tasa 17,5–19,5 %) | Contribución especial de seguridad social | 19 % del arancel: $ 183 / $ 365 / $ 730 / $ 2.191 / $ 4.381 (0,5 / 1 / 2 / 6 / 12 UR) | Tabla de la Caja Notarial, UR vigente en junio $ 1.921,36 | Verificado por la investigación; **el de 6 UR, a revisar** |
-| Tasa judicial | Ley 16.462, arts. 149–150 | Tasa | $ 742 (set–dic) | Circular de set–dic **no publicada** | **A confirmar** |
+| Tasa judicial | Ley 16.462, arts. 149–150 | Tasa | $ 742 (set–dic) | Circular PJ 88/2026 ($ 742, set–dic 2026); ene–abr 2027: circular 146/2026, $ 754 | Verificado (spike 20/12/2026) |
 | Tasa judicial, cuatrimestre anterior | ídem | Tasa | $ 730 (may–ago) | Circular PJ 47/2026 | Verificado |
 | Impuesto judicial | Ley 16.134, arts. 87–98 (texto según la Ley 16.226) | Impuesto | Escala de $ 130 a $ 1.190, más $ 309 por cada $ 2.312.769 por encima de $ 5.798.630 | Decreto 3/026 | Verificado |
 | Timbre Testamentos y Legalizaciones | Ley 17.707, art. 21 | Tasa | $ 2.757 | Decreto 157/026 (MEF, 8/7/2026; PDF `mef_412`); circular PJ 76/2026 | Verificado |
@@ -110,7 +110,7 @@ Por eso `economic_index` guarda siempre `effective_month` y `reference_month`, y
 
 | Pendiente | Dónde se resuelve |
 |---|---|
-| Circular de la tasa judicial de setiembre–diciembre 2026 | Harness: alerta "circular faltante" |
+| ~~Circular de la tasa judicial de setiembre–diciembre 2026~~ | Resuelto: es la 88/2026, del 10/8/2026 (spike 20/12/2026). El harness igual alerta "circular faltante" |
 | Página de la Caja Notarial (acceso y tabla) | Spike de la fase 1 con `curl` |
 | Norma de las tasas registrales de la DGR | Investigación puntual en la fase 1 |
 | Base normativa de la vicésima en BPC | Investigación puntual en la fase 1 |
