@@ -1,6 +1,7 @@
 levy: court-tax-no-estimate-peace-court
 amounts:
   - from: 2026-01-01
+    to: 2026-12-31
     amount: 130
     source_norm: decree-3-2026
     status: verified
