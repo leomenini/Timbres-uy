@@ -1,0 +1,117 @@
+- series: UR
+  effective_month: 2025-06
+  reference_month: 2025-05
+  value: 1827.85
+  norm: decree-126-2025
+
+- series: UR
+  effective_month: 2025-07
+  reference_month: 2025-06
+  value: 1829.06
+  norm: decree-157-2025
+
+- series: UR
+  effective_month: 2025-08
+  reference_month: 2025-07
+  value: 1829.02
+  norm: decree-168-2025
+
+- series: UR
+  effective_month: 2025-09
+  reference_month: 2025-08
+  value: 1835.93
+  norm: decree-197-2025
+
+- series: UR
+  effective_month: 2025-10
+  reference_month: 2025-09
+  value: 1838.64
+  norm: decree-225-2025
+
+- series: UR
+  effective_month: 2025-11
+  reference_month: 2025-10
+  value: 1839.08
+  norm: decree-268-2025
+
+- series: UR
+  effective_month: 2025-12
+  reference_month: 2025-11
+  value: 1841.56
+  norm: decree-299-2025
+
+- series: UR
+  effective_month: 2026-01
+  reference_month: 2025-12
+  value: 1847.96
+  norm: decree-23-2026
+
+- series: UR
+  effective_month: 2026-02
+  reference_month: 2026-01
+  value: 1851.83
+  norm: decree-52-2026
+
+- series: UR
+  effective_month: 2026-03
+  reference_month: 2026-02
+  value: 1911.53
+  norm: decree-71-2026
+
+- series: UR
+  effective_month: 2026-04
+  reference_month: 2026-03
+  value: 1914.42
+  norm: decree-91-2026
+
+- series: UR
+  effective_month: 2026-05
+  reference_month: 2026-04
+  value: 1917.35
+  norm: decree-108-2026
+
+- series: UR
+  effective_month: 2026-06
+  reference_month: 2026-05
+  value: 1921.36
+  norm: decree-139-2026
+
+- series: UR
+  effective_month: 2026-07
+  reference_month: 2026-06
+  value: 1922.68
+  norm: decree-187-2026
+
+- series: UR
+  effective_month: 2026-08
+  reference_month: 2026-07
+  value: 1923.44
+  norm: decree-195-2026
+
+- series: UR
+  effective_month: 2026-09
+  reference_month: 2026-08
+  value: 1940.77
+  norm: decree-229-2026
+
+- series: UR
+  effective_month: 2026-10
+  reference_month: 2026-09
+  value: 1946.95
+  norm: decree-256-2026
+
+- series: UR
+  effective_month: 2026-11
+  reference_month: 2026-10
+  value: 1948.97
+  norm: decree-299-2026
+
+- series: BPC
+  effective_month: 2025-01
+  value: 6576
+  norm: decree-5-2025
+
+- series: BPC
+  effective_month: 2026-01
+  value: 6864
+  norm: decree-11-2026

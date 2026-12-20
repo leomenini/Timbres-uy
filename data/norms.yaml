@@ -70,3 +70,199 @@
   date: 2026-11-20
   title: Diario Oficial Nº 32.045, Avisos (pág. 211) - CJPPU, valores a regir para el año 2027 de los gravámenes fijos del art. 71 de la Ley 17.738
   url: https://www.impo.com.uy/diariooficial/2026/11/20/avisos.pdf#page=69
+
+- id: law-17707
+  kind: law
+  number: "17707"
+  year: 2003
+  date: 2003-11-10
+  title: Modificación del CGP y de la Ley Orgánica de la Judicatura y de Organización de los Tribunales
+  url: https://www.impo.com.uy/bases/leyes/17707-2003
+  articles:
+    - article: "21"
+      url: https://www.impo.com.uy/bases/leyes/17707-2003/21
+      excerpt: Cada información o legalización que proporcione el Registro de Testamentos y Legalizaciones, estará gravado por un tributo denominado "Timbre Registro de Testamentos y Legalizaciones"
+
+- id: decree-144-2025
+  kind: decree
+  number: "144"
+  year: 2025
+  date: 2025-07-04
+  title: "ACTUALIZACION DEL \"TIMBRE REGISTRO DE TESTAMENTOS Y LEGALIZACIONES\". JULIO - DICIEMBRE 2025"
+  url: https://www.impo.com.uy/bases/decretos/144-2025
+
+- id: decree-4-2026
+  kind: decree
+  number: "4"
+  year: 2026
+  date: 2026-01-14
+  title: "ACTUALIZACION DEL TIMBRE REGISTRO DE TESTAMENTO Y LEGALIZACIONES. ENERO - JUNIO 2026"
+  url: https://www.impo.com.uy/bases/decretos/4-2026
+
+- id: decree-157-2026
+  kind: decree
+  number: "157"
+  year: 2026
+  date: 2026-07-08
+  title: "ACTUALIZACION DEL TIMBRE REGISTRO DE TESTAMENTOS Y LEGALIZACIONES. JULIO - DICIEMBRE 2026"
+  url: https://www.impo.com.uy/bases/decretos/157-2026
+
+- id: decree-5-2025
+  kind: decree
+  number: "5"
+  year: 2025
+  date: 2025-01-10
+  title: "FIJACION DEL VALOR DE LA BASE DE PRESTACIONES Y CONTRIBUCIONES (BPC). ENERO 2025"
+  url: https://www.impo.com.uy/bases/decretos/5-2025
+
+- id: decree-11-2026
+  kind: decree
+  number: "11"
+  year: 2026
+  date: 2026-01-20
+  title: "FIJACION DEL VALOR DE LA BASE DE PRESTACIONES Y CONTRIBUCIONES (BPC). ENERO 2026"
+  url: https://www.impo.com.uy/bases/decretos/11-2026
+
+- id: decree-126-2025
+  kind: decree
+  number: "126"
+  year: 2025
+  date: 2025-06-18
+  title: "FIJACION DE UR, URA, IPC, CRA. MAYO 2025"
+  url: https://www.impo.com.uy/bases/decretos/126-2025
+
+- id: decree-157-2025
+  kind: decree
+  number: "157"
+  year: 2025
+  date: 2025-07-23
+  title: "FIJACION DE UR, URA, IPC, CRA. JUNIO 2025"
+  url: https://www.impo.com.uy/bases/decretos/157-2025
+
+- id: decree-168-2025
+  kind: decree
+  number: "168"
+  year: 2025
+  date: 2025-08-20
+  title: "FIJACION DE UR, URA, IPC, CRA. JULIO 2025"
+  url: https://www.impo.com.uy/bases/decretos/168-2025
+
+- id: decree-197-2025
+  kind: decree
+  number: "197"
+  year: 2025
+  date: 2025-09-25
+  title: "FIJACION DE UR, URA, IPC, CRA. AGOSTO 2025"
+  url: https://www.impo.com.uy/bases/decretos/197-2025
+
+- id: decree-225-2025
+  kind: decree
+  number: "225"
+  year: 2025
+  date: 2025-10-23
+  title: "FIJACION DE UR, URA, IPC, CRA. SETIEMBRE 2025"
+  url: https://www.impo.com.uy/bases/decretos/225-2025
+
+- id: decree-268-2025
+  kind: decree
+  number: "268"
+  year: 2025
+  date: 2025-11-25
+  title: "FIJACION DE UR, URA, IPC, CRA. OCTUBRE 2025"
+  url: https://www.impo.com.uy/bases/decretos/268-2025
+
+- id: decree-299-2025
+  kind: decree
+  number: "299"
+  year: 2025
+  date: 2025-12-23
+  title: "FIJACION DE UR, URA, IPC, CRA. NOVIEMBRE 2025"
+  url: https://www.impo.com.uy/bases/decretos/299-2025
+
+- id: decree-23-2026
+  kind: decree
+  number: "23"
+  year: 2026
+  date: 2026-01-27
+  title: "FIJACION DE UR, URA, IPC, CRA. DICIEMBRE 2025"
+  url: https://www.impo.com.uy/bases/decretos/23-2026
+
+- id: decree-52-2026
+  kind: decree
+  number: "52"
+  year: 2026
+  date: 2026-03-19
+  title: "FIJACION DE UR, URA, IPC, CRA. ENERO 2026"
+  url: https://www.impo.com.uy/bases/decretos/52-2026
+
+- id: decree-71-2026
+  kind: decree
+  number: "71"
+  year: 2026
+  date: 2026-03-27
+  title: "FIJACION DE UR, URA, IPC, CRA. FEBRERO 2026"
+  url: https://www.impo.com.uy/bases/decretos/71-2026
+
+- id: decree-91-2026
+  kind: decree
+  number: "91"
+  year: 2026
+  date: 2026-04-29
+  title: "FIJACION DE UR, URA, IPC, CRA. MARZO 2026"
+  url: https://www.impo.com.uy/bases/decretos/91-2026
+
+- id: decree-108-2026
+  kind: decree
+  number: "108"
+  year: 2026
+  date: 2026-05-29
+  title: "FIJACION DE UR, URA, IPC, CRA. ABRIL 2026"
+  url: https://www.impo.com.uy/bases/decretos/108-2026
+
+- id: decree-139-2026
+  kind: decree
+  number: "139"
+  year: 2026
+  date: 2026-06-26
+  title: "FIJACION DE UR, URA, IPC, CRA. MAYO 2026"
+  url: https://www.impo.com.uy/bases/decretos/139-2026
+
+- id: decree-187-2026
+  kind: decree
+  number: "187"
+  year: 2026
+  date: 2026-08-10
+  title: "FIJACION DE UR, URA, IPC, CRA. JUNIO 2026"
+  url: https://www.impo.com.uy/bases/decretos/187-2026
+
+- id: decree-195-2026
+  kind: decree
+  number: "195"
+  year: 2026
+  date: 2026-08-19
+  title: "FIJACION DE UR, URA, IPC, CRA. JULIO 2026"
+  url: https://www.impo.com.uy/bases/decretos/195-2026
+
+- id: decree-229-2026
+  kind: decree
+  number: "229"
+  year: 2026
+  date: 2026-09-22
+  title: "FIJACION DE UR, URA, IPC, CRA. AGOSTO 2026"
+  url: https://www.impo.com.uy/bases/decretos/229-2026
+
+- id: decree-256-2026
+  kind: decree
+  number: "256"
+  year: 2026
+  date: 2026-10-26
+  title: "FIJACION DE UR, URA, IPC, CRA. SETIEMBRE 2026"
+  url: https://www.impo.com.uy/bases/decretos/256-2026
+
+- id: decree-299-2026
+  kind: decree
+  number: "299"
+  year: 2026
+  date: 2026-11-25
+  title: "FIJACION DE UR, URA, IPC, CRA. OCTUBRE 2026"
+  url: https://www.impo.com.uy/bases/decretos/299-2026

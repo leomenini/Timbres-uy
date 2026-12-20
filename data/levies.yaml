@@ -149,3 +149,11 @@
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
   payment_method: mixed
+
+- id: wills-and-legalizations-stamp
+  name: Timbre Registro de Testamentos y Legalizaciones
+  agency: poder-judicial
+  legal_nature: fee
+  basis: { norm: law-17707, article: "21" }
+  adjustment_period: semiannual
+  payment_method: electronic

@@ -1,0 +1,34 @@
+levy: wills-and-legalizations-stamp
+amounts:
+  - from: 2025-07-01
+    to: 2025-12-31
+    amount: 2656
+    source_norm: decree-144-2025
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/decretos/144-2025?json=true
+      sha256: 97e45f5d4aa469c444b4ecb598d871423a9d163169badb72531540b577740a8b
+      excerpt: "el que será de $ 2.656 (pesos uruguayos dos mil seiscientos cincuenta y seis) para el período comprendido entre el 1° de julio y el 31 de diciembre de 2025"
+      captured_at: 2026-12-20T22:53:10Z
+
+  - from: 2026-01-01
+    to: 2026-06-30
+    amount: 2680
+    source_norm: decree-4-2026
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/decretos/4-2026?json=true
+      sha256: fc30b0e777a0d86ebb252a4023817c39c1d766cabe2e74fe7bd9b1ba7141e989
+      excerpt: "el que será de $ 2.680 (pesos uruguayos dos mil seiscientos ochenta) para el período comprendido entre el 1° de enero y el 30 de junio de 2026"
+      captured_at: 2026-12-20T22:53:10Z
+
+  - from: 2026-07-01
+    to: 2026-12-31
+    amount: 2757
+    source_norm: decree-157-2026
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/decretos/157-2026?json=true
+      sha256: b9bc09c44c6aae066ff5af1744fcea71974b481a06453c2f36eb21df5947a83f
+      excerpt: "el que será de $ 2.757 (pesos uruguayos dos mil setecientos cincuenta y siete) para el período comprendido entre el 1° de julio y el 31 de diciembre de 2026"
+      captured_at: 2026-12-20T21:42:06Z
