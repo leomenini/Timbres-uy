@@ -1,0 +1,12 @@
+levy: notarial-montepio-0-5ur
+amounts:
+  - from: 2026-07-01
+    to: 2026-12-31
+    amount: 183
+    status: unconfirmed
+    evidence:
+      url: https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012
+      sha256: 14bb8edd7a768607df70ed6abbdfda578c456da398cf4b24060998186328a4c5
+      excerpt: "Actuaciones de 0,5 UR: $ 183."
+      computed_check: "round(0.19 * 0.5 * 1921.36) = 182.5292, match"
+      captured_at: 2026-12-20T23:16:27Z

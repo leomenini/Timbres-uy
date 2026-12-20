@@ -5,3 +5,7 @@
 - id: cjppu
   name: Caja de Jubilaciones y Pensiones de Profesionales Universitarios
   url: https://www.cjppu.org.uy
+
+- id: caja-notarial
+  name: Caja Notarial de Seguridad Social
+  url: https://www.cajanotarial.org.uy

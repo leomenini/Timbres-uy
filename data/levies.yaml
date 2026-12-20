@@ -197,3 +197,51 @@
   basis: { norm: law-16134, article: "90" }
   adjustment_period: annual
   payment_method: mixed
+
+- id: notarial-montepio-0-5ur
+  name: Montepío notarial, 0,5 UR
+  agency: caja-notarial
+  legal_nature: social_security_contribution
+  basis: { norm: law-10062, article: "18" }
+  adjustment_period: semiannual
+  payment_method: mixed
+
+- id: notarial-montepio-1ur
+  name: Montepío notarial, 1 UR
+  agency: caja-notarial
+  legal_nature: social_security_contribution
+  basis: { norm: law-10062, article: "18" }
+  adjustment_period: semiannual
+  payment_method: mixed
+
+- id: notarial-montepio-2ur
+  name: Montepío notarial, 2 UR
+  agency: caja-notarial
+  legal_nature: social_security_contribution
+  basis: { norm: law-10062, article: "18" }
+  adjustment_period: semiannual
+  payment_method: mixed
+
+- id: notarial-montepio-3ur
+  name: Montepío notarial, 3 UR
+  agency: caja-notarial
+  legal_nature: social_security_contribution
+  basis: { norm: law-10062, article: "18" }
+  adjustment_period: semiannual
+  payment_method: mixed
+
+- id: notarial-montepio-6ur
+  name: Montepío notarial, 6 UR
+  agency: caja-notarial
+  legal_nature: social_security_contribution
+  basis: { norm: law-10062, article: "18" }
+  adjustment_period: semiannual
+  payment_method: mixed
+
+- id: notarial-montepio-12ur
+  name: Montepío notarial, 12 UR
+  agency: caja-notarial
+  legal_nature: social_security_contribution
+  basis: { norm: law-10062, article: "18" }
+  adjustment_period: semiannual
+  payment_method: mixed
