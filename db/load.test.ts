@@ -85,7 +85,8 @@ test('procedures take their sheet from the file name and their order from the fi
     await load(db, await readData(dir))
     const { rows } = await db.query(
       `select p.id, p.sheet, p.position, i.position as item, i.levy_id, i.note
-       from procedure p join procedure_item i on i.procedure_id = p.id order by p.position, i.position`,
+       from procedure p join procedure_item i on i.procedure_id = p.id where p.sheet = 'lawyers-front'
+       order by p.position, i.position`,
     )
     assert.deepEqual(
       rows.map((r) => [r.id, r.sheet, r.position, r.item, r.levy_id, r.note]),
