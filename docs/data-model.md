@@ -121,4 +121,4 @@ create table economic_index (
    - **(a) `procedure` (hoja, orden, nombre) más `procedure_item`, que apunta a un `levy` y admite una nota libre** para "Ídem demanda principal" y los asteriscos.
    - (b) Guardar las celdas como texto, con lo que se pierde el vínculo con la ley.
 
-Además falta definir la configuración de la instancia del kiosco (`instances/orion/config.yaml`): marca, contacto, QR y planchas disponibles.
+Además falta definir la configuración de la instancia del kiosco (`instances/orion/config.yaml`): marca, contacto y QR. Nunca qué timbres o valores vende o tiene el local.

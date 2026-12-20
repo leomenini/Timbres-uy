@@ -120,7 +120,7 @@ La AGPL no garantiza que una copia esté actualizada ni que sus datos sean corre
 | B. La instancia es un fork | Cada local controla lo suyo | Los forks se desactualizan y hay que sincronizarlos |
 | C. Repo aparte que consume el JSON publicado | Separación total | Dos repos y dos pipelines para mantener |
 
-Recomendación: A en la versión 1. Lo que va en la config del kiosco (dirección, teléfono, planchas) ya es público, porque está impreso en la planilla.
+Recomendación: A en la versión 1. Lo que va en la config del kiosco (dirección y teléfono) ya es público, porque está impreso en la planilla. Qué timbres o valores vende o tiene el local no va en el repo (Leo, 20/12/2026).
 
 ## D-014 Valores sin fuente estatal (Propuesta)
 

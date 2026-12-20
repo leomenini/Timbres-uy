@@ -45,7 +45,7 @@ data/               → source of truth in YAML: agencies, norms, levies, amount
 db/                 → schema.sql, views, load.ts (data → Postgres), export.ts (Postgres → JSON)
 harness/            → one adapter per source, fixtures with real documents, validation, PR opening
 web/                → the static site
-instances/orion/    → Kiosco Orión config: branding, contact, QR, stamp sheets in stock
+instances/orion/    → Kiosco Orión config: branding, contact, QR. Never what the shop sells or stocks
 scripts/            → with-ephemeral-pg.sh (disposable Postgres for development)
 .github/workflows/  → ci.yml, harness.yml, deploy.yml
 docs/               → the detail (below)
