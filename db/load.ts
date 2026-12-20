@@ -16,6 +16,7 @@ export type Data = {
   brackets: Row[]
   rates: Row[]
   payments: Row[]
+  exemptions: Row[]
   indices: Row[]
   procedures: Row[]
 }
@@ -50,6 +51,7 @@ export async function readData(dir: string): Promise<Data> {
     brackets: await readEach(dir, 'brackets', (doc) => doc.periods.map((row: Row) => ({ ...row, levy: doc.levy }))),
     rates: await readEach(dir, 'rates', (doc) => doc.rates.map((row: Row) => ({ ...row, levy: doc.levy }))),
     payments: await readEach(dir, 'payments', (doc) => doc.payments.map((row: Row) => ({ ...row, levy: doc.levy }))),
+    exemptions: await readYaml(join(dir, 'exemptions.yaml')).catch(ifMissing([])),
     indices: await readYaml(join(dir, 'indices.yaml')).catch(ifMissing([])),
     procedures: await readEach(dir, 'procedures', (doc, file) =>
       doc.map((row: Row, i: number) => ({ ...row, sheet: file.slice(0, -'.yaml'.length), position: String(i + 1) })),
@@ -100,6 +102,10 @@ export async function load(db: pg.ClientBase, data: Data) {
     const row = { ...payment, levy_id: levy, validity: validity(from, to), source_norm_id: source_norm }
     await insert(db, 'levy_payment', row, where)
   }
+  for (const { levy, norm, from, to, ...exemption } of data.exemptions) {
+    const row = { ...exemption, levy_id: levy, norm_id: norm, validity: validity(from, to) }
+    await insert(db, 'levy_exemption', row, `exemptions.yaml ${exemption.id}`)
+  }
   for (const { effective_month, reference_month, norm, ...index } of data.indices) {
     const row = {
       ...index,
@@ -111,8 +117,15 @@ export async function load(db: pg.ClientBase, data: Data) {
   }
   for (const { items = [], where, ...procedure } of data.procedures) {
     await insert(db, 'procedure', procedure, where)
-    for (const [i, { levy, ...item }] of items.entries()) {
-      const row = { ...item, procedure_id: procedure.id, sheet: procedure.sheet, position: String(i + 1), levy_id: levy }
+    for (const [i, { levy, exemption, ...item }] of items.entries()) {
+      const row = {
+        ...item,
+        procedure_id: procedure.id,
+        sheet: procedure.sheet,
+        position: String(i + 1),
+        levy_id: levy,
+        exemption_id: exemption,
+      }
       await insert(db, 'procedure_item', row, `${where} item ${i + 1}`)
     }
   }

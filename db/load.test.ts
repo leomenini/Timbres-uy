@@ -146,6 +146,18 @@ test('overlapping payment periods in the same scope are rejected', () =>
     /exclusion constraint/,
   ))
 
+const exemption = { id: 'e', levy: 'court-fee', scope: 'Amparo', norm: 'law-16462', article: '149', from: '2026-01-01', status: 'unconfirmed', evidence: { url: 'test' } }
+
+test('an exemption cites a loaded article, and a sheet cell can point to it', () =>
+  loadAndRollback({
+    ...data,
+    exemptions: [exemption],
+    procedures: [{ id: 'p', name: 'Amparo', sheet: 'lawyers-front', position: '1', where: 'test', items: [{ heading: 'court-fee', exemption: 'e' }] }],
+  }))
+
+test('an exemption citing an article that is not loaded is rejected', () =>
+  assert.rejects(loadAndRollback({ ...data, exemptions: [{ ...exemption, article: '999' }] }), /foreign key/))
+
 const withRate = (extra: object): Data => ({
   ...data,
   rates: [{ levy: 'court-fee', from: '2026-01-01', rate: '0.05', base: 'honorario', status: 'unconfirmed', evidence: { url: 'test' }, where: 'test', ...extra }],

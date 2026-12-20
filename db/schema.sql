@@ -93,6 +93,19 @@ create table levy_payment (
   exclude using gist (levy_id with =, scope with =, validity with &&)
 );
 
+-- Who or what is exempt from a levy, by the article that says so. Informational: amounts don't change.
+create table levy_exemption (
+  id text primary key,
+  levy_id text not null references levy,
+  scope text not null,
+  norm_id text not null,
+  article text not null,
+  validity daterange not null check (not isempty(validity) and lower_inf(validity) is false),
+  status text not null check (status in ('verified','unconfirmed','proposed')),
+  evidence jsonb not null check (evidence ? 'url'),
+  foreign key (norm_id, article) references norm_article
+);
+
 -- Percentage levies (vicésima, impuesto a las ejecuciones...). A minimum or maximum is a fixed
 -- amount or a factor of an economic index in force (vicésima: 0.15 x BPC = 5 % of 3 BPC).
 create table levy_rate (
@@ -158,7 +171,8 @@ create table procedure_item (
   levy_id text references levy,
   quantity numeric(10,2) check (quantity > 0),
   note text,
-  check (levy_id is not null or note is not null),
+  exemption_id text references levy_exemption,
+  check (levy_id is not null or note is not null or exemption_id is not null),
   primary key (procedure_id, position),
   foreign key (procedure_id, sheet) references procedure (id, sheet),
   foreign key (sheet, heading) references sheet_heading

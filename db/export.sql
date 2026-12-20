@@ -17,6 +17,14 @@ select json_build_object(
         ) order by lower(lp.validity), lp.scope)
         from levy_payment lp where lp.levy_id = lv.id
       ), '[]'),
+      'exemptions', coalesce((
+        select json_agg(json_build_object(
+          'id', le.id, 'scope', le.scope, 'from', lower(le.validity), 'to', upper(le.validity) - 1,
+          'norm', le.norm_id, 'article', le.article, 'url', na.url, 'status', le.status, 'evidence', le.evidence
+        ) order by le.id)
+        from levy_exemption le join norm_article na on na.norm_id = le.norm_id and na.article = le.article
+        where le.levy_id = lv.id
+      ), '[]'),
       'agency', json_build_object('id', ag.id, 'name', ag.name, 'url', ag.url),
       'basis', json_build_object('norm', lv.basis_norm_id, 'article', lv.basis_article, 'url', coalesce(na.url, bn.url)),
       'amounts', coalesce((
