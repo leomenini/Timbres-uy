@@ -49,6 +49,14 @@ const withBrackets = (rows: object[]): Data => ({
 test('brackets load, the last one open-ended', () =>
   loadAndRollback(withBrackets([{ lower: '0', upper: '100', amount: '10' }, { lower: '100', amount: '20' }])))
 
+test('an open-ended last bracket can grow by steps', () =>
+  loadAndRollback(withBrackets([{ lower: '0', upper: '100', amount: '10' }, { lower: '100', amount: '20', step: '50', step_amount: '5' }])))
+
+test('a step on a closed bracket, or a step without its amount, is rejected', async () => {
+  await assert.rejects(loadAndRollback(withBrackets([{ lower: '0', upper: '100', amount: '10', step: '50', step_amount: '5' }])), /check constraint/)
+  await assert.rejects(loadAndRollback(withBrackets([{ lower: '0', amount: '10', step: '50' }])), /check constraint/)
+})
+
 test('overlapping brackets in the same period are rejected', () =>
   assert.rejects(
     loadAndRollback(withBrackets([{ lower: '0', upper: '100', amount: '10' }, { lower: '50', upper: '200', amount: '20' }])),

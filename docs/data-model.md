@@ -43,7 +43,7 @@ El loader (`db/load.ts`) lee todo como texto (YAML `failsafe`) y Postgres lo con
 | `norms.yaml` | Lista de normas. Cada una puede traer `articles` (`article`, `url`, `excerpt`) |
 | `levies.yaml` | Lista de gravámenes, con `agency` y `basis: { norm, article }` |
 | `amounts/<levy>.yaml` | `levy` y `amounts`: lista de `from`, `to`, `amount`, `source_norm`, `status`, `evidence` |
-| `brackets/<levy>.yaml` | `levy` y `periods`: cada período lleva `from`, `to`, `source_norm`, `status`, `evidence` y `rows`, una lista de `lower`, `upper`, `amount`. Sin `upper`, el último tramo queda abierto. Los tramos de un mismo período no se pueden pisar |
+| `brackets/<levy>.yaml` | `levy` y `periods`: cada período lleva `from`, `to`, `source_norm`, `status`, `evidence` y `rows`, una lista de `lower`, `upper`, `amount`. Sin `upper`, el último tramo queda abierto, y puede crecer por escalones con `step` y `step_amount`: $\text{amount} + \text{step\_amount} \cdot \lceil (v - \text{lower}) / \text{step} \rceil$. Los tramos de un mismo período no se pueden pisar |
 | `indices.yaml` | Lista de `series` (`UR`, `BPC`, `IPC`, `IMS`), `effective_month` (`2026-06`), `reference_month`, `value` y `norm`. La norma es obligatoria |
 | `procedures/<hoja>.yaml` | El nombre del archivo es la hoja: `lawyers-front`, `lawyers-back`, `notaries`, `public`. Es una lista de trámites con `id`, `name` e `items`. Cada item lleva `levy`, `note` o los dos. **El orden del archivo es el orden de la planilla:** no se numera a mano |
 

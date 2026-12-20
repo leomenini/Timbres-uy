@@ -53,12 +53,17 @@ create table levy_amount (
 );
 
 -- Q2: impuesto judicial scale, one row per bracket of the claim's value.
+-- An open-ended last bracket may grow: amount + step_amount for each step (or fraction) above lower.
 create table levy_bracket (
   levy_id text not null references levy,
   validity daterange not null check (not isempty(validity) and lower_inf(validity) is false),
   lower numeric(14,2) not null check (lower >= 0),
   upper numeric(14,2) check (upper > lower),
   amount numeric(12,2) not null check (amount >= 0),
+  step numeric(14,2) check (step > 0),
+  step_amount numeric(12,2) check (step_amount > 0),
+  check ((step is null) = (step_amount is null)),
+  check (step is null or upper is null),
   source_norm_id text references norm,
   status text not null check (status in ('verified','unconfirmed','proposed')),
   evidence jsonb not null check (evidence ? 'url'),
