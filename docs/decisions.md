@@ -93,21 +93,20 @@ Falta configurar agy para que lea `AGENTS.md`. Si se basa en Gemini CLI, tiene u
 
 El repo es público porque todo el contenido sale de fuentes públicas. Las reglas que se derivan de esto están en el brief (`AGENTS.md` = `CLAUDE.md`), sección 6.9, "Repository". El registro de compra y venta del kiosco es un script privado de la empresa y queda fuera del proyecto.
 
-## D-012 Licencias (código: Aceptada; datos y docs: Abierta)
+## D-012 Licencias (Aceptada; completada el 20/12/2026)
 
-**Código: AGPL-3.0** (aceptada el 7/10/2026). Quien publique una versión modificada tiene que liberar sus cambios, así que cualquier copia alterada queda auditable. Se proponen tres términos adicionales del §7:
+**Código: AGPL-3.0-only** (AGPL aceptada el 7/10/2026; la variante `-only` y los términos del §7, el 20/12/2026). Quien publique una versión modificada tiene que liberar sus cambios, así que cualquier copia alterada queda auditable. Se descartó `-or-later`. Los términos adicionales del §7 están en `LICENSE-ADDITIONAL-TERMS.md`:
 - **(b)** Conservar la atribución y el aviso de que el sitio no es fuente oficial.
 - **(c)** Marcar las versiones modificadas como distintas del original y prohibir que se presenten como la versión oficial.
 - **(e)** No otorgar derechos sobre el nombre del proyecto.
 
+El §7 exige que cada archivo fuente indique dónde están esos términos: cada uno empieza con `SPDX-License-Identifier: AGPL-3.0-only` y una línea que apunta a `LICENSE-ADDITIONAL-TERMS.md`.
+
+**Datos y docs: Licencia de Datos Abiertos – Uruguay**, versión 0.1, de AGESIC (aceptada el 20/12/2026; texto en `LICENSE-DATA.md`). Permite el uso comercial y no comercial. Exige una nota de origen con el proveedor, la licencia y el conjunto de datos, más los cambios hechos. No obliga a que las obras derivadas usen la misma licencia. Es la licencia de los datos de IMPO. Se descartaron CC BY 4.0 y poner todo bajo AGPL.
+
 La AGPL no garantiza que una copia esté actualizada ni que sus datos sean correctos: una copia sin modificar, abandonada en un servidor, cumple la licencia y muestra valores vencidos. Para eso está D-015. Además, en un sitio estático la cláusula de red de la AGPL aporta poco frente a la GPL; empieza a pesar si alguna vez se agregan funciones del lado del servidor.
 
-| Qué | Opciones | Nota |
-|---|---|---|
-| Datos (`data/`) | CC BY 4.0 o Licencia de Datos Abiertos Uruguay | CC BY 4.0 exige indicar si se modificó el material y no permite sugerir respaldo del autor. Falta verificar la compatibilidad con la licencia de IMPO |
-| Docs | CC BY 4.0 | Uso libre con atribución |
-| Nombre del proyecto | Falta elegirlo | Registrar la marca en la DNPI es opcional y tiene costo; sin registro, el término (e) es difícil de hacer valer |
-| Variante del código | AGPL-3.0-only o AGPL-3.0-or-later | `-or-later` permite pasar a una versión futura de la AGPL. Uruleyes usa `-only`: si algún día se reutiliza código suyo, la parte combinada queda en `-only` |
+**Nombre del proyecto:** Timbres UY (repo `leomenini/Timbres-uy`). Registrar la marca en la DNPI es opcional y tiene costo; sin registro, el término (e) es difícil de hacer valer.
 
 ## D-013 Proyecto e instancia separados (Propuesta)
 
