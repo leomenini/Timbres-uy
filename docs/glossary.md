@@ -10,9 +10,9 @@ Es la única fuente de traducciones. Si aparece un concepto nuevo, se agrega ac�
 | Vicésima | 5 % del honorario de arancel de los profesionales en cada instancia judicial (art. 71 B). Mínimo actual: $ 1.030 (5 % de 3 BPC; falta confirmar la base normativa del BPC) |
 | Montepío notarial | Aporte del escribano a la Caja Notarial: 19 % del honorario de arancel (Ley 17.437 y Ley 19.826). Se paga con timbre o con formulario |
 | Fondo Gremial | Escala en UR de la Caja Notarial para actuaciones de más de 5 UR |
-| Tasa judicial | Ley 16.462, art. 149. Se ajusta por cuatrimestre (enero, mayo y setiembre) con una circular del Poder Judicial. Desde setiembre de 2026 se paga en forma digital en todo el país |
+| Tasa judicial | Ley 16.462, art. 149. Se ajusta por cuatrimestre (enero, mayo y setiembre) con una circular del Poder Judicial. Pago digital por la Ventanilla Única en Montevideo desde 2026; híbrido (físico o digital) en el Interior, Aduana y escritos sin SIDEJU hasta el 31/12/2026; solo digital en todo el país desde el 1/1/2027 (Acordada 8276, Res. DGSA 1379/2026) |
 | Impuesto judicial (IJ) | Ley 16.134, arts. 87–98. Escala por monto del asunto. Se actualiza una vez por año, el 1 de enero, por decreto |
-| Timbre Testamentos y Legalizaciones | Ley 17.707, art. 21. Semestral (1/1 y 1/7), por decreto del MEF. Desde el 1/1/2026 solo se paga en forma electrónica |
+| Timbre Testamentos y Legalizaciones | Ley 17.707, art. 21. Semestral (1/1 y 1/7), por decreto del MEF. Legalizaciones: híbrido hasta el 31/12/2026 y solo electrónico desde el 1/1/2027 (circular 31/2026, que prorrogó la 84/2025 y la 187/2025). Solicitudes al Registro de Testamentos: solo electrónico desde el 1/1/2024 (circular 96/2023) |
 | Impuesto a las ejecuciones | 1 % del capital e intereses (Ley 16.170, art. 480). Se paga por depósito, no con timbre del kiosco |
 | Tasas registrales | Certificados e inscripciones de la DGR. Hoy la única fuente es la AEU |
 | Norma | Cualquier instrumento jurídico: Constitución, ley, decreto, circular, acordada, resolución o tabla oficial |

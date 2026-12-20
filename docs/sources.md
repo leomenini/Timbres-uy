@@ -75,7 +75,7 @@ https://validaciones.poderjudicial.gub.uy
 | 076/2026 | Legalizaciones, 2º semestre 2026 (comunica el decreto del 8/7/2026) | En el decreto: $ 2.757 |
 | 004/2026 | Impuesto judicial 2026 (comunica el Decreto 3/026) | Escala |
 | 007/2026 | Control de la tasa en la Ventanilla Única (Acordadas 7224 y 8248) | No aplica |
-| 084/2025 | Legalizaciones: solo pago electrónico desde el 1/1/2026 | No aplica |
+| 084/2025 | Legalizaciones: deja de imprimir timbres físicos; fijaba solo electrónico desde el 1/1/2026, prorrogado por la 187/2025 (al 1/4/2026) y la 31/2026 (al 1/1/2027) | No aplica |
 | 096/2026 | Tasa desde la Ventanilla Única, con cronograma | No aplica |
 
 ## 2. IMPO
