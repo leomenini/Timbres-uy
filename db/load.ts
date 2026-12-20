@@ -14,6 +14,7 @@ export type Data = {
   levies: Row[]
   amounts: Row[]
   brackets: Row[]
+  rates: Row[]
   indices: Row[]
   procedures: Row[]
 }
@@ -46,6 +47,7 @@ export async function readData(dir: string): Promise<Data> {
     levies: await readYaml(join(dir, 'levies.yaml')),
     amounts: await readEach(dir, 'amounts', (doc) => doc.amounts.map((row: Row) => ({ ...row, levy: doc.levy }))),
     brackets: await readEach(dir, 'brackets', (doc) => doc.periods.map((row: Row) => ({ ...row, levy: doc.levy }))),
+    rates: await readEach(dir, 'rates', (doc) => doc.rates.map((row: Row) => ({ ...row, levy: doc.levy }))),
     indices: await readYaml(join(dir, 'indices.yaml')).catch(ifMissing([])),
     procedures: await readEach(dir, 'procedures', (doc, file) =>
       doc.map((row: Row, i: number) => ({ ...row, sheet: file.slice(0, -'.yaml'.length), position: String(i + 1) })),
@@ -88,6 +90,10 @@ export async function load(db: pg.ClientBase, data: Data) {
       await insert(db, 'levy_bracket', row, `${where} row ${i + 1}`)
     }
   }
+  for (const { levy, from, to, source_norm, where, ...rate } of data.rates) {
+    const row = { ...rate, levy_id: levy, validity: validity(from, to), source_norm_id: source_norm }
+    await insert(db, 'levy_rate', row, where)
+  }
   for (const { effective_month, reference_month, norm, ...index } of data.indices) {
     const row = {
       ...index,
@@ -100,9 +106,16 @@ export async function load(db: pg.ClientBase, data: Data) {
   for (const { items = [], where, ...procedure } of data.procedures) {
     await insert(db, 'procedure', procedure, where)
     for (const [i, { levy, ...item }] of items.entries()) {
-      const row = { ...item, procedure_id: procedure.id, position: String(i + 1), levy_id: levy }
+      const row = { ...item, procedure_id: procedure.id, sheet: procedure.sheet, position: String(i + 1), levy_id: levy }
       await insert(db, 'procedure_item', row, `${where} item ${i + 1}`)
     }
+  }
+  const { rows: misplaced } = await db.query(
+    `select a.sheet, a.name from procedure a join procedure p on p.sheet = a.sheet
+     where a.origin = 'added' and p.origin = 'printed' and p.position > a.position limit 1`,
+  )
+  if (misplaced.length) {
+    throw new Error(`procedures/${misplaced[0].sheet}.yaml: added row "${misplaced[0].name}" comes before printed rows`)
   }
 }
 

@@ -41,6 +41,10 @@ Es la única fuente de traducciones. Si aparece un concepto nuevo, se agrega ac�
 | Índice económico (UR, BPC, IPC, IMS) | `economic_index` |
 | Mes de vigencia / mes correspondiente | `effective_month` / `reference_month` |
 | Instancia (local que usa el proyecto) | `instance` |
+| Columna de una hoja de la planilla | `heading` (`court-fee`, `court-tax`, `professional-stamp`, `vicesima`, `montepio`, `stamp`) |
+| Origen de una fila: impresa en la planilla / agregada | `origin`: `printed` / `added` |
+| Gravamen porcentual (tasa, base, mínimo, máximo) | `levy_rate` (`rate`, `base`, `minimum_amount`, `minimum_factor`, `minimum_series`, `maximum_amount`) |
+| Cantidad (por ejemplo, UR de un acto notarial) | `quantity` |
 | Hojas de la planilla: Abogados frente / dorso, Escribanos, Público | `lawyers-front` / `lawyers-back` / `notaries` / `public` |
 
 Los nombres de instituciones se usan como slug, sin traducir: `cjppu`, `caja-notarial`, `impo`, `dgi`, `aeu`, `bps`, `presidencia`. Los términos jurídicos sin equivalente exacto se transliteran dentro del id: `notarial-montepio-1ur`, `vicesima-minimum`.

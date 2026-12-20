@@ -80,20 +80,73 @@ create table economic_index (
   primary key (series, effective_month)
 );
 
--- Q4: the printed sheet's rows; an item points to a levy, carries a note, or both.
-create table procedure (
-  id text primary key,
+-- Percentage levies (vicésima, impuesto a las ejecuciones...). A minimum or maximum is a fixed
+-- amount or a factor of an economic index in force (vicésima: 0.15 x BPC = 5 % of 3 BPC).
+create table levy_rate (
+  levy_id text not null references levy,
+  validity daterange not null check (not isempty(validity) and lower_inf(validity) is false),
+  rate numeric(8,6) not null check (rate > 0 and rate <= 1),
+  base text not null,
+  minimum_amount numeric(12,2) check (minimum_amount >= 0),
+  minimum_factor numeric(10,4) check (minimum_factor > 0),
+  minimum_series text check (minimum_series in ('UR','BPC','IPC','IMS')),
+  maximum_amount numeric(14,2) check (maximum_amount > 0),
+  check ((minimum_factor is null) = (minimum_series is null)),
+  check (minimum_amount is null or minimum_factor is null),
+  source_norm_id text references norm,
+  status text not null check (status in ('verified','unconfirmed','proposed')),
+  evidence jsonb not null check (evidence ? 'url'),
+  check (status <> 'verified' or source_norm_id is not null),
+  exclude using gist (levy_id with =, validity with &&)
+);
+
+-- The printed sheet: each sheet's columns, in order. Fixed by the sheet, not by data.
+create table sheet_heading (
   sheet text not null check (sheet in ('lawyers-front','lawyers-back','notaries','public')),
+  heading text not null,
   position int not null,
-  name text not null,
+  label text not null,
+  primary key (sheet, heading),
   unique (sheet, position)
 );
 
-create table procedure_item (
-  procedure_id text not null references procedure,
+insert into sheet_heading (sheet, heading, position, label) values
+  ('lawyers-front', 'court-fee', 1, 'Tasa'),
+  ('lawyers-front', 'court-tax', 2, 'Impuesto judicial'),
+  ('lawyers-front', 'professional-stamp', 3, 'Profesional'),
+  ('lawyers-front', 'vicesima', 4, 'Vicésima'),
+  ('lawyers-back', 'court-fee', 1, 'Tasa'),
+  ('lawyers-back', 'court-tax', 2, 'Impuesto judicial'),
+  ('lawyers-back', 'professional-stamp', 3, 'Profesional'),
+  ('lawyers-back', 'vicesima', 4, 'Vicésima'),
+  ('notaries', 'montepio', 1, 'Montepío'),
+  ('notaries', 'stamp', 2, 'Timbre'),
+  ('public', 'stamp', 1, 'Timbre');
+
+-- Q4: the printed sheet's rows. Added rows (origin 'added') go after the printed ones and are flagged.
+create table procedure (
+  id text primary key,
+  sheet text not null check (sheet in ('lawyers-front','lawyers-back','notaries','public')),
+  section text,
   position int not null,
+  name text not null,
+  reference text,
+  origin text not null default 'printed' check (origin in ('printed','added')),
+  unique (sheet, position),
+  unique (id, sheet)
+);
+
+-- A cell: its column (heading) must exist on the procedure's sheet. quantity: e.g. 3 (UR) on a notarial act.
+create table procedure_item (
+  procedure_id text not null,
+  sheet text not null,
+  position int not null,
+  heading text not null,
   levy_id text references levy,
+  quantity numeric(10,2) check (quantity > 0),
   note text,
   check (levy_id is not null or note is not null),
-  primary key (procedure_id, position)
+  primary key (procedure_id, position),
+  foreign key (procedure_id, sheet) references procedure (id, sheet),
+  foreign key (sheet, heading) references sheet_heading
 );

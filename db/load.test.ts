@@ -79,7 +79,7 @@ test('procedures take their sheet from the file name and their order from the fi
   try {
     await cp('data', dir, { recursive: true })
     await mkdir(join(dir, 'procedures'), { recursive: true })
-    const sheet = '- id: a\n  name: A\n  items:\n    - levy: court-fee\n    - note: Ídem\n- id: b\n  name: B\n  items:\n    - note: x\n'
+    const sheet = '- id: a\n  name: A\n  items:\n    - { heading: court-fee, levy: court-fee }\n    - { heading: court-tax, note: Ídem }\n- id: b\n  name: B\n  items:\n    - { heading: vicesima, note: x }\n'
     await writeFile(join(dir, 'procedures', 'lawyers-front.yaml'), sheet)
     await db.query('begin')
     await load(db, await readData(dir))
@@ -104,7 +104,38 @@ test('procedures take their sheet from the file name and their order from the fi
 const withProcedure = (procedure: object): Data => ({ ...data, procedures: [{ id: 'p', name: 'P', position: '1', where: 'test', ...procedure }] })
 
 test('an item with neither levy nor note is rejected', () =>
-  assert.rejects(loadAndRollback(withProcedure({ sheet: 'public', items: [{}] })), /check constraint/))
+  assert.rejects(loadAndRollback(withProcedure({ sheet: 'public', items: [{ heading: 'stamp' }] })), /check constraint/))
 
 test('a sheet file name outside the 4 sheets is rejected', () =>
   assert.rejects(loadAndRollback(withProcedure({ sheet: 'abogados', items: [] })), /check constraint/))
+
+test("a cell in a column its sheet doesn't have is rejected", () =>
+  assert.rejects(
+    loadAndRollback(withProcedure({ sheet: 'public', items: [{ heading: 'vicesima', levy: 'court-fee' }] })),
+    /foreign key constraint "procedure_item_sheet_heading_fkey"/,
+  ))
+
+test('an added row before a printed row on the same sheet is rejected', () =>
+  assert.rejects(
+    loadAndRollback({
+      ...data,
+      procedures: [
+        { id: 'x', name: 'Agregado', sheet: 'public', position: '1', origin: 'added', where: 'test' },
+        { id: 'y', name: 'Impreso', sheet: 'public', position: '2', where: 'test' },
+      ],
+    }),
+    /added row "Agregado" comes before printed rows/,
+  ))
+
+const withRate = (extra: object): Data => ({
+  ...data,
+  rates: [{ levy: 'court-fee', from: '2026-01-01', rate: '0.05', base: 'honorario', status: 'unconfirmed', evidence: { url: 'test' }, where: 'test', ...extra }],
+})
+
+test('a rate with a minimum as a factor of an index loads', () =>
+  loadAndRollback(withRate({ minimum_factor: '0.15', minimum_series: 'BPC' })))
+
+test('a rate minimum factor without its index, or with a fixed minimum too, is rejected', async () => {
+  await assert.rejects(loadAndRollback(withRate({ minimum_factor: '0.15' })), /check constraint/)
+  await assert.rejects(loadAndRollback(withRate({ minimum_factor: '0.15', minimum_series: 'BPC', minimum_amount: '1030' })), /check constraint/)
+})
