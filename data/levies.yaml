@@ -79,7 +79,7 @@
   payment_method: mixed
 
 - id: cjppu-court-filing
-  name: Escritos o actas ante órganos jurisdiccionales (art. 88 Ley 16.134) y alimentos de menores
+  name: Escritos o actas ante órganos jurisdiccionales no comprendidos en el art. 88 de la Ley 16.134, y juicios de alimentos de menores
   agency: cjppu
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
