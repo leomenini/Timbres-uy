@@ -304,3 +304,15 @@
     - article: "18"
       url: https://www.impo.com.uy/bases/leyes/10062-1941/18
       excerpt: Dicho porcentaje se abonará por medio de timbres de "Montepío Notarial", que el escribano colocará e inutilizará con su firma al margen de cada escritura matríz o acta de protocolización.
+
+- id: law-17856
+  kind: law
+  number: "17856"
+  year: 2004
+  date: 2004-12-20
+  title: Creación de la Base de Prestaciones y Contribuciones (BPC)
+  url: https://www.impo.com.uy/bases/leyes/17856-2004
+  articles:
+    - article: "1"
+      url: https://www.impo.com.uy/bases/leyes/17856-2004/1
+      excerpt: Serán sustituidas por la Base de Prestaciones y Contribuciones que se crea en el artículo siguiente, todas las referencias al salario mínimo nacional establecidas en el ordenamiento jurídico vigente

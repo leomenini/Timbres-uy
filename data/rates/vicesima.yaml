@@ -3,11 +3,17 @@ rates:
   - from: 2026-01-01
     rate: 0.05
     base: honorario de arancel del profesional en cada instancia
+    minimum_factor: 0.15
+    minimum_series: BPC
     source_norm: law-17738
     status: verified
     evidence:
       url: https://www.impo.com.uy/bases/leyes/17738-2004/71
       sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
       excerpt: Todas las instancias de cada procedimiento de jurisdicción contenciosa o voluntaria o penal, arbitraje o consultoría, generará una prestación para la Caja del 5% (cinco por ciento) de los honorarios que corresponderían por el trabajo de los profesionales universitarios intervinientes, según arancel vigente a la fecha de la regulación.
-      note: Mínimo no cargado. El literal B dice "tres salarios mínimos nacionales", no BPC; falta ubicar la norma que lo reemplaza.
+      minimum_basis:
+        norm: law-17856
+        url: https://www.impo.com.uy/bases/leyes/17856-2004/1
+        sha256: 077913dfebb64a0ad1d2a2ac24e3f22ebd4e8bf3d24cdc6ba997c89fb2c4aa6d
+        excerpt: La regulación de los honorarios fictos no podrá ser inferior al importe de tres salarios mínimos nacionales (Ley 17.738 art. 71 B). Serán sustituidas por la Base de Prestaciones y Contribuciones todas las referencias al salario mínimo nacional (Ley 17.856 art. 1). Mínimo = 5 % × 3 BPC = 0,15 × BPC.
       captured_at: 2026-12-20T21:42:30Z
