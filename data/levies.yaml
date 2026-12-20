@@ -245,3 +245,19 @@
   basis: { norm: law-10062, article: "18" }
   adjustment_period: semiannual
   payment_method: mixed
+
+- id: vicesima
+  name: Vicésima
+  agency: cjppu
+  legal_nature: social_security_contribution
+  basis: { norm: law-17738, article: "71" }
+  adjustment_period: computed
+  payment_method: mixed
+
+- id: notarial-montepio
+  name: Montepío notarial
+  agency: caja-notarial
+  legal_nature: social_security_contribution
+  basis: { norm: law-10062, article: "18" }
+  adjustment_period: computed
+  payment_method: mixed

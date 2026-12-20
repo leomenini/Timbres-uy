@@ -1,0 +1,263 @@
+- id: not-act-1
+  name: "Carta poder motos"
+  section: acts
+  reference: "2F"
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 3 }
+
+- id: not-act-2
+  name: "Carta poder automotor"
+  section: acts
+  reference: "2F"
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 4 }
+
+- id: not-act-3
+  name: "Certificado carta poder BPS, máx. 30 UR"
+  section: acts
+  reference: "I"
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 0.5 }
+
+- id: not-act-4
+  name: "Certificado carta poder BPS y entes"
+  section: acts
+  reference: "6B"
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 1 }
+
+- id: not-act-5
+  name: "Certificado de firma persona física y jurídica, y bienes"
+  section: acts
+  reference: "6D-6E"
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 2 }
+
+- id: not-act-6
+  name: "Certificado de firma prenda de automotores"
+  section: acts
+  reference: "20C"
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 3 }
+
+- id: not-act-7
+  name: "Título de motos"
+  section: acts
+  reference: "20N"
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 6 }
+
+- id: not-act-8
+  name: "Título automotor (valor menor a 200 UR)"
+  section: acts
+  reference: "20Ñ"
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 6 }
+
+- id: not-act-9
+  name: "Título automotor (valor entre 201 y 400 UR)"
+  section: acts
+  reference: "20Ñ"
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 8 }
+
+- id: not-act-10
+  name: "Título automotor (valor superior a 401 UR)"
+  section: acts
+  reference: "20Ñ"
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 12 }
+
+- id: not-act-11
+  name: "Título automotor"
+  section: acts
+  reference: "1-II-A"
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 12 }
+
+- id: not-act-12
+  name: "Testimonio por exhibición (2 fojas)"
+  section: acts
+  reference: "8"
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 0.5 }
+
+- id: not-act-13
+  name: "Testimonio por exhibición (cada foja siguiente)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 0.1 }
+
+- id: not-act-14
+  name: "Testimonio por exhibición (3 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 0.6 }
+
+- id: not-act-15
+  name: "Testimonio por exhibición (4 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 0.7 }
+
+- id: not-act-16
+  name: "Testimonio por exhibición (5 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 0.8 }
+
+- id: not-act-17
+  name: "Testimonio por exhibición (6 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 0.9 }
+
+- id: not-act-18
+  name: "Testimonio por exhibición (7 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 1 }
+
+- id: not-act-19
+  name: "Testimonio por exhibición (8 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 1.1 }
+
+- id: not-act-20
+  name: "Testimonio por exhibición (9 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 1.2 }
+
+- id: not-act-21
+  name: "Testimonio por exhibición (10 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 1.3 }
+
+- id: not-act-22
+  name: "Testimonio por exhibición (11 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 1.4 }
+
+- id: not-act-23
+  name: "Testimonio por exhibición (12 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 1.5 }
+
+- id: not-act-24
+  name: "Testimonio por exhibición (13 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 1.6 }
+
+- id: not-act-25
+  name: "Testimonio por exhibición (14 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 1.7 }
+
+- id: not-act-26
+  name: "Testimonio por exhibición (15 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 1.8 }
+
+- id: not-act-27
+  name: "Testimonio por exhibición (16 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 1.9 }
+
+- id: not-act-28
+  name: "Testimonio por exhibición (17 fojas)"
+  section: acts
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 2 }
+
+- id: not-registry-single-fee
+  name: Tasa única (certificado común)
+  section: registry
+  items:
+    - { heading: stamp, note: "Tasa registral (sin norma oficial identificada). Revisión: R12" }
+
+- id: not-registry-document
+  name: Documento (inscripción)
+  section: registry
+  items:
+    - { heading: stamp, note: "Tasa registral (sin norma oficial identificada). Revisión: R12" }
+
+- id: not-registry-extension
+  name: Ampliación
+  section: registry
+  items:
+    - { heading: stamp, note: "Tasa registral (sin norma oficial identificada). Revisión: R12" }
+
+- id: not-registry-urgent
+  name: Urgentísimo
+  section: registry
+  items:
+    - { heading: stamp, note: "Tasa registral (sin norma oficial identificada). Revisión: R12" }
+
+- id: not-professional-itp
+  name: Pago de ITP (declaración jurada)
+  section: professional
+  items:
+    - { heading: stamp, levy: cjppu-tax-return-filing }
+
+- id: not-professional-lawyer-signature
+  name: Firma de abogado
+  section: professional
+  items:
+    - { heading: stamp, levy: cjppu-court-filing }
+
+- id: not-professional-vicesima
+  name: Vicésima
+  section: professional
+  items:
+    - { heading: stamp, levy: vicesima }
+
+- id: not-professional-books
+  name: Libros
+  section: professional
+  items:
+    - { heading: stamp, levy: cjppu-commerce-books }
+
+- id: not-judicial-hearing
+  name: Audiencia
+  section: judicial
+  items:
+    - { heading: stamp, note: Impuesto judicial }
+
+- id: not-judicial-conciliation
+  name: Conciliación
+  section: judicial
+  items:
+    - { heading: stamp, note: Tasa judicial }
+
+- id: not-judicial-court-fee
+  name: Tasa judicial
+  section: judicial
+  items:
+    - { heading: stamp, levy: court-fee }
+
+- id: not-judicial-family-court
+  name: Letrado de Familia
+  section: judicial
+  items:
+    - { heading: stamp, levy: court-tax-no-estimate }
+
+- id: not-judicial-peace-court
+  name: Juzgado de Paz
+  section: judicial
+  items:
+    - { heading: stamp, levy: court-tax-no-estimate-peace-court }
+
+- id: not-judicial-legalizations
+  name: Legalizaciones (solo pago electrónico)
+  section: judicial
+  items:
+    - { heading: stamp, levy: wills-and-legalizations-stamp, note: "Revisión: R2" }

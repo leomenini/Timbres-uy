@@ -1,0 +1,14 @@
+levy: notarial-montepio
+rates:
+  - from: 2026-07-01
+    to: 2026-12-31
+    rate: 0.19
+    base: honorario de arancel (UR × UR vigente)
+    source_norm: law-10062
+    status: unconfirmed
+    evidence:
+      url: https://www.impo.com.uy/bases/leyes/10062-1941/18
+      sha256: c945542760124eeed5f3f85983ce01427fe98258aea4bef1500290efb2d21b10
+      excerpt: Con el 18% (dieciocho por ciento) de los honorarios que devengue el escribano por los trabajos profesionales incluidos en el arancel oficial y sus ulteriores modificaciones.
+      note: La Ley 10.062 art. 18 dice 18 %. El 19 % surge de leyes posteriores aún no cargadas y coincide con los montos publicados por la AEU.
+      captured_at: 2026-12-20T23:30:00Z

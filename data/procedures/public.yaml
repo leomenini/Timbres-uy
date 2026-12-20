@@ -1,0 +1,44 @@
+- id: pub-tax-returns
+  name: Declaraciones juradas (ante cualquier organismo)
+  items:
+    - { heading: stamp, levy: cjppu-tax-return-filing }
+
+- id: pub-medical-certificates
+  name: Certificados médicos
+  items:
+    - { heading: stamp, levy: cjppu-medical-certificate }
+
+- id: pub-medical-certificates-public-employees
+  name: Certificados médicos (empleados públicos)
+  items:
+    - { heading: stamp, levy: cjppu-certifier-medical-certificate, note: "Revisión: R10" }
+
+- id: pub-medical-leaves
+  name: Licencias médicas
+  items:
+    - { heading: stamp, levy: cjppu-medical-certificate }
+
+- id: pub-optical-prescriptions
+  name: Certificaciones de receta ópticas
+  items:
+    - { heading: stamp, levy: cjppu-prescription }
+
+- id: pub-medical-prescriptions
+  name: Certificaciones de receta médicas
+  items:
+    - { heading: stamp, levy: cjppu-prescription, note: "Corrección: la planilla decía $ 170. Revisión: R10" }
+
+- id: pub-infant-registration
+  name: Inscripción de infantes en el Registro Civil
+  items:
+    - { heading: stamp, note: "Sin fila equivalente en la tabla oficial de la CJPPU. Revisión: R10" }
+
+- id: pub-company-opening-closing
+  name: Apertura o cierre de empresas
+  items:
+    - { heading: stamp, note: Sin fila equivalente única en la tabla oficial de la CJPPU }
+
+- id: pub-filings
+  name: Escritos
+  items:
+    - { heading: stamp, note: "Depende del caso: escrito judicial sin IJ o escrito ante oficina pública. Revisión: R10" }

@@ -1,0 +1,13 @@
+levy: vicesima
+rates:
+  - from: 2026-01-01
+    rate: 0.05
+    base: honorario de arancel del profesional en cada instancia
+    source_norm: law-17738
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/leyes/17738-2004/71
+      sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+      excerpt: Todas las instancias de cada procedimiento de jurisdicción contenciosa o voluntaria o penal, arbitraje o consultoría, generará una prestación para la Caja del 5% (cinco por ciento) de los honorarios que corresponderían por el trabajo de los profesionales universitarios intervinientes, según arancel vigente a la fecha de la regulación.
+      note: Mínimo no cargado. El literal B dice "tres salarios mínimos nacionales", no BPC; falta ubicar la norma que lo reemplaza.
+      captured_at: 2026-12-20T21:42:30Z
