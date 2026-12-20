@@ -15,6 +15,7 @@ export type Data = {
   amounts: Row[]
   brackets: Row[]
   rates: Row[]
+  payments: Row[]
   indices: Row[]
   procedures: Row[]
 }
@@ -48,6 +49,7 @@ export async function readData(dir: string): Promise<Data> {
     amounts: await readEach(dir, 'amounts', (doc) => doc.amounts.map((row: Row) => ({ ...row, levy: doc.levy }))),
     brackets: await readEach(dir, 'brackets', (doc) => doc.periods.map((row: Row) => ({ ...row, levy: doc.levy }))),
     rates: await readEach(dir, 'rates', (doc) => doc.rates.map((row: Row) => ({ ...row, levy: doc.levy }))),
+    payments: await readEach(dir, 'payments', (doc) => doc.payments.map((row: Row) => ({ ...row, levy: doc.levy }))),
     indices: await readYaml(join(dir, 'indices.yaml')).catch(ifMissing([])),
     procedures: await readEach(dir, 'procedures', (doc, file) =>
       doc.map((row: Row, i: number) => ({ ...row, sheet: file.slice(0, -'.yaml'.length), position: String(i + 1) })),
@@ -93,6 +95,10 @@ export async function load(db: pg.ClientBase, data: Data) {
   for (const { levy, from, to, source_norm, where, ...rate } of data.rates) {
     const row = { ...rate, levy_id: levy, validity: validity(from, to), source_norm_id: source_norm }
     await insert(db, 'levy_rate', row, where)
+  }
+  for (const { levy, from, to, source_norm, where, ...payment } of data.payments) {
+    const row = { ...payment, levy_id: levy, validity: validity(from, to), source_norm_id: source_norm }
+    await insert(db, 'levy_payment', row, where)
   }
   for (const { effective_month, reference_month, norm, ...index } of data.indices) {
     const row = {

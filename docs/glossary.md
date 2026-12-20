@@ -33,7 +33,8 @@ Es la única fuente de traducciones. Si aparece un concepto nuevo, se agrega ac�
 | Evidencia | `evidence` |
 | Naturaleza: impuesto / tasa / contribución especial de seguridad social | `legal_nature`: `tax` / `fee` / `social_security_contribution` |
 | Periodicidad de ajuste: anual / semestral / cuatrimestral / mensual / fijo / calculado | `adjustment_period`: `annual` / `semiannual` / `four_monthly` / `monthly` / `fixed` / `computed` |
-| Forma de pago: timbre físico / electrónico / mixto / depósito | `payment_method`: `physical_stamp` / `electronic` / `mixed` / `deposit` |
+| Forma de pago: timbre físico / electrónico / mixto / depósito | `method` (en `levy_payment`, por vigencia y alcance): `physical_stamp` / `electronic` / `mixed` / `deposit` |
+| Alcance de una forma de pago (todo el país, Interior, Montevideo, una sede) | `scope` |
 | Tipo de norma: constitución / ley / decreto / circular / acordada / resolución / tabla oficial | `kind`: `constitution` / `law` / `decree` / `circular` / `court_rule` / `resolution` / `official_table` |
 | Base legal (norma y artículo que crean el gravamen) | `basis_norm_id`, `basis_article` |
 | Norma que fija el monto | `source_norm_id` |

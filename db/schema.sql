@@ -36,7 +36,6 @@ create table levy (
   basis_norm_id text not null references norm,
   basis_article text,
   adjustment_period text not null check (adjustment_period in ('annual','semiannual','four_monthly','monthly','fixed','computed')),
-  payment_method text not null check (payment_method in ('physical_stamp','electronic','mixed','deposit')),
   foreign key (basis_norm_id, basis_article) references norm_article
 );
 
@@ -78,6 +77,20 @@ create table economic_index (
   value numeric(14,4) not null check (value > 0),
   norm_id text not null references norm,
   primary key (series, effective_month)
+);
+
+-- How a levy is paid, by period and scope ('Todo el país', 'Interior', 'Montevideo'...).
+create table levy_payment (
+  levy_id text not null references levy,
+  validity daterange not null check (not isempty(validity) and lower_inf(validity) is false),
+  scope text not null default 'Todo el país',
+  method text not null check (method in ('physical_stamp','electronic','mixed','deposit')),
+  note text,
+  source_norm_id text references norm,
+  status text not null check (status in ('verified','unconfirmed','proposed')),
+  evidence jsonb not null check (evidence ? 'url'),
+  check (status <> 'verified' or source_norm_id is not null),
+  exclude using gist (levy_id with =, scope with =, validity with &&)
 );
 
 -- Percentage levies (vicésima, impuesto a las ejecuciones...). A minimum or maximum is a fixed

@@ -10,7 +10,13 @@ select json_build_object(
       'name', lv.name,
       'legal_nature', lv.legal_nature,
       'adjustment_period', lv.adjustment_period,
-      'payment_method', lv.payment_method,
+      'payments', coalesce((
+        select json_agg(json_build_object(
+          'from', lower(lp.validity), 'to', upper(lp.validity) - 1, 'scope', lp.scope, 'method', lp.method,
+          'note', lp.note, 'status', lp.status, 'source', lp.source_norm_id, 'evidence', lp.evidence
+        ) order by lower(lp.validity), lp.scope)
+        from levy_payment lp where lp.levy_id = lv.id
+      ), '[]'),
       'agency', json_build_object('id', ag.id, 'name', ag.name, 'url', ag.url),
       'basis', json_build_object('norm', lv.basis_norm_id, 'article', lv.basis_article, 'url', coalesce(na.url, bn.url)),
       'amounts', coalesce((

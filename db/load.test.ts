@@ -128,6 +128,24 @@ test('an added row before a printed row on the same sheet is rejected', () =>
     /added row "Agregado" comes before printed rows/,
   ))
 
+const payment = { levy: 'court-fee', from: '2026-09-01', to: '2026-12-31', status: 'unconfirmed', evidence: { url: 'test' }, where: 'test' }
+
+test('payment periods by scope load, and overlap only across different scopes', () =>
+  loadAndRollback({
+    ...data,
+    payments: [
+      { ...payment, scope: 'Montevideo', method: 'electronic' },
+      { ...payment, scope: 'Interior', method: 'mixed' },
+      { ...payment, from: '2027-01-01', to: undefined, method: 'electronic' },
+    ],
+  }))
+
+test('overlapping payment periods in the same scope are rejected', () =>
+  assert.rejects(
+    loadAndRollback({ ...data, payments: [{ ...payment, method: 'mixed' }, { ...payment, from: '2026-12-01', method: 'electronic' }] }),
+    /exclusion constraint/,
+  ))
+
 const withRate = (extra: object): Data => ({
   ...data,
   rates: [{ levy: 'court-fee', from: '2026-01-01', rate: '0.05', base: 'honorario', status: 'unconfirmed', evidence: { url: 'test' }, where: 'test', ...extra }],
