@@ -5,7 +5,7 @@ https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimient
 
 It allows commercial and non-commercial use, including reproducing, distributing and combining the data with your own or third-party data.
 
-The code is licensed separately: see `LICENSE` and `LICENSE-ADDITIONAL-TERMS.md`.
+The code is licensed separately: see `../LICENSE` and `LICENSE-ADDITIONAL-TERMS.md`.
 
 ## How to attribute (nota de origen)
 

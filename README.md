@@ -25,4 +25,4 @@ This is not an official source. Check the official source linked to each amount 
 
 ## License
 
-Code: AGPL-3.0-only, with the additional terms in `LICENSE-ADDITIONAL-TERMS.md`. Data and docs: Licencia de Datos Abiertos – Uruguay (`LICENSE-DATA.md`).
+Code: AGPL-3.0-only, with the additional terms in `timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md`. Data and docs: Licencia de Datos Abiertos – Uruguay (`timbres-uy-licenses/LICENSE-DATA.md`).

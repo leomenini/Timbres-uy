@@ -37,8 +37,10 @@
   - Formats and traps of each one: `docs/sources.md`.
 
 ## 3. Structure
-Proposed: the repo does not exist yet.
+The repo exists with the brief, docs, licenses and the HTML prototype; everything else is proposed.
 ```
+LICENSE             → AGPL-3.0 (at the root so GitHub detects it)
+timbres-uy-licenses/ → LICENSE-ADDITIONAL-TERMS.md (§7 terms), LICENSE-DATA.md (data/ and docs/)
 data/               → source of truth in YAML: agencies, norms, levies, amounts, indices, procedures
 db/                 → schema.sql, views, load.ts (data → Postgres), export.ts (Postgres → JSON)
 harness/            → one adapter per source, fixtures with real documents, validation, PR opening
@@ -75,6 +77,7 @@ Docs that already exist (in Spanish), and when to read them:
 | 2026-10-07 | Fixed split of roles between agents (D-009) | Nobody grades their own work | An agent reviewing its own PR |
 | 2026-10-07 | Open source (D-011) | Everything comes from public State sources | A private repo |
 | 2026-10-07 | Code under AGPL-3.0 (D-012) | Anyone who publishes a modified version must release their changes, so it stays auditable | MIT |
+| 2026-12-20 | AGPL-3.0-only with §7 terms (b), (c), (e); `data/` and `docs/` under the Licencia de Datos Abiertos – Uruguay (D-012) | Copies keep the attribution and the "not an official source" notice, modified versions can't pass as the original; the data license is the one IMPO uses | AGPL-3.0-or-later, CC BY 4.0 for data |
 | 2026-12-11 | Identifiers in English (D-016) | Changing it later means renaming everything | Domain entities in Spanish |
 | 2026-12-20 | One merged brief, identical in CLAUDE.md and AGENTS.md, in English (D-010) | Every agent reads exactly the same rules; it follows my merged template | CLAUDE.md importing a 250-line AGENTS.md |
 
@@ -175,31 +178,29 @@ File manipulation must be done using available, built-in tooling. Avoid using sc
 - Official documents (circulars, decrees, public tables) may be committed as fixtures. From private or trade sources (AEU, law firms), only the value, URL, date and hash.
 - Nothing personal, and nothing from the shop's sales log.
 - Harness network rules: "Convenciones de red" in `docs/sources.md`.
-- Licenses: code under AGPL-3.0 with §7 additional terms (D-012); data and docs pending. The site must credit Uruguay's Open Data License (Decreto 54/017) for IMPO data.
+- Licenses (D-012): code under AGPL-3.0-only with the §7 additional terms in `timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md`; `data/` and `docs/` under the Licencia de Datos Abiertos – Uruguay (`timbres-uy-licenses/LICENSE-DATA.md`). The site shows the notices that term (b) requires and identifies the data license, as Decreto 54/017 requires.
+- Every source file starts with `SPDX-License-Identifier: AGPL-3.0-only` and a line pointing to `timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md`. Section 7 of the AGPL requires that notice in each file.
 - External contributions: an "outdated amount" issue template that asks for the official source URL, plus `CONTRIBUTING.md`.
 
 ## 7. What I'm working on now
 - **Working on:** phase 1, the backend: the schema, loading the printed sheet with its norms, CI with ephemeral Postgres, and the JSON export.
 - **Next step:**
-  1. Create the repo with its final name, a `LICENSE` with AGPL-3.0 plus the D-012 additional terms, and this content.
-  2. Spike: a Claude Code session run from my machine, because the sources need direct network access.
+  1. Spike: a Claude Code session run from my machine, because the sources need direct network access.
      - [ ] Caja Notarial with `curl` and the project's User-Agent: does it respond? Does it return 403 to non-browser clients? What does the table look like?
      - [ ] IMPO `?json=true` at article level: `/bases/leyes/17738-2004/71?json=true`.
      - [ ] IMPO `?json=true` with a norm that doesn't exist and with an unpublished law: does it return JSON, the login page with status 200, or "Acceso no válido"?
      - [ ] Walk `/bases/decretos/{N}-2026` by number and measure how long a decree takes to reach IMPO from Presidencia. First data point: about 20 days (Decreto 157/026).
      - [ ] Find the GET parameters behind the filters of the Poder Judicial circulars list.
      - [ ] Download the documents listed in `docs/sources.md` into `harness/fixtures/`.
-  3. Close the 4 questions in `docs/data-model.md`.
-  4. Write `db/schema.sql`, load the second semester of 2026 into `data/`, and set up CI.
-  5. The JSON export.
+  2. Close the 4 questions in `docs/data-model.md`.
+  3. Write `db/schema.sql`, load the second semester of 2026 into `data/`, and set up CI.
+  4. The JSON export.
 - **Stuck on:**
-  - The repo name.
   - The 4 schema questions.
   - Confirming TypeScript.
   - Local Postgres: disposable cluster or Docker.
-  - AGPL `-only` or `-or-later`.
   - The court fee (tasa judicial) for September–December 2026, which still has no circular as of 2026-12-20.
-  - Not blocking the backend: D-005, D-006, D-007, the data license (D-012) and D-013 to D-018.
+  - Not blocking the backend: D-005, D-006, D-007 and D-013 to D-018.
 - **Phases:** 0 (done) → 1 backend (now) → 2 frontend → 4 deploy → 5 first real cycle → 3 harness.
   - On 2027-01-01 almost every amount changes: that is phase 5's real cycle.
   - The harness comes after January because January's documents are its tests.

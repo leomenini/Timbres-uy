@@ -1,6 +1,6 @@
 # Additional terms (AGPL-3.0, section 7)
 
-Timbres UY is licensed under the GNU Affero General Public License, version 3 only (`AGPL-3.0-only`, see `LICENSE`). As section 7 of that license permits, the following additional terms apply to the material its copyright holders added to the work. Every source file points to this file.
+Timbres UY is licensed under the GNU Affero General Public License, version 3 only (`AGPL-3.0-only`, see `../LICENSE`). As section 7 of that license permits, the following additional terms apply to the material its copyright holders added to the work. Every source file points to this file.
 
 ## (b) Notices that must be kept
 

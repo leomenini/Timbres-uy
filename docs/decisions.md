@@ -95,14 +95,14 @@ El repo es público porque todo el contenido sale de fuentes públicas. Las regl
 
 ## D-012 Licencias (Aceptada; completada el 20/12/2026)
 
-**Código: AGPL-3.0-only** (AGPL aceptada el 7/10/2026; la variante `-only` y los términos del §7, el 20/12/2026). Quien publique una versión modificada tiene que liberar sus cambios, así que cualquier copia alterada queda auditable. Se descartó `-or-later`. Los términos adicionales del §7 están en `LICENSE-ADDITIONAL-TERMS.md`:
+**Código: AGPL-3.0-only** (AGPL aceptada el 7/10/2026; la variante `-only` y los términos del §7, el 20/12/2026). Quien publique una versión modificada tiene que liberar sus cambios, así que cualquier copia alterada queda auditable. Se descartó `-or-later`. Los términos adicionales del §7 están en `timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md`:
 - **(b)** Conservar la atribución y el aviso de que el sitio no es fuente oficial.
 - **(c)** Marcar las versiones modificadas como distintas del original y prohibir que se presenten como la versión oficial.
 - **(e)** No otorgar derechos sobre el nombre del proyecto.
 
-El §7 exige que cada archivo fuente indique dónde están esos términos: cada uno empieza con `SPDX-License-Identifier: AGPL-3.0-only` y una línea que apunta a `LICENSE-ADDITIONAL-TERMS.md`.
+El §7 exige que cada archivo fuente indique dónde están esos términos: cada uno empieza con `SPDX-License-Identifier: AGPL-3.0-only` y una línea que apunta a `timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md`.
 
-**Datos y docs: Licencia de Datos Abiertos – Uruguay**, versión 0.1, de AGESIC (aceptada el 20/12/2026; texto en `LICENSE-DATA.md`). Permite el uso comercial y no comercial. Exige una nota de origen con el proveedor, la licencia y el conjunto de datos, más los cambios hechos. No obliga a que las obras derivadas usen la misma licencia. Es la licencia de los datos de IMPO. Se descartaron CC BY 4.0 y poner todo bajo AGPL.
+**Datos y docs: Licencia de Datos Abiertos – Uruguay**, versión 0.1, de AGESIC (aceptada el 20/12/2026; texto en `timbres-uy-licenses/LICENSE-DATA.md`). Permite el uso comercial y no comercial. Exige una nota de origen con el proveedor, la licencia y el conjunto de datos, más los cambios hechos. No obliga a que las obras derivadas usen la misma licencia. Es la licencia de los datos de IMPO. Se descartaron CC BY 4.0 y poner todo bajo AGPL.
 
 La AGPL no garantiza que una copia esté actualizada ni que sus datos sean correctos: una copia sin modificar, abandonada en un servidor, cumple la licencia y muestra valores vencidos. Para eso está D-015. Además, en un sitio estático la cláusula de red de la AGPL aporta poco frente a la GPL; empieza a pesar si alguna vez se agregan funciones del lado del servidor.
 
