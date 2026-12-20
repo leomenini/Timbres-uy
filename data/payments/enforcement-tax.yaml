@@ -3,7 +3,7 @@ payments:
   - from: 2026-01-01
     scope: Todo el país
     method: physical_stamp
-    note: "Pendiente: confirmar si se vende en el mostrador o se paga por depósito"
+    note: "Timbre de Ejecución Judicial emitido por el Poder Judicial (art. 482), en valores fijos que se combinan hasta llegar al 1 %"
     source_norm: law-16170
     status: verified
     evidence:
