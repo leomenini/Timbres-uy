@@ -1,0 +1,13 @@
+levy: cjppu-human-use-medicines
+payments:
+  - from: 2026-01-01
+    scope: Todo el país
+    method: physical_stamp
+    note: "O comprobante de depósito de la Caja (art. 71; Decreto 67/005 art. 2). El timbre digital solo sirve para trámites ante la propia Caja"
+    source_norm: law-17738
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
+      sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+      excerpt: Dichos timbres podrán ser sustituidos por comprobantes de depósito en dinero que a esos efectos extienda la Caja
+      captured_at: 2026-12-20T21:42:30Z

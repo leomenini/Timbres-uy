@@ -1,0 +1,135 @@
+levy: court-fee
+payments:
+  - from: 2026-10-26
+    to: 2026-12-31
+    scope: "Montevideo: Aduana y escritos de inicio no presentados por SIDEJU (incluye Oficina Central de Notificaciones y Alguacilatos)"
+    method: mixed
+    note: "Híbrido (timbre físico o digital) hasta el 31/12/2026. Desde el 1/1/2027, solo digital"
+    source_norm: dgsa-resolution-1379-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-09/96-2026.pdf
+      sha256: 419ed8f88081e4492b589d7c006f6d9f51cde88e2c1d8d9e411cec57a492e9d1
+      excerpt: Aduana y escritos no presentados mediante SIDEJU – Lunes 26/10/26 [...] se admitirá el pago de la Tasa Judicial en forma híbrida hasta el día 31 del mes de diciembre de 2026
+      captured_at: 2026-12-20T21:41:33Z
+      validation_code: 008000031676299584CD
+
+  - from: 2026-11-03
+    to: 2026-12-31
+    scope: "Interior, escritos de inicio sin SIDEJU y materia Aduana: Artigas, Salto, Paysandú, Río Negro, Rivera y Tacuarembó"
+    method: mixed
+    note: "Híbrido (timbre físico o digital) hasta el 31/12/2026. Desde el 1/1/2027, solo digital"
+    source_norm: dgsa-resolution-1379-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-09/96-2026.pdf
+      sha256: 419ed8f88081e4492b589d7c006f6d9f51cde88e2c1d8d9e411cec57a492e9d1
+      excerpt: Artigas, Salto, Paysandú, Río Negro, Rivera y Tacuarembó – 03/11/26 [...] se admitirá el pago de la Tasa Judicial en forma híbrida hasta el día 31 del mes de diciembre de 2026
+      captured_at: 2026-12-20T21:41:33Z
+      validation_code: 008000031676299584CD
+
+  - from: 2026-11-16
+    to: 2026-12-31
+    scope: "Interior, escritos de inicio sin SIDEJU y materia Aduana: Cerro Largo, Durazno, Treinta y Tres, Rocha, Lavalleja y Florida"
+    method: mixed
+    note: "Híbrido (timbre físico o digital) hasta el 31/12/2026. Desde el 1/1/2027, solo digital"
+    source_norm: dgsa-resolution-1379-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-09/96-2026.pdf
+      sha256: 419ed8f88081e4492b589d7c006f6d9f51cde88e2c1d8d9e411cec57a492e9d1
+      excerpt: Cerro Largo, Durazno, Treinta y Tres, Rocha, Lavalleja y Florida – 16/11/26 [...] se admitirá el pago de la Tasa Judicial en forma híbrida hasta el día 31 del mes de diciembre de 2026
+      captured_at: 2026-12-20T21:41:33Z
+      validation_code: 008000031676299584CD
+
+  - from: 2026-11-30
+    to: 2026-12-31
+    scope: "Interior, escritos de inicio sin SIDEJU y materia Aduana: Maldonado, Canelones, San José, Flores, Soriano y Colonia"
+    method: mixed
+    note: "Híbrido (timbre físico o digital) hasta el 31/12/2026. Desde el 1/1/2027, solo digital"
+    source_norm: dgsa-resolution-1379-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-09/96-2026.pdf
+      sha256: 419ed8f88081e4492b589d7c006f6d9f51cde88e2c1d8d9e411cec57a492e9d1
+      excerpt: Maldonado, Canelones, San José, Flores, Soriano y Colonia – 30/11/26 [...] se admitirá el pago de la Tasa Judicial en forma híbrida hasta el día 31 del mes de diciembre de 2026
+      captured_at: 2026-12-20T21:41:33Z
+      validation_code: 008000031676299584CD
+
+  - from: 2027-01-01
+    scope: "Todo el país"
+    method: electronic
+    note: "Solo vía digital, en todos los juzgados"
+    source_norm: scj-acordada-8276
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-09/94-2026.pdf
+      sha256: 1411d205aa738022254cc2ff93d303e6272dc400ab3945b8bac8c377962b1bef
+      excerpt: Que desde el 1º de enero de 2027, la Tasa Judicial será admisible únicamente por la vía digital en todo el país
+      captured_at: 2026-12-20T23:31:17Z
+      validation_code: 008000031674A9959185
+
+  - from: 2026-02-09
+    scope: "Montevideo: Tribunales de Apelaciones en lo Civil y Suprema Corte de Justicia"
+    method: electronic
+    note: "Solo pago digital, con el expediente asociado a una IUE. Excepción: los escritos de inicio que no se presentan por SIDEJU (por ejemplo, acción de inconstitucionalidad o demanda de anulación de actos de organismos paraestatales) admiten timbre físico"
+    source_norm: dgsa-resolution-227-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-02/7-2026_1.pdf
+      sha256: b7f5743af4d48b6d85402c41c6c50259483b37eece95c648b2592aa605fd077c
+      excerpt: 09/02 Tribunales de Apelaciones en lo Civil y Suprema Corte de Justicia
+      captured_at: 2026-12-20T21:41:27Z
+      validation_code: 008000031569A4F28C80
+
+  - from: 2026-03-02
+    scope: "Montevideo: Juzgados Letrados de Primera Instancia en lo Laboral y Tribunales de Apelaciones en la materia"
+    method: electronic
+    note: "Solo pago digital, con el expediente asociado a una IUE. Excepción: los escritos de inicio que no se presentan por SIDEJU (por ejemplo, acción de inconstitucionalidad o demanda de anulación de actos de organismos paraestatales) admiten timbre físico"
+    source_norm: dgsa-resolution-227-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-02/7-2026_1.pdf
+      sha256: b7f5743af4d48b6d85402c41c6c50259483b37eece95c648b2592aa605fd077c
+      excerpt: 02/03 Juzgados Letrados de Primera Instancia en lo Laboral y Tribunales de Apelaciones en la Materia
+      captured_at: 2026-12-20T21:41:27Z
+      validation_code: 008000031569A4F28C80
+
+  - from: 2026-03-16
+    scope: "Montevideo: Juzgados Letrados de Primera Instancia de Familia y Tribunales de Apelaciones en la materia"
+    method: electronic
+    note: "Solo pago digital, con el expediente asociado a una IUE. Excepción: los escritos de inicio que no se presentan por SIDEJU (por ejemplo, acción de inconstitucionalidad o demanda de anulación de actos de organismos paraestatales) admiten timbre físico"
+    source_norm: dgsa-resolution-227-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-02/7-2026_1.pdf
+      sha256: b7f5743af4d48b6d85402c41c6c50259483b37eece95c648b2592aa605fd077c
+      excerpt: 16/03 Juzgados Letrados de Primera Instancia de Familia y Tribunales de Apelaciones en la Materia
+      captured_at: 2026-12-20T21:41:27Z
+      validation_code: 008000031569A4F28C80
+
+  - from: 2026-04-13
+    scope: "Montevideo: Juzgados de Conciliación y Letrados de Primera Instancia Concursales, en lo Contencioso Administrativo y de Aduanas"
+    method: electronic
+    note: "Solo pago digital, con el expediente asociado a una IUE. Excepción: los escritos de inicio que no se presentan por SIDEJU (por ejemplo, acción de inconstitucionalidad o demanda de anulación de actos de organismos paraestatales) admiten timbre físico"
+    source_norm: dgsa-resolution-227-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-02/7-2026_1.pdf
+      sha256: b7f5743af4d48b6d85402c41c6c50259483b37eece95c648b2592aa605fd077c
+      excerpt: 13/04 Juzgados de Conciliación, Juzgados Letrados de Primera Instancia Concursales y Juzgados Letrados de Primera Instancia en lo Contencioso Administrativo. Juzgados Letrados de Primera Instancia de Aduanas
+      captured_at: 2026-12-20T21:41:27Z
+      validation_code: 008000031569A4F28C80
+
+  - from: 2026-04-27
+    scope: "Montevideo: Juzgados de Paz Departamentales de la Capital"
+    method: electronic
+    note: "Solo pago digital, con el expediente asociado a una IUE. Excepción: los escritos de inicio que no se presentan por SIDEJU (por ejemplo, acción de inconstitucionalidad o demanda de anulación de actos de organismos paraestatales) admiten timbre físico"
+    source_norm: dgsa-resolution-640-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-04/46-2026.pdf
+      sha256: afa0a07d99a17730e6c2de4943a18d1024ea638e4727e0ce2284d263dbe6590d
+      excerpt: Disponer en los Juzgados de Paz Departamentales de la Capital, desde el 27 de abril del corriente año, el pago de la tasa judicial desde la ventanilla única judicial
+      captured_at: 2026-12-20T23:31:12Z
+      validation_code: 008000031616DA3A76B6

@@ -281,6 +281,9 @@
     - article: "90"
       url: https://www.impo.com.uy/bases/leyes/16134-1990/90
       excerpt: En la intimación de pago de alquileres se deberá pagar
+    - article: "93"
+      url: https://www.impo.com.uy/bases/leyes/16134-1990/93
+      excerpt: Estarán eximidos de los tributos establecidos [...] 2) Las personas físicas o jurídicas que disfruten de auxiliatoria de pobreza
     - article: "95"
       url: https://www.impo.com.uy/bases/leyes/16134-1990/95
       excerpt: El Poder Ejecutivo actualizará anualmente la escala de montos y tributos correspondientes, con vigencia al 1º de enero de cada año
@@ -331,3 +334,155 @@
     - article: "482"
       url: https://www.impo.com.uy/bases/leyes/16170-1990/482
       excerpt: El impuesto se pagará con Timbre de Ejecución Judicial
+
+- id: scj-acordada-8276
+  kind: court_rule
+  number: "8276"
+  year: 2026
+  date: 2026-08-20
+  title: Acordada 8276, adquisición de la Tasa Judicial a través de la Ventanilla Única Judicial
+  url: https://www.poderjudicial.gub.uy/sites/default/files/2026-09/94-2026.pdf
+
+- id: dgsa-resolution-227-2026
+  kind: resolution
+  number: "227"
+  year: 2026
+  date: 2026-02-06
+  title: Resolución DGSA 227/2026, cronograma de la Ventanilla Única Judicial en las sedes de Montevideo
+  url: https://www.poderjudicial.gub.uy/sites/default/files/2026-02/7-2026_1.pdf
+
+- id: dgsa-resolution-640-2026
+  kind: resolution
+  number: "640"
+  year: 2026
+  date: 2026-04-23
+  title: Resolución DGSA 640/2026, Ventanilla Única Judicial en los Juzgados de Paz Departamentales de la Capital
+  url: https://www.poderjudicial.gub.uy/sites/default/files/2026-04/46-2026.pdf
+
+- id: dgsa-resolution-1379-2026
+  kind: resolution
+  number: "1379"
+  year: 2026
+  date: 2026-08-31
+  title: Resolución DGSA 1379/2026, cronograma de la tasa judicial desde la Ventanilla Única Judicial
+  url: https://www.poderjudicial.gub.uy/sites/default/files/2026-09/96-2026.pdf
+
+- id: pj-circular-84-2025
+  kind: circular
+  number: "84"
+  year: 2025
+  date: 2025-06-02
+  title: Avance en el procedimiento para ingreso de documentos a legalizar, pago electrónico
+  url: https://www.poderjudicial.gub.uy/sites/default/files/2025-08/084-2025.pdf
+  validation_code: 008000031164CAC565EF
+
+- id: pj-circular-187-2025
+  kind: circular
+  number: "187"
+  year: 2025
+  date: 2025-12-31
+  title: Modificación respecto al uso de timbre físico en el procedimiento para ingreso de documentos a legalizar
+  url: https://www.poderjudicial.gub.uy/sites/default/files/2025-12/187-2025.pdf
+  validation_code: 008000031558B63877F4
+
+- id: pj-circular-31-2026
+  kind: circular
+  number: "31"
+  year: 2026
+  date: 2026-03-26
+  title: Timbre de Testamentos y Legalizaciones, uso de timbre físico
+  url: https://www.poderjudicial.gub.uy/sites/default/files/2026-03/31-2026.pdf
+  validation_code: 008000031597661D5C45
+
+- id: pj-circular-96-2023
+  kind: circular
+  number: "96"
+  year: 2023
+  date: 2023-09-13
+  title: Solicitud de información al Registro de Testamentos, pago electrónico único medio válido
+  url: https://www.poderjudicial.gub.uy/sites/default/files/2025-08/96-2023.pdf
+  validation_code: 008000029296740BB204
+
+- id: decree-67-2005
+  kind: decree
+  number: "67"
+  year: 2005
+  date: 2005-02-18
+  title: Reglamentación del art. 71 de la Ley 17.738, recursos indirectos de la Caja de Profesionales Universitarios
+  url: https://www.impo.com.uy/bases/decretos/67-2005
+  articles:
+    - article: "2"
+      url: https://www.impo.com.uy/bases/decretos/67-2005/2
+      excerpt: Dichos timbres podrán ser sustituidos por el pago en efectivo o mediante declaración jurada de los actos gravados y sus respectivas obligaciones, en la forma y plazos que determine la Caja
+
+- id: law-16320
+  kind: law
+  number: "16320"
+  year: 1992
+  date: 1992-11-01
+  title: Rendición de Cuentas y Balance de Ejecución Presupuestal. Ejercicio 1991
+  url: https://www.impo.com.uy/bases/leyes/16320-1992
+  articles:
+    - article: "364"
+      url: https://www.impo.com.uy/bases/leyes/16320-1992/364
+      excerpt: Estarán exonerados del pago de dicho tributo [...] 2) Las personas físicas o jurídicas que disfruten de auxiliatoria de pobreza
+
+- id: law-18089
+  kind: law
+  number: "18089"
+  year: 2007
+  date: 2007-01-07
+  title: Derogación de la tasa "Timbre Palacio de Justicia" y del "Timbre Infraestructura Judicial"
+  url: https://www.impo.com.uy/bases/leyes/18089-2007
+  articles:
+    - article: "1"
+      url: https://www.impo.com.uy/bases/leyes/18089-2007/1
+      excerpt: sin perjuicio de las remisiones que otras normas realicen sobre las exoneraciones previstas en el artículo 364 de la Ley Nº 16.320 [...] las que se mantienen vigentes
+
+- id: law-18083
+  kind: law
+  number: "18083"
+  year: 2006
+  date: 2006-12-27
+  title: Ley de Reforma Tributaria
+  url: https://www.impo.com.uy/bases/leyes/18083-2006
+  articles:
+    - article: "106"
+      url: https://www.impo.com.uy/bases/leyes/18083-2006/106
+      excerpt: Exceptúase de lo dispuesto en el inciso G) del artículo 71 de la Ley Nº 17.738 [...] la presentación de declaraciones juradas del Impuesto a la Renta de las Personas Físicas
+
+- id: law-18930
+  kind: law
+  number: "18930"
+  year: 2012
+  date: 2012-07-17
+  title: Regulación de la información sobre participaciones patrimoniales al portador con destino al BCU
+  url: https://www.impo.com.uy/bases/leyes/18930-2012
+  articles:
+    - article: "14"
+      url: https://www.impo.com.uy/bases/leyes/18930-2012/14
+      excerpt: Exceptúase de lo dispuesto en el inciso G) del artículo 71 de la Ley N° 17.738 [...] la presentación de declaraciones juradas dispuestas por la presente ley
+
+- id: law-19535
+  kind: law
+  number: "19535"
+  year: 2017
+  date: 2017-09-25
+  title: Aprobación de Rendición de Cuentas y Balance de Ejecución Presupuestal. Ejercicio 2016
+  url: https://www.impo.com.uy/bases/leyes/19535-2017
+  articles:
+    - article: "93"
+      url: https://www.impo.com.uy/bases/leyes/19535-2017/93
+      excerpt: Exceptúase de lo dispuesto en el inciso G) del artículo 71 de la Ley N° 17.738 [...] la presentación de las declaraciones juradas realizadas ante el Registro de Propietarios de Colmenas, Registro de Productores Familiares y Registro Nacional Frutihortícola
+
+- id: law-19580
+  kind: law
+  number: "19580"
+  year: 2017
+  date: 2017-12-22
+  title: Ley de violencia hacia las mujeres basada en género
+  url: https://www.impo.com.uy/bases/leyes/19580-2017
+  articles:
+    - article: "97"
+      url: https://www.impo.com.uy/bases/leyes/19580-2017/97
+      excerpt: Los procedimientos administrativos y judiciales previstos en esta ley así como en la Ley N° 17.514, de 2 de julio de 2002, son exonerados de todo tributo nacional o departamental

@@ -1,0 +1,13 @@
+levy: enforcement-tax
+payments:
+  - from: 2026-01-01
+    scope: Todo el país
+    method: physical_stamp
+    note: "Pendiente: confirmar si se vende en el mostrador o se paga por depósito"
+    source_norm: law-16170
+    status: verified
+    evidence:
+      url: https://www.impo.com.uy/bases/leyes/16170-1990/482?json=true
+      sha256: 29cb0d2f4950353aa53e60543a61ebba6315b6303279bff57e94a06b66bd2f1a
+      excerpt: El impuesto se pagará con Timbre de Ejecución Judicial sin el cual no se recibirá el escrito
+      captured_at: 2026-12-20T23:46:58Z

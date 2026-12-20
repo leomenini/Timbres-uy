@@ -109,6 +109,7 @@
 - id: lf-labor
   name: Laborales (exentos; solo timbre profesional chico)
   items:
+    - { heading: court-fee, exemption: exemption-court-fee-art364 }
     - { heading: professional-stamp, levy: cjppu-court-filing }
 
 - id: lf-payment-demands
@@ -164,5 +165,7 @@
 - id: lf-alimony
   name: Pensiones alimenticias
   items:
+    - { heading: court-fee, exemption: exemption-court-fee-art364 }
+    - { heading: court-tax, exemption: exemption-court-tax-art93 }
     - { heading: professional-stamp, levy: cjppu-court-filing }
     - { heading: vicesima, levy: vicesima }

@@ -1,0 +1,13 @@
+levy: court-tax
+payments:
+  - from: 2026-01-01
+    scope: Todo el país
+    method: physical_stamp
+    note: "Lo recauda la SCJ (art. 94); no se encontró norma que lo pase a la Ventanilla Única"
+    source_norm: law-16134
+    status: unconfirmed
+    evidence:
+      url: https://www.impo.com.uy/bases/leyes/16134-1990/94?json=true
+      sha256: f0c505aedad317ae7108ae967db5a54a2b4c6485e70ecd822f247090b348c966
+      excerpt: La Suprema Corte de Justicia recaudará este tributo y reglamentará la forma e instrumentación del mismo
+      captured_at: 2026-12-20T23:31:40Z

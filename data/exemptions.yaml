@@ -1,0 +1,181 @@
+- id: exemption-income-tax-return
+  levy: cjppu-tax-return-filing
+  scope: "Declaraciones juradas del Impuesto a la Renta de las Personas Físicas"
+  norm: law-18083
+  article: "106"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/18083-2006/106?json=true
+    sha256: ac496d763e82873c296d8a86aecc223e6fc35204be594fa3b58fb1e3356675a1
+    excerpt: "Exceptúase de lo dispuesto en el inciso G) del artículo 71 de la Ley Nº 17.738, de 7 de enero de 2004, la presentación de declaraciones juradas del Impuesto a la Renta de las Personas Físicas"
+    captured_at: 2026-12-20T23:44:29Z
+
+- id: exemption-bearer-shares-return
+  levy: cjppu-tax-return-filing
+  scope: "Declaraciones juradas dispuestas por la Ley 18.930 (información sobre participaciones patrimoniales al portador)"
+  norm: law-18930
+  article: "14"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/18930-2012/14?json=true
+    sha256: 48cae2746419f332c27e813fb7342b3d5efe18c7896cc47f4c8f0c635e18be8e
+    excerpt: "Exceptúase de lo dispuesto en el inciso G) del artículo 71 de la Ley N° 17.738, de 7 de enero de 2004, la presentación de declaraciones juradas dispuestas por la presente ley"
+    captured_at: 2026-12-20T23:44:35Z
+
+- id: exemption-hive-and-farm-registries-return
+  levy: cjppu-tax-return-filing
+  scope: "Declaraciones juradas ante el Registro de Propietarios de Colmenas, el Registro de Productores Familiares y el Registro Nacional Frutihortícola"
+  norm: law-19535
+  article: "93"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/19535-2017/93?json=true
+    sha256: 91855f99e2ff6119090d4c7dac80a88f6b1ac67884091ac28553fa502930b6b0
+    excerpt: "Exceptúase de lo dispuesto en el inciso G) del artículo 71 de la Ley N° 17.738, de 7 de enero de 2004, la presentación de las declaraciones juradas realizadas ante el Registro de Propietarios de Colmenas, Registro de Productores Familiares y Registro Nacional Frutihortícola"
+    captured_at: 2026-12-20T23:44:41Z
+
+- id: exemption-retiree-and-invoice-returns
+  levy: cjppu-tax-return-filing
+  scope: "Declaraciones juradas que sus afiliados pasivos deban presentar ante instituciones de seguridad social, y las que deban incluirse en facturas"
+  norm: law-17738
+  article: "71"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
+    sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+    excerpt: "Exceptúanse las declaraciones juradas que deban presentar ante instituciones de seguridad social sus afiliados pasivos, así como las que deban incluirse en facturas"
+    captured_at: 2026-12-20T21:42:30Z
+
+- id: exemption-inpatient-clinical-tests-lab-results
+  levy: cjppu-lab-results
+  scope: "Exámenes y análisis clínicos de pacientes internados, en la misma institución de salud o realizados externamente como parte de la asistencia al usuario (párrafo agregado por la Ley 19.924 art. 772)"
+  norm: law-17738
+  article: "71"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
+    sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+    excerpt: "Se exceptúan los exámenes y análisis clínicos cuando se tratare de pacientes internados, ya sea cuando se realicen en la misma institución de salud o cuando fueran realizados externamente por ser parte de la unidad e integralidad de la asistencia y atención al usuario"
+    captured_at: 2026-12-20T21:42:30Z
+
+- id: exemption-inpatient-clinical-tests-diagnostic-results
+  levy: cjppu-diagnostic-results
+  scope: "Exámenes y análisis clínicos de pacientes internados, en la misma institución de salud o realizados externamente como parte de la asistencia al usuario (párrafo agregado por la Ley 19.924 art. 772)"
+  norm: law-17738
+  article: "71"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
+    sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+    excerpt: "Se exceptúan los exámenes y análisis clínicos cuando se tratare de pacientes internados, ya sea cuando se realicen en la misma institución de salud o cuando fueran realizados externamente por ser parte de la unidad e integralidad de la asistencia y atención al usuario"
+    captured_at: 2026-12-20T21:42:30Z
+
+- id: exemption-court-tax-art93
+  levy: court-tax
+  scope: "El Estado, los gobiernos departamentales, MEVIR y los entes autónomos y servicios descentralizados (salvo los de carácter comercial o industrial); quienes tengan auxiliatoria de pobreza; quienes promuevan acción por alimentos, litis expensas o amparo; exhortos y cartas rogatorias del exterior con reciprocidad y los de materia penal; escritos con firma de letrados de las Defensorías de Oficio o de consultorios jurídicos docentes; quienes tengan Defensor de Oficio designado"
+  norm: law-16134
+  article: "93"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/16134-1990/93?json=true
+    sha256: 97e8a3083021752ad6b5a8edddccb8588e8468490a62b7f1b281ce11af492a71
+    excerpt: "Estarán eximidos de los tributos establecidos: [...] 2) Las personas físicas o jurídicas que disfruten de auxiliatoria de pobreza. [...] 4) Los que promuevan acción por alimentos, \"litis expensas\" o acción de amparo"
+    captured_at: 2026-12-20T23:44:24Z
+
+- id: exemption-court-tax-no-estimate-peace-court-art93
+  levy: court-tax-no-estimate-peace-court
+  scope: "El Estado, los gobiernos departamentales, MEVIR y los entes autónomos y servicios descentralizados (salvo los de carácter comercial o industrial); quienes tengan auxiliatoria de pobreza; quienes promuevan acción por alimentos, litis expensas o amparo; exhortos y cartas rogatorias del exterior con reciprocidad y los de materia penal; escritos con firma de letrados de las Defensorías de Oficio o de consultorios jurídicos docentes; quienes tengan Defensor de Oficio designado"
+  norm: law-16134
+  article: "93"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/16134-1990/93?json=true
+    sha256: 97e8a3083021752ad6b5a8edddccb8588e8468490a62b7f1b281ce11af492a71
+    excerpt: "Estarán eximidos de los tributos establecidos: [...] 2) Las personas físicas o jurídicas que disfruten de auxiliatoria de pobreza. [...] 4) Los que promuevan acción por alimentos, \"litis expensas\" o acción de amparo"
+    captured_at: 2026-12-20T23:44:24Z
+
+- id: exemption-court-tax-no-estimate-art93
+  levy: court-tax-no-estimate
+  scope: "El Estado, los gobiernos departamentales, MEVIR y los entes autónomos y servicios descentralizados (salvo los de carácter comercial o industrial); quienes tengan auxiliatoria de pobreza; quienes promuevan acción por alimentos, litis expensas o amparo; exhortos y cartas rogatorias del exterior con reciprocidad y los de materia penal; escritos con firma de letrados de las Defensorías de Oficio o de consultorios jurídicos docentes; quienes tengan Defensor de Oficio designado"
+  norm: law-16134
+  article: "93"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/16134-1990/93?json=true
+    sha256: 97e8a3083021752ad6b5a8edddccb8588e8468490a62b7f1b281ce11af492a71
+    excerpt: "Estarán eximidos de los tributos establecidos: [...] 2) Las personas físicas o jurídicas que disfruten de auxiliatoria de pobreza. [...] 4) Los que promuevan acción por alimentos, \"litis expensas\" o acción de amparo"
+    captured_at: 2026-12-20T23:44:24Z
+
+- id: exemption-court-tax-rent-demand-art93
+  levy: court-tax-rent-demand
+  scope: "El Estado, los gobiernos departamentales, MEVIR y los entes autónomos y servicios descentralizados (salvo los de carácter comercial o industrial); quienes tengan auxiliatoria de pobreza; quienes promuevan acción por alimentos, litis expensas o amparo; exhortos y cartas rogatorias del exterior con reciprocidad y los de materia penal; escritos con firma de letrados de las Defensorías de Oficio o de consultorios jurídicos docentes; quienes tengan Defensor de Oficio designado"
+  norm: law-16134
+  article: "93"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/16134-1990/93?json=true
+    sha256: 97e8a3083021752ad6b5a8edddccb8588e8468490a62b7f1b281ce11af492a71
+    excerpt: "Estarán eximidos de los tributos establecidos: [...] 2) Las personas físicas o jurídicas que disfruten de auxiliatoria de pobreza. [...] 4) Los que promuevan acción por alimentos, \"litis expensas\" o acción de amparo"
+    captured_at: 2026-12-20T23:44:24Z
+
+- id: exemption-court-tax-eviction-art93
+  levy: court-tax-eviction
+  scope: "El Estado, los gobiernos departamentales, MEVIR y los entes autónomos y servicios descentralizados (salvo los de carácter comercial o industrial); quienes tengan auxiliatoria de pobreza; quienes promuevan acción por alimentos, litis expensas o amparo; exhortos y cartas rogatorias del exterior con reciprocidad y los de materia penal; escritos con firma de letrados de las Defensorías de Oficio o de consultorios jurídicos docentes; quienes tengan Defensor de Oficio designado"
+  norm: law-16134
+  article: "93"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/16134-1990/93?json=true
+    sha256: 97e8a3083021752ad6b5a8edddccb8588e8468490a62b7f1b281ce11af492a71
+    excerpt: "Estarán eximidos de los tributos establecidos: [...] 2) Las personas físicas o jurídicas que disfruten de auxiliatoria de pobreza. [...] 4) Los que promuevan acción por alimentos, \"litis expensas\" o acción de amparo"
+    captured_at: 2026-12-20T23:44:24Z
+
+- id: exemption-court-fee-art364
+  levy: court-fee
+  scope: "Actuaciones del art. 364 de la Ley 16.320, en lo pertinente (art. 149 de la Ley 16.462; la remisión sigue vigente por el art. 1 de la Ley 18.089): el Estado y los entes autónomos y servicios descentralizados (salvo los comerciales o industriales); quienes tengan auxiliatoria de pobreza o la gestionen; escritos con asesoramiento de la Defensoría de Oficio y del Consultorio Jurídico de la Facultad de Derecho; exhortos y cartas rogatorias con reciprocidad y los penales; acciones de alimentos, litis expensas, guardas, tenencias de menores y amparo; comparecencia ante la Justicia Penal, de Menores y Juzgados de Paz Rurales, la parte trabajadora en la Justicia Laboral y el previo proceso conciliatorio"
+  norm: law-16462
+  article: "149"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/16462-1994/149?json=true
+    sha256: 6dc06d96654d4afa656ee8f041d6b3ed7b2ed2e3ac6579caf5fc2c2516564a5f
+    excerpt: "Quedan excluidas de la aplicación de esta tasa, en lo pertinente, las actuaciones establecidas en el artículo 364 de la Ley Nº 16.320, de 1º de noviembre de 1992"
+    captured_at: 2026-12-20T23:45:37Z
+
+- id: exemption-gender-violence-court-fee
+  levy: court-fee
+  scope: "Procedimientos judiciales previstos en la Ley 19.580 y en la Ley 17.514 (violencia hacia las mujeres basada en género, violencia doméstica)"
+  norm: law-19580
+  article: "97"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/19580-2017/97?json=true
+    sha256: 76341e64bc82e3392d8bf56986c80525b9aee4dd47955e1be77a914815d3c833
+    excerpt: "Los procedimientos administrativos y judiciales previstos en esta ley así como en la Ley N° 17.514, de 2 de julio de 2002, son exonerados de todo tributo nacional o departamental"
+    captured_at: 2026-12-20T23:45:03Z
+
+- id: exemption-gender-violence-court-tax
+  levy: court-tax
+  scope: "Procedimientos judiciales previstos en la Ley 19.580 y en la Ley 17.514 (violencia hacia las mujeres basada en género, violencia doméstica)"
+  norm: law-19580
+  article: "97"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/19580-2017/97?json=true
+    sha256: 76341e64bc82e3392d8bf56986c80525b9aee4dd47955e1be77a914815d3c833
+    excerpt: "Los procedimientos administrativos y judiciales previstos en esta ley así como en la Ley N° 17.514, de 2 de julio de 2002, son exonerados de todo tributo nacional o departamental"
+    captured_at: 2026-12-20T23:45:03Z

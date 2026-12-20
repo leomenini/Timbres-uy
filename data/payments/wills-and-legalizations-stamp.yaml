@@ -1,0 +1,41 @@
+levy: wills-and-legalizations-stamp
+payments:
+  - from: 2025-07-01
+    to: 2026-12-31
+    scope: Legalizaciones
+    method: mixed
+    note: "Preingreso obligatorio por la Ventanilla Única Judicial. El Poder Judicial no imprime planchas de timbre físico con valores exactos: se usan timbres remanentes. Circulares 84/2025 y 187/2025 fijaban plazos anteriores para el pago solo electrónico (1/1/2026 y 1/4/2026), modificados por la circular 31/2026"
+    source_norm: pj-circular-31-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-03/31-2026.pdf
+      sha256: a3840402eea884d2218171782a68f87c79fad99e3601d839f3cff13f4f1d23e4
+      excerpt: se ha resuelto habilitar la utilización de este régimen híbrido hasta el 31 de diciembre de 2026, con el fin de que los usuarios puedan utilizar los timbres físicos remanentes o realizar el pago en línea
+      captured_at: 2026-12-20T23:31:21Z
+      validation_code: 008000031597661D5C45
+
+  - from: 2027-01-01
+    scope: Legalizaciones
+    method: electronic
+    note: Pago electrónico como único medio habilitado
+    source_norm: pj-circular-31-2026
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2026-03/31-2026.pdf
+      sha256: a3840402eea884d2218171782a68f87c79fad99e3601d839f3cff13f4f1d23e4
+      excerpt: a partir del 1º de enero de 2027, el pago electrónico será el único medio habilitado para el pago de este tributo
+      captured_at: 2026-12-20T23:31:21Z
+      validation_code: 008000031597661D5C45
+
+  - from: 2024-01-01
+    scope: Solicitudes al Registro de Testamentos
+    method: electronic
+    note: Pago electrónico por la pasarela de pagos de la Ventanilla Única Judicial
+    source_norm: pj-circular-96-2023
+    status: verified
+    evidence:
+      url: https://www.poderjudicial.gub.uy/sites/default/files/2025-08/96-2023.pdf
+      sha256: 095eb3b8a27b4bfb1fd93590247f90a9dbd2d44bfc03c7ac37729308328c59c2
+      excerpt: a partir del 1 de enero de 2024, el Timbre del Registro de Testamentos y Legalizaciones (art. 21 Ley Nº 17.707), en lo que respecta a las solicitudes de información al Registro de Testamentos, únicamente podrá ser abonado mediante pago electrónico a través de la pasarela de pagos
+      captured_at: 2026-12-20T23:31:11Z
+      validation_code: 008000029296740BB204
