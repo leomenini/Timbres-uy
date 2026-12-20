@@ -88,7 +88,8 @@ Por eso `economic_index` guarda siempre `effective_month` y `reference_month`, y
   - Pacientes internados (Ley 19.924, art. 772).
   - Prestaciones de salud pública gratuitas y de IAMC por obligación.
   - Partos dispuestos por el BPS.
-- Ley 18.078, art. 1: exoneración "de toda clase de timbres judiciales y profesionales". **Falta leer a quién alcanza.**
+- Ley 18.078, art. 1 (19/12/2006): exonera "de toda clase de timbres judiciales y profesionales" a los juicios de consultorios jurídicos gratuitos de instituciones sin fines de lucro con convenio estatal o municipal, que atienden poblaciones carenciadas. Las condiciones las fija el Poder Ejecutivo y se pueden revocar (arts. 2 y 3). Cargada como exención de la tasa, el impuesto judicial y los timbres CJPPU de escritos.
+- Ley 19.580, art. 97: exonera sus procedimientos (y los de la Ley 17.514) "de todo tributo nacional o departamental". Se cargó para la tasa y el impuesto judicial. **No se cargó para la CJPPU:** es persona de derecho público no estatal (Ley 17.738, art. 1) y el art. 97 no nombra los timbres profesionales, a diferencia de las leyes que sí los exoneran (18.078 art. 1; 18.083 art. 106; 18.930 art. 14; 19.535 art. 93). No se encontró resolución de la CJPPU ni jurisprudencia. Si un abogado particular actúa en un caso de la Ley 19.580, se cobra el timbre hasta confirmarlo con la CJPPU.
 - INAU: sus profesionales están exonerados del timbre profesional y de la vicésima (circular PJ 60/07).
 
 ## Correcciones a la planilla impresa (estado al 7/10/2026)

@@ -179,3 +179,107 @@
     sha256: 76341e64bc82e3392d8bf56986c80525b9aee4dd47955e1be77a914815d3c833
     excerpt: "Los procedimientos administrativos y judiciales previstos en esta ley así como en la Ley N° 17.514, de 2 de julio de 2002, son exonerados de todo tributo nacional o departamental"
     captured_at: 2026-12-20T23:45:03Z
+
+- id: exemption-free-legal-clinics-court-fee
+  levy: court-fee
+  scope: "Juicios tramitados por consultorios jurídicos gratuitos de instituciones sin fines de lucro con convenio estatal o municipal, que atienden poblaciones carenciadas. Sujeto a las condiciones que fije el Poder Ejecutivo (arts. 2 y 3)"
+  norm: law-18078
+  article: "1"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
+    sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
+    excerpt: "Exónerase de toda clase de timbres judiciales y profesionales, a los juicios tramitados por los consultorios jurídicos gratuitos que atiendan poblaciones carenciadas en todo el territorio de la República, que sean gestionados por instituciones sin fines de lucro mediante convenios con organismos estatales y/o municipales"
+    captured_at: 2026-12-20T23:58:08Z
+
+- id: exemption-free-legal-clinics-court-tax
+  levy: court-tax
+  scope: "Juicios tramitados por consultorios jurídicos gratuitos de instituciones sin fines de lucro con convenio estatal o municipal, que atienden poblaciones carenciadas. Sujeto a las condiciones que fije el Poder Ejecutivo (arts. 2 y 3)"
+  norm: law-18078
+  article: "1"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
+    sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
+    excerpt: "Exónerase de toda clase de timbres judiciales y profesionales, a los juicios tramitados por los consultorios jurídicos gratuitos que atiendan poblaciones carenciadas en todo el territorio de la República, que sean gestionados por instituciones sin fines de lucro mediante convenios con organismos estatales y/o municipales"
+    captured_at: 2026-12-20T23:58:08Z
+
+- id: exemption-free-legal-clinics-court-tax-no-estimate-peace-court
+  levy: court-tax-no-estimate-peace-court
+  scope: "Juicios tramitados por consultorios jurídicos gratuitos de instituciones sin fines de lucro con convenio estatal o municipal, que atienden poblaciones carenciadas. Sujeto a las condiciones que fije el Poder Ejecutivo (arts. 2 y 3)"
+  norm: law-18078
+  article: "1"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
+    sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
+    excerpt: "Exónerase de toda clase de timbres judiciales y profesionales, a los juicios tramitados por los consultorios jurídicos gratuitos que atiendan poblaciones carenciadas en todo el territorio de la República, que sean gestionados por instituciones sin fines de lucro mediante convenios con organismos estatales y/o municipales"
+    captured_at: 2026-12-20T23:58:08Z
+
+- id: exemption-free-legal-clinics-court-tax-no-estimate
+  levy: court-tax-no-estimate
+  scope: "Juicios tramitados por consultorios jurídicos gratuitos de instituciones sin fines de lucro con convenio estatal o municipal, que atienden poblaciones carenciadas. Sujeto a las condiciones que fije el Poder Ejecutivo (arts. 2 y 3)"
+  norm: law-18078
+  article: "1"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
+    sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
+    excerpt: "Exónerase de toda clase de timbres judiciales y profesionales, a los juicios tramitados por los consultorios jurídicos gratuitos que atiendan poblaciones carenciadas en todo el territorio de la República, que sean gestionados por instituciones sin fines de lucro mediante convenios con organismos estatales y/o municipales"
+    captured_at: 2026-12-20T23:58:08Z
+
+- id: exemption-free-legal-clinics-court-tax-rent-demand
+  levy: court-tax-rent-demand
+  scope: "Juicios tramitados por consultorios jurídicos gratuitos de instituciones sin fines de lucro con convenio estatal o municipal, que atienden poblaciones carenciadas. Sujeto a las condiciones que fije el Poder Ejecutivo (arts. 2 y 3)"
+  norm: law-18078
+  article: "1"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
+    sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
+    excerpt: "Exónerase de toda clase de timbres judiciales y profesionales, a los juicios tramitados por los consultorios jurídicos gratuitos que atiendan poblaciones carenciadas en todo el territorio de la República, que sean gestionados por instituciones sin fines de lucro mediante convenios con organismos estatales y/o municipales"
+    captured_at: 2026-12-20T23:58:08Z
+
+- id: exemption-free-legal-clinics-court-tax-eviction
+  levy: court-tax-eviction
+  scope: "Juicios tramitados por consultorios jurídicos gratuitos de instituciones sin fines de lucro con convenio estatal o municipal, que atienden poblaciones carenciadas. Sujeto a las condiciones que fije el Poder Ejecutivo (arts. 2 y 3)"
+  norm: law-18078
+  article: "1"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
+    sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
+    excerpt: "Exónerase de toda clase de timbres judiciales y profesionales, a los juicios tramitados por los consultorios jurídicos gratuitos que atiendan poblaciones carenciadas en todo el territorio de la República, que sean gestionados por instituciones sin fines de lucro mediante convenios con organismos estatales y/o municipales"
+    captured_at: 2026-12-20T23:58:08Z
+
+- id: exemption-free-legal-clinics-cjppu-general-filing
+  levy: cjppu-general-filing
+  scope: "Juicios tramitados por consultorios jurídicos gratuitos de instituciones sin fines de lucro con convenio estatal o municipal, que atienden poblaciones carenciadas. Sujeto a las condiciones que fije el Poder Ejecutivo (arts. 2 y 3)"
+  norm: law-18078
+  article: "1"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
+    sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
+    excerpt: "Exónerase de toda clase de timbres judiciales y profesionales, a los juicios tramitados por los consultorios jurídicos gratuitos que atiendan poblaciones carenciadas en todo el territorio de la República, que sean gestionados por instituciones sin fines de lucro mediante convenios con organismos estatales y/o municipales"
+    captured_at: 2026-12-20T23:58:08Z
+
+- id: exemption-free-legal-clinics-cjppu-court-filing
+  levy: cjppu-court-filing
+  scope: "Juicios tramitados por consultorios jurídicos gratuitos de instituciones sin fines de lucro con convenio estatal o municipal, que atienden poblaciones carenciadas. Sujeto a las condiciones que fije el Poder Ejecutivo (arts. 2 y 3)"
+  norm: law-18078
+  article: "1"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
+    sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
+    excerpt: "Exónerase de toda clase de timbres judiciales y profesionales, a los juicios tramitados por los consultorios jurídicos gratuitos que atiendan poblaciones carenciadas en todo el territorio de la República, que sean gestionados por instituciones sin fines de lucro mediante convenios con organismos estatales y/o municipales"
+    captured_at: 2026-12-20T23:58:08Z
