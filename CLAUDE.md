@@ -64,7 +64,8 @@ Docs that already exist (in Spanish), and when to read them:
   - Postgres: `sudo apt install postgresql`, then `sudo systemctl disable --now postgresql`, since the system service isn't used.
   - Then `npm ci`.
 - **Run locally:** `npm run load` starts a throwaway Postgres, applies `db/schema.sql`, loads `data/` and prints what it loaded. If a constraint fails, it says which file and row.
-- **Run the tests:** `npm test` (database tests on a throwaway Postgres) and `npm run typecheck`. CI (`.github/workflows/ci.yml`) runs those three on every PR.
+- **Export:** `npm run export` loads the same way and writes `out/data.json`, the full history of every levy, which the site reads. `out/` is not committed. Amounts go out as exact strings (`"742.00"`) and dates are inclusive; `to: null` means it has no expiry date yet.
+- **Run the tests:** `npm test` (database tests on a throwaway Postgres) and `npm run typecheck`. CI (`.github/workflows/ci.yml`) runs typecheck, tests and the export on every PR.
 - **Deploy:** — (pending: phase 4)
 
 ## 5. Decisions (and why)
@@ -199,7 +200,7 @@ File manipulation must be done using available, built-in tooling. Avoid using sc
   2. [x] Close the 4 questions in `docs/data-model.md` (recommendations accepted on 2026-12-20).
   3. [x] `db/schema.sql`, `db/load.ts` and CI. `data/` has only the court fee as a seed.
   4. Load the rest of the printed sheet into `data/` (mechanical, by levy).
-  5. The JSON export.
+  5. [x] The JSON export (`db/export.sql` + `db/export.ts`, full history, decided on 2026-12-20).
 - **Stuck on:**
   - Not blocking the backend: D-005, D-006, D-007 and D-013 to D-018.
 - **Phases:** 0 (done) → 1 backend (now) → 2 frontend → 4 deploy → 5 first real cycle → 3 harness.

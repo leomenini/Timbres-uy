@@ -56,20 +56,27 @@ export async function load(db: pg.ClientBase, data: Data) {
   }
 }
 
-if (import.meta.main) {
+// Loads data/ into the database PG* points to, then runs `then` in the same transaction.
+export async function withLoadedData(then: (db: pg.ClientBase, data: Data) => Promise<void>) {
   const db = new pg.Client()
   await db.connect()
   try {
-    const data = await readData(process.argv[2] ?? 'data')
+    const data = await readData('data')
     await db.query('begin')
     await load(db, data)
+    await then(db, data)
     await db.query('commit')
-    const counts = Object.entries(data).map(([k, rows]) => `${rows.length} ${k}`)
-    console.log(`loaded: ${counts.join(', ')}`)
   } catch (err: any) {
     console.error(err.message)
     process.exitCode = 1
   } finally {
     await db.end()
   }
+}
+
+if (import.meta.main) {
+  await withLoadedData(async (_, data) => {
+    const counts = Object.entries(data).map(([k, rows]) => `${rows.length} ${k}`)
+    console.log(`loaded: ${counts.join(', ')}`)
+  })
 }

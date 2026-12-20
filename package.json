@@ -9,7 +9,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "scripts/with-ephemeral-pg.sh node --test \"db/**/*.test.ts\"",
-    "load": "scripts/with-ephemeral-pg.sh node db/load.ts"
+    "load": "scripts/with-ephemeral-pg.sh node db/load.ts",
+    "export": "scripts/with-ephemeral-pg.sh node db/export.ts"
   },
   "dependencies": {
     "pg": "8.23.1",

@@ -1,0 +1,37 @@
+-- SPDX-License-Identifier: AGPL-3.0-only
+-- Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
+
+-- Full history per levy. Dates are inclusive; "to" is null when open-ended.
+select json_build_object(
+  'generated_at', now(),
+  'levies', coalesce((
+    select json_agg(json_build_object(
+      'id', lv.id,
+      'name', lv.name,
+      'legal_nature', lv.legal_nature,
+      'adjustment_period', lv.adjustment_period,
+      'payment_method', lv.payment_method,
+      'agency', json_build_object('id', ag.id, 'name', ag.name, 'url', ag.url),
+      'basis', json_build_object('norm', lv.basis_norm_id, 'article', lv.basis_article, 'url', coalesce(na.url, bn.url)),
+      'amounts', coalesce((
+        select json_agg(json_build_object(
+          'from', lower(la.validity),
+          'to', upper(la.validity) - 1,
+          'amount', la.amount::text,
+          'status', la.status,
+          'source', case when n.id is not null then json_build_object(
+            'id', n.id, 'kind', n.kind, 'number', n.number, 'year', n.year,
+            'title', n.title, 'url', n.url, 'validation_code', n.validation_code) end,
+          'evidence', la.evidence
+        ) order by lower(la.validity))
+        from levy_amount la
+        left join norm n on n.id = la.source_norm_id
+        where la.levy_id = lv.id
+      ), '[]')
+    ) order by lv.id)
+    from levy lv
+    join agency ag on ag.id = lv.agency_id
+    join norm bn on bn.id = lv.basis_norm_id
+    left join norm_article na on na.norm_id = lv.basis_norm_id and na.article = lv.basis_article
+  ), '[]')
+) as data;
