@@ -94,8 +94,14 @@ export async function load(db: pg.ClientBase, data: Data) {
       await insert(db, 'levy_bracket', row, `${where} row ${i + 1}`)
     }
   }
-  for (const { levy, from, to, source_norm, where, ...rate } of data.rates) {
-    const row = { ...rate, levy_id: levy, validity: validity(from, to), source_norm_id: source_norm }
+  for (const { levy, from, to, source_norm, base_month, where, ...rate } of data.rates) {
+    const row = {
+      ...rate,
+      levy_id: levy,
+      validity: validity(from, to),
+      source_norm_id: source_norm,
+      base_month: base_month && `${base_month}-01`,
+    }
     await insert(db, 'levy_rate', row, where)
   }
   for (const { levy, from, to, source_norm, where, ...payment } of data.payments) {

@@ -3,6 +3,9 @@ rates:
   - from: 2026-01-01
     to: 2026-06-30
     rate: 0.19
+    base_series: UR
+    base_month: 2025-12
+    base_rounding: up
     base: honorario de arancel (UR × UR vigente)
     source_norm: law-10062
     status: unconfirmed
@@ -12,6 +15,7 @@ rates:
       excerpt: "Vigencia: 1.º de enero al 30 de junio de 2026 · UR de diciembre de 2025: $ 1.841,56 · Aporte (19 %)"
       note: La Ley 10.062 art. 18 dice 18 %. La Caja publica el aporte al 19 %, que cae dentro del rango de la Ley 17.437 art. 31 (17,5 a 19,5 % para escribanos activos). La norma que fija el 19 % no se encontró.
       captured_at: 2026-12-21T00:18:01Z
+      rounding: "Regla inferida de la tabla de la Caja (coincide en sus 10 valores de 2026): honorario = n × UR redondeado hacia arriba al peso; aporte = 19 % de ese honorario, redondeado al peso. La Caja muestra 1 UR = honorario $ 1.922 con UR $ 1.921,36. No se encontró la norma que la fija."
       also:
         - url: https://www.impo.com.uy/bases/leyes/10062-1941/18
           sha256: c945542760124eeed5f3f85983ce01427fe98258aea4bef1500290efb2d21b10
@@ -26,6 +30,9 @@ rates:
   - from: 2026-07-01
     to: 2026-12-31
     rate: 0.19
+    base_series: UR
+    base_month: 2026-06
+    base_rounding: up
     base: honorario de arancel (UR × UR vigente)
     source_norm: law-10062
     status: unconfirmed
@@ -35,6 +42,7 @@ rates:
       excerpt: "Vigencia: 1.º de julio al 31 de diciembre de 2026 · UR de junio de 2026: $ 1.921,36 · Aporte (19 %)"
       note: La Ley 10.062 art. 18 dice 18 %. La Caja publica el aporte al 19 %, que cae dentro del rango de la Ley 17.437 art. 31 (17,5 a 19,5 % para escribanos activos). La norma que fija el 19 % no se encontró.
       captured_at: 2026-12-21T00:18:01Z
+      rounding: "Regla inferida de la tabla de la Caja (coincide en sus 10 valores de 2026): honorario = n × UR redondeado hacia arriba al peso; aporte = 19 % de ese honorario, redondeado al peso. La Caja muestra 1 UR = honorario $ 1.922 con UR $ 1.921,36. No se encontró la norma que la fija."
       also:
         - url: https://www.impo.com.uy/bases/leyes/10062-1941/18
           sha256: c945542760124eeed5f3f85983ce01427fe98258aea4bef1500290efb2d21b10

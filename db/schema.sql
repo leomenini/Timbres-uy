@@ -40,15 +40,17 @@ create table levy (
 );
 
 -- Q1: a secondary source (AEU) has no norm, but nothing is verified without one.
+-- quantity: the amount published for N units (e.g. montepío for 2 UR); it wins over a computed rate.
 create table levy_amount (
   levy_id text not null references levy,
   validity daterange not null check (not isempty(validity) and lower_inf(validity) is false),
   amount numeric(12,2) not null check (amount >= 0),
+  quantity numeric(10,2) check (quantity > 0),
   source_norm_id text references norm,
   status text not null check (status in ('verified','unconfirmed','proposed')),
   evidence jsonb not null check (evidence ? 'url'),
   check (status <> 'verified' or source_norm_id is not null),
-  exclude using gist (levy_id with =, validity with &&)
+  exclude using gist (levy_id with =, coalesce(quantity, 0) with =, validity with &&)
 );
 
 -- Q2: impuesto judicial scale, one row per bracket of the claim's value.
@@ -108,6 +110,8 @@ create table levy_exemption (
 
 -- Percentage levies (vicésima, impuesto a las ejecuciones...). A minimum or maximum is a fixed
 -- amount or a factor of an economic index in force (vicésima: 0.15 x BPC = 5 % of 3 BPC).
+-- base_series + base_month: the index a quantity is multiplied by (montepío: the UR of June for July-December).
+-- base_rounding 'up': the base (quantity x index) is rounded up to the peso before applying the rate. Results round half up.
 create table levy_rate (
   levy_id text not null references levy,
   validity daterange not null check (not isempty(validity) and lower_inf(validity) is false),
@@ -117,6 +121,11 @@ create table levy_rate (
   minimum_factor numeric(10,4) check (minimum_factor > 0),
   minimum_series text check (minimum_series in ('UR','BPC','IPC','IMS')),
   maximum_amount numeric(14,2) check (maximum_amount > 0),
+  base_series text check (base_series in ('UR','BPC','IPC','IMS')),
+  base_month date check (extract(day from base_month) = 1),
+  base_rounding text check (base_rounding in ('up')),
+  check ((base_series is null) = (base_month is null)),
+  check (base_rounding is null or base_series is not null),
   check ((minimum_factor is null) = (minimum_series is null)),
   check (minimum_amount is null or minimum_factor is null),
   source_norm_id text references norm,
