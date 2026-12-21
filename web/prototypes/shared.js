@@ -176,6 +176,31 @@ export function bracketTable(l, d = TODAY) {
   return `<table class="data"><thead><tr><th>Monto del asunto</th><th class="num">Importe</th></tr></thead><tbody>${bs.map(b => `<tr><td>${b.upper ? `${Number(b.lower) > 0 ? `Más de ${money(b.lower)} hasta` : 'Hasta'} ${money(b.upper)}` : `Más de ${money(b.lower)}`}</td><td class="num">${money(b.amount)}${b.step ? ` + ${money(b.step_amount)} por cada ${money(b.step)} o fracción` : ''}</td></tr>`).join('')}</tbody></table>`;
 }
 
+export function quantityTable(l, d = TODAY) {
+  const qs = l.amounts.filter(a => a.quantity && inForce(a, d));
+  if (!qs.length) return '';
+  return `<table class="data"><thead><tr><th>UR</th><th class="num">Importe</th><th>Estado</th></tr></thead><tbody>${qs.map(a => `<tr><td>${num(a.quantity)}</td><td class="num">${money(a.amount)}</td><td>${statusBadge(a.status)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function compactBrackets(l, d = TODAY) {
+  const bs = l.brackets.filter(b => inForce(b, d));
+  if (!bs.length) return '';
+  const top = bs.find(b => b.step);
+  return `<table class="data"><thead><tr><th>Monto del asunto ($)</th><th class="num">Importe</th></tr></thead><tbody>${bs.map(b => `<tr><td class="nowrap">${!b.upper ? `más de ${num(b.lower)}` : Number(b.lower) > 0 ? `${num(b.lower)} a ${num(b.upper)}` : `hasta ${num(b.upper)}`}</td><td class="num">${money(b.amount)}${b.step ? ' + …' : ''}</td></tr>`).join('')}</tbody></table>${top ? `<p class="muted">Más de ${money(top.lower)}: ${money(top.amount)} + ${money(top.step_amount)} por cada ${money(top.step)} o fracción.</p>` : ''}`;
+}
+
+// A levy's table in force: the court tax scale, or montepío by UR.
+export const scaleTable = l => compactBrackets(l) || quantityTable(l);
+const SCALE_TITLE = l => l.brackets.length ? `Escala: ${l.name}` : `${l.name} por cantidad de UR`;
+export const scaleTitle = l => SCALE_TITLE(l);
+export const hasScale = l => !!l && !!scaleTable(l);
+// Text that opens the levy's table on hover or focus (see tip() in the page).
+export const tipped = (ctx, levyId, html) => hasScale(ctx.levies.get(levyId)) ? `<span class="tip" tabindex="0" data-scale="${esc(levyId)}">${html}</span>` : html;
+export function scalesFor(ctx, r) {
+  const ids = r.type === 'levy' ? [r.item.id] : r.type === 'procedure' ? r.item.cells.map(c => c.levy) : [];
+  return [...new Set(ids)].map(id => ctx.levies.get(id)).filter(hasScale);
+}
+
 export function rateDetail(l, d = TODAY) {
   const r = pick(l.rates, d).cur;
   if (!r) return '';
@@ -210,7 +235,7 @@ export function levyView(ctx, l) {
     <dt>Se actualiza</dt><dd>${ADJUST[l.adjustment_period] ?? l.adjustment_period}</dd>
     <dt>Lo crea</dt><dd>${normLink(ctx, l.basis.norm, l.basis.article)}</dd>
   </dl></section>
-  ${qty.length ? `<section><h2>Montos por cantidad de UR</h2><table class="data"><thead><tr><th>UR</th><th class="num">Importe</th><th>Estado</th></tr></thead><tbody>${qty.map(a => `<tr><td>${num(a.quantity)}</td><td class="num">${money(a.amount)}</td><td>${statusBadge(a.status)}</td></tr>`).join('')}</tbody></table></section>` : ''}
+  ${qty.length ? `<section><h2>Montos por cantidad de UR</h2><div class="scroll">${quantityTable(l)}</div></section>` : ''}
   ${l.brackets.length ? `<section><h2>Escala vigente</h2><div class="scroll">${bracketTable(l)}</div></section>` : ''}
   ${l.rates.length ? `<section><h2>Cómo se calcula</h2>${rateDetail(l)}</section>` : ''}
   ${l.payments.length ? `<section><h2>Cómo se paga</h2><ul class="plain">${Object.values(Object.groupBy(l.payments, p => [p.method, p.note, p.source, p.status].join('|'))).map(ps => `<li><strong>${METHOD[ps[0].method]}</strong> ${statusBadge(ps[0].status)}${ps[0].note ? `<br>${esc(ps[0].note)}` : ''}
@@ -234,7 +259,7 @@ export function normView(ctx, n) {
     ${n.validation_code ? `<dt>Código de validación</dt><dd><code>${esc(n.validation_code)}</code></dd>` : ''}
     <dt>Texto oficial</dt><dd>${ext(n.url, esc(n.url))}</dd>
   </dl></section>
-  ${Object.keys(byLevy).length ? `<section><h2>Timbres que respalda</h2><table class="data"><thead><tr><th>Timbre</th><th>Qué hace la norma</th><th class="num">Hoy</th></tr></thead><tbody>${Object.entries(byLevy).map(([id, cs]) => { const l = ctx.levies.get(id); return `<tr><td><a href="${href('levy', id)}">${esc(l.name)}</a></td><td>${cs.map(c => ROLE[c.role] + (c.article ? ` (art. ${esc(c.article)})` : '')).join('; ')}</td><td class="num">${headline(l).text}</td></tr>`; }).join('')}</tbody></table></section>` : ''}
+  ${Object.keys(byLevy).length ? `<section><h2>Timbres que respalda</h2><table class="data"><thead><tr><th>Timbre</th><th>Qué hace la norma</th><th class="num">Hoy</th></tr></thead><tbody>${Object.entries(byLevy).map(([id, cs]) => { const l = ctx.levies.get(id); return `<tr><td><a href="${href('levy', id)}">${esc(l.name)}</a></td><td>${cs.map(c => ROLE[c.role] + (c.article ? ` (art. ${esc(c.article)})` : '')).join('; ')}</td><td class="num">${tipped(ctx, id, headline(l).text)}</td></tr>`; }).join('')}</tbody></table></section>` : ''}
   ${idx.length ? `<section><h2>Índices que fija</h2><table class="data"><thead><tr><th>Índice</th><th>Rige</th><th class="num">Valor</th></tr></thead><tbody>${idx.map(i => `<tr><td>${i.series}${i.reference_month ? ` correspondiente a ${month(i.reference_month)}` : ''}</td><td>${month(i.effective_month)}</td><td class="num">${money(i.value)}</td></tr>`).join('')}</tbody></table></section>` : ''}
   ${n.articles.length ? `<section><h2>Artículos citados</h2>${n.articles.map(a => `<div class="article"><h3>${ext(a.url, `Artículo ${esc(a.article)}`)}</h3>${a.excerpt ? `<blockquote>${esc(a.excerpt)}</blockquote>` : ''}</div>`).join('')}</section>` : ''}`;
 }
@@ -248,7 +273,7 @@ export function procedureView(ctx, p) {
     const v = cell(ctx, c);
     const right = v.note ? `<span class="muted">${esc(v.main)}</span>`
       : v.exemption ? `Exento<br><span class="muted">${esc(v.exemption.scope)}</span><br>${normLink(ctx, v.exemption.norm, v.exemption.article)}`
-      : `<strong class="num">${esc(v.main)}</strong> ${statusBadge(v.status)}${v.sub ? `<br><span class="muted">${esc(v.sub)}</span>` : ''}${v.next ? `<br><span class="muted">Desde el ${date(v.next.from)}: ${v.next.value}</span>` : ''}`;
+      : `<strong class="num">${tipped(ctx, c.levy, esc(v.main))}</strong> ${statusBadge(v.status)}${v.sub ? `<br><span class="muted">${esc(v.sub)}</span>` : ''}${v.next ? `<br><span class="muted">Desde el ${date(v.next.from)}: ${v.next.value}</span>` : ''}`;
     return `<tr><th scope="row">${esc(h.label)}</th><td>${right}</td><td>${c.levy ? `<a href="${href('levy', c.levy)}">${esc(ctx.levies.get(c.levy).name)}</a>` : ''}</td></tr>`;
   }).join('')}</tbody></table></section>`;
 }
@@ -263,7 +288,7 @@ export function listing(ctx, type, ids) {
     const ls = ctx.data.levies.filter(l => l.agency.id === a.id && ids.has(l.id));
     return ls.length ? group(a.name, ls.length, 'timbre', table(['Timbre', 'Naturaleza', 'Forma', '#Hoy', 'Vigente hasta', '#Próximo', 'Estado'], ls.map(l => {
       const h = headline(l);
-      return `<tr><td><a href="${href('levy', l.id)}">${esc(l.name)}</a></td><td>${NATURE[l.legal_nature]}</td><td>${forms(l).map(f => FORM[f]).join(', ')}</td><td class="num">${h.text}</td><td class="nowrap">${h.cur ? date(h.cur.to) : ''}</td><td class="num">${h.next ? `${h.next}<br><span class="muted">desde ${date(h.nextFrom)}</span>` : ''}</td><td>${statusBadge(h.cur?.status)}</td></tr>`;
+      return `<tr><td><a href="${href('levy', l.id)}">${esc(l.name)}</a></td><td>${NATURE[l.legal_nature]}</td><td>${forms(l).map(f => FORM[f]).join(', ')}</td><td class="num">${tipped(ctx, l.id, h.text)}</td><td class="nowrap">${h.cur ? date(h.cur.to) : ''}</td><td class="num">${h.next ? `${h.next}<br><span class="muted">desde ${date(h.nextFrom)}</span>` : ''}</td><td>${statusBadge(h.cur?.status)}</td></tr>`;
     }))) : '';
   }).join('');
   if (type === 'procedure') return ctx.data.sheets.map(s => {
@@ -272,7 +297,7 @@ export function listing(ctx, type, ids) {
       const c = p.cells.find(c => c.heading === h.heading);
       if (!c) return '<td></td>';
       const v = cell(ctx, c);
-      return `<td class="${v.note ? 'muted' : 'num'}">${esc(v.main)}${v.status === 'unconfirmed' ? ` ${statusBadge('unconfirmed')}` : ''}</td>`;
+      return `<td class="${v.note ? 'muted' : 'num'}">${v.note ? esc(v.main) : tipped(ctx, c.levy, esc(v.main))}${v.status === 'unconfirmed' ? ` ${statusBadge('unconfirmed')}` : ''}</td>`;
     }).join('')}</tr>`))) : '';
   }).join('');
   return [...new Set(ctx.data.norms.map(n => n.kind))].map(k => {
