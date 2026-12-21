@@ -1,6 +1,6 @@
 # Filas para agregar a la planilla (propuesta para aprobar)
 
-Fecha: 2026-12-20. Base: [`research/2026-12-20-agy.md`](research/2026-12-20-agy.md) + `verify/verification.md`. Todas se cargarían con `origin: added` (van después de las impresas y se marcan). Ningún monto figura acá: salen de `data/`.
+Fecha: 2026-12-20. Base: [`research/2026-12-20-agy.md`](research/2026-12-20-agy.md). Todas se cargarían con `origin: added` (van después de las impresas y se marcan). Ningún monto figura acá: salen de `data/`.
 
 Convenciones:
 - Celda: `heading → levy` (y `× n` = cantidad de UR en notarías).
@@ -10,7 +10,7 @@ Convenciones:
 
 ## 1. Se pueden agregar ahora (40)
 
-| # | hoja destino | nombre propuesto | celdas | § investigación | veredicto verification.md | nota |
+| # | hoja destino | nombre propuesto | celdas | § investigación | veredicto | nota |
 |---|---|---|---|---|---|---|
 | 1 | public | Certificados odontológicos | stamp → `cjppu-medical-certificate` | 2.1 | ya cargado; coherente | Mismo gravamen que "Certificados médicos". El odontólogo que certifica por función ya está en "Certificados médicos (empleados públicos)" |
 | 2 | public | Certificados psicológicos y de otros profesionales de la salud | stamp → `cjppu-psychological-certificate` | 2.1 | ya cargado; coherente | El gravamen existe en `levies.yaml` y no lo usa ninguna fila |
