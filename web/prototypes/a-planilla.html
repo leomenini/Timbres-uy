@@ -1,0 +1,147 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md -->
+<title>Timbres A · Planilla</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the printed sheet, digitised. Tabs per sheet, one dense table, detail in a dialog. */
+:root {
+  --paper: #fbfbfa; --ink: #1b1d22; --muted: #5d6270; --rule: #d9dbe0; --band: #eef0f4;
+  --accent: #1d3f8f; --warn: #9a5b00;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #15171b; --ink: #e6e7ea; --muted: #9aa0ad; --rule: #2c3038; --band: #1e2127; --accent: #8fb0ff; --warn: #e0a54a; color-scheme: dark } }
+:root[data-theme="dark"] { --paper: #15171b; --ink: #e6e7ea; --muted: #9aa0ad; --rule: #2c3038; --band: #1e2127; --accent: #8fb0ff; --warn: #e0a54a; color-scheme: dark }
+
+body { background: var(--paper); color: var(--ink); font: 14px/1.4 var(--sans); }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 16px; }
+header { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
+.shop { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 2px 0 4px; font-size: 26px; font-weight: 600; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); max-width: 65ch; }
+.slot { border: 1px dashed var(--rule); color: var(--muted); font-size: 12px; padding: 10px; display: grid; place-items: center; text-align: center; }
+.qr { width: 92px; height: 92px; }
+nav { display: flex; gap: 2px; flex-wrap: wrap; border-bottom: 1px solid var(--rule); position: sticky; top: env(safe-area-inset-top, 0px); background: var(--paper); z-index: 2; }
+nav a { padding: 8px 12px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+nav a[aria-current] { color: var(--ink); border-color: var(--accent); font-weight: 500; }
+nav a.soon { opacity: .55; }
+.tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.tools input { font: inherit; padding: 6px 8px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); min-width: 0; flex: 1 1 220px; max-width: 360px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+thead th { font-size: 12px; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--ink); white-space: nowrap; }
+tr.section th { background: var(--band); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; padding-top: 10px; }
+td.name { min-width: 14em; }
+td.name small, .ref { color: var(--muted); font-size: 12px; }
+.added { font-size: 11px; color: var(--accent); border: 1px solid currentColor; padding: 0 4px; margin-left: 4px; white-space: nowrap; }
+td.c { white-space: nowrap; }
+td.c button { all: unset; cursor: pointer; display: grid; gap: 1px; }
+td.c button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.amt { font-family: var(--mono); font-weight: 500; }
+.st-unconfirmed .amt, .dotted { text-decoration: underline dotted var(--warn) 2px; text-underline-offset: 3px; }
+.sub, .next { font-size: 11px; color: var(--muted); white-space: normal; max-width: 16em; }
+.next { color: var(--accent); }
+.note { color: var(--muted); font-size: 12px; white-space: normal; }
+.exempt .amt { font-family: var(--sans); color: var(--muted); }
+h2 { font-size: 16px; margin: 8px 0 0; }
+dialog { border: 1px solid var(--rule); background: var(--paper); color: var(--ink); max-width: min(720px, 92vw); padding: 20px; }
+dialog::backdrop { background: rgb(0 0 0 / .35); }
+.levy-detail h3 { margin: 0 0 8px; }
+.levy-detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0 0 12px; }
+.levy-detail dt { color: var(--muted); }
+.levy-detail dd { margin: 0; }
+.hist td, .hist th { font-size: 12px; }
+.hist tr.now td { background: var(--band); }
+.chip { font-size: 11px; color: var(--muted); }
+.hist .st-unconfirmed .chip { color: var(--warn); }
+a { color: var(--accent); }
+footer { border-top: 1px solid var(--rule); padding-top: 12px; color: var(--muted); font-size: 12px; }
+footer p { margin: 4px 0; max-width: 80ch; }
+@media (max-width: 560px) { header { grid-template-columns: 1fr; } .qr { display: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="shop">Kiosco Orión · Juncal 1303</div>
+      <h1>Valores de timbres</h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <div class="slot qr">QR<br>Llevame contigo</div>
+  </header>
+  <nav id="tabs"></nav>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Filtrar trámites de esta hoja" aria-label="Filtrar trámites">
+    <div class="legend">
+      <span><span class="dotted">$ 000</span> a confirmar</span>
+      <span class="next">desde dd/mm: valor que viene</span>
+      <span><span class="added">agregada</span> no estaba en la hoja impresa</span>
+    </div>
+  </div>
+  <main id="main"></main>
+  <footer id="foot"></footer>
+</div>
+<dialog id="dlg"><form method="dialog" style="text-align:right"><button>Cerrar</button></form><div id="dlgBody"></div></dialog>
+
+<script type="module">
+import * as S from './shared.js';
+const ctx = await S.load();
+const { data } = ctx;
+const $ = id => document.getElementById(id);
+const SLUG = { lawyers: 'abogados', notaries: 'escribanos', public: 'publico' };
+const SOON = { calcular: 'Calcular', fuentes: 'Fuentes' };
+
+$('lede').textContent = `Vigentes al ${S.date(S.TODAY)}. Tocá un valor para ver la norma, la vigencia y el historial.`;
+$('foot').innerHTML = S.notices(data.generated_at);
+
+function cellHtml(c) {
+  const v = S.cell(c, ctx);
+  if (v.note) return `<td class="note">${S.esc(v.main)}</td>`;
+  const body = `<span class="amt">${S.esc(v.main)}</span>${v.sub ? `<span class="sub">${S.esc(v.sub)}</span>` : ''}${v.next ? `<span class="next">desde ${S.date(v.next.from).slice(0, 5)}: ${v.next.value}</span>` : ''}`;
+  const key = c.levy ?? c.exemption;
+  return `<td class="c st-${v.status}${c.kind === 'exemption' ? ' exempt' : ''}" title="${S.esc(v.title ?? '')}"><button data-levy="${S.esc(c.levy ?? '')}" data-ex="${S.esc(c.exemption ?? '')}" ${key ? '' : 'disabled'}>${body}</button></td>`;
+}
+
+function sheetHtml(sheet) {
+  const head = `<tr><th>Trámite</th>${sheet.headings.map(h => `<th>${S.esc(h.label)}</th>`).join('')}</tr>`;
+  let sec, body = '';
+  for (const r of sheet.rows) {
+    if (r.section && r.section !== sec) { sec = r.section; body += `<tr class="section"><th colspan="${sheet.headings.length + 1}">${S.SECTIONS[sec] ?? sec}</th></tr>`; }
+    const cells = sheet.headings.map(h => { const c = r.cells.find(c => c.heading === h.heading); return c ? cellHtml(c) : '<td></td>'; }).join('');
+    body += `<tr data-name="${S.esc(r.name.toLowerCase())}"><td class="name">${S.esc(r.name)}${r.origin === 'added' ? '<span class="added">agregada</span>' : ''}${r.reference ? ` <span class="ref">art. ${S.esc(r.reference)}</span>` : ''}</td>${cells}</tr>`;
+  }
+  let extra = '';
+  if (sheet.sheet === 'lawyers') {
+    const rows = S.brackets(ctx.levies.get('court-tax')).map(b => `<tr><td>${b.range}</td><td class="amt">${b.value}</td></tr>`).join('');
+    extra = `<h2 id="escala">Escala del impuesto judicial</h2><div class="scroll"><table><thead><tr><th>Monto del asunto</th><th>Impuesto</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+  return `<div class="scroll"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>${extra}`;
+}
+
+function route() {
+  const slug = location.hash.slice(1) || 'abogados';
+  const sheet = data.sheets.find(s => SLUG[s.sheet] === slug);
+  $('tabs').innerHTML = data.sheets.map(s => `<a href="#${SLUG[s.sheet]}" ${SLUG[s.sheet] === slug ? 'aria-current="page"' : ''}>${S.SHEETS[s.sheet]}</a>`).join('')
+    + Object.entries(SOON).map(([k, v]) => `<a href="#${k}" class="soon" ${k === slug ? 'aria-current="page"' : ''}>${v}</a>`).join('');
+  $('main').innerHTML = sheet ? sheetHtml(sheet) : `<div class="slot" style="min-height:240px">${SOON[slug] ?? ''}: lugar reservado para la próxima etapa.</div>`;
+  $('q').hidden = !sheet; $('q').value = '';
+}
+
+$('q').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  for (const tr of $('main').querySelectorAll('tr[data-name]')) tr.hidden = !tr.dataset.name.normalize('NFD').replace(/\p{M}/gu, '').includes(q);
+});
+$('main').addEventListener('click', e => {
+  const b = e.target.closest('button[data-levy]');
+  if (!b) return;
+  const l = ctx.levies.get(b.dataset.levy) ?? [...ctx.levies.values()].find(l => l.exemptions.some(x => x.id === b.dataset.ex));
+  if (!l) return;
+  $('dlgBody').innerHTML = S.levyDetail(l);
+  $('dlg').showModal();
+});
+addEventListener('hashchange', route);
+route();
+</script>
