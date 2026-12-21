@@ -1,0 +1,11 @@
+levy: registry-certificate
+amounts:
+  - from: 2026-12-20
+    amount: 1265
+    status: unconfirmed
+    evidence:
+      url: https://portal.dgr.gub.uy/
+      sha256: 03938162f851b54abaa9ec5b9df501da2df40ff1fe867883789803483944c256
+      excerpt: "Comunes $ 1.265 (Valores en pesos uruguayos. Actualizado al período vigente.)"
+      note: La resolución del MEC que fija la equivalencia no se encontró. La fecha de inicio es la de observación.
+      captured_at: 2026-12-21T00:16:52Z

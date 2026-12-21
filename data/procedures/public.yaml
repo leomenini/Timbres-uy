@@ -42,3 +42,159 @@
   name: Escritos
   items:
     - { heading: stamp, note: "Depende del caso: escrito judicial sin IJ o escrito ante oficina pública. Revisión: R10" }
+
+- id: add-dental-certificates
+  name: Certificados odontológicos
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-medical-certificate, note: "Mismo gravamen que \"Certificados médicos\". El odontólogo que certifica por función ya está en \"Certificados médicos (empleados públicos)\"" }
+
+- id: add-psychological-certificates
+  name: Certificados psicológicos y de otros profesionales de la salud
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-psychological-certificate }
+
+- id: add-lab-tests
+  name: Análisis de laboratorio
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-lab-results, note: Exentos los pacientes internados }
+
+- id: add-diagnostic-studies
+  name: Estudios de diagnóstico (radiografías, ECG, tomografías, resonancias)
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-diagnostic-results, note: Exentos los pacientes internados }
+
+- id: add-major-surgery
+  name: Cirugía mayor
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-major-surgery, note: Exceptúa la asistencia gratuita estatal }
+
+- id: add-minor-surgery
+  name: Cirugía menor
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-minor-surgery, note: Exceptúa la asistencia gratuita estatal }
+
+- id: add-childbirth
+  name: Partos en sanatorio, clínica o IAMC
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-childbirth, note: Exceptúa los partos dispuestos por BPS }
+
+- id: add-pharmacy-prescription-book
+  name: Libro recetario de farmacia (mensual)
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-pharmacy-prescription-book, note: Solo el libro. Las habilitaciones ante MSP no están cargadas }
+
+- id: add-livestock-declarations
+  name: Guías de propiedad y tránsito de semovientes
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-livestock-declaration }
+
+- id: add-agronomy-veterinary-documents
+  name: Certificados veterinarios y documentos de agrónomo o químico
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-agronomy-document, note: "El gravamen cubre agrónomos, veterinarios, químicos e ingenieros industriales" }
+
+- id: add-accountant-income-certificate
+  name: Certificado de ingresos de contador
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-general-filing, note: "Encaja en el art. 71 A (documento no previsto), no en el G, salvo que sea declaración jurada o estado contable. Si es declaración jurada ante un banco, va en «Declaraciones juradas»" }
+
+- id: add-accounting-statements
+  name: Estados contables e inspecciones contables
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-accounting-filing }
+
+- id: add-investment-audit-actuarial
+  name: Proyectos de inversión, informes de auditoría y estudios actuariales
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-investment-audit-actuarial, note: "La reducción para PYME es regla confirmada pero todavía no está modelada, así que la fila muestra el monto pleno" }
+
+- id: add-compilation-limited-review
+  name: Informe de compilación y revisión limitada
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-general-filing, note: Aclarar en el mostrador que no es auditoría }
+
+- id: add-administrative-petitions
+  name: Recursos administrativos y peticiones ante organismos
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-general-filing }
+
+- id: add-public-translation
+  name: Traducción pública
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-general-filing, note: "Si se legaliza ante el Poder Judicial se suma la fila \"Legalizaciones\" de notarías" }
+
+- id: add-net-worth-return
+  name: Impuesto al Patrimonio (declaración jurada de empresas)
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-net-worth-return, note: "Porcentaje con tope. Excluye personas físicas, núcleos familiares, sucesiones indivisas y cuentas impersonales" }
+
+- id: add-construction-plans-architecture
+  name: Planos de obra (arquitectura)
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-construction-plans-architecture, note: Porcentaje sobre la mano de obra imponible. Se recauda con el Aporte Unificado de la Construcción }
+
+- id: add-construction-plans-other
+  name: Planos de obra (ingeniería y otras obras)
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-construction-plans-other, note: Porcentaje sobre la mano de obra imponible. Se recauda con el Aporte Unificado de la Construcción }
+
+- id: add-survey-plans
+  name: Plano de mensura y fraccionamiento
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-survey-plans-real-value, note: Por mil del valor real. En fraccionamiento hay recargo por parcela resultante. Lo exige Catastro }
+
+- id: add-survey-plans-horizontal-property
+  name: Plano de incorporación a propiedad horizontal
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-survey-plans-horizontal-property }
+
+- id: add-survey-plans-other-buildings
+  name: Otros planos de edificios
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-survey-plans-other-buildings }
+
+- id: add-transfer-with-survey-plan
+  name: Traslación de dominio con plano de mensura
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-survey-plans-transfer, note: Solo si la traslación se hace con referencia a un plano de mensura. Lo controla el Registro de la Propiedad }
+
+- id: add-human-use-medicines
+  name: Específicos de uso humano
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-human-use-medicines, note: "Fuera del mostrador: liquidación mensual ante la CJPPU" }
+
+- id: add-medical-instruments-import
+  name: Importación de instrumental médico
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-medical-instruments, note: Lo controla Aduanas. La venta por el fabricante tiene una tasa menor }
+
+- id: add-dental-instruments-import
+  name: Importación de instrumental y material odontológico
+  origin: added
+  items:
+    - { heading: stamp, levy: cjppu-dental-instruments, note: Lo controla Aduanas. La venta por el fabricante tiene una tasa menor }

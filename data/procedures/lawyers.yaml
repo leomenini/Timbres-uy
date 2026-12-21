@@ -127,6 +127,7 @@
   name: Laborales (exentos; solo timbre profesional chico)
   items:
     - { heading: court-fee, exemption: exemption-court-fee-art364 }
+    - { heading: court-tax, exemption: exemption-labour-court-tax }
     - { heading: professional-stamp, levy: cjppu-court-filing }
 
 - id: ls-payment-demands
@@ -408,5 +409,42 @@
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax, note: "Según monto (escala), art. 89" }
+    - { heading: professional-stamp, levy: cjppu-general-filing }
+    - { heading: vicesima, levy: vicesima }
+
+- id: add-ld-enforcement-lawsuit
+  section: detail
+  name: Ejecución hipotecaria, prendaria o cambiaria (cheque, vale, pagaré)
+  origin: added
+  items:
+    - { heading: court-fee, levy: court-fee }
+    - { heading: court-tax, levy: enforcement-tax, note: "Va en esta columna porque el impuesto a las ejecuciones no tiene columna propia (Ley 16.170 arts. 480 a 482)" }
+    - { heading: professional-stamp, levy: cjppu-court-filing }
+    - { heading: vicesima, levy: vicesima }
+
+- id: add-ld-arbitral-tribunal-filings
+  section: detail
+  name: Escritos ante tribunal arbitral
+  origin: added
+  items:
+    - { heading: professional-stamp, levy: cjppu-general-filing }
+    - { heading: vicesima, levy: vicesima }
+
+- id: add-ld-criminal-proceedings
+  section: detail
+  name: Proceso penal (defensa particular)
+  origin: added
+  items:
+    - { heading: court-tax, note: "Sin impuesto judicial en este acto. La defensa de oficio queda exenta (Ley 16.134 art. 93)" }
+    - { heading: professional-stamp, levy: cjppu-court-filing, note: Pendiente de confirmar que corresponde el timbre profesional chico }
+    - { heading: vicesima, levy: vicesima, note: La exención de la defensa de oficio no está verificada para la vicésima }
+
+- id: add-ld-company-liquidation
+  section: detail
+  name: Liquidación de sociedades y concordatos
+  origin: added
+  items:
+    - { heading: court-fee, levy: court-fee }
+    - { heading: court-tax, levy: court-tax, note: "Según la sede o el monto que fije el juez, art. 89" }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }

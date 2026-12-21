@@ -281,6 +281,9 @@
     - article: "90"
       url: https://www.impo.com.uy/bases/leyes/16134-1990/90
       excerpt: En la intimación de pago de alquileres se deberá pagar
+    - article: "92"
+      url: https://www.impo.com.uy/bases/leyes/16134-1990/92
+      excerpt: La parte del trabajador estará exonerada del pago de tributos judiciales pero el patrono deberá satisfacerlos en caso de ser condenado al pago de la demanda con costos
     - article: "93"
       url: https://www.impo.com.uy/bases/leyes/16134-1990/93
       excerpt: Estarán eximidos de los tributos establecidos [...] 2) Las personas físicas o jurídicas que disfruten de auxiliatoria de pobreza
@@ -498,3 +501,105 @@
     - article: "1"
       url: https://www.impo.com.uy/bases/leyes/18078-2006/1
       excerpt: Exónerase de toda clase de timbres judiciales y profesionales, a los juicios tramitados por los consultorios jurídicos gratuitos que atiendan poblaciones carenciadas
+
+- id: decree-law-15167
+  kind: law
+  number: "15167"
+  year: 1981
+  date: 1981-08-06
+  title: Decreto-Ley 15.167
+  url: https://www.impo.com.uy/bases/decretos-ley/15167-1981
+  articles:
+    - article: "83"
+      url: https://www.impo.com.uy/bases/decretos-ley/15167-1981/83
+      excerpt: Créase un impuesto que se denominará "Servicios Registrales" que gravará cada documento que se presente o certificado que se solicite a la Dirección General de Registros. El Impuesto se abonará mediante estampilla y el Poder Ejecutivo fijará su monto y exoneración, quedando facultado para ajustarlo anualmente
+
+- id: law-15809
+  kind: law
+  number: "15809"
+  year: 1986
+  date: 1986-04-08
+  title: Presupuesto Nacional de Sueldos, Gastos e Inversiones. Ejercicio 1985 - 1990
+  url: https://www.impo.com.uy/bases/leyes/15809-1986
+  articles:
+    - article: "437"
+      url: https://www.impo.com.uy/bases/leyes/15809-1986/437
+      excerpt: "Este artículo dio nueva redacción a: Decreto Ley Nº 15.167 de 06/08/1981 artículo 83"
+
+- id: law-16736
+  kind: law
+  number: "16736"
+  year: 1996
+  date: 1996-01-05
+  title: Presupuesto Nacional de Sueldos, Gastos e Inversiones. Ejercicio 1995 - 1999
+  url: https://www.impo.com.uy/bases/leyes/16736-1996
+  articles:
+    - article: "368"
+      url: https://www.impo.com.uy/bases/leyes/16736-1996/368
+      excerpt: El monto del Impuesto Servicios Registrales será de 3 UR (tres unidades reajustables) por cada acto cuya inscripción se solicite a los Registros Públicos; de 1,5 UR (uno con cinco unidades reajustables) por cada solicitud de información o certificación que se presente y de 0,50 UR (cero con cincuenta unidades reajustables) cuando se soliciten segundas o ulteriores ampliaciones de certificados. [...] El Ministerio de Educación y Cultura fijará cuatrimestralmente la equivalencia en moneda nacional de este tributo
+
+- id: law-16226
+  kind: law
+  number: "16226"
+  year: 1991
+  date: 1991-10-29
+  title: Rendición de Cuentas y Balance de Ejecución Presupuestal. Ejercicio 1990
+  url: https://www.impo.com.uy/bases/leyes/16226-1991
+  articles:
+    - article: "261"
+      url: https://www.impo.com.uy/bases/leyes/16226-1991/261
+      excerpt: La tasa "Servicios Registrales", establecida por el artículo 437 de la Ley Nº 15.809, de 8 de abril de 1986, podrá ser diferencial en los siguientes casos [...] A) Cuando se soliciten certificados para ser despachados dentro de las veinticuatro horas de su presentación
+
+- id: decree-553-1986
+  kind: decree
+  number: "553"
+  year: 1986
+  date: 1986-08-19
+  title: Tasa de Servicios Registrales
+  url: https://www.impo.com.uy/bases/decretos/553-1986
+  articles:
+    - article: "8"
+      url: https://www.impo.com.uy/bases/decretos/553-1986/8
+      excerpt: "Estarán exonerados del tributo \"Servicios Registrales\": a) Los certificados que se soliciten para acreditar la vigencia de carta poderes [...] d) Los oficios librados por el Poder Judicial expedidos en los autos tramitados con auxiliatoria de pobreza"
+
+- id: law-17296
+  kind: law
+  number: "17296"
+  year: 2001
+  date: 2001-02-21
+  title: Presupuesto Nacional de Sueldos, Gastos e Inversiones. Ejercicio 2000 - 2004
+  url: https://www.impo.com.uy/bases/leyes/17296-2001
+  articles:
+    - article: "316"
+      url: https://www.impo.com.uy/bases/leyes/17296-2001/316
+      excerpt: Exonérase del pago del impuesto a los servicios registrales establecido por el artículo 83 del Decreto-Ley N° 15.167 [...] a las operaciones realizadas por el Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y a los llamados asentamientos irregulares
+
+- id: law-17437
+  kind: law
+  number: "17437"
+  year: 2001
+  date: 2001-12-20
+  title: Caja Notarial de Seguridad Social. Régimen jubilatorio
+  url: https://www.impo.com.uy/bases/leyes/17437-2001
+  articles:
+    - article: "30"
+      url: https://www.impo.com.uy/bases/leyes/17437-2001/30
+      excerpt: "Las tasas de aportación personal jubilatoria (Montepío) [...] serán las siguientes: A) en el caso de los afiliados escribanos activos, el 18,5% (dieciocho y medio por ciento)"
+    - article: "31"
+      url: https://www.impo.com.uy/bases/leyes/17437-2001/31
+      excerpt: Cada cuatro años a partir del 1° de enero de 2020, la Caja determinará si en cada uno de esos cuatro años hubo déficit o superávit en el resultado operativo [...] se aumentarán o disminuirán en 0,5 (cero coma cinco) puntos porcentuales
+
+- id: law-19826
+  kind: law
+  number: "19826"
+  year: 2019
+  date: 2019-09-18
+  title: Modificación del régimen previsional de la Caja Notarial de Seguridad Social
+  url: https://www.impo.com.uy/bases/leyes/19826-2019
+  articles:
+    - article: "9"
+      url: https://www.impo.com.uy/bases/leyes/19826-2019/9
+      excerpt: "Este artículo dio nueva redacción a: Ley Nº 17.437 de 20/12/2001 artículo 30"
+    - article: "10"
+      url: https://www.impo.com.uy/bases/leyes/19826-2019/10
+      excerpt: "Este artículo dio nueva redacción a: Ley Nº 17.437 de 20/12/2001 artículo 31"

@@ -319,3 +319,45 @@
   legal_nature: tax
   basis: { norm: law-16170, article: "480" }
   adjustment_period: computed
+
+- id: registry-certificate
+  name: Servicios Registrales, certificados comunes
+  agency: dgr
+  legal_nature: tax
+  basis: { norm: decree-law-15167, article: "83" }
+  adjustment_period: four_monthly
+
+- id: registry-certificate-extension
+  name: Servicios Registrales, ampliaciones de certificados
+  agency: dgr
+  legal_nature: tax
+  basis: { norm: decree-law-15167, article: "83" }
+  adjustment_period: four_monthly
+
+- id: registry-filing
+  name: Servicios Registrales, documentos a inscribir
+  agency: dgr
+  legal_nature: tax
+  basis: { norm: decree-law-15167, article: "83" }
+  adjustment_period: four_monthly
+
+- id: registry-commerce-books
+  name: Servicios Registrales, rúbrica de libros
+  agency: dgr
+  legal_nature: tax
+  basis: { norm: decree-law-15167, article: "83" }
+  adjustment_period: four_monthly
+
+- id: registry-certificate-urgent
+  name: Servicios Registrales, certificados urgentes
+  agency: dgr
+  legal_nature: tax
+  basis: { norm: law-16226, article: "261" }
+  adjustment_period: four_monthly
+
+- id: registry-priority-reservation
+  name: Servicios Registrales, reservas de prioridad
+  agency: dgr
+  legal_nature: tax
+  basis: { norm: decree-law-15167, article: "83" }
+  adjustment_period: four_monthly

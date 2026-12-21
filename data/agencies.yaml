@@ -9,3 +9,7 @@
 - id: caja-notarial
   name: Caja Notarial de Seguridad Social
   url: https://www.cajanotarial.org.uy
+
+- id: dgr
+  name: Dirección General de Registros
+  url: https://www.dgr.gub.uy

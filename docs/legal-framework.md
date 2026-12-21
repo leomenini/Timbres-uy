@@ -35,7 +35,7 @@ Los arts. 2 (legalidad), 10 (tributo), 11 (impuesto), 12 (tasa) y 13 (contribuci
 | Impuesto judicial | Ley 16.134, arts. 87–98 (texto según la Ley 16.226) | Impuesto | Escala de $ 130 a $ 1.190, más $ 309 por cada $ 2.312.769 por encima de $ 5.798.630 | Decreto 3/026 | Verificado |
 | Timbre Testamentos y Legalizaciones | Ley 17.707, art. 21 | Tasa | $ 2.757 | Decreto 157/026 (MEF, 8/7/2026; PDF `mef_412`); circular PJ 76/2026 | Verificado |
 | Impuesto a las ejecuciones | Ley 16.170, arts. 480–482 (texto según la Ley 17.996) | Impuesto | 1 % del capital e intereses | La propia ley | Verificado (norma) |
-| Tasas registrales (DGR) | **Sin norma identificada** | Tasa | $ 1.265 / $ 2.530 / $ 422 / $ 3.812 | Solo la AEU | **A confirmar** |
+| Tasas registrales (DGR) | Decreto-Ley 15.167, art. 83 (ver "Cadena de la DGR") | Impuesto "Servicios Registrales" | $ 1.265 / $ 2.530 / $ 422 / $ 3.812 | Tabla del sitio de la DGR; no se encontró la resolución del MEC | **A confirmar** |
 
 La "naturaleza" de cada gravamen es una calificación propia, fundada en el Código Tributario y en el nombre que le da la ley. No es un pronunciamiento judicial: en el sitio se presenta como orientativa.
 
@@ -107,13 +107,21 @@ Por eso `economic_index` guarda siempre `effective_month` y `reference_month`, y
    - "Escritos en general" del dorso: figura con impuesto judicial y timbre de $ 44.
    - Hoja de público: "certificación de receta médica" a $ 170, cuando la receta es $ 44 y el certificado $ 170.
 
+## Notas de la carga del 20/12/2026
+
+- **Cadena de la DGR.** El Decreto-Ley 15.167, art. 83, crea el impuesto "Servicios Registrales", en la redacción dada por la Ley 15.809, art. 437. La Ley 16.736, art. 368, fija los montos en UR (3 UR por acto a inscribir, 1,5 UR por certificado, 0,50 UR por ampliación) y manda al MEC a fijar la equivalencia en pesos cada cuatro meses. Los pesos salen de la tabla del sitio de la DGR; la resolución del MEC no se encontró, así que los montos quedan "a confirmar". La Ley 16.226, art. 261, habilita la tasa diferencial (certificados en 24 horas, entre otros). El Decreto 553/986, art. 8, y las Leyes 16.736 (art. 368) y 17.296 (art. 316) traen las exoneraciones cargadas.
+- **TCA.** Existen el tributo (Ley 16.134, art. 82) y la tasa (Ley 16.462, arts. 182 y 183, extendida a los Juzgados Letrados de lo Contencioso Anulatorio por el art. 463 de la Ley 20.212). No se encontró un monto vigente en pesos: no se cargan.
+- **SNE (Soporte Notarial Electrónico).** Ley 19.826, art. 5: $ 20 a valores de enero de 2018, ajustados por el IMS. No se encontró un monto vigente: no se carga.
+- **Decreto 184/009 (IASS).** Derogado por el art. 19 del Decreto 232/025: no se carga.
+- **Redondeo de la CJPPU.** Decreto 244/025, art. 11, regla del 5/4: las cantidades fijas del art. 71 de la Ley 17.738 se redondean a las decenas si superan $ 100 y a las unidades si son menores. Rige desde el 31/12/2025.
+
 ## Puntos abiertos
 
 | Pendiente | Dónde se resuelve |
 |---|---|
 | ~~Circular de la tasa judicial de setiembre–diciembre 2026~~ | Resuelto: es la 88/2026, del 10/8/2026 (spike 20/12/2026). El harness igual alerta "circular faltante" |
 | Página de la Caja Notarial (acceso y tabla) | Spike de la fase 1 con `curl` |
-| Norma de las tasas registrales de la DGR | Investigación puntual en la fase 1 |
+| Resolución del MEC que fija la equivalencia en pesos de las tasas registrales | No se encontró. Hasta entonces los montos de la DGR quedan "a confirmar" |
 | Base normativa de la vicésima en BPC | Investigación puntual en la fase 1 |
 | Jurisprudencia de la SCJ o el TCA sobre el timbre profesional | Uruleyes indexa la Base de Jurisprudencia Nacional con las citas por ley y artículo: buscar ahí fallos que citen la Ley 17.738, art. 71, y confirmar cada uno en la BJN. Opcional |
 | Texto literal de los arts. 133 y 168 de la Constitución y del Código Tributario | IMPO JSON en la fase 1 |

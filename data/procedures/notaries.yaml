@@ -261,3 +261,82 @@
   section: judicial
   items:
     - { heading: stamp, levy: wills-and-legalizations-stamp, note: "Revisión: R2" }
+
+- id: add-not-will
+  name: Testamento (otorgamiento)
+  section: acts
+  reference: "3"
+  origin: added
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 12, note: "Es el mínimo del arancel: el escribano fija el honorario dentro de un rango. El timbre de Testamentos va en la fila siguiente" }
+
+- id: add-not-will-registry-certificate
+  name: Certificado del Registro de Testamentos
+  section: acts
+  origin: added
+  items:
+    - { heading: stamp, levy: wills-and-legalizations-stamp, note: La ley grava cada información o legalización. Las inscripciones no están cargadas }
+
+- id: add-not-power-of-attorney
+  name: Poder general o especial (escritura pública)
+  section: acts
+  reference: "2F"
+  origin: added
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 12, note: Sin inscripción en DGR ni Fondo Gremial (no están cargados) }
+
+- id: add-not-reciprocal-mandates
+  name: Mandatos recíprocos
+  section: acts
+  reference: "2F"
+  origin: added
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 18, note: "Honorario de poder más 50 %" }
+
+- id: add-not-marriage-agreements
+  name: Capitulaciones matrimoniales
+  section: acts
+  reference: "2B"
+  origin: added
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 12, note: Sin DGR ni Fondo Gremial (no están cargados) }
+
+- id: add-not-family-home
+  name: Constitución de bien de familia
+  section: acts
+  reference: "2C"
+  origin: added
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 12, note: Sin DGR ni Fondo Gremial (no están cargados) }
+
+- id: add-not-notarial-record
+  name: Acta notarial (comprobación, protesto, intimación, inventario, sorteo)
+  section: acts
+  reference: "11"
+  origin: added
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 6, note: "Es el mínimo del arancel: el escribano puede cobrar más" }
+
+- id: add-not-private-document-protocolization
+  name: Protocolización de documento privado (hasta 10 fojas)
+  section: acts
+  reference: "10A"
+  origin: added
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 6, note: Cada foja siguiente suma aparte. Exentas las protocolizaciones preceptivas de automotores (10 C) y la constitución de SAS por el mismo escribano que certificó las firmas (10 E) }
+
+- id: add-not-trust-signature-certification
+  name: Fideicomiso, solo certificación de firmas (mínimo)
+  section: acts
+  reference: "20U, 18"
+  origin: added
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 40, note: Es el mínimo. Por encima rige un porcentaje con tope. Por escritura es otro arancel y no está cargado }
+
+- id: add-not-mortgage-release
+  name: Carta de pago de hipoteca (monto menor a 350 UR)
+  section: acts
+  reference: "20M"
+  origin: added
+  items:
+    - { heading: montepio, levy: notarial-montepio, quantity: 6, note: Sin la inscripción de la cancelación en DGR (no está cargada) }

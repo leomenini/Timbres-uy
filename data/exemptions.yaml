@@ -283,3 +283,211 @@
     sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
     excerpt: "Exónerase de toda clase de timbres judiciales y profesionales, a los juicios tramitados por los consultorios jurídicos gratuitos que atiendan poblaciones carenciadas en todo el territorio de la República, que sean gestionados por instituciones sin fines de lucro mediante convenios con organismos estatales y/o municipales"
     captured_at: 2026-12-20T23:58:08Z
+
+- id: exemption-registry-pension-power-of-attorney-certificate
+  levy: registry-certificate
+  scope: "Cartas poder para la gestión o cobro de jubilaciones, pensiones, préstamos, adelantos o créditos similares de hasta 20 UR: certificados de vigencia y documentos a inscribir"
+  norm: decree-553-1986
+  article: "8"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/decretos/553-1986?json=true
+    sha256: 2bff734e846a9e8623b20b33d8bb3e344bd10104aba04fe4e6b417fd126e3030
+    excerpt: "Los certificados que se soliciten para acreditar la vigencia de carta poderes, y los documentos que se presenten a inscribir relacionadas con éstas, y cuya finalidad fuere la gestión o cobro de jubilaciones, pensiones, préstamos, adelantos o demás créditos similares cuyo monto no exceda de 20 Unidades Reajustables"
+    captured_at: 2026-12-21T00:14:41Z
+
+- id: exemption-registry-court-order-legal-aid-certificate
+  levy: registry-certificate
+  scope: "Oficios del Poder Judicial expedidos en autos con auxiliatoria de pobreza o con intervención de la Defensoría de Oficio o del Consultorio Jurídico de la Facultad de Derecho, con constancia en el oficio (art. 8 lit. d)"
+  norm: decree-553-1986
+  article: "8"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/decretos/553-1986?json=true
+    sha256: 2bff734e846a9e8623b20b33d8bb3e344bd10104aba04fe4e6b417fd126e3030
+    excerpt: "Los oficios librados por el Poder Judicial expedidos en los autos tramitados con auxiliatoria de pobreza, o con intervención de la Defensoría de Oficio o el Consultorio Jurídico de la Facultad de Derecho, de lo que deberá dejarse constancia en el oficio respectivo"
+    captured_at: 2026-12-21T00:14:41Z
+
+- id: exemption-registry-pension-power-of-attorney-filing
+  levy: registry-filing
+  scope: "Cartas poder para la gestión o cobro de jubilaciones, pensiones, préstamos, adelantos o créditos similares de hasta 20 UR: certificados de vigencia y documentos a inscribir"
+  norm: decree-553-1986
+  article: "8"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/decretos/553-1986?json=true
+    sha256: 2bff734e846a9e8623b20b33d8bb3e344bd10104aba04fe4e6b417fd126e3030
+    excerpt: "Los certificados que se soliciten para acreditar la vigencia de carta poderes, y los documentos que se presenten a inscribir relacionadas con éstas, y cuya finalidad fuere la gestión o cobro de jubilaciones, pensiones, préstamos, adelantos o demás créditos similares cuyo monto no exceda de 20 Unidades Reajustables"
+    captured_at: 2026-12-21T00:14:41Z
+
+- id: exemption-registry-court-order-legal-aid-filing
+  levy: registry-filing
+  scope: "Oficios del Poder Judicial expedidos en autos con auxiliatoria de pobreza o con intervención de la Defensoría de Oficio o del Consultorio Jurídico de la Facultad de Derecho, con constancia en el oficio (art. 8 lit. d)"
+  norm: decree-553-1986
+  article: "8"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/decretos/553-1986?json=true
+    sha256: 2bff734e846a9e8623b20b33d8bb3e344bd10104aba04fe4e6b417fd126e3030
+    excerpt: "Los oficios librados por el Poder Judicial expedidos en los autos tramitados con auxiliatoria de pobreza, o con intervención de la Defensoría de Oficio o el Consultorio Jurídico de la Facultad de Derecho, de lo que deberá dejarse constancia en el oficio respectivo"
+    captured_at: 2026-12-21T00:14:41Z
+
+- id: exemption-registry-subsidized-housing-certificate
+  levy: registry-certificate
+  scope: "Operaciones del Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y los llamados asentamientos irregulares"
+  norm: law-17296
+  article: "316"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17296-2001/316?json=true
+    sha256: b94f59bad6cb926b17fc086d6c88a6f4e1fc3a25838ef39746e8ed04dc7f227c
+    excerpt: "Exonérase del pago del impuesto a los servicios registrales establecido por el artículo 83 del Decreto-Ley N° 15.167, de 6 de agosto de 1981 [...] a las operaciones realizadas por el Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y a los llamados asentamientos irregulares"
+    captured_at: 2026-12-21T00:15:26Z
+
+- id: exemption-registry-subsidized-housing-certificate-extension
+  levy: registry-certificate-extension
+  scope: "Operaciones del Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y los llamados asentamientos irregulares"
+  norm: law-17296
+  article: "316"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17296-2001/316?json=true
+    sha256: b94f59bad6cb926b17fc086d6c88a6f4e1fc3a25838ef39746e8ed04dc7f227c
+    excerpt: "Exonérase del pago del impuesto a los servicios registrales establecido por el artículo 83 del Decreto-Ley N° 15.167, de 6 de agosto de 1981 [...] a las operaciones realizadas por el Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y a los llamados asentamientos irregulares"
+    captured_at: 2026-12-21T00:15:26Z
+
+- id: exemption-registry-subsidized-housing-filing
+  levy: registry-filing
+  scope: "Operaciones del Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y los llamados asentamientos irregulares"
+  norm: law-17296
+  article: "316"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17296-2001/316?json=true
+    sha256: b94f59bad6cb926b17fc086d6c88a6f4e1fc3a25838ef39746e8ed04dc7f227c
+    excerpt: "Exonérase del pago del impuesto a los servicios registrales establecido por el artículo 83 del Decreto-Ley N° 15.167, de 6 de agosto de 1981 [...] a las operaciones realizadas por el Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y a los llamados asentamientos irregulares"
+    captured_at: 2026-12-21T00:15:26Z
+
+- id: exemption-registry-subsidized-housing-commerce-books
+  levy: registry-commerce-books
+  scope: "Operaciones del Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y los llamados asentamientos irregulares"
+  norm: law-17296
+  article: "316"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17296-2001/316?json=true
+    sha256: b94f59bad6cb926b17fc086d6c88a6f4e1fc3a25838ef39746e8ed04dc7f227c
+    excerpt: "Exonérase del pago del impuesto a los servicios registrales establecido por el artículo 83 del Decreto-Ley N° 15.167, de 6 de agosto de 1981 [...] a las operaciones realizadas por el Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y a los llamados asentamientos irregulares"
+    captured_at: 2026-12-21T00:15:26Z
+
+- id: exemption-registry-subsidized-housing-certificate-urgent
+  levy: registry-certificate-urgent
+  scope: "Operaciones del Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y los llamados asentamientos irregulares"
+  norm: law-17296
+  article: "316"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17296-2001/316?json=true
+    sha256: b94f59bad6cb926b17fc086d6c88a6f4e1fc3a25838ef39746e8ed04dc7f227c
+    excerpt: "Exonérase del pago del impuesto a los servicios registrales establecido por el artículo 83 del Decreto-Ley N° 15.167, de 6 de agosto de 1981 [...] a las operaciones realizadas por el Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y a los llamados asentamientos irregulares"
+    captured_at: 2026-12-21T00:15:26Z
+
+- id: exemption-registry-subsidized-housing-priority-reservation
+  levy: registry-priority-reservation
+  scope: "Operaciones del Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y los llamados asentamientos irregulares"
+  norm: law-17296
+  article: "316"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17296-2001/316?json=true
+    sha256: b94f59bad6cb926b17fc086d6c88a6f4e1fc3a25838ef39746e8ed04dc7f227c
+    excerpt: "Exonérase del pago del impuesto a los servicios registrales establecido por el artículo 83 del Decreto-Ley N° 15.167, de 6 de agosto de 1981 [...] a las operaciones realizadas por el Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente para la ejecución de sus programas de vivienda subsidiados y a los llamados asentamientos irregulares"
+    captured_at: 2026-12-21T00:15:26Z
+
+- id: exemption-registry-ministries-information
+  levy: registry-certificate
+  scope: "Información que soliciten el Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente y el Ministerio de Transporte y Obras Públicas para el cumplimiento de sus programas"
+  norm: law-16736
+  article: "368"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/16736-1996/368?json=true
+    sha256: a68b77859dbdc0b075e928f49f627f8cef3359960d5c22bfba88b3d295c98182
+    excerpt: "La información que soliciten los Ministerios de Vivienda, Ordenamiento Territorial y Medio Ambiente y de Transporte y Obras Públicas, para el cumplimiento de sus programas, no estará gravada por el Impuesto Servicios Registrales"
+    captured_at: 2026-12-21T00:14:34Z
+
+- id: exemption-labour-court-tax
+  levy: court-tax
+  scope: "Parte trabajadora en procesos laborales; el empleador debe pagar los tributos judiciales si es condenado al pago de la demanda con costos"
+  norm: law-16134
+  article: "92"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/16134-1990/92?json=true
+    sha256: deff65038cc544a2b32a0f97ec415c017ce355c5db29c98683dd0ac814a61d5f
+    excerpt: "La parte del trabajador estará exonerada del pago de tributos judiciales pero el patrono deberá satisfacerlos en caso de ser condenado al pago de la demanda con costos"
+    captured_at: 2026-12-21T00:14:02Z
+
+- id: exemption-labour-court-tax-no-estimate-peace-court
+  levy: court-tax-no-estimate-peace-court
+  scope: "Parte trabajadora en procesos laborales; el empleador debe pagar los tributos judiciales si es condenado al pago de la demanda con costos"
+  norm: law-16134
+  article: "92"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/16134-1990/92?json=true
+    sha256: deff65038cc544a2b32a0f97ec415c017ce355c5db29c98683dd0ac814a61d5f
+    excerpt: "La parte del trabajador estará exonerada del pago de tributos judiciales pero el patrono deberá satisfacerlos en caso de ser condenado al pago de la demanda con costos"
+    captured_at: 2026-12-21T00:14:02Z
+
+- id: exemption-labour-court-tax-no-estimate
+  levy: court-tax-no-estimate
+  scope: "Parte trabajadora en procesos laborales; el empleador debe pagar los tributos judiciales si es condenado al pago de la demanda con costos"
+  norm: law-16134
+  article: "92"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/16134-1990/92?json=true
+    sha256: deff65038cc544a2b32a0f97ec415c017ce355c5db29c98683dd0ac814a61d5f
+    excerpt: "La parte del trabajador estará exonerada del pago de tributos judiciales pero el patrono deberá satisfacerlos en caso de ser condenado al pago de la demanda con costos"
+    captured_at: 2026-12-21T00:14:02Z
+
+- id: exemption-labour-court-tax-rent-demand
+  levy: court-tax-rent-demand
+  scope: "Parte trabajadora en procesos laborales; el empleador debe pagar los tributos judiciales si es condenado al pago de la demanda con costos"
+  norm: law-16134
+  article: "92"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/16134-1990/92?json=true
+    sha256: deff65038cc544a2b32a0f97ec415c017ce355c5db29c98683dd0ac814a61d5f
+    excerpt: "La parte del trabajador estará exonerada del pago de tributos judiciales pero el patrono deberá satisfacerlos en caso de ser condenado al pago de la demanda con costos"
+    captured_at: 2026-12-21T00:14:02Z
+
+- id: exemption-labour-court-tax-eviction
+  levy: court-tax-eviction
+  scope: "Parte trabajadora en procesos laborales; el empleador debe pagar los tributos judiciales si es condenado al pago de la demanda con costos"
+  norm: law-16134
+  article: "92"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/16134-1990/92?json=true
+    sha256: deff65038cc544a2b32a0f97ec415c017ce355c5db29c98683dd0ac814a61d5f
+    excerpt: "La parte del trabajador estará exonerada del pago de tributos judiciales pero el patrono deberá satisfacerlos en caso de ser condenado al pago de la demanda con costos"
+    captured_at: 2026-12-21T00:14:02Z
