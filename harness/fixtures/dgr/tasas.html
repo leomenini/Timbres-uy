@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección General de Registros</title>
+<link rel="icon" type="image/png" href="/dgr.png">
+<style>
+  html,body{margin:0;padding:0}
+  body{-webkit-font-smoothing:antialiased}
+</style>
+<!-- ============================================================
+     DGR · TEMA DE COLORES POR FECHA
+     Por defecto el portal usa la paleta institucional azul/dorada.
+     Durante marzo (3) y noviembre (11) se activa el tema violeta
+     (Día de la Mujer / 25N). El script fija la clase en <html>
+     antes del render para evitar parpadeos.
+     ============================================================ -->
+<style>
+  :root{
+    --dgr-deepest:#082f47;
+    --dgr-deep:#0a2c40;
+    --dgr-primary:#1a5075;
+    --dgr-primary-2:#15678c;
+    --dgr-light:#cfe0ea;
+    --dgr-light-2:#cfe0ea;
+    --dgr-soft:#9fc6dc;
+    --dgr-surface:#f2f5fa;
+    --dgr-surface-2:#f3f6f9;
+    --dgr-ink:#2b3a47;
+    --dgr-muted:#6b7b8a;
+    --dgr-muted-2:#7d8b99;
+    --dgr-primary-rgb:26,80,117;
+    --dgr-deep-rgb:10,44,64;
+    --dgr-light-rgb:207,224,234;
+    --dgr-accent:#ebaa2f;
+    --dgr-accent-2:#f2a900;
+    --dgr-accent-soft:#fbe6b8;
+    --dgr-accent-rgb:235,170,47;
+  }
+  html.dgr-theme-violet{
+    --dgr-deepest:#22036a;
+    --dgr-deep:#2c0580;
+    --dgr-primary:#3e038e;
+    --dgr-primary-2:#5a189d;
+    --dgr-light:#efe8fd;
+    --dgr-light-2:#e6dcfb;
+    --dgr-soft:#c4b0ee;
+    --dgr-surface:#f5f3fd;
+    --dgr-surface-2:#fbfaff;
+    --dgr-ink:#241640;
+    --dgr-muted:#5f5470;
+    --dgr-muted-2:#77698a;
+    --dgr-primary-rgb:62,3,142;
+    --dgr-deep-rgb:44,5,128;
+    --dgr-light-rgb:239,232,253;
+    --dgr-accent:#efe8fd;
+    --dgr-accent-2:#e6dcfb;
+    --dgr-accent-soft:#efe8fd;
+    --dgr-accent-rgb:239,232,253;
+  }
+  #dgr-hero .field svg{color:var(--dgr-soft)}
+  #dgr-hero .card .ico{color:var(--dgr-light-2)}
+  #dgr-hero .card.primary .ico{color:var(--dgr-deep)}
+  #dgr-hero .card > svg{color:var(--dgr-light-2)}
+  #dgr-hero .card.primary > svg{color:var(--dgr-light)}
+</style>
+<script>
+(function(){
+  var m = new Date().getMonth() + 1;
+  if (m === 3 || m === 11) {
+    document.documentElement.classList.add('dgr-theme-violet');
+  }
+})();
+</script>
+</head>
+<body>
+<script src="/header-loader.js"></script>
+<!-- ============================================================
+     DGR · COLORES DÍA DE LA MUJER PARA LA BARRA SUPERIOR Y EL MENÚ
+     El menú viene de /cabezal-menu.html (compartido por todo el sitio).
+     Estos estilos lo recolorean SOLO en el index. Para volver al azul,
+     borrar este bloque. Colores: var(--dgr-primary) violeta · var(--dgr-light) lavanda (paleta intranet)
+     ============================================================ -->
+<style>
+  html.dgr-theme-violet #dgr-bar{background:linear-gradient(90deg,var(--dgr-deep),var(--dgr-primary)) !important;color:var(--dgr-light) !important;
+    border-bottom:1px solid rgba(var(--dgr-light-rgb),.25) !important}
+  html.dgr-theme-violet #dgr-bar .item svg,html.dgr-theme-violet #dgr-bar .dot{color:var(--dgr-light) !important}
+  html.dgr-theme-violet #dgr-bar .left a{color:var(--dgr-light) !important}
+  html.dgr-theme-violet #dgr-bar a{color:var(--dgr-light) !important}
+  html.dgr-theme-violet #dgr-bar a:hover{color:#fff !important}
+  html.dgr-theme-violet #dgr-bar .right .reg{background:var(--dgr-light) !important;color:var(--dgr-primary) !important}
+  html.dgr-theme-violet #dgr-bar .right .reg:hover{background:#fff !important}
+  html.dgr-theme-violet #dgr-bar .social a{background:rgba(var(--dgr-light-rgb),.14) !important;color:var(--dgr-light) !important}
+  html.dgr-theme-violet #dgr-bar .social a:hover{background:var(--dgr-light) !important;color:var(--dgr-primary) !important}
+  html.dgr-theme-violet #dgr-header nav button.nav-item,html.dgr-theme-violet #dgr-header nav a.nav-item{color:var(--dgr-deep) !important}
+  html.dgr-theme-violet #dgr-header nav button.nav-item:hover,html.dgr-theme-violet #dgr-header nav a.nav-item:hover{background:var(--dgr-surface) !important;color:var(--dgr-primary) !important;border-bottom-color:var(--dgr-primary) !important}
+  html.dgr-theme-violet #dgr-header nav button.nav-item.active{background:var(--dgr-light) !important;color:var(--dgr-primary) !important}
+  html.dgr-theme-violet #dgr-header nav .nav-ripple{background:rgba(var(--dgr-primary-rgb),.18) !important}
+  html.dgr-theme-violet #dgr-header .burger svg{color:var(--dgr-primary) !important}
+  html.dgr-theme-violet #dgr-header .burger:hover{background:var(--dgr-surface) !important}
+  html.dgr-theme-violet #dgr-header .cta{background:linear-gradient(135deg,var(--dgr-primary-2),var(--dgr-primary)) !important;box-shadow:0 4px 12px rgba(var(--dgr-primary-rgb),.25) !important}
+  html.dgr-theme-violet #dgr-header .cta:hover{background:linear-gradient(135deg,var(--dgr-primary-2),var(--dgr-primary)) !important;box-shadow:0 10px 22px -6px rgba(var(--dgr-primary-rgb),.5) !important}
+</style>
+
+<!-- ============================================================
+     DGR · PRELOADER
+     Pantalla de carga inicial. Autónomo: prefijo #dgr-preloader.
+     Colores: var(--dgr-primary) violeta · var(--dgr-light) lavanda (paleta intranet) (Día de la Mujer)
+     ============================================================ -->
+<style>
+  #dgr-preloader,#dgr-preloader *{box-sizing:border-box;margin:0;padding:0;font-family:'Public Sans',system-ui,sans-serif}
+  #dgr-preloader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(120% 140% at 50% 0%,var(--dgr-primary-2) 0%,var(--dgr-deep) 55%,var(--dgr-deepest) 100%);
+    transition:opacity .6s cubic-bezier(.4,0,.2,1),filter .6s cubic-bezier(.4,0,.2,1),visibility .6s}
+  #dgr-preloader.hide{opacity:0;filter:blur(6px);visibility:hidden;pointer-events:none}
+  #dgr-preloader::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(46% 46% at 22% 18%,rgba(var(--dgr-light-rgb),.14),transparent 60%),
+      radial-gradient(50% 50% at 82% 86%,rgba(255,255,255,.06),transparent 60%);pointer-events:none}
+  #dgr-preloader .pl-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center;
+    animation:dgr-rise .8s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes dgr-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  #dgr-preloader .pl-ring{position:relative;width:92px;height:92px;display:flex;align-items:center;justify-content:center}
+  #dgr-preloader .pl-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+  #dgr-preloader .pl-ring circle.track{stroke:rgba(255,255,255,.12)}
+  #dgr-preloader .pl-ring circle.arc{stroke:url(#dgr-grad);stroke-linecap:round;
+    stroke-dasharray:210;stroke-dashoffset:160;animation:dgr-spin 1.3s cubic-bezier(.65,0,.35,1) infinite}
+  @keyframes dgr-spin{to{transform:rotate(360deg)}}
+  #dgr-preloader .pl-mark{position:relative;width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(135deg,var(--dgr-light),#ffffff);box-shadow:0 0 0 0 rgba(var(--dgr-light-rgb),.5);
+    animation:dgr-pulse 1.3s ease-in-out infinite}
+  @keyframes dgr-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(var(--dgr-light-rgb),.45)}50%{transform:scale(.86);box-shadow:0 0 0 10px rgba(var(--dgr-light-rgb),0)}}
+  #dgr-preloader .pl-title{font-size:28px;font-weight:700;color:#fff;letter-spacing:-.2px}
+  #dgr-preloader .pl-sub{font-size:14.5px;color:rgba(255,255,255,.62);letter-spacing:.2px}
+  #dgr-preloader .pl-bar{width:180px;height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+  #dgr-preloader .pl-bar span{display:block;height:100%;width:40%;border-radius:2px;
+    background:linear-gradient(90deg,var(--dgr-light),#ffffff);animation:dgr-bar 1.4s ease-in-out infinite}
+  @keyframes dgr-bar{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+  @media (prefers-reduced-motion: reduce){
+    #dgr-preloader .pl-wrap, #dgr-preloader .pl-ring circle.arc, #dgr-preloader .pl-mark, #dgr-preloader .pl-bar span{animation:none}
+  }
+</style>
+<div id="dgr-preloader">
+  <div class="pl-wrap">
+    <div class="pl-ring">
+      <svg viewBox="0 0 92 92">
+        <defs>
+          <linearGradient id="dgr-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#ffffff"/>
+          </linearGradient>
+        </defs>
+        <circle class="track" cx="46" cy="46" r="38" fill="none" stroke-width="5"/>
+        <circle class="arc" cx="46" cy="46" r="38" fill="none" stroke-width="5"/>
+      </svg>
+      <div class="pl-mark"></div>
+    </div>
+    <div class="pl-title">Registros</div>
+    <div class="pl-sub">Cargando sitio...</div>
+    <div class="pl-bar"><span></span></div>
+  </div>
+</div>
+<script>
+(function(){
+  var pl = document.getElementById('dgr-preloader');
+  if(!pl) return;
+  // Solo mostrar el preloader al ingresar directamente a portal.dgr.gub.uy.
+  // Si la navegación viene de un link interno del mismo sitio (items del menú), se omite.
+  var sameSiteRef = false;
+  try {
+    if (document.referrer) {
+      var refHost = new URL(document.referrer).hostname;
+      if (refHost === location.hostname) sameSiteRef = true;
+    }
+  } catch(e){}
+  if (sameSiteRef) { pl.remove(); return; }
+  function hide(){ pl.classList.add('hide'); }
+  window.addEventListener('load', function(){ setTimeout(hide, 350); });
+  setTimeout(hide, 3000); // resguardo por si 'load' tarda
+})();
+</script>
+
+<!-- ============================================================
+     DGR · EFECTO DE SCROLL (revelado al bajar con el mouse)
+     Aplica fade + desplazamiento a bloques marcados con [data-dgr-reveal]
+     al entrar en pantalla. Autónomo, no requiere librerías externas.
+     ============================================================ -->
+<style>
+  [data-dgr-reveal]{opacity:0;transform:translateY(28px);
+    transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+  [data-dgr-reveal].dgr-in{opacity:1;transform:translateY(0)}
+  @media (prefers-reduced-motion: reduce){
+    [data-dgr-reveal]{opacity:1;transform:none;transition:none}
+  }
+</style>
+<script>
+(function(){
+  function ready(fn){
+    if(document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+  ready(function(){
+    // Marca como "revelables" los bloques principales de cada sección DGR.
+    var selectors = [
+      '#dgr-inst .inst-link', '#dgr-inst .inst-feat',
+      '#dgr-norm .norm-link', '#dgr-norm .norm-feat',
+      '#dgr-servnav .serv-link', '#dgr-servnav .serv-feat',
+      '#dgr-tram .tram-link', '#dgr-tram .tram-feat',
+      '#dgr-value .val-card',
+      '#dgr-footer .top > div'
+    ];
+    var els = document.querySelectorAll(selectors.join(','));
+    if(!els.length || !('IntersectionObserver' in window)) return;
+    els.forEach(function(el, i){
+      el.setAttribute('data-dgr-reveal', '');
+      el.style.transitionDelay = Math.min(i % 6, 5) * 60 + 'ms';
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('dgr-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  });
+})();
+</script>
+
+
+
+
+<!-- ===== DGR · CABEZAL / HERO =====
+     Pegar en un módulo "HTML personalizado" debajo del menú.
+     Autónomo: estilos con prefijo #dgr-hero. -->
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  #dgr-hero,#dgr-hero *{box-sizing:border-box;margin:0;padding:0;font-family:'Public Sans',system-ui,sans-serif}
+  #dgr-hero{position:relative;width:100%;
+    overflow:hidden;background:linear-gradient(118deg,var(--dgr-deep) 0%,var(--dgr-primary) 52%,var(--dgr-primary-2) 100%)}
+
+  /* grilla fina evocando una ficha registral / fólio */
+  #dgr-hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(70% 90% at 78% 30%,#000 0%,transparent 72%);
+    mask-image:radial-gradient(70% 90% at 78% 30%,#000 0%,transparent 72%)}
+
+  #dgr-hero .glow2{position:absolute;bottom:-220px;left:-140px;width:560px;height:560px;border-radius:50%;
+    background:radial-gradient(circle,rgba(var(--dgr-light-rgb),.10),transparent 65%);pointer-events:none}
+
+  /* sello institucional en filigrana, hermano visual del sello de e-Libros */
+  #dgr-hero .seal{position:absolute;top:50%;right:-70px;transform:translateY(-50%);width:460px;height:460px;
+    opacity:.16;pointer-events:none}
+  #dgr-hero .seal .ring{transform-origin:230px 230px;animation:dgr-hero-spin 60s linear infinite}
+  @keyframes dgr-hero-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  #dgr-hero .seal text{font-family:'JetBrains Mono',monospace;font-size:15px;fill:var(--dgr-light);letter-spacing:4px}
+  @media(prefers-reduced-motion:reduce){#dgr-hero .seal .ring{animation:none}}
+
+  #dgr-hero .wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:72px 40px 110px;
+    display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+
+  #dgr-hero .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--dgr-light-2);font-size:13px;
+    font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px}
+  #dgr-hero .eyebrow i{width:30px;height:2px;background:var(--dgr-light);border-radius:2px}
+  #dgr-hero h1{font-size:54px;line-height:1.05;font-weight:800;color:#fff;letter-spacing:-.02em;
+    margin-bottom:20px;text-wrap:balance}
+  #dgr-hero .lead{font-size:19px;line-height:1.55;color:var(--dgr-light);max-width:520px;margin-bottom:34px}
+  #dgr-hero form{display:flex;gap:10px;max-width:540px;margin-bottom:18px}
+  #dgr-hero .field{flex:1;display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;
+    padding:0 18px;height:56px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+  #dgr-hero .field input{border:none;outline:none;font-size:16px;color:var(--dgr-deep);width:100%;background:transparent}
+  #dgr-hero form button{border:none;cursor:pointer;font-weight:700;font-size:16px;color:var(--dgr-deep);background:var(--dgr-accent);
+    border-radius:12px;padding:0 26px;height:56px;box-shadow:0 12px 24px rgba(var(--dgr-accent-rgb),.28);transition:filter .15s ease}
+  #dgr-hero form button:hover{filter:brightness(1.06)}
+  #dgr-hero .freq{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--dgr-light-2);font-size:14px}
+  #dgr-hero .freq b{font-weight:600}
+  #dgr-hero .freq a{color:var(--dgr-light);text-decoration:none;border-bottom:1px solid rgba(var(--dgr-light-rgb),.35);padding-bottom:1px}
+  #dgr-hero .freq a:hover{border-color:var(--dgr-light)}
+  #dgr-hero .sep{color:var(--dgr-soft)}
+
+  #dgr-hero .access{position:relative;display:flex;flex-direction:column;gap:14px;width:100%}
+  #dgr-hero .label{color:var(--dgr-light-2);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:2px;padding-left:4px}
+  #dgr-hero .card{display:flex;flex-direction:row;align-items:center;gap:18px;text-decoration:none;
+    border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+    transition:transform .15s ease,background .15s ease}
+  #dgr-hero .card:hover{transform:translateY(-2px);background:rgba(255,255,255,.11)}
+  #dgr-hero .card.primary{background:rgba(var(--dgr-accent-rgb),.12);border-color:rgba(var(--dgr-accent-rgb),.45)}
+  #dgr-hero .card.primary:hover{background:rgba(var(--dgr-accent-rgb),.18)}
+  #dgr-hero .ico{flex:none;width:52px;height:52px;border-radius:13px;background:rgba(255,255,255,.1);
+    display:flex;align-items:center;justify-content:center}
+  #dgr-hero .card.primary .ico{background:var(--dgr-accent)}
+  #dgr-hero .txt{flex:1;text-align:left}
+  #dgr-hero .txt b{display:block;font-size:18px;font-weight:700;color:#fff;margin-bottom:3px}
+  #dgr-hero .txt small{display:block;font-size:13.5px;color:var(--dgr-light);line-height:1.4}
+
+  @media(max-width:880px){
+    #dgr-hero .seal{display:none}
+    #dgr-hero .wrap{grid-template-columns:1fr;gap:40px;padding:48px 24px 76px}
+    #dgr-hero h1{font-size:38px}
+  }
+</style>
+
+<section id="dgr-hero">
+  <div class="glow2"></div>
+  <svg class="seal" viewBox="0 0 460 460" aria-hidden="true">
+    <g class="ring">
+      <path id="dgr-hero-ring" d="M 230,30 A 200,200 0 1 1 229.9,30" fill="none"/>
+      <text><textPath href="#dgr-hero-ring" startOffset="0%">DIRECCIÓN GENERAL DE REGISTROS · URUGUAY · DIRECCIÓN GENERAL DE REGISTROS · URUGUAY ·</textPath></text>
+    </g>
+    <circle cx="230" cy="230" r="140" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"/>
+    <circle cx="230" cy="230" r="128" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+  </svg>
+
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><i></i>Portal Institucional</div>
+      <h1>Dirección General de Registros</h1>
+      <p class="lead">Acceda de forma segura a convenios, usuarios externos y trámites remotos desde un único punto digital.</p>
+
+      <div style="position:relative;max-width:540px;margin-bottom:18px">
+        <form id="dgr-search-form" style="display:flex;gap:10px">
+          <div class="field">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="dgr-search-input" type="text" autocomplete="off" placeholder="Buscar un trámite o servicio…">
+          </div>
+          <button type="submit">Buscar</button>
+        </form>
+        <div id="dgr-search-results" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;
+          background:#fff;border-radius:14px;box-shadow:0 24px 48px -16px rgba(0,0,0,.35);overflow:hidden;z-index:50;max-height:360px;overflow-y:auto"></div>
+      </div>
+
+      <div class="freq">
+        <b>Frecuentes:</b>
+        <a href="https://www.dgr.gub.uy/ELIBROS17/uy.gub.dgr.elibros.login">Libros</a><span class="sep">·</span>
+        <a href="https://www.dgr.gub.uy/ReservaCupos/servlet/com.cupos.wpinicio">Reservas</a><span class="sep">·</span>
+        <a href="https://www.dgr.gub.uy/SisUsuariosExt/sisusuariosext.dgr.gub.uy.loginexterno">Reseteo de contraseña</a><span class="sep">·</span>
+        <a href="/servicios/solicitudes/Informacionyreclamossolicitudes.html">Información y reclamos</a>
+      </div>
+    </div>
+
+    <div class="access">
+      <div class="label">Accesos directos</div>
+
+      <a class="card primary" href="https://portal.dgr.gub.uy/servicios/informacion_general/Convenios.html">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span>
+        <span class="txt"><b>Ingresar a convenios</b><small>Acceso autenticado para usuarios externos.</small></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+
+      <a class="card" href="https://www.dgr.gub.uy/FDD17/servlet/uy.gub.dgr.fdd.inicio">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span>
+        <span class="txt"><b>Descarga Constancia Inscripción Digital</b><small>Obtené tu constancia de inscripción en formato digital.</small></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+
+      <a class="card" href="/criterios-de-ingreso.html">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/><path d="M9 12h6"/><path d="M9 16h4"/></svg></span>
+        <span class="txt"><b>Criterios de ingreso</b><small>Requisitos y documentación necesaria.</small></span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     3 RECUADROS PRÁCTICOS — DGR
+     Trámites en línea / ¿Necesitás ayuda? / Antes de venir
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  #dgr-value, #dgr-value *, #dgr-value *::before, #dgr-value *::after { box-sizing: border-box !important; }
+  #dgr-value, #dgr-value * { text-transform: none !important; font-style: normal !important; }
+
+  #dgr-value {
+    --primary: var(--dgr-primary); --accent: var(--dgr-primary); --ink: var(--dgr-ink); --muted: var(--dgr-muted);
+    font-family: "Public Sans", system-ui, sans-serif !important;
+    width: 100% !important; margin: 0 !important;
+    padding: 0 24px 40px !important;
+    background: linear-gradient(180deg,var(--dgr-surface),var(--dgr-surface-2)) !important;
+    position: relative !important; z-index: 2 !important;
+  }
+  /* tarjetas montadas sobre el borde inferior del hero */
+  #dgr-value .val-grid {
+    display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 24px !important;
+    max-width: 1240px !important; margin: 0 auto -44px !important;
+    position: relative !important; top: -44px !important;
+  }
+  #dgr-value a.val-card {
+    position: relative !important; overflow: hidden !important;
+    display: flex !important; flex-direction: row !important; align-items: flex-start !important;
+    gap: 18px !important; text-decoration: none !important; color: inherit !important;
+    padding: 32px 30px !important; margin: 0 !important; border-radius: 16px !important;
+    background: #fff !important; border: 1px solid rgba(var(--dgr-primary-rgb),.1) !important;
+    box-shadow: 0 2px 6px rgba(var(--dgr-deep-rgb),.08), 0 24px 48px -20px rgba(var(--dgr-deep-rgb),.45) !important;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease !important;
+  }
+  #dgr-value a.val-card::before {
+    content: "" !important; position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important; height: 3px !important;
+    background: var(--accent) !important; transform: scaleX(0) !important; transform-origin: left !important;
+    transition: transform .3s ease !important;
+  }
+  #dgr-value a.val-card:hover { transform: translateY(-4px) !important; border-color: rgba(var(--dgr-primary-rgb),.22) !important;
+    box-shadow: 0 4px 10px rgba(var(--dgr-deep-rgb),.10), 0 30px 56px -20px rgba(var(--dgr-deep-rgb),.55) !important; }
+  #dgr-value a.val-card:hover::before { transform: scaleX(1) !important; }
+  #dgr-value a.val-card:active { transform: translateY(-1px) !important; }
+
+  #dgr-value .val-ico {
+    width: 50px !important; height: 50px !important; border-radius: 12px !important;
+    background: rgba(var(--dgr-primary-rgb),.07) !important; border: 1px solid rgba(var(--dgr-primary-rgb),.12) !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    color: var(--primary) !important; flex-shrink: 0 !important;
+    transition: background .25s ease, color .25s ease, border-color .25s ease !important;
+  }
+  #dgr-value .val-ico svg { width: 24px !important; height: 24px !important; display: block !important; }
+  #dgr-value a.val-card:hover .val-ico { background: var(--primary) !important; border-color: var(--primary) !important; color: #fff !important; }
+
+  #dgr-value .val-body { display: flex !important; flex-direction: column !important; gap: 8px !important; min-width: 0 !important; padding-top: 2px !important; }
+  #dgr-value .val-title {
+    margin: 0 !important; font-size: 17px !important;
+    font-weight: 700 !important; color: var(--ink) !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important;
+    transition: color .22s ease !important;
+  }
+  #dgr-value .val-arrow {
+    width: 24px !important; height: 24px !important; border-radius: 50% !important; flex: none !important;
+    background: rgba(var(--dgr-primary-rgb),.08) !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    transition: background .2s ease, transform .2s ease !important;
+  }
+  #dgr-value .val-arrow svg { width: 12px !important; height: 12px !important; color: var(--primary) !important; display: block !important; transition: color .2s ease !important; }
+  #dgr-value a.val-card:hover .val-arrow { background: var(--accent) !important; transform: translateX(3px) !important; }
+  #dgr-value a.val-card:hover .val-arrow svg { color: #fff !important; }
+  #dgr-value .val-text { margin: 0 !important; font-size: 14px !important; line-height: 1.55 !important; color: var(--muted) !important; }
+
+  @media (max-width: 900px) {
+    #dgr-value .val-grid { grid-template-columns: 1fr !important; gap: 14px !important; top: -30px !important; margin-bottom: -30px !important; }
+  }
+</style>
+
+<div id="dgr-value">
+  <div class="val-grid">
+    <a class="val-card" href="/tramites-en-linea.html">
+      <span class="val-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path><path d="M8.5 11.5l2 2 4.5-4.5"></path></svg>
+      </span>
+      <span class="val-body">
+        <p class="val-title">Trámites en línea <span class="val-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></span></p>
+        <p class="val-text">Reservá, consultá y descargá documentos sin salir de casa, las 24 horas.</p>
+      </span>
+    </a>
+
+    <a class="val-card" href="tel:+59824025642">
+      <span class="val-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+      </span>
+      <span class="val-body">
+        <p class="val-title">¿Necesitás ayuda? <span class="val-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></span></p>
+        <p class="val-text">Mesa de Ayuda: 2 402 56 42, Int 1730, de 9:15 a 15:00 h.<br><span>info&#64;dgr&#46;gub&#46;uy</span></p>
+      </span>
+    </a>
+
+    <a class="val-card" href="/antes-de-venir.html">
+      <span class="val-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path><path d="M9 13l2 2 4-4"></path></svg>
+      </span>
+      <span class="val-body">
+        <p class="val-title">Antes de venir <span class="val-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"></polyline></svg></span></p>
+        <p class="val-text">Consultá los requisitos y la documentación necesaria para tu trámite.</p>
+      </span>
+    </a>
+  </div>
+</div>
+
+<!-- ===== DGR · SERVICIOS DIGITALES =====
+     Pegar en un módulo "HTML personalizado". Autónomo: prefijo #dgr-serv. -->
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  #dgr-serv,#dgr-serv *{box-sizing:border-box;margin:0;padding:0;font-family:'Public Sans',system-ui,sans-serif}
+  #dgr-serv{background:var(--dgr-surface);padding:64px 0 40px}
+  #dgr-serv .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+  #dgr-serv .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+  #dgr-serv .kicker{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dgr-primary);font-weight:700;margin-bottom:10px}
+  #dgr-serv .kicker i{width:30px;height:2px;background:var(--dgr-primary);border-radius:2px;display:block}
+  #dgr-serv h2{font-family:'Public Sans',system-ui,sans-serif;font-weight:800;font-size:34px;color:var(--dgr-primary);letter-spacing:-.01em}
+  #dgr-serv .all{display:inline-flex;align-items:center;gap:7px;color:var(--dgr-primary-2);font-weight:700;font-size:14.5px;text-decoration:none}
+  #dgr-serv .all:hover{color:var(--dgr-primary)}
+  #dgr-serv .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  #dgr-serv .card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--dgr-light-2);border-radius:16px;
+    padding:22px;min-height:172px;text-decoration:none;overflow:hidden;
+    box-shadow:0 1px 2px rgba(var(--dgr-deep-rgb),.05), 0 10px 24px -18px rgba(var(--dgr-deep-rgb),.25);
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  #dgr-serv .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--dgr-primary);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+  #dgr-serv .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;
+    background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(var(--dgr-primary-rgb),.08),transparent 70%)}
+  #dgr-serv .card:hover::after{opacity:1}
+  #dgr-serv .card:hover{border-color:rgba(var(--dgr-primary-rgb),.22);box-shadow:0 4px 10px rgba(var(--dgr-deep-rgb),.06), var(--sx,0px) calc(20px + var(--sy,0px)) 36px -16px rgba(var(--dgr-deep-rgb),.36);
+    transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px)}
+  #dgr-serv .card.tilt{transition:transform .1s ease-out,box-shadow .1s ease-out,border-color .25s ease}
+  #dgr-serv .card:hover::before{transform:scaleX(1)}
+  #dgr-serv .card:active{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px) scale(.99)}
+  #dgr-serv .card:hover .ico{background:var(--dgr-primary);color:#fff;box-shadow:0 8px 14px -6px rgba(var(--dgr-primary-rgb),.5);transform:translate(var(--px,0px),var(--py,0px))}
+  #dgr-serv .ico{width:46px;height:46px;border-radius:11px;background:rgba(var(--dgr-primary-rgb),.07);border:1px solid rgba(var(--dgr-primary-rgb),.12);color:var(--dgr-primary);display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .15s ease-out}
+  #dgr-serv .t{font-weight:700;font-size:16px;color:var(--dgr-ink);margin-bottom:6px;transition:color .2s ease}
+  #dgr-serv .d{font-size:13px;color:var(--dgr-muted);line-height:1.45;flex:1;transition:color .2s ease}
+  #dgr-serv .cta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:14px}
+  #dgr-serv .cta-label{color:var(--dgr-primary-2);font-weight:700;font-size:13px;transition:color .2s ease}
+  #dgr-serv .arrow-badge{width:26px;height:26px;border-radius:50%;background:var(--dgr-surface);display:flex;align-items:center;justify-content:center;
+    flex:none;transition:background .2s ease,transform .2s ease}
+  #dgr-serv .arrow-badge svg{width:13px;height:13px;stroke:var(--dgr-primary-2);transition:stroke .2s ease}
+  @media(max-width:1100px){#dgr-serv .grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:760px){#dgr-serv{padding:44px 0 28px}#dgr-serv .wrap{padding:0 18px}#dgr-serv .grid{grid-template-columns:repeat(2,1fr)}#dgr-serv h2{font-size:27px}}
+  @media(max-width:440px){#dgr-serv .grid{grid-template-columns:1fr}}
+</style>
+
+<section id="dgr-serv">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kicker"><i></i>Servicios digitales</div>
+        <h2>¿Qué necesitás gestionar hoy?</h2>
+      </div>
+    </div>
+    <div class="grid">
+
+      <a class="card" href="https://adelante.uy/webapp/dgr.php">
+        <span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><text x="12" y="16.5" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" stroke="none">#</text></svg></span>
+        <span class="t">Seguimiento de turnos de galería</span>
+        <span class="d">Consultá el numerador de turnos en tiempo real.</span>
+        <span class="cta"><span class="cta-label">Consultar</span><span class="arrow-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card" href="https://www.dgr.gub.uy/SWI/public/consulta_solicitud.jsf">
+        <span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.6 7 22l5-3 5 3-1.2-8.4"/></svg></span>
+        <span class="t">Certificado registral</span>
+        <span class="d">Emisión y consulta de certificados en línea.</span>
+        <span class="cta"><span class="cta-label">Consultar</span><span class="arrow-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card" href="https://portaldesa.dgr.gub.uy/servicios/usuarios/FormulariosyMinutas.html">
+        <span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></span>
+        <span class="t">Formularios y Minutas</span>
+        <span class="d">Descargá los formularios y minutas para tus trámites.</span>
+        <span class="cta"><span class="cta-label">Descargar</span><span class="arrow-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card" href="https://www.dgr.gub.uy/SisUsuariosPub/sisusuariospub.dgr.gub.uy.olvidopassword">
+        <span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M15.5 6l2.5 2.5M13.3 8.2l2 2"/></svg></span>
+        <span class="t">Reseteo de contraseña</span>
+        <span class="d">Recuperación de credenciales de acceso.</span>
+        <span class="cta"><span class="cta-label">Recuperar</span><span class="arrow-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card" href="/tramites/Reserva-de-Prioridad-en-Línea.html">
+        <span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>
+        <span class="t">Reservas de prioridad</span>
+        <span class="d">Gestión y reserva de prioridad en línea.</span>
+        <span class="cta"><span class="cta-label">Ingresar</span><span class="arrow-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card" href="/tramites/documentos/Documentos-sin-retirar.html">
+        <span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg></span>
+        <span class="t">Documentos sin retirar</span>
+        <span class="d">Control y seguimiento de documentos pendientes.</span>
+        <span class="cta"><span class="cta-label">Retirar</span><span class="arrow-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card" href="/normativa/varios/resoluciones.html">
+        <span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>
+        <span class="t">Resoluciones</span>
+        <span class="d">Consulta de resoluciones y normativa institucional.</span>
+        <span class="cta"><span class="cta-label">Consultar</span><span class="arrow-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card" href="/servicios/usuarios/preguntas-frecuentes.html">
+        <span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17h.01"/></svg></span>
+        <span class="t">Preguntas frecuentes</span>
+        <span class="d">Respuestas a las consultas más comunes.</span>
+        <span class="cta"><span class="cta-label">Ver</span><span class="arrow-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card" href="/servicios/usuarios/requisitos-manuales.html">
+        <span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a2 2 0 0 1 2 2v14a2.5 2.5 0 0 0-2.5-2.5H2zM22 4h-6a2 2 0 0 0-2 2v14a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg></span>
+        <span class="t">Manuales</span>
+        <span class="d">Instructivos y guías de uso de los sistemas.</span>
+        <span class="cta"><span class="cta-label">Ver manuales</span><span class="arrow-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+      </a>
+
+      <a class="card" href="/firmas-no-validas-dgr.html">
+        <span class="ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M17 3l4 4L9 19l-5 1 1-5z"/></svg></span>
+        <span class="t">Firma digital no válida</span>
+        <span class="d">Verifique el estado de su firma digital.</span>
+        <span class="cta"><span class="cta-label">Consultar</span><span class="arrow-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  // Efecto 3D: la tarjeta se inclina siguiendo al mouse (no corre en táctiles ni con movimiento reducido)
+  var INCLINACION = 7;
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+
+  [].forEach.call(document.querySelectorAll('#dgr-serv .card'), function(card){
+    card.addEventListener('pointermove', function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width  - .5;
+      var y = (e.clientY - r.top)  / r.height - .5;
+      card.classList.add('tilt');
+      card.style.setProperty('--rx', (-y * INCLINACION * 2).toFixed(2) + 'deg');
+      card.style.setProperty('--ry', ( x * INCLINACION * 2).toFixed(2) + 'deg');
+      card.style.setProperty('--mx', ((x + .5) * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', ((y + .5) * 100).toFixed(1) + '%');
+      card.style.setProperty('--px', (x * 8).toFixed(1) + 'px');
+      card.style.setProperty('--py', (y * 8).toFixed(1) + 'px');
+      card.style.setProperty('--sx', (-x * 24).toFixed(1) + 'px');
+      card.style.setProperty('--sy', (-y * 24).toFixed(1) + 'px');
+    });
+    card.addEventListener('pointerleave', function(){
+      card.classList.remove('tilt');
+      ['--rx','--ry','--mx','--my','--px','--py','--sx','--sy'].forEach(function(v){
+        card.style.removeProperty(v);
+      });
+    });
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+
+<!-- ============================================================
+     DGR · FRANJA CAMPAÑA "EL RESPETO TAMBIÉN SE CONSTRUYE EN EL TRABAJO"
+     Versión discreta (una línea). Autónomo: prefijo #dgr-camp.
+     Lleva a /respeto-en-el-trabajo.html · Colores de la campaña: var(--dgr-primary) violeta · var(--dgr-light) lavanda
+     ============================================================ -->
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+  #dgr-camp,#dgr-camp *{box-sizing:border-box;margin:0;padding:0}
+  #dgr-camp{background:var(--dgr-surface);padding:8px 40px 32px;font-family:'Public Sans',system-ui,sans-serif}
+  #dgr-camp a.strip{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:22px;text-decoration:none;
+    background:#fff;border:1px solid rgba(var(--dgr-primary-rgb),.14);border-left:5px solid var(--dgr-primary);border-radius:14px;
+    padding:16px 24px;box-shadow:0 1px 2px rgba(var(--dgr-deep-rgb),.05);transition:box-shadow .2s ease,border-color .2s ease}
+  #dgr-camp a.strip:hover{border-color:rgba(var(--dgr-primary-rgb),.3);border-left-color:var(--dgr-primary);box-shadow:0 14px 28px -18px rgba(var(--dgr-primary-rgb),.45)}
+  #dgr-camp a.strip:focus-visible{outline:3px solid var(--dgr-primary);outline-offset:3px}
+  #dgr-camp .k{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--dgr-primary);background:var(--dgr-accent-soft);border-radius:999px;padding:5px 12px}
+  #dgr-camp .t{flex:1;min-width:0;font-size:17px;font-weight:700;color:var(--dgr-ink);line-height:1.3}
+  #dgr-camp .t .hand{font-family:'Kalam',cursive;font-weight:700;color:var(--dgr-primary);font-size:1.12em}
+  #dgr-camp .go{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--dgr-primary);
+    white-space:nowrap;transition:gap .15s ease}
+  #dgr-camp a.strip:hover .go{gap:12px}
+  @media(max-width:760px){
+    #dgr-camp{padding:4px 18px 24px}
+    #dgr-camp a.strip{flex-wrap:wrap;gap:10px 14px;padding:16px 18px}
+    #dgr-camp .t{flex-basis:100%;order:2;font-size:16px}
+    #dgr-camp .go{order:3}
+  }
+</style>
+<section id="dgr-camp" aria-label="Campaña contra el acoso laboral y sexual">
+  <a class="strip" href="/respeto-en-el-trabajo.html">
+    <span class="k">Acoso laboral y sexual</span>
+    <span class="t">El respeto <span class="hand">también</span> se construye <span class="hand">en el trabajo</span></span>
+    <span class="go">Conocé más
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </span>
+  </a>
+</section>
+
+<!-- ===== DGR · NOVEDADES + TASAS + CONSULTAS =====
+     Pegar en un módulo "HTML personalizado". Autónomo: prefijo #dgr-news. -->
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  #dgr-news,#dgr-news *{box-sizing:border-box;margin:0;padding:0;font-family:'Public Sans',system-ui,sans-serif}
+  #dgr-news{background:var(--dgr-surface);padding:40px 0}
+  #dgr-news .wrap{max-width:1320px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:start}
+  #dgr-news h2{font-family:'Public Sans',system-ui,sans-serif;font-weight:800;font-size:28px;color:var(--dgr-primary);display:flex;align-items:center;gap:12px}
+  #dgr-news h2::before{content:"";display:block;width:26px;height:3px;background:var(--dgr-primary);border-radius:2px;flex:none}
+  #dgr-news .nhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  #dgr-news .more{color:var(--dgr-primary);font-weight:700;font-size:14px;text-decoration:none}
+  #dgr-news .more:hover{color:var(--dgr-primary-2)}
+  #dgr-news .list{background:#fff;border:1px solid var(--dgr-light-2);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(var(--dgr-primary-rgb),.04),0 18px 40px -28px rgba(var(--dgr-primary-rgb),.28)}
+  #dgr-news .row{position:relative;display:flex;align-items:center;gap:22px;padding:20px 26px;text-decoration:none;transition:background .2s ease}
+  #dgr-news .row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--dgr-primary);transform:scaleY(0);transition:transform .25s ease}
+  #dgr-news .row::after{content:"";position:absolute;left:112px;right:26px;bottom:0;height:1px;background:var(--dgr-surface)}
+  #dgr-news .row:last-child::after{display:none}
+  #dgr-news .row:hover{background:var(--dgr-surface-2)}
+  #dgr-news .row:hover::before{transform:scaleY(1)}
+  #dgr-news .row:focus-visible{outline:2px solid var(--dgr-primary-2);outline-offset:-2px}
+  #dgr-news .date{display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;border-radius:12px;background:var(--dgr-surface);box-shadow:inset 0 0 0 1px var(--dgr-light);flex:none;transition:background .2s ease,box-shadow .2s ease}
+  #dgr-news .row:hover .date{background:var(--dgr-primary);box-shadow:none}
+  #dgr-news .date b{font-family:'Public Sans',system-ui,sans-serif;font-weight:800;font-size:25px;color:var(--dgr-primary);line-height:1;transition:color .2s ease}
+  #dgr-news .row:hover .date b{color:var(--dgr-light)}
+  #dgr-news .date i{font-style:normal;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--dgr-primary-2);font-weight:700;margin-top:3px;transition:color .2s ease}
+  #dgr-news .row:hover .date i{color:var(--dgr-light)}
+  #dgr-news .row .ti{flex:1;min-width:0;display:flex;flex-direction:column-reverse;gap:6px}
+  #dgr-news .row .ti b{display:block;font-weight:600;font-size:16px;color:var(--dgr-ink);line-height:1.4;transition:color .2s ease}
+  #dgr-news .row:hover .ti b{color:var(--dgr-primary)}
+  #dgr-news .row .ti small{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dgr-muted-2)}
+  #dgr-news .tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;background:var(--dgr-primary);color:#fff;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em}
+  #dgr-news .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:dgr-tag-pulse 2s ease-in-out infinite}
+  @keyframes dgr-tag-pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  #dgr-news .row.is-new{background:linear-gradient(90deg,var(--dgr-surface),#fff 65%)}
+  #dgr-news .row.is-new::before{transform:scaleY(1)}
+  #dgr-news .row.is-new .date{background:var(--dgr-primary);box-shadow:none}
+  #dgr-news .row.is-new .date b{color:var(--dgr-light)}
+  #dgr-news .row.is-new .date i{color:var(--dgr-light)}
+  #dgr-news .chev{width:32px;height:32px;padding:8px;border-radius:50%;background:var(--dgr-surface);color:var(--dgr-muted-2);flex:none;transition:transform .25s ease,color .2s ease,background .2s ease}
+  #dgr-news .row:hover .chev{transform:translateX(3px);background:var(--dgr-primary);color:#fff}
+  @media(prefers-reduced-motion:reduce){#dgr-news .tag::before{animation:none}}
+  #dgr-news .side{display:flex;flex-direction:column;gap:24px}
+  #dgr-news .panel{background:#fff;border:1px solid var(--dgr-light-2);border-radius:14px;overflow:hidden}
+  #dgr-news .ptop{position:relative;padding:20px 22px 22px;background:linear-gradient(135deg,var(--dgr-primary),var(--dgr-primary-2));overflow:hidden}
+  #dgr-news .ptop::after{content:"";position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(var(--dgr-light-rgb),.14)}
+  #dgr-news .ptop .k{position:relative;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dgr-light);font-weight:700}
+  #dgr-news .ptop h3{position:relative;font-family:'Public Sans',system-ui,sans-serif;font-weight:800;font-size:22px;color:#fff;margin-top:4px}
+  #dgr-news .tasa{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--dgr-surface);transition:background .15s ease}
+  #dgr-news .tasa:nth-child(even){background:var(--dgr-surface-2)}
+  #dgr-news .tasa:hover{background:var(--dgr-surface)}
+  #dgr-news .tasa span{position:relative;padding-left:14px}
+  #dgr-news .tasa span::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;background:var(--dgr-primary)}
+  #dgr-news .tasa span{font-size:14.5px;color:var(--dgr-ink);font-weight:500}
+  #dgr-news .tasa b{font-family:'Public Sans',system-ui,sans-serif;font-weight:800;font-size:17px;color:var(--dgr-primary)}
+  #dgr-news .note{padding:12px 22px;font-size:12px;color:var(--dgr-muted-2);background:var(--dgr-surface-2)}
+  #dgr-news .consul{background:var(--dgr-primary);border-radius:14px;padding:26px;color:#fff;position:relative;overflow:hidden}
+  #dgr-news .consul .blob{position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:rgba(var(--dgr-light-rgb),.16)}
+  #dgr-news .consul .ico{width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;margin-bottom:16px;position:relative}
+  #dgr-news .consul h3{font-family:'Public Sans',system-ui,sans-serif;font-weight:800;font-size:21px;margin-bottom:10px;position:relative}
+  #dgr-news .consul p{color:var(--dgr-light);font-size:14px;line-height:1.55;margin-bottom:18px;position:relative}
+  #dgr-news .consul a{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;
+    background:linear-gradient(135deg,var(--dgr-accent),var(--dgr-accent-2));color:var(--dgr-deep);border-radius:8px;font-weight:700;font-size:14px;
+    text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.18);
+    transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s ease}
+  #dgr-news .consul a svg{transition:transform .22s ease}
+  #dgr-news .consul a::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.4),transparent);
+    transform:skewX(-20deg);transition:left .5s ease}
+  #dgr-news .consul a:hover{transform:translateY(-2px);box-shadow:0 10px 22px -4px rgba(0,0,0,.32)}
+  #dgr-news .consul a:hover svg{transform:translateX(3px)}
+  #dgr-news .consul a:hover::before{left:120%}
+  #dgr-news .consul a:active{transform:translateY(0) scale(.97)}
+  @media(max-width:880px){#dgr-news .wrap{grid-template-columns:1fr;padding:0 18px}}
+  @media(max-width:600px){
+    #dgr-news .row{gap:14px;padding:16px}
+    #dgr-news .row::after{left:82px;right:16px}
+    #dgr-news .date{width:52px;height:52px}
+    #dgr-news .date b{font-size:20px}
+    #dgr-news .chev{display:none}
+  }
+
+  /* ---- Popup de noticia (abre al hacer click, sin salir de la página) ---- */
+  #dgr-news-modal,#dgr-news-modal *{font-family:'Public Sans',system-ui,sans-serif}
+  #dgr-news-modal{position:fixed;inset:0;z-index:9999;display:none;align-items:flex-start;justify-content:center;
+    padding:56px 20px;overflow-y:auto;background:rgba(var(--dgr-deep-rgb),.55);backdrop-filter:blur(2px);
+    animation:dgr-nm-fade .2s ease}
+  #dgr-news-modal.open{display:flex}
+  @keyframes dgr-nm-fade{from{opacity:0}to{opacity:1}}
+  #dgr-news-modal .nm-card{position:relative;width:100%;max-width:760px;background:#fff;border-radius:16px;
+    padding:44px 48px 40px;box-shadow:0 24px 60px -12px rgba(0,0,0,.35);
+    animation:dgr-nm-rise .25s cubic-bezier(.22,.61,.36,1)}
+  @keyframes dgr-nm-rise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  #dgr-news-modal .nm-close{position:absolute;top:18px;right:18px;width:36px;height:36px;border:none;border-radius:8px;
+    background:transparent;color:var(--dgr-ink);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:background .15s ease,color .15s ease}
+  #dgr-news-modal .nm-close:hover{background:var(--dgr-surface);color:var(--dgr-primary)}
+  #dgr-news-modal .nm-date{font-weight:700;font-size:14px;color:var(--dgr-primary);margin-bottom:10px}
+  #dgr-news-modal .nm-title{font-family:'Public Sans',system-ui,sans-serif;font-weight:800;font-size:26px;
+    color:var(--dgr-primary);line-height:1.25;margin-bottom:22px;padding-right:30px}
+  #dgr-news-modal .nm-body{font-size:15.5px;line-height:1.75;color:var(--dgr-ink)}
+  #dgr-news-modal .nm-body p{margin-bottom:16px}
+  #dgr-news-modal .nm-body p:last-child{margin-bottom:0}
+  #dgr-news-modal .nm-btn{display:inline-flex;align-items:center;gap:9px;margin:4px 0 18px;padding:12px 20px;
+    border-radius:10px;background:var(--dgr-primary);color:#fff;font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 6px 16px -6px rgba(var(--dgr-primary-rgb),.6);transition:background .15s ease,transform .15s ease}
+  #dgr-news-modal .nm-btn:hover{background:var(--dgr-deepest);transform:translateY(-1px)}
+  #dgr-news-modal .nm-btn:active{transform:translateY(0) scale(.98)}
+  @media(max-width:600px){
+    #dgr-news-modal{padding:0}
+    #dgr-news-modal .nm-card{max-width:100%;min-height:100%;border-radius:0;padding:32px 22px 28px}
+  }
+</style>
+
+<section id="dgr-news">
+  <div class="wrap">
+    <div>
+      <div class="nhead">
+        <h2>Últimas novedades</h2>
+      </div>
+      <div class="list" id="dgr-news-list">
+        <!-- Novedad nueva: agregarla primera con data-fecha="AAAA-MM-DD"; la etiqueta "Nueva" aparece sola y se quita a los 7 días. -->
+        <a class="row" href="#" data-fecha="2026-12-15" data-day="15" data-month="Dic" data-meta="2026 · Aviso a usuarios" data-body="La Dirección General de Registros informa a los usuarios que, de acuerdo con lo dispuesto por el Sr. Ministro de Educación y Cultura, los días <b>jueves 24 y 31 de diciembre de 2026</b>, la atención al público será cubierta mediante un régimen de guardias.||En ambas jornadas, la recepción de documentación se realizará <b>hasta las 11:00 horas</b>.||Se solicita a los usuarios tomar las previsiones correspondientes para la realización de sus trámites.||Agradecemos su comprensión.||<b>Dirección General de Registros</b><br>Ministerio de Educación y Cultura"><span class="date"><b>15</b><i>Dic</i></span><span class="ti"><b>Régimen de atención al público – 24 y 31 de diciembre de 2026</b><small>2026 · Aviso a usuarios</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="row" href="#" data-fecha="2026-12-08" data-day="08" data-month="Dic" data-meta="2026 · Aviso a usuarios" data-body="Se informa a los usuarios que el próximo <b>jueves 10 de diciembre</b> se realizará una asamblea en la Dirección General de Registros, convocada por AFRU.||Durante el desarrollo de la misma, la atención al público se verá limitada. Se atenderán únicamente vencimientos y caducidades, y se realizarán cierres de certificados y documentos.||Agradecemos su comprensión."><span class="date"><b>08</b><i>Dic</i></span><span class="ti"><b>Asamblea de AFRU — jueves 10 de diciembre</b><small>2026 · Aviso a usuarios</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="row" href="/noticias/archivos/cammujer.pdf" data-fecha="2026-11-25" data-day="25" data-month="Nov" data-meta="2026 · Comisión de Género DGR" data-body="En el marco del 25 de noviembre, Día Internacional de la Eliminación de la Violencia contra las Mujeres, la Comisión de Género de la DGR comparte esta campaña de concientización.||<b>Sobre la memoria colectiva:</b> «Somos ellas en el pasado, y somos ellas en el futuro, y somos otras a la vez. Somos otras y somos las mismas de siempre. Mujeres en busca de justicia». Cristina Rivera Garza (2021)||<b>Sobre el peso de lo cotidiano:</b> «A veces el golpe más duro no deja marca en la piel, sino en la voz que deja de hablar». Mercedes Rosende||<b>Sobre la mirada social que juzga:</b> «Siempre hay alguien dispuesto a explicar por qué la culpa era nuestra». Carolina Bello||<b>Líneas de ayuda</b><br>Violencia doméstica: 0800 4141<br>Personas sordas: 092 626 928<br>IM: 099 019 500||<a class=&quot;nm-btn&quot; href=&quot;/noticias/archivos/cammujer.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Ver campaña (PDF)<svg width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M5 12h14M13 6l6 6-6 6&quot;/></svg></a>"><span class="date"><b>25</b><i>Nov</i></span><span class="ti"><b>Campaña de concientización · 25N</b><small>2026 · Comisión de Género DGR</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="row" href="#" data-fecha="2026-11-25" data-day="25" data-month="Nov" data-meta="2026 · Comunicado institucional" data-body="La violencia basada en género continúa siendo, lamentablemente, una realidad presente en la vida cotidiana de muchas mujeres, niñas y adolescentes, vulnerando sus derechos, su libertad, dignidad, integridad física, psicológica, sexual y económica, así como su seguridad personal.||En Uruguay, la Ley N.º 19.580, de fecha 22 de diciembre de 2017, tiene como objetivo garantizar el derecho de las mujeres a una vida libre de violencia basada en género, estableciendo como prioritaria la erradicación de toda forma de violencia ejercida contra las mujeres, niñas y adolescentes.||Desde la Dirección General de Registros, como organismo del Estado, asumimos la responsabilidad de contribuir a la prevención, detección y erradicación de la violencia basada en género, promoviendo ámbitos laborales seguros, respetuosos e igualitarios, que garanticen el reconocimiento y el pleno ejercicio de los derechos de todas las funcionarias.||Esto implica generar y sostener condiciones de trabajo libres de toda forma de discriminación, acoso, abuso o violencia, donde el respeto, la igualdad y la dignidad de las personas constituyan principios fundamentales de nuestra convivencia institucional.||Para avanzar en este compromiso, resulta imprescindible visibilizar, sensibilizar y concientizar a todas las personas que integran nuestra institución, reafirmando un mensaje claro y contundente: la igualdad de derechos es un compromiso de todos y la violencia contra las mujeres no tiene lugar en nuestra sociedad ni en nuestros ámbitos de trabajo.||Asumamos, como institución y como sociedad, el compromiso de trabajar juntos y juntas para prevenir, combatir y erradicar todas las formas de violencia basada en género."><span class="date"><b>25</b><i>Nov</i></span><span class="ti"><b>25 de noviembre · Día Internacional de la Eliminación de la Violencia contra las Mujeres</b><small>2026 · Comunicado institucional</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="row" href="#" data-fecha="2026-10-30" data-day="30" data-month="Oct" data-meta="2026 · Comunicado oficial" data-body="Estimados usuarios||Debido a la falla técnica de ayer, los servicios están presentando demoras en ponerse operativos.||Estamos trabajando intensamente para que el servicio funcione normalmente.||Aclaramos que por Resolución ministerial número 1936/2026 el día 29 de octubre fue declarado inhábil para los servicios registrales.||Los vencimientos y caducidades del 29 de octubre, así como los vencimientos de los boletos de pago, se prorrogan al día de hoy.||Agradecemos su comprensión."><span class="date"><b>30</b><i>Oct</i></span><span class="ti"><b>Demoras en los servicios registrales y prórroga de vencimientos del 29 de octubre</b><small>2026 · Comunicado oficial</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="row" href="#" data-day="13" data-month="Oct" data-meta="2026 · Comunicado oficial" data-body="Se informa a los usuarios de la Dirección General de Registros que los servicios de SAS Digital y Reserva de Nombre se encuentran restablecidos y disponibles para su uso habitual.||Agradecemos la comprensión de los usuarios durante el período de actualización del sistema.||Atentamente,<br>Dirección General de Registros"><span class="date"><b>13</b><i>Oct</i></span><span class="ti"><b>Restablecimiento del servicio — SAS Digital y Reserva de Nombre</b><small>2026 · Comunicado oficial</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="row" href="#" data-day="25" data-month="Sep" data-meta="DGR | Trámites Digitales" data-body="Estimados usuarios:||Les informamos que actualmente no están llegando por correo electrónico los mails con los archivos correspondientes a los trámites digitales, necesarios para su presentación en la ventanilla de DGR.||Para facilitar la gestión, les dejamos una guía con los pasos para descargar los tickets desde su usuario de gub.uy.||<a class=&quot;nm-btn&quot; href=&quot;https://portal.dgr.gub.uy/manuales/ticketsproblemas.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Ver guía para descargar los tickets (PDF)<svg width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M5 12h14M13 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;||Asimismo, les informamos que la conexión con la DNIC para Personas Físicas tampoco se encuentra activa por el momento.||En estos casos, al momento de validar los datos, deberán seleccionar la opción &quot;No coincide, no dispone&quot; y completar manualmente los apellidos y nombres.||Por otra parte, cuando lleguen al campo &quot;Firma del Solicitante&quot; en una Minuta Digital, deberán seleccionar la opción &quot;Otros&quot; y digitar nuevamente sus nombres y apellidos.||Agradecemos su atención y comprensión."><span class="date"><b>25</b><i>Sep</i></span><span class="ti"><b>Inconvenientes con el envío de tickets de trámites digitales</b><small>DGR | Trámites Digitales</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="row" href="/noticias/estudiantesnotariado.html" data-day="18" data-month="Ago" data-meta="2026 · Oportunidad de formación" data-body="Un convenio entre la Dirección General de Registros y la Facultad de Derecho de la Universidad de la República permitirá que estudiantes avanzados de la carrera de Notariado realicen pasantías curriculares en las sedes registrales de todo el país.||El acuerdo tiene como objetivo promover la generación de conocimientos, la formación práctica y el intercambio entre estudiantes de Notariado y la Dirección General de Registros (DGR). Asimismo, facilitará su acercamiento a la institucionalidad, el funcionamiento y las tareas propias del organismo.||<b>Convocatoria y características de las pasantías</b><br>La selección se realizará mediante un llamado público en el que se establecerán las condiciones de postulación y adjudicación de los cupos, teniendo en cuenta la escolaridad de las personas interesadas.||Las pasantías podrán tener una duración de 12 o 16 semanas, con una carga horaria de seis horas diarias, tres veces por semana. Quienes opten por el período de 12 semanas obtendrán seis créditos, mientras que las pasantías de 16 semanas otorgarán ocho créditos.||Durante la experiencia, cada estudiante tendrá derecho a que se le asignen tareas propias de la sede en la que realice la pasantía o a participar en actividades colectivas. Al finalizar, recibirá una evaluación y los créditos correspondientes, de conformidad con el Reglamento de Pasantías Curriculares de Grado de las carreras de Abogacía y Notariado.||<b>Firma del convenio</b><br>El convenio fue suscrito en la Sala del Consejo de la Facultad de Derecho por la directora de la DGR, Esc. Valeria Castro, y el decano de la Facultad de Derecho, Dr. Gonzalo Lorenzo Idiarte.||También participaron de la instancia el director general del Ministerio de Educación y Cultura, Carlos Varela Ubal; la directora técnica notarial de la DGR, Esc. Adriana Amado, y el coordinador de la carrera de Notariado, Esc. Ramiro Benítez.||<b>Un hito para la formación práctica</b><br>«Desde la DGR estamos ansiosos por recibirlos en nuestras 21 sedes de todo el país», expresó la directora Valeria Castro.||En Montevideo, la DGR cuenta con cuatro Registros, un archivo y una auditoría. Esta diversidad permitirá que las y los pasantes conozcan un amplio abanico de tareas, entre ellas la atención al público, la digitalización de documentos y la gestión del archivo histórico, además de otras actividades directamente vinculadas con el ejercicio profesional.||Las autoridades universitarias destacaron la relevancia del acuerdo y señalaron que hacía muchos años que no se concretaba una iniciativa de estas características.||Para las y los estudiantes, las pasantías significarán un contacto directo con la práctica profesional y la realidad laboral. Para la DGR, representarán una oportunidad de fortalecer la prestación de sus servicios y optimizar sus capacidades técnicas.||<a href=&quot;/noticias/estudiantesnotariado.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;color:var(--dgr-primary);font-weight:700;text-decoration:underline&quot;>Ver noticia completa</a>"><span class="date"><b>18</b><i>Ago</i></span><span class="ti"><b>Estudiantes de Notariado realizarán pasantías en la Dirección General de Registros</b><small>2026 · Oportunidad de formación</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="row" href="https://portal.dgr.gub.uy/index.php/blog/334-actualizacion-de-sistema" data-day="12" data-month="May" data-meta="2026 · Comunicado oficial" data-body="Se informa a los usuarios de la Dirección General de Registros que los servicios de SAS Digital y Reserva de Nombre se verán afectados el próximo jueves 14 de mayo, en el horario de 09:00 a 14:00 horas, por motivos de actualización en el sistema.||Agradecemos su comprensión y se recomienda tomar las previsiones necesarias.||Atentamente,<br>Dirección General de Registros"><span class="date"><b>12</b><i>May</i></span><span class="ti"><b>Actualización de sistema — SAS Digital y Reserva de Nombre</b><small>2026 · Comunicado oficial</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="row" href="#" data-day="05" data-month="May" data-meta="DGR | Trámites Digitales" data-body="Informamos que, debido a inconvenientes técnicos, los correos electrónicos que contienen los tickets de Minutas y Reservas Digitales pueden no estar siendo enviados.||Los tickets pueden descargarse directamente desde el sistema siguiendo estos pasos:<br>1. Ingresar al sistema de Trámites Digitales.<br>2. Ir a la solapa &laquo;Mis Trámites&raquo;.<br>3. Hacer clic en &laquo;Historia&raquo;.<br>4. Seleccionar el trámite correspondiente.<br>5. Avanzar hasta la etapa &laquo;Descargar formulario&raquo;.<br>6. Hacer clic en el botón azul &laquo;Finalizar&raquo;.<br>7. Seleccionar &laquo;Descargar ticket&raquo;.||<a href=&quot;/manuales/ticketsproblemas.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;color:var(--dgr-primary);font-weight:700;text-decoration:underline&quot;>Ver manual completo (PDF)</a>"><span class="date"><b>05</b><i>May</i></span><span class="ti"><b>Procedimiento oficial para descargar tickets de Minutas y Reservas Digitales</b><small>DGR | Trámites Digitales</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+        <a class="row" href="#" data-day="04" data-month="May" data-meta="2026 · Comunicado oficial" data-body="Entrada en vigencia: 4 de mayo de 2026.<br>Aplica a todas las secciones de todos los Registros del país.<br>Referencia: Nuevo procedimiento para inscripción de oficios.<br>Distribución: A todos los Registros.||Como es de conocimiento, el 2 de marzo de 2026 se implementó en el Registro Nacional de Actos Personales (sede Montevideo) un nuevo procedimiento de inscripción de oficios.||Habiendo resultado satisfactorias las evaluaciones realizadas en el marco del nuevo procedimiento, a criterio de la Dirección del Registro Nacional de Actos Personales y de la Dirección General de Registros, se entiende conveniente establecer a nivel general dicho procedimiento en todos los Registros del país.||En virtud de lo expuesto, el nuevo procedimiento de inscripción de oficios entrará en vigencia para todas las secciones de todos los Registros del país a partir del día 4 de mayo de 2026.||<b>Procedimiento</b><br>Para la inscripción de oficios (tanto los que contengan firmas autógrafas como los que contengan firma digital) en cualquiera de las secciones de los Registros Públicos dependientes de la Dirección General de Registros:<br>• Deberá presentarse una única vía del oficio respectivo, sin carátula envolvente.<br>• Se entregará el talón con el número del trámite, al que se podrá dar seguimiento por la web mediante Consulta de Trámites – DGR.<br>• Una vez calificado como definitivo, se podrá descargar la constancia de inscripción sin necesidad de concurrir al Registro.<br>• Por lo tanto, se elimina la etapa de Retiro de Oficios.||<b>Excepciones</b><br>1. Oficios con certificación notarial complementaria. En los casos de oficios en los cuales deban aportarse por certificación notarial datos complementarios para su correcta inscripción —ya sea que los mismos contengan firmas autógrafas o firmas digitales—, se mantendrá el procedimiento anterior, debiendo presentarse dos vías del oficio respectivo con su carátula envolvente. Una vez calificado como definitivo, el usuario deberá concurrir al retiro de su correspondiente vía y el original del certificado notarial complementario.<br>2. Grandes usuarios (ej. Dirección General Impositiva, Banco de Previsión Social, Gobiernos Departamentales y demás entes públicos). Las Direcciones de cada Registro podrán permitir (por el amplio volumen de oficios) su ingreso mediante una única vía y con carátula. Una vez calificado como definitivo, el organismo podrá concurrir a retirar las carátulas, las que se resguardarán por un tiempo prudencial a determinar por cada Dirección.||<b>Importante:</b> A partir del 4 de mayo de 2026, no se aceptará (salvo los casos de excepción) la presentación de dos vías del oficio respectivo. Será exclusiva responsabilidad del usuario prestar especial atención a la conservación de su vía correspondiente (o fotocopiar previamente para su respaldo la vía original que entregará en ventanilla). No habrá lugar a reclamos por retiros de la segunda vía, la cual a partir de dicha fecha no debe ser presentada ni quedará en poder del Registro.||Sin otro particular, le saluda muy atentamente.<br>Esc. A. Valeria Castro Javier<br>Directora General de Registros"><span class="date"><b>04</b><i>May</i></span><span class="ti"><b>Nuevo procedimiento para inscripción de oficios</b><small>2026 · Comunicado oficial</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="panel">
+        <div class="ptop"><div class="k">Aranceles vigentes</div><h3>Tasas registrales</h3></div>
+        <div class="tasa"><span>Comunes</span><b>$ 1.265</b></div>
+        <div class="tasa"><span>Ampliaciones</span><b>$ 422</b></div>
+        <div class="tasa"><span>Documentos</span><b>$ 2.530</b></div>
+        <div class="tasa"><span>Rúbricas</span><b>$ 1.265</b></div>
+        <div class="tasa"><span>Urgentes</span><b>$ 3.812</b></div>
+        <div class="tasa"><span>Reservas de prioridad</span><b>$ 1.265</b></div>
+        <div class="note">Valores en pesos uruguayos. Actualizado al período vigente.</div>
+      </div>
+
+      <div class="consul">
+        <div class="blob"></div>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg></div>
+        <h3>Consultas técnico-registrales</h3>
+        <p>Sustituí la concurrencia personal a las oficinas por un simple email. Recibí la respuesta de los registradores en tu correo, a la brevedad.</p>
+        <a href="/servicios/usuarios/consultas.html">Ir a consultas <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---- Popup de noticia: se llena con los data-* de la fila clickeada ---- -->
+<div id="dgr-news-modal" role="dialog" aria-modal="true" aria-labelledby="dgr-nm-title">
+  <div class="nm-card">
+    <button class="nm-close" type="button" aria-label="Cerrar" onclick="dgrCloseNews()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="nm-date" id="dgr-nm-date"></div>
+    <h3 class="nm-title" id="dgr-nm-title"></h3>
+    <div class="nm-body" id="dgr-nm-body"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var modal = document.getElementById('dgr-news-modal');
+  var list  = document.getElementById('dgr-news-list');
+  if(!modal || !list) return;
+
+  var elDate = document.getElementById('dgr-nm-date');
+  var elTitle= document.getElementById('dgr-nm-title');
+  var elBody = document.getElementById('dgr-nm-body');
+  var lastFocus = null;
+
+  // Etiqueta "Nueva": se muestra los primeros 7 días desde data-fecha
+  var DIAS_NUEVA = 7;
+  [].forEach.call(list.querySelectorAll('.row[data-fecha]'), function(row){
+    var f = row.getAttribute('data-fecha').split('-');
+    var dias = (new Date() - new Date(f[0], f[1] - 1, f[2])) / 864e5;
+    if(dias >= DIAS_NUEVA) return;
+    row.classList.add('is-new');
+    var tag = document.createElement('em');
+    tag.className = 'tag';
+    tag.textContent = 'Nueva';
+    row.querySelector('.ti small').insertBefore(tag, row.querySelector('.ti small').firstChild);
+  });
+
+  function openFromRow(row){
+    var day   = row.getAttribute('data-day')  || '';
+    var month = row.getAttribute('data-month')|| '';
+    var meta  = row.getAttribute('data-meta') || '';
+    var title = row.querySelector('.ti b') ? row.querySelector('.ti b').textContent : '';
+    var body  = row.getAttribute('data-body')|| '';
+
+    elDate.textContent  = (day && month ? (day + ' de ' + month + ' · ') : '') + meta;
+    elTitle.textContent = title;
+    elBody.innerHTML = body.split('||').map(function(p){
+      return '<p>' + p.trim() + '</p>';
+    }).join('');
+
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.nm-close').focus();
+  }
+
+  window.dgrCloseNews = function(){
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  };
+
+  list.addEventListener('click', function(e){
+    var row = e.target.closest('.row');
+    if(!row) return;
+    e.preventDefault();
+    openFromRow(row);
+  });
+
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) dgrCloseNews();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')) dgrCloseNews();
+  });
+})();
+</script>
+
+
+
+<style>
+  #dgr-footer,#dgr-footer *{box-sizing:border-box;margin:0;padding:0;font-family:'Public Sans',system-ui,sans-serif}
+  #dgr-footer{width:100%;background:var(--dgr-deep);color:var(--dgr-light);padding:48px 48px 28px}
+  #dgr-footer .wrap{max-width:1440px;margin:0 auto}
+  #dgr-footer .top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:40px;padding-bottom:32px;
+    border-bottom:1px solid rgba(255,255,255,.12)}
+  #dgr-footer .brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  #dgr-footer .brand img{height:44px;display:block;background:#fff;border-radius:10px;padding:6px 10px}
+  #dgr-footer .top p{font-size:14px;line-height:1.6;color:var(--dgr-light-2);max-width:440px;text-align:justify}
+  #dgr-footer h4{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dgr-light);margin-bottom:14px}
+  #dgr-footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  #dgr-footer a{color:var(--dgr-light);text-decoration:none;font-size:14.5px}
+  #dgr-footer a:hover{color:#fff;text-decoration:underline}
+  #dgr-footer .bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    padding-top:22px;font-size:13px;color:var(--dgr-soft)}
+  #dgr-footer .foot-social a:hover{background:var(--dgr-accent) !important;color:var(--dgr-deep) !important;transform:translateY(-1px)}
+  @media(max-width:900px){
+    #dgr-footer .top{grid-template-columns:1fr 1fr;gap:28px}
+  }
+  @media(max-width:560px){
+    #dgr-footer{padding:36px 20px 24px}
+    #dgr-footer .top{grid-template-columns:1fr}
+  }
+</style>
+<!-- ============================================================
+     DGR · OFICINAS Y HORARIOS
+     Reemplaza al carrusel de trámites (contenido duplicado con
+     las secciones de servicios). Info real tomada de la barra
+     superior y el footer del propio sitio.
+     Autónomo: prefijo #dgr-offices. Colores: var(--dgr-primary) violeta · var(--dgr-light) lavanda (paleta intranet) (Día de la Mujer).
+     ============================================================ -->
+<style>
+  #dgr-offices,#dgr-offices *{box-sizing:border-box;margin:0;padding:0;font-family:'Public Sans',system-ui,sans-serif}
+  #dgr-offices{position:relative;width:100%;background:var(--dgr-surface);padding:72px 0 76px;overflow:hidden}
+  #dgr-offices::before{content:"";position:absolute;top:-60px;right:-60px;width:340px;height:340px;
+    border-radius:50%;border:1px solid rgba(var(--dgr-primary-rgb),.12);pointer-events:none}
+  #dgr-offices .wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 48px}
+  #dgr-offices .head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:40px}
+  #dgr-offices .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:1.5px;text-transform:uppercase;color:var(--dgr-primary-2);margin-bottom:10px}
+  #dgr-offices .kicker i{width:6px;height:6px;border-radius:50%;background:var(--dgr-primary);display:inline-block}
+  #dgr-offices h2{font-size:32px;font-weight:800;color:var(--dgr-deep);letter-spacing:-.3px}
+  #dgr-offices .head p{max-width:480px;color:var(--dgr-muted);font-size:14.5px;line-height:1.55;margin-top:8px}
+  #dgr-offices .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  #dgr-offices .card{background:#fff;border:1px solid var(--dgr-light-2);border-radius:16px;padding:28px;
+    box-shadow:0 20px 40px -24px rgba(var(--dgr-primary-rgb),.18);display:flex;flex-direction:column;
+    transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s ease,border-color .25s ease}
+  #dgr-offices .card:hover{transform:translateY(-6px);box-shadow:0 28px 48px -20px rgba(var(--dgr-primary-rgb),.28);border-color:var(--dgr-soft)}
+  #dgr-offices .card .ico{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s ease}
+  #dgr-offices .card:hover .ico{transform:scale(1.08) rotate(-4deg)}
+  #dgr-offices .card.interior:hover{border-color:transparent;box-shadow:0 28px 48px -20px rgba(var(--dgr-deep-rgb),.55)}
+  @media (prefers-reduced-motion: reduce){
+    #dgr-offices .card,#dgr-offices .card .ico{transition:none}
+    #dgr-offices .card:hover{transform:none}
+    #dgr-offices .card:hover .ico{transform:none}
+  }
+  #dgr-offices .card .ico{width:48px;height:48px;border-radius:12px;background:var(--dgr-surface);color:var(--dgr-primary-2);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  #dgr-offices .card h3{font-size:18px;font-weight:700;color:var(--dgr-deep);margin-bottom:12px}
+  #dgr-offices .card ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:20px;flex:1}
+  #dgr-offices .card li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--dgr-ink);line-height:1.4}
+  #dgr-offices .card li svg{flex:none;width:16px;height:16px;color:var(--dgr-primary);margin-top:2px}
+  #dgr-offices .card a.cta{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+    background:var(--dgr-primary-2);color:#fff;font-weight:700;font-size:13.5px;text-decoration:none;
+    padding:10px 16px;border-radius:8px;transition:background .18s ease,transform .18s ease}
+  #dgr-offices .card a.cta:hover{background:var(--dgr-primary);transform:translateY(-1px)}
+  #dgr-offices .card a.cta svg{width:14px;height:14px}
+  #dgr-offices .card.interior{background:linear-gradient(160deg,var(--dgr-primary-2),var(--dgr-deepest));border:none;color:#fff}
+  #dgr-offices .card.interior h3{color:#fff}
+  #dgr-offices .card.interior li{color:var(--dgr-light)}
+  #dgr-offices .card.interior li svg{color:var(--dgr-light)}
+  #dgr-offices .card.interior .ico{background:rgba(255,255,255,.12);color:#fff}
+  #dgr-offices .card.interior a.cta{background:var(--dgr-accent);color:var(--dgr-deep)}
+  #dgr-offices .card.interior a.cta:hover{background:#fff}
+  @media(max-width:1024px){#dgr-offices .grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:760px){
+    #dgr-offices{padding:52px 0 56px}
+    #dgr-offices .wrap{padding:0 20px}
+    #dgr-offices h2{font-size:26px}
+    #dgr-offices .grid{grid-template-columns:1fr}
+  }
+</style>
+
+<section id="dgr-offices">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="kicker"><i></i>Atención al público</div>
+        <h2>Oficinas y horarios</h2>
+        <p>Encontrá la sede que te queda más cerca, con horarios y contacto directo.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+        <h3>Sede Central · Montevideo</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>18 de Julio 1730, Montevideo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Lunes a viernes · 9:15 a 15:00</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"></path></svg>2 402 56 42 · Int. 1730</li>
+        </ul>
+        <a class="cta" href="/servicios/informacion_general/HorariosdeAtencion.html">Ver horarios de atención
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+        </a>
+      </div>
+
+      <div class="card">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"></path></svg></span>
+        <h3>Mesa de Ayuda</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"></path></svg>2 402 56 42</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg><a href="mailto:info@dgr.gub.uy" style="color:inherit;text-decoration:none">info@dgr.gub.uy</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Lunes a viernes · 9:15 a 15:00</li>
+        </ul>
+        <a class="cta" href="/servicios/solicitudes/Informacionyreclamossolicitudes.html">Consultar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+        </a>
+      </div>
+
+      <div class="card interior">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18M8 4v5M16 4v5"></path></svg></span>
+        <h3>Oficinas del interior</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>La DGR tiene oficinas en todo el país.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 16v-4M12 8h.01"></path></svg>Consultá el listado completo de direcciones y teléfonos por departamento.</li>
+        </ul>
+        <a class="cta" href="/usointerno/Telinterior.html">Ver oficinas del interior
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="dgr-footer">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h4 style="color:#fff;font-size:18px;font-weight:700;letter-spacing:0;text-transform:none;margin-bottom:12px">Los Registros Públicos en Uruguay</h4>
+        <p>La función de los Registros es la publicidad de los actos y negocios jurídicos que la ley determina como trascendentes, lo cual se concreta en dos aspectos fundamentales: la inscripción de esos actos y la información de los mismos a quien lo solicita.</p>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="/institucional/historia.html">Historia</a></li>
+          <li><a href="/institucional/estructura-organismo.html">Autoridades</a></li>
+          <li><a href="/institucional/transparencia.html">Transparencia</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trámites</h4>
+        <ul>
+          <li><a href="#dgr-serv">Servicios digitales</a></li>
+          <li><a href="/servicios/informacion_general/Convenios.html">Convenios</a></li>
+          <li><a href="https://digital.dgr.gub.uy/DGR_FRONTEND/servlet/com.tramitesenlinea.bandejaciudadano">Reserva de prioridad</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+59824025642">2 402 56 42</a></li>
+          <li><a href="mailto:info&#64;dgr&#46;gub&#46;uy">info&#64;dgr&#46;gub&#46;uy</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=18+de+Julio+1730%2C+Montevideo%2C+Uruguay" target="_blank" rel="noopener noreferrer">18 de Julio 1730, Montevideo</a></li>
+        </ul>
+        <div class="foot-social" style="display:flex;align-items:center;gap:10px;margin-top:16px">
+          <a href="https://www.instagram.com/dgruruguay/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de la DGR (se abre en una pestaña nueva)" style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);color:var(--dgr-light);transition:background .18s ease,color .18s ease,transform .18s ease">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"></circle></svg>
+          </a>
+          <a href="https://www.facebook.com/Direcci%C3%B3n-General-de-Registros-105687928904422" target="_blank" rel="noopener noreferrer" aria-label="Facebook de la DGR (se abre en una pestaña nueva)" style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);color:var(--dgr-light);transition:background .18s ease,color .18s ease,transform .18s ease">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2a5 5 0 0 0-5 5v3H6v4h2v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h3z"></path></svg>
+          </a>
+          <a href="https://x.com/dgruruguay" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) de la DGR (se abre en una pestaña nueva)" style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);color:var(--dgr-light);transition:background .18s ease,color .18s ease,transform .18s ease">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18.3 2H21l-6.6 7.5L22.2 22h-6.3l-5-6.5L5 22H2.3l7-8-7.6-10h6.4l4.5 6z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Dirección General de Registros. Todos los derechos reservados.</span>
+      <span>portal.dgr.gub.uy</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var input = document.getElementById('dgr-search-input');
+  var results = document.getElementById('dgr-search-results');
+  var form = document.getElementById('dgr-search-form');
+  if(!input || !results) return;
+
+  function collect(){
+    var selectors = [
+      '#dgr-serv .card',
+      '#dgr-tram .tram-link',
+      '#dgr-servnav .serv-link',
+      '#dgr-inst .inst-link',
+      '#dgr-norm .norm-link',
+      '#dgr-hero .card',
+      '#dgr-hero .freq a',
+      '#dgr-value .val-card'
+    ];
+    var seen = {};
+    var index = [];
+    document.querySelectorAll(selectors.join(',')).forEach(function(el){
+      var href = el.getAttribute('href');
+      if(!href || href === '#') return;
+      var titleEl = el.querySelector('h3, b, .t');
+      var title = (titleEl ? titleEl.textContent : el.textContent).trim();
+      if(!title) return;
+      var key = title.toLowerCase() + '|' + href;
+      if(seen[key]) return;
+      seen[key] = true;
+      index.push({ title: title, href: href });
+    });
+    return index;
+  }
+
+  var index = collect();
+
+  function render(list, query){
+    if(!list.length){
+      results.innerHTML = '<div style="padding:18px 20px;color:var(--dgr-muted-2);font-size:14.5px">No se encontraron resultados para "'+query+'".</div>';
+      results.style.display = 'block';
+      return;
+    }
+    results.innerHTML = list.map(function(item){
+      return '<a href="'+item.href+'" style="display:flex;align-items:center;justify-content:space-between;gap:12px;'+
+        'padding:14px 20px;text-decoration:none;color:var(--dgr-deep);font-size:15px;font-weight:600;border-bottom:1px solid var(--dgr-surface)">'+
+        '<span>'+item.title+'</span>'+
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>'+
+        '</a>';
+    }).join('');
+    results.style.display = 'block';
+  }
+
+  function search(q){
+    q = q.trim().toLowerCase();
+    if(!q){ results.style.display = 'none'; results.innerHTML=''; return; }
+    var matches = index.filter(function(item){ return item.title.toLowerCase().indexOf(q) !== -1; });
+    render(matches, q);
+  }
+
+  input.addEventListener('input', function(){ search(input.value); });
+  input.addEventListener('focus', function(){ if(input.value.trim()) search(input.value); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var q = input.value.trim().toLowerCase();
+    if(!q) return;
+    var matches = index.filter(function(item){ return item.title.toLowerCase().indexOf(q) !== -1; });
+    if(matches.length) window.location.href = matches[0].href;
+  });
+  document.addEventListener('click', function(e){
+    if(!results.contains(e.target) && e.target !== input) results.style.display = 'none';
+  });
+})();
+</script>
+
+<!-- ============================================================
+     Botón "Volver arriba"
+     Pegar en un módulo "HTML personalizado". Autónomo: prefijo #dgr-totop.
+     ============================================================ -->
+<style>
+  #dgr-totop{position:fixed;right:28px;bottom:28px;z-index:999;width:48px;height:48px;
+    border:none;border-radius:50%;background:var(--dgr-primary-2);color:#fff;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px -8px rgba(var(--dgr-deep-rgb),.45);
+    opacity:0;visibility:hidden;transform:translateY(12px);
+    transition:opacity .25s ease,transform .25s ease,background .15s ease;}
+  #dgr-totop.show{opacity:1;visibility:visible;transform:translateY(0)}
+  #dgr-totop:hover{background:var(--dgr-primary)}
+  #dgr-totop svg{width:22px;height:22px}
+  @media(max-width:560px){
+    #dgr-totop{right:16px;bottom:16px;width:44px;height:44px}
+  }
+</style>
+<button id="dgr-totop" aria-label="Volver arriba" title="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+(function(){
+  var btn = document.getElementById('dgr-totop');
+  if(!btn) return;
+  function toggle(){
+    if(window.scrollY > 480) btn.classList.add('show');
+    else btn.classList.remove('show');
+  }
+  window.addEventListener('scroll', toggle, {passive:true});
+  toggle();
+  btn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+<!-- ============================================================
+     DGR · BOTÓN DE ACCESIBILIDAD
+     Widget flotante con ajustes de texto, alto contraste y
+     subrayado de enlaces. Preferencias guardadas en el navegador.
+     Autónomo: prefijo #dgr-a11y. Colores: var(--dgr-primary) violeta · var(--dgr-light) lavanda (paleta intranet) (Día de la Mujer).
+     ============================================================ -->
+<style>
+  #dgr-a11y,#dgr-a11y *{box-sizing:border-box;font-family:'Public Sans',system-ui,sans-serif}
+  #dgr-a11y{position:fixed;left:28px;bottom:28px;z-index:998}
+  #dgr-a11y .a11y-btn{width:52px;height:52px;border:none;border-radius:50%;cursor:pointer;
+    background:var(--dgr-primary-2);color:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px -8px rgba(var(--dgr-deep-rgb),.5);transition:background .15s ease,transform .15s ease}
+  #dgr-a11y .a11y-btn:hover{background:var(--dgr-primary);transform:translateY(-1px)}
+  #dgr-a11y .a11y-btn:focus-visible{outline:2px solid var(--dgr-primary);outline-offset:2px}
+  #dgr-a11y .a11y-btn svg{width:26px;height:26px}
+  #dgr-a11y .a11y-panel{position:absolute;left:0;bottom:64px;width:280px;background:#fff;
+    border-radius:14px;box-shadow:0 24px 48px -16px rgba(var(--dgr-deep-rgb),.35);border:1px solid var(--dgr-light-2);
+    padding:18px;display:none;color:var(--dgr-ink)}
+  #dgr-a11y.open .a11y-panel{display:block}
+  #dgr-a11y .a11y-panel h3{margin:0 0 4px;font-size:15.5px;font-weight:700;color:var(--dgr-deep)}
+  #dgr-a11y .a11y-panel p{margin:0 0 14px;font-size:12.5px;color:var(--dgr-muted);line-height:1.4}
+  #dgr-a11y .a11y-row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 0;border-top:1px solid var(--dgr-surface)}
+  #dgr-a11y .a11y-row:first-of-type{border-top:none}
+  #dgr-a11y .a11y-row span{font-size:13.5px;font-weight:600}
+  #dgr-a11y .a11y-textsize{display:flex;align-items:center;gap:6px}
+  #dgr-a11y .a11y-textsize button{width:30px;height:30px;border-radius:8px;border:1px solid var(--dgr-light-2);
+    background:var(--dgr-accent-soft);color:var(--dgr-deep);font-weight:700;cursor:pointer;transition:background .15s ease}
+  #dgr-a11y .a11y-textsize button:hover{background:var(--dgr-accent-soft)}
+  #dgr-a11y .a11y-toggle{position:relative;width:40px;height:22px;border-radius:20px;border:none;
+    background:var(--dgr-light-2);cursor:pointer;transition:background .18s ease;flex:none}
+  #dgr-a11y .a11y-toggle::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;
+    border-radius:50%;background:#fff;transition:transform .18s ease;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  #dgr-a11y .a11y-toggle.on{background:var(--dgr-primary-2)}
+  #dgr-a11y .a11y-toggle.on::after{transform:translateX(18px)}
+  #dgr-a11y .a11y-reset{width:100%;margin-top:14px;padding:9px;border-radius:8px;border:1px solid var(--dgr-light-2);
+    background:#fff;color:var(--dgr-deep);font-weight:600;font-size:13px;cursor:pointer;transition:background .15s ease}
+  #dgr-a11y .a11y-reset:hover{background:var(--dgr-accent-soft)}
+  html.dgr-a11y-underline a{text-decoration:underline !important}
+  html.dgr-a11y-contrast{filter:invert(1) hue-rotate(180deg)}
+  html.dgr-a11y-contrast img,html.dgr-a11y-contrast svg,html.dgr-a11y-contrast video{filter:invert(1) hue-rotate(180deg)}
+  html.dgr-a11y-fs-1 body{font-size:107%}
+  html.dgr-a11y-fs-2 body{font-size:114%}
+  html.dgr-a11y-fs-3 body{font-size:121%}
+  @media(max-width:560px){
+    #dgr-a11y{left:16px;bottom:16px}
+    #dgr-a11y .a11y-btn{width:46px;height:46px}
+    #dgr-a11y .a11y-panel{width:250px}
+  }
+</style>
+<div id="dgr-a11y">
+  <button class="a11y-btn" id="dgr-a11y-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="dgr-a11y-panel" aria-label="Opciones de accesibilidad">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"></circle><path d="M19 8.5c-2.2.8-4.7 1.2-7 1.2s-4.8-.4-7-1.2"></path><path d="M12 9.7V22"></path><path d="M8 14.5 5.5 22"></path><path d="M16 14.5 18.5 22"></path></svg>
+  </button>
+  <div class="a11y-panel" id="dgr-a11y-panel" role="dialog" aria-label="Opciones de accesibilidad">
+    <h3>Accesibilidad</h3>
+    <p>Ajustá la visualización del sitio a tu preferencia.</p>
+    <div class="a11y-row">
+      <span>Tamaño del texto</span>
+      <div class="a11y-textsize">
+        <button type="button" id="dgr-a11y-fs-dec" aria-label="Reducir tamaño de texto">A-</button>
+        <button type="button" id="dgr-a11y-fs-inc" aria-label="Aumentar tamaño de texto">A+</button>
+      </div>
+    </div>
+    <div class="a11y-row">
+      <span>Alto contraste</span>
+      <button type="button" class="a11y-toggle" id="dgr-a11y-contrast" role="switch" aria-checked="false" aria-label="Activar alto contraste"></button>
+    </div>
+    <div class="a11y-row">
+      <span>Subrayar enlaces</span>
+      <button type="button" class="a11y-toggle" id="dgr-a11y-underline" role="switch" aria-checked="false" aria-label="Activar subrayado de enlaces"></button>
+    </div>
+    <button type="button" class="a11y-reset" id="dgr-a11y-reset">Restablecer valores</button>
+  </div>
+</div>
+<script>
+(function(){
+  var root = document.documentElement;
+  var wrap = document.getElementById('dgr-a11y');
+  var toggleBtn = document.getElementById('dgr-a11y-toggle');
+  var panel = document.getElementById('dgr-a11y-panel');
+  var fsDec = document.getElementById('dgr-a11y-fs-dec');
+  var fsInc = document.getElementById('dgr-a11y-fs-inc');
+  var contrastBtn = document.getElementById('dgr-a11y-contrast');
+  var underlineBtn = document.getElementById('dgr-a11y-underline');
+  var resetBtn = document.getElementById('dgr-a11y-reset');
+  if(!wrap) return;
+
+  var STORAGE_KEY = 'dgr-a11y-prefs';
+  var state = {fs: 0, contrast: false, underline: false};
+
+  function load(){
+    try{
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if(saved && typeof saved === 'object') state = Object.assign(state, saved);
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+  function apply(){
+    root.classList.remove('dgr-a11y-fs-1','dgr-a11y-fs-2','dgr-a11y-fs-3');
+    if(state.fs > 0) root.classList.add('dgr-a11y-fs-' + state.fs);
+    root.classList.toggle('dgr-a11y-contrast', !!state.contrast);
+    root.classList.toggle('dgr-a11y-underline', !!state.underline);
+    contrastBtn.classList.toggle('on', !!state.contrast);
+    contrastBtn.setAttribute('aria-checked', state.contrast ? 'true' : 'false');
+    underlineBtn.classList.toggle('on', !!state.underline);
+    underlineBtn.setAttribute('aria-checked', state.underline ? 'true' : 'false');
+  }
+
+  load();
+  apply();
+
+  function openPanel(){
+    wrap.classList.add('open');
+    toggleBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closePanel(){
+    wrap.classList.remove('open');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+  }
+  toggleBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(wrap.classList.contains('open')) closePanel(); else openPanel();
+  });
+  document.addEventListener('click', function(e){
+    if(!wrap.contains(e.target)) closePanel();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closePanel();
+  });
+
+  fsInc.addEventListener('click', function(){
+    state.fs = Math.min(3, state.fs + 1);
+    apply(); save();
+  });
+  fsDec.addEventListener('click', function(){
+    state.fs = Math.max(0, state.fs - 1);
+    apply(); save();
+  });
+  contrastBtn.addEventListener('click', function(){
+    state.contrast = !state.contrast;
+    apply(); save();
+  });
+  underlineBtn.addEventListener('click', function(){
+    state.underline = !state.underline;
+    apply(); save();
+  });
+  resetBtn.addEventListener('click', function(){
+    state = {fs: 0, contrast: false, underline: false};
+    apply(); save();
+  });
+})();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
