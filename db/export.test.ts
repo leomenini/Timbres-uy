@@ -31,6 +31,15 @@ test('court fee exports its full history with inclusive dates and exact amounts'
   )
 })
 
+test('norms list the levies that cite them, by role', async () => {
+  const { norms } = await exportData(db)
+  const circular = norms.find((n: any) => n.id === 'pj-circular-88-2026')
+  assert.deepEqual(circular.cited_by, [{ levy: 'court-fee', role: 'amount', article: null }])
+  const law = norms.find((n: any) => n.id === 'law-16462')
+  assert.ok(law.cited_by.some((c: any) => c.levy === 'court-fee' && c.role === 'basis' && c.article === '149'))
+  assert.equal(law.articles[0].url, 'https://www.impo.com.uy/bases/leyes/16462-1994/149')
+})
+
 const cell = (sheets: any[], sheet: string, name: string, heading: string) =>
   sheets.find((s) => s.sheet === sheet).rows.find((r: any) => r.name === name).cells.find((c: any) => c.heading === heading)
 const periods = (c: any) => c.periods.map((p: any) => [p.from, p.to, p.amount, p.computed])

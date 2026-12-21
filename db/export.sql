@@ -65,5 +65,35 @@ select json_build_object(
     join agency ag on ag.id = lv.agency_id
     join norm bn on bn.id = lv.basis_norm_id
     left join norm_article na on na.norm_id = lv.basis_norm_id and na.article = lv.basis_article
+  ), '[]'),
+  -- Every norm with the levies that cite it and why, so the site can search by norm.
+  'norms', coalesce((
+    select json_agg(json_build_object(
+      'id', n.id, 'kind', n.kind, 'number', n.number, 'year', n.year, 'date', n.date,
+      'title', n.title, 'url', n.url, 'validation_code', n.validation_code,
+      'articles', coalesce((
+        select json_agg(json_build_object('article', a.article, 'url', a.url, 'excerpt', a.excerpt) order by a.article)
+        from norm_article a where a.norm_id = n.id
+      ), '[]'),
+      'cited_by', coalesce((
+        select json_agg(json_build_object('levy', c.levy_id, 'role', c.role, 'article', c.article) order by c.levy_id, c.role)
+        from (
+          select id levy_id, 'basis' role, basis_article article from levy where basis_norm_id = n.id
+          union select levy_id, 'amount', null from levy_amount where source_norm_id = n.id
+          union select levy_id, 'bracket', null from levy_bracket where source_norm_id = n.id
+          union select levy_id, 'rate', null from levy_rate where source_norm_id = n.id
+          union select levy_id, 'payment', null from levy_payment where source_norm_id = n.id
+          union select levy_id, 'exemption', article from levy_exemption where norm_id = n.id
+        ) c
+      ), '[]')
+    ) order by n.kind, n.year, n.id)
+    from norm n
+  ), '[]'),
+  'indices', coalesce((
+    select json_agg(json_build_object(
+      'series', i.series, 'effective_month', to_char(i.effective_month, 'YYYY-MM'),
+      'reference_month', to_char(i.reference_month, 'YYYY-MM'), 'value', i.value::text, 'norm', i.norm_id
+    ) order by i.series, i.effective_month)
+    from economic_index i
   ), '[]')
 ) as data;
