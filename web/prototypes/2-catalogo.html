@@ -1,0 +1,175 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md -->
+<meta charset="utf-8">
+<title>Timbres UY · Catálogo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Source+Sans+3:wght@400;600&family=Source+Code+Pro:wght@400;500&display=swap">
+<style>
+/* Layout: a classified catalogue. Tabs per collection, grouped tables, filters above; each record is its own page. */
+:root {
+  --bg: #ffffff; --alt: #f6f5f4; --fg: #1d1a1b; --muted: #645d60; --line: #e3dfe0;
+  --accent: #7d1f2e; --ok: #2f6b3f; --warn: #9c5a00;
+  --serif: 'Source Serif 4', Georgia, serif; --sans: 'Source Sans 3', system-ui, sans-serif; --mono: 'Source Code Pro', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161415; --alt: #1f1c1d; --fg: #ebe6e7; --muted: #a59da0; --line: #332e30; --accent: #e88a9a; --ok: #7cc48d; --warn: #e5a650; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #161415; --alt: #1f1c1d; --fg: #ebe6e7; --muted: #a59da0; --line: #332e30; --accent: #e88a9a; --ok: #7cc48d; --warn: #e5a650; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 var(--sans); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-block: 0 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mast { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 22px 0 14px; border-bottom: 3px double var(--line); }
+.mast h1 { font: 600 26px var(--serif); margin: 0; }
+.mast p { margin: 0; color: var(--muted); font-size: 14px; }
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--line); margin-top: 8px; flex-wrap: wrap; }
+.tabs a { padding: 10px 0; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; font-weight: 600; }
+.tabs a[aria-current] { color: var(--accent); border-color: var(--accent); }
+.tabs .n { font: 12px var(--mono); font-weight: 400; margin-left: 4px; }
+.bar { display: flex; gap: 10px; flex-wrap: wrap; padding: 14px 0; align-items: center; }
+.bar input, .bar select { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); min-width: 0; }
+.bar input { flex: 1 1 280px; }
+.bar select { flex: 0 1 auto; }
+.bar input:focus, .bar select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.group { margin-top: 22px; }
+.group h2 { font: 600 19px var(--serif); margin: 0 0 2px; }
+.group .gsub { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+.scroll { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+.data th, .data td { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.data thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--fg); white-space: nowrap; }
+.data tbody tr:nth-child(even) td { background: var(--alt); }
+.data td:first-child a { color: var(--fg); text-decoration: none; font-weight: 600; }
+.data td:first-child a:hover { color: var(--accent); text-decoration: underline; }
+.num { font-family: var(--mono); white-space: nowrap; }
+.muted, .ev-meta { color: var(--muted); font-size: 13px; }
+.badge { font-size: 12px; white-space: nowrap; }
+.badge::before { content: "● "; }
+.st-verified { color: var(--ok); } .st-unconfirmed { color: var(--warn); } .st-proposed { color: var(--muted); }
+.none { color: var(--muted); padding: 20px 0; }
+/* record page */
+.crumb { padding: 14px 0 0; font-size: 13px; }
+.record { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; padding-top: 10px; }
+.record > div { display: grid; gap: 26px; align-content: start; min-width: 0; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); font-weight: 600; }
+.v-head h1 { font: 600 30px/1.2 var(--serif); margin: 6px 0 0; text-wrap: balance; }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 68ch; }
+section h2 { font: 600 18px var(--serif); margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.answer { border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 16px 18px; }
+.answer h2 { border: 0; padding: 0; }
+.answer p { margin: 8px 0 0; max-width: 68ch; }
+.answer-main { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+.answer .lbl { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.answer .big { font: 600 34px var(--serif); }
+.warn { color: var(--warn); }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.data th[scope="row"] { font-weight: 600; width: 9em; }
+.hist tr.past td { color: var(--muted); }
+.nowrap { white-space: nowrap; }
+details summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+.ev { margin: 6px 0; max-width: 62ch; }
+blockquote { margin: 4px 0; padding: 6px 12px; background: var(--alt); font: 14px/1.5 var(--serif); }
+.hash { font-family: var(--mono); }
+ul.plain, ul.links { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+ul.scopes { margin: 4px 0; padding-left: 18px; font-size: .92em; }
+ul.links { gap: 4px; }
+.article h3 { font-size: 15px; margin: 0; }
+aside.side { border-left: 1px solid var(--line); padding-left: 20px; font-size: 14px; display: grid; gap: 10px; align-content: start; }
+aside.side h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+a { color: var(--accent); }
+footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font-size: 13px; }
+footer p { margin: 4px 0; max-width: 80ch; }
+@media (max-width: 860px) { .record { grid-template-columns: 1fr; } aside.side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 12px; } }
+</style>
+
+<div class="wrap">
+  <div class="mast"><h1>Timbres UY</h1><p>Catálogo de timbres, trámites y normas del Uruguay</p></div>
+  <main id="main"></main>
+  <footer id="foot"></footer>
+</div>
+
+<script type="module">
+import * as S from './shared.js';
+const ctx = await S.load();
+const $ = id => document.getElementById(id);
+$('foot').innerHTML = S.notices(ctx.data.generated_at);
+const items = S.index(ctx);
+const TABS = { timbres: 'levy', tramites: 'procedure', normas: 'norm' };
+const TAB_LABEL = { timbres: 'Timbres', tramites: 'Trámites', normas: 'Normas' };
+let tab = 'timbres';
+const st = { q: '', agency: '', audience: '', nature: '', form: '', kind: '' };
+
+const sel = (k, label, opts) => `<select id="f-${k}" data-k="${k}" aria-label="${label}"><option value="">${label}: todos</option>${Object.entries(opts).map(([v, t]) => `<option value="${v}" ${st[k] === v ? 'selected' : ''}>${S.esc(t)}</option>`).join('')}</select>`;
+const agencyOpts = Object.fromEntries(S.agencies(ctx).map(a => [a.id, a.name]));
+
+function filters() {
+  const f = [sel('agency', 'Organismo', agencyOpts)];
+  if (tab === 'timbres') f.push(sel('nature', 'Naturaleza', S.NATURE), sel('form', 'Forma', S.FORM));
+  if (tab === 'tramites') f.push(sel('audience', 'Para', S.AUDIENCE));
+  if (tab === 'normas') f.push(sel('kind', 'Tipo', Object.fromEntries([...new Set(ctx.data.norms.map(n => n.kind))].map(k => [k, S.KIND[k]]))));
+  return f.join('');
+}
+
+const table = (head, rows) => rows.length ? `<div class="scroll"><table class="data"><thead><tr>${head.map(h => `<th${h.startsWith('#') ? ' class="num"' : ''}>${h.replace('#', '')}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '';
+
+function listing() {
+  const hits = new Set(S.search(items, st.q, { ...st, type: TABS[tab] }).map(i => i.id));
+  if (tab === 'timbres') {
+    return S.agencies(ctx).map(a => {
+      const ls = ctx.data.levies.filter(l => l.agency.id === a.id && hits.has(l.id));
+      if (!ls.length) return '';
+      return `<div class="group"><h2>${S.esc(a.name)}</h2><p class="gsub">${ls.length} timbre${ls.length === 1 ? '' : 's'}</p>${table(['Timbre', 'Naturaleza', 'Forma', '#Hoy', 'Vigente hasta', '#Próximo', 'Estado'], ls.map(l => {
+        const h = S.headline(l);
+        return `<tr><td><a href="${S.href('levy', l.id)}">${S.esc(l.name)}</a></td><td>${S.NATURE[l.legal_nature]}</td><td>${S.forms(l).map(f => S.FORM[f]).join(', ')}</td><td class="num">${h.text}</td><td class="nowrap">${h.cur ? S.date(h.cur.to) : ''}</td><td class="num">${h.next ? `${h.next}<br><span class="muted">desde ${S.date(h.nextFrom)}</span>` : ''}</td><td>${S.statusBadge(h.cur?.status)}</td></tr>`;
+      }))}</div>`;
+    }).join('');
+  }
+  if (tab === 'tramites') {
+    return ctx.data.sheets.map(s => {
+      const ps = ctx.procedures.filter(p => p.sheet === s.sheet && hits.has(p.id));
+      if (!ps.length) return '';
+      return `<div class="group"><h2>${S.AUDIENCE[s.sheet]}</h2><p class="gsub">${ps.length} trámite${ps.length === 1 ? '' : 's'}</p>${table(['Trámite', ...s.headings.map(h => '#' + h.label)], ps.map(p => `<tr><td><a href="${S.href('procedure', p.id)}">${S.esc(p.name)}</a>${p.section ? `<br><span class="muted">${S.SECTIONS[p.section]}</span>` : ''}</td>${s.headings.map(h => {
+        const c = p.cells.find(c => c.heading === h.heading); if (!c) return '<td></td>';
+        const v = S.cell(ctx, c);
+        return `<td class="${v.note ? 'muted' : 'num'}">${S.esc(v.main)}${v.status === 'unconfirmed' ? ' <span class="badge st-unconfirmed" title="A confirmar"></span>' : ''}</td>`;
+      }).join('')}</tr>`))}</div>`;
+    }).join('');
+  }
+  return [...new Set(ctx.data.norms.map(n => n.kind))].map(k => {
+    const ns = ctx.data.norms.filter(n => n.kind === k && hits.has(n.id));
+    if (!ns.length) return '';
+    return `<div class="group"><h2>${{ law: 'Leyes', decree: 'Decretos', circular: 'Circulares', court_rule: 'Acordadas', resolution: 'Resoluciones', official_table: 'Publicaciones oficiales' }[k]}</h2><p class="gsub">${ns.length}</p>${table(['Norma', 'Título', 'Fecha', '#Timbres que respalda'], ns.map(n => `<tr><td><a href="${S.href('norm', n.id)}">${S.esc(S.normName(ctx, n.id))}</a></td><td>${S.esc(n.title ?? '')}</td><td class="nowrap">${n.date ? S.date(n.date) : ''}</td><td class="num">${new Set(n.cited_by.map(c => c.levy)).size || '—'}</td></tr>`))}</div>`;
+  }).join('');
+}
+
+function drawList() { const html = listing(); $('list').innerHTML = html || '<p class="none">Ningún resultado con estos filtros.</p>'; }
+
+function catalogue() {
+  const counts = Object.fromEntries(Object.entries(TABS).map(([t, type]) => [t, items.filter(i => i.type === type).length]));
+  $('main').innerHTML = `<nav class="tabs">${Object.keys(TABS).map(t => `<a href="#${t}" ${t === tab ? 'aria-current="page"' : ''}>${TAB_LABEL[t]}<span class="n">${counts[t]}</span></a>`).join('')}</nav>
+    <div class="bar"><input id="q" type="search" placeholder="Buscar en ${TAB_LABEL[tab].toLowerCase()}" aria-label="Buscar" value="${S.esc(st.q)}">${filters()}</div>
+    <div id="list"></div>`;
+  drawList();
+  $('q').addEventListener('input', e => { st.q = e.target.value; drawList(); });
+  $('main').querySelectorAll('select').forEach(s => s.addEventListener('change', e => { st[e.target.dataset.k] = e.target.value; drawList(); }));
+}
+
+function record(r) {
+  const back = { levy: 'timbres', procedure: 'tramites', norm: 'normas' }[r.type];
+  const side = r.type === 'levy' ? `<h3>Normas de este timbre</h3>${ctx.data.norms.filter(n => n.cited_by.some(c => c.levy === r.item.id)).map(n => `<a href="${S.href('norm', n.id)}">${S.esc(S.normName(ctx, n.id))}</a>`).join('<br>')}`
+    : r.type === 'procedure' ? `<h3>Otros trámites de ${S.AUDIENCE[r.item.sheet]}</h3>${ctx.procedures.filter(p => p.sheet === r.item.sheet && p.section === r.item.section && p.id !== r.item.id).slice(0, 12).map(p => `<a href="${S.href('procedure', p.id)}">${S.esc(p.name)}</a>`).join('<br>')}`
+    : `<h3>Organismos</h3>${[...new Set(r.item.cited_by.map(c => ctx.levies.get(c.levy).agency.name))].map(S.esc).join('<br>') || '—'}`;
+  $('main').innerHTML = `<div class="crumb"><a href="#${back}">${TAB_LABEL[back]}</a> / ${S.esc(r.type === 'norm' ? S.normName(ctx, r.item.id) : r.item.name)}</div>
+    <div class="record"><div>${S.view(ctx, r)}</div><aside class="side">${side}</aside></div>`;
+  scrollTo(0, 0);
+}
+
+function go() {
+  const r = S.route(ctx);
+  if (r) return record(r);
+  const t = location.hash.slice(1);
+  if (TABS[t] && t !== tab) { tab = t; for (const k of ['audience', 'nature', 'form', 'kind']) st[k] = ''; }
+  catalogue();
+}
+addEventListener('hashchange', go);
+go();
+</script>
