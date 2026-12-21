@@ -199,7 +199,7 @@ File manipulation must be done using available, built-in tooling. Avoid using sc
      - Results: "spike 20/12" in `docs/sources.md`.
   2. [x] Close the 4 questions in `docs/data-model.md` (recommendations accepted on 2026-12-20).
   3. [x] `db/schema.sql`, `db/load.ts` and CI. `data/` has only the court fee as a seed.
-  4. Load the rest of the printed sheet into `data/` (mechanical, by levy).
+  4. [x] Load the rest of the printed sheet into `data/` (mechanical, by levy).
   5. [x] The JSON export (`db/export.sql` + `db/export.ts`, full history, decided on 2026-12-20).
 - **Stuck on:**
   - Not blocking the backend: D-005, D-006, D-007 and D-013 to D-018.
