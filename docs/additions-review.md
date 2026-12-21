@@ -1,6 +1,6 @@
 # Filas para agregar a la planilla (propuesta para aprobar)
 
-Fecha: 2026-12-20. Base: `evidence.md` + `verify/verification.md`. Todas se cargarían con `origin: added` (van después de las impresas y se marcan). Ningún monto figura acá: salen de `data/`.
+Fecha: 2026-12-20. Base: [`research/2026-12-20-agy.md`](research/2026-12-20-agy.md) + `verify/verification.md`. Todas se cargarían con `origin: added` (van después de las impresas y se marcan). Ningún monto figura acá: salen de `data/`.
 
 Convenciones:
 - Celda: `heading → levy` (y `× n` = cantidad de UR en notarías).
@@ -10,7 +10,7 @@ Convenciones:
 
 ## 1. Se pueden agregar ahora (40)
 
-| # | hoja destino | nombre propuesto | celdas | § evidence.md | veredicto verification.md | nota |
+| # | hoja destino | nombre propuesto | celdas | § investigación | veredicto verification.md | nota |
 |---|---|---|---|---|---|---|
 | 1 | public | Certificados odontológicos | stamp → `cjppu-medical-certificate` | 2.1 | ya cargado; coherente | Mismo gravamen que "Certificados médicos". El odontólogo que certifica por función ya está en "Certificados médicos (empleados públicos)" |
 | 2 | public | Certificados psicológicos y de otros profesionales de la salud | stamp → `cjppu-psychological-certificate` | 2.1 | ya cargado; coherente | El gravamen existe en `levies.yaml` y no lo usa ninguna fila |
@@ -55,7 +55,7 @@ Convenciones:
 
 ## 2. Ya está en la planilla (no se agrega)
 
-| § evidence.md | trámite | fila impresa que lo cubre | comentario |
+| § investigación | trámite | fila impresa que lo cubre | comentario |
 |---|---|---|---|
 | 3.4 / 3.3 / 8.1 / 8.6 | DDJJ ante DGI, JUTEP, BPS (FONASA), zonas francas | `pub-tax-returns` (Declaraciones juradas, ante cualquier organismo) | Coherente con el art. 71 G. Las exoneraciones (IRPF, pasivos, Ley 18.930, Ley 19.535) no se modelan acá; ver tabla 3 |
 | 8.11 | Monotributo y Literal E | `pub-company-opening-closing` | Sigue sin fila única en la tabla CJPPU |
@@ -66,7 +66,7 @@ Convenciones:
 
 ## 3. No se pueden agregar todavía
 
-| § evidence.md | trámite | motivo |
+| § investigación | trámite | motivo |
 |---|---|---|
 | 1.2 | Residencia legal y ciudadanía | Composición no verificable (la evidencia es `gub.uy` genérico). Sus partes sueltas (traducción, certificado notarial) ya tienen filas |
 | 1.3 | Permiso de menor | Composición no verificable: el Arancel no lo nombra. El permiso extranjero depende de la protocolización (fila 34) y del timbre de traducción (fila 16) |
