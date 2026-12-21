@@ -50,12 +50,13 @@ select json_build_object(
           'from', lower(la.validity),
           'to', upper(la.validity) - 1,
           'amount', la.amount::text,
+          'quantity', la.quantity::text,
           'status', la.status,
           'source', case when n.id is not null then json_build_object(
             'id', n.id, 'kind', n.kind, 'number', n.number, 'year', n.year,
             'title', n.title, 'url', n.url, 'validation_code', n.validation_code) end,
           'evidence', la.evidence
-        ) order by lower(la.validity))
+        ) order by lower(la.validity), la.quantity)
         from levy_amount la
         left join norm n on n.id = la.source_norm_id
         where la.levy_id = lv.id
