@@ -125,3 +125,4 @@ Por eso `economic_index` guarda siempre `effective_month` y `reference_month`, y
 | Base normativa de la vicésima en BPC | Investigación puntual en la fase 1 |
 | Jurisprudencia de la SCJ o el TCA sobre el timbre profesional | Uruleyes indexa la Base de Jurisprudencia Nacional con las citas por ley y artículo: buscar ahí fallos que citen la Ley 17.738, art. 71, y confirmar cada uno en la BJN. Opcional |
 | Texto literal de los arts. 133 y 168 de la Constitución y del Código Tributario | IMPO JSON en la fase 1 |
+- **Redondeo del montepío (inferido, 20/12/2026):** la tabla de la Caja Notarial (`harness/fixtures/caja-notarial/datos-para-la-aportacion.html`) coincide en sus 10 valores de 2026 con $M = \mathrm{round}(0{,}19 \cdot \lceil n_{UR} \cdot UR \rceil)$: el honorario se redondea hacia arriba al peso (1 UR = $ 1.922 con UR $ 1.921,36) y el aporte, al peso. Eso explica los $ 2.191 de 6 UR. No se encontró la norma que lo fija.

@@ -64,7 +64,7 @@ Docs that already exist (in Spanish), and when to read them:
   - Postgres: `sudo apt install postgresql`, then `sudo systemctl disable --now postgresql`, since the system service isn't used.
   - Then `npm ci`.
 - **Run locally:** `npm run load` starts a throwaway Postgres, applies `db/schema.sql`, loads `data/` and prints what it loaded. If a constraint fails, it says which file and row.
-- **Export:** `npm run export` loads the same way and writes `out/data.json`, the full history of every levy, which the site reads. `out/` is not committed. Amounts go out as exact strings (`"742.00"`) and dates are inclusive; `to: null` means it has no expiry date yet.
+- **Export:** `npm run export` loads the same way and writes `out/data.json`: the full history of every levy and the sheets, each cell already resolved into periods (`db/sheets.sql`), which the site reads. `out/` is not committed. Amounts go out as exact strings (`"742.00"`) and dates are inclusive; `to: null` means it has no expiry date yet.
 - **Run the tests:** `npm test` (database tests on a throwaway Postgres) and `npm run typecheck`. CI (`.github/workflows/ci.yml`) runs typecheck, tests and the export on every PR.
 - **Deploy:** — (pending: phase 4)
 

@@ -30,3 +30,34 @@ test('court fee exports its full history with inclusive dates and exact amounts'
     ],
   )
 })
+
+const cell = (sheets: any[], sheet: string, name: string, heading: string) =>
+  sheets.find((s) => s.sheet === sheet).rows.find((r: any) => r.name === name).cells.find((c: any) => c.heading === heading)
+const periods = (c: any) => c.periods.map((p: any) => [p.from, p.to, p.amount, p.computed])
+
+test('vicésima minimum is 0.15 x the BPC in force and ends with the BPC year', async () => {
+  const { sheets } = await exportData(db)
+  assert.deepEqual(periods(cell(sheets, 'lawyers', 'Demandas letradas, civil, familia', 'vicesima')), [
+    ['2026-01-01', '2026-12-31', '1030.00', true],
+  ])
+})
+
+test('montepío: the published amount for a quantity wins; otherwise 19 % of the fee rounded up', async () => {
+  const { sheets } = await exportData(db)
+  assert.deepEqual(periods(cell(sheets, 'notaries', 'Título de motos', 'montepio')), [
+    ['2026-01-01', '2026-06-30', '2100.00', true],
+    ['2026-07-01', '2026-12-31', '2191.00', false],
+  ])
+  assert.deepEqual(periods(cell(sheets, 'notaries', 'Carta poder automotor', 'montepio')), [
+    ['2026-01-01', '2026-06-30', '1400.00', true],
+    ['2026-07-01', '2026-12-31', '1460.00', true],
+  ])
+})
+
+test('sheets keep printed rows first, then added rows', async () => {
+  const { sheets } = await exportData(db)
+  for (const s of sheets) {
+    const origins = s.rows.map((r: any) => r.origin)
+    assert.deepEqual(origins, [...origins].sort((a: string, b: string) => (a === b ? 0 : a === 'printed' ? -1 : 1)))
+  }
+})

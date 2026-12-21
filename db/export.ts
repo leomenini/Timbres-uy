@@ -5,9 +5,13 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import type pg from 'pg'
 import { withLoadedData } from './load.ts'
 
+const query = async (db: pg.ClientBase, file: string) =>
+  (await db.query(await readFile(new URL(file, import.meta.url), 'utf8'))).rows[0]
+
 export async function exportData(db: pg.ClientBase) {
-  const { rows } = await db.query(await readFile(new URL('export.sql', import.meta.url), 'utf8'))
-  return rows[0].data
+  const { data } = await query(db, 'export.sql')
+  const { sheets } = await query(db, 'sheets.sql')
+  return { ...data, sheets }
 }
 
 if (import.meta.main) {

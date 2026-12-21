@@ -42,13 +42,27 @@ El loader (`db/load.ts`) lee todo como texto (YAML `failsafe`) y Postgres lo con
 | `agencies.yaml` | Lista de `id`, `name`, `url` |
 | `norms.yaml` | Lista de normas. Cada una puede traer `articles` (`article`, `url`, `excerpt`) |
 | `levies.yaml` | Lista de gravámenes, con `agency` y `basis: { norm, article }` |
-| `amounts/<levy>.yaml` | `levy` y `amounts`: lista de `from`, `to`, `amount`, `source_norm`, `status`, `evidence` |
+| `amounts/<levy>.yaml` | `levy` y `amounts`: lista de `from`, `to`, `amount`, `source_norm`, `status`, `evidence`. Opcional `quantity`: el monto publicado para N unidades (por ejemplo, montepío de 2 UR); gana sobre el cálculo por tasa |
 | `brackets/<levy>.yaml` | `levy` y `periods`: cada período lleva `from`, `to`, `source_norm`, `status`, `evidence` y `rows`, una lista de `lower`, `upper`, `amount`. Sin `upper`, el último tramo queda abierto, y puede crecer por escalones con `step` y `step_amount`: $\text{amount} + \text{step\_amount} \cdot \lceil (v - \text{lower}) / \text{step} \rceil$. Los tramos van de `lower` (excluido) a `upper` (incluido), como el "hasta" de los decretos, y los de un mismo período no se pueden pisar |
-| `rates/<levy>.yaml` | `levy` y `rates`: lista de `from`, `to`, `rate` (fracción: `0.05` es 5 %), `base` (texto: sobre qué se aplica), `minimum_amount` **o** `minimum_factor` + `minimum_series` (mínimo como N × un índice vigente, por ejemplo `0.15` × `BPC`), `maximum_amount`, `source_norm`, `status`, `evidence` |
+| `rates/<levy>.yaml` | `levy` y `rates`: lista de `from`, `to`, `rate` (fracción: `0.05` es 5 %), `base` (texto: sobre qué se aplica), `minimum_amount` **o** `minimum_factor` + `minimum_series` (mínimo como N × un índice vigente, por ejemplo `0.15` × `BPC`), `maximum_amount`, `source_norm`, `status`, `evidence`. Opcional `base_series` + `base_month` (`2026-06`): el índice por el que se multiplica la cantidad de una celda (montepío: la UR de junio para julio–diciembre), y `base_rounding: up` si esa base se redondea hacia arriba al peso antes de aplicar la tasa |
 | `payments/<levy>.yaml` | `levy` y `payments`: lista de `from`, `to`, `scope` (texto; por defecto "Todo el país"), `method` (`physical_stamp`, `electronic`, `mixed`, `deposit`), `note`, `source_norm`, `status`, `evidence`. Los períodos de un mismo gravamen y alcance no se pueden pisar. La vigencia sale de la resolución o acordada, no de la circular que la comunica |
 | `exemptions.yaml` | Lista de exenciones: `id`, `levy`, `scope` (quién o qué está exento, en texto), `norm` + `article` (el artículo tiene que estar cargado en `norms.yaml`), `from`, `to`, `status`, `evidence`. Son informativas: no cambian montos. Un item de la planilla puede apuntar a una con `exemption: <id>` |
 | `indices.yaml` | Lista de `series` (`UR`, `BPC`, `IPC`, `IMS`), `effective_month` (`2026-06`), `reference_month`, `value` y `norm`. La norma es obligatoria |
 | `procedures/<hoja>.yaml` | El nombre del archivo es la hoja: `lawyers`, `notaries`, `public`. Es una lista de trámites con `id`, `name`, `section` (subtabla, opcional), `reference` (artículo del Arancel, opcional), `origin` (`printed` por defecto, o `added`) e `items`. Cada item lleva `heading` (la columna, que tiene que existir en esa hoja: ver `sheet_heading` en `db/schema.sql`), y además `levy`, `note` o los dos, y opcionalmente `quantity` (por ejemplo, 3 UR). **El orden del archivo es el orden de la planilla:** no se numera a mano. Las filas `added` van después de las impresas, y la carga falla si no |
+
+## Export de las hojas
+
+`npm run export` escribe `out/data.json` con `levies` (historia completa, con `amounts`, `brackets`, `rates`, `payments` y `exemptions`) y `sheets`. Cada hoja trae sus `headings` y sus `rows`; cada celda trae `kind` y `periods`, ya resueltos en Postgres (`db/sheets.sql`). El sitio solo elige el período que contiene la fecha:
+
+| `kind` | Qué trae cada período |
+|---|---|
+| `amount` | El monto fijo del gravamen |
+| `quantity` | El monto publicado para esa cantidad, o si no hay, $\mathrm{round}(\text{tasa} \cdot \text{base})$ con la base del mes indicado (`computed: true`) |
+| `scale` | Solo la vigencia; los tramos están en `levies[].brackets` |
+| `rate` | La tasa, y el mínimo calculado con el índice vigente de cada período (vicésima: $\mathrm{round}(0{,}15 \cdot BPC)$) |
+| `note`, `exemption` | Sin períodos: texto o exención |
+
+Un índice vale hasta el siguiente, y como máximo un mes (la BPC, un año). Por eso la vicésima termina el 31/12/2026: sin la BPC 2027, el sitio la muestra "a confirmar". Los montos calculados redondean al peso, la mitad hacia arriba.
 
 ## SQL del borrador
 

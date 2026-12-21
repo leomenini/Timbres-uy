@@ -25,6 +25,24 @@ select json_build_object(
         from levy_exemption le join norm_article na on na.norm_id = le.norm_id and na.article = le.article
         where le.levy_id = lv.id
       ), '[]'),
+      'brackets', coalesce((
+        select json_agg(json_build_object(
+          'from', lower(b.validity), 'to', upper(b.validity) - 1, 'lower', b.lower::text, 'upper', b.upper::text,
+          'amount', b.amount::text, 'step', b.step::text, 'step_amount', b.step_amount::text,
+          'status', b.status, 'source', b.source_norm_id, 'evidence', b.evidence
+        ) order by lower(b.validity), b.lower)
+        from levy_bracket b where b.levy_id = lv.id
+      ), '[]'),
+      'rates', coalesce((
+        select json_agg(json_build_object(
+          'from', lower(r.validity), 'to', upper(r.validity) - 1, 'rate', r.rate::text, 'base', r.base,
+          'minimum_amount', r.minimum_amount::text, 'minimum_factor', r.minimum_factor::text,
+          'minimum_series', r.minimum_series, 'maximum_amount', r.maximum_amount::text,
+          'base_series', r.base_series, 'base_month', r.base_month, 'base_rounding', r.base_rounding,
+          'status', r.status, 'source', r.source_norm_id, 'evidence', r.evidence
+        ) order by lower(r.validity))
+        from levy_rate r where r.levy_id = lv.id
+      ), '[]'),
       'agency', json_build_object('id', ag.id, 'name', ag.name, 'url', ag.url),
       'basis', json_build_object('norm', lv.basis_norm_id, 'article', lv.basis_article, 'url', coalesce(na.url, bn.url)),
       'amounts', coalesce((
