@@ -253,6 +253,34 @@ export function procedureView(ctx, p) {
   }).join('')}</tbody></table></section>`;
 }
 
+// Classified list of one collection, grouped (levies by agency, procedures by audience, norms by kind).
+const PLURAL = { law: 'Leyes', decree: 'Decretos', circular: 'Circulares', court_rule: 'Acordadas', resolution: 'Resoluciones', official_table: 'Publicaciones oficiales' };
+const table = (head, rows) => `<div class="scroll"><table class="data list"><thead><tr>${head.map(h => `<th${h.startsWith('#') ? ' class="num"' : ''}>${h.replace('#', '')}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const group = (title, n, noun, body) => `<div class="group"><h2>${esc(title)} <span class="n">${n} ${noun}${n === 1 ? '' : 's'}</span></h2>${body}</div>`;
+
+export function listing(ctx, type, ids) {
+  if (type === 'levy') return agencies(ctx).map(a => {
+    const ls = ctx.data.levies.filter(l => l.agency.id === a.id && ids.has(l.id));
+    return ls.length ? group(a.name, ls.length, 'timbre', table(['Timbre', 'Naturaleza', 'Forma', '#Hoy', 'Vigente hasta', '#Próximo', 'Estado'], ls.map(l => {
+      const h = headline(l);
+      return `<tr><td><a href="${href('levy', l.id)}">${esc(l.name)}</a></td><td>${NATURE[l.legal_nature]}</td><td>${forms(l).map(f => FORM[f]).join(', ')}</td><td class="num">${h.text}</td><td class="nowrap">${h.cur ? date(h.cur.to) : ''}</td><td class="num">${h.next ? `${h.next}<br><span class="muted">desde ${date(h.nextFrom)}</span>` : ''}</td><td>${statusBadge(h.cur?.status)}</td></tr>`;
+    }))) : '';
+  }).join('');
+  if (type === 'procedure') return ctx.data.sheets.map(s => {
+    const ps = ctx.procedures.filter(p => p.sheet === s.sheet && ids.has(p.id));
+    return ps.length ? group(AUDIENCE[s.sheet], ps.length, 'trámite', table(['Trámite', ...s.headings.map(h => '#' + h.label)], ps.map(p => `<tr><td><a href="${href('procedure', p.id)}">${esc(p.name)}</a>${p.section ? `<br><span class="muted">${SECTIONS[p.section]}</span>` : ''}</td>${s.headings.map(h => {
+      const c = p.cells.find(c => c.heading === h.heading);
+      if (!c) return '<td></td>';
+      const v = cell(ctx, c);
+      return `<td class="${v.note ? 'muted' : 'num'}">${esc(v.main)}${v.status === 'unconfirmed' ? ` ${statusBadge('unconfirmed')}` : ''}</td>`;
+    }).join('')}</tr>`))) : '';
+  }).join('');
+  return [...new Set(ctx.data.norms.map(n => n.kind))].map(k => {
+    const ns = ctx.data.norms.filter(n => n.kind === k && ids.has(n.id));
+    return ns.length ? group(PLURAL[k], ns.length, 'norma', table(['Norma', 'Título', 'Fecha', '#Timbres que respalda'], ns.map(n => `<tr><td><a href="${href('norm', n.id)}">${esc(normName(ctx, n.id))}</a></td><td>${esc(n.title ?? '')}</td><td class="nowrap">${n.date ? date(n.date) : ''}</td><td class="num">${new Set(n.cited_by.map(c => c.levy)).size || '—'}</td></tr>`))) : '';
+  }).join('');
+}
+
 export const view = (ctx, r) => r.type === 'levy' ? levyView(ctx, r.item) : r.type === 'norm' ? normView(ctx, r.item) : procedureView(ctx, r.item);
 
 export const notices = generated => `
