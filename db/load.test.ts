@@ -42,7 +42,7 @@ test('unknown keys in data/ are rejected', () =>
 const withBrackets = (rows: object[]): Data => ({
   ...data,
   brackets: [
-    { levy: 'court-fee', from: '2026-01-01', to: '2026-12-31', status: 'unconfirmed', evidence: { url: 'test' }, rows, where: 'test' },
+    { levy: 'court-fee', from: '2026-01-01', to: '2026-12-31', status: 'unconfirmed', evidence: { url: 'https://example.org' }, rows, where: 'test' },
   ],
 })
 
@@ -128,7 +128,7 @@ test('an added row before a printed row on the same sheet is rejected', () =>
     /added row "Agregado" comes before printed rows/,
   ))
 
-const payment = { levy: 'court-fee', from: '2026-09-01', to: '2026-12-31', status: 'unconfirmed', evidence: { url: 'test' }, where: 'test' }
+const payment = { levy: 'court-fee', from: '2026-09-01', to: '2026-12-31', status: 'unconfirmed', evidence: { url: 'https://example.org' }, where: 'test' }
 
 test('payment periods by scope load, and overlap only across different scopes', () =>
   loadAndRollback({
@@ -146,7 +146,7 @@ test('overlapping payment periods in the same scope are rejected', () =>
     /exclusion constraint/,
   ))
 
-const exemption = { id: 'e', levy: 'court-fee', scope: 'Amparo', norm: 'law-16462', article: '149', from: '2026-01-01', status: 'unconfirmed', evidence: { url: 'test' } }
+const exemption = { id: 'e', levy: 'court-fee', scope: 'Amparo', norm: 'law-16462', article: '149', from: '2026-01-01', status: 'unconfirmed', evidence: { url: 'https://example.org' } }
 
 test('an exemption cites a loaded article, and a sheet cell can point to it', () =>
   loadAndRollback({
@@ -160,7 +160,7 @@ test('an exemption citing an article that is not loaded is rejected', () =>
 
 const withRate = (extra: object): Data => ({
   ...data,
-  rates: [{ levy: 'court-fee', from: '2026-01-01', rate: '0.05', base: 'honorario', status: 'unconfirmed', evidence: { url: 'test' }, where: 'test', ...extra }],
+  rates: [{ levy: 'court-fee', from: '2026-01-01', rate: '0.05', base: 'honorario', status: 'unconfirmed', evidence: { url: 'https://example.org' }, where: 'test', ...extra }],
 })
 
 test('a rate with a minimum as a factor of an index loads', () =>
@@ -173,3 +173,9 @@ test('a rate minimum factor without its index, or with a fixed minimum too, is r
 
 test('keys in data/ cannot inject SQL', () =>
   assert.rejects(loadAndRollback(withAmount({ from: '2030-01-01', to: '2030-04-30', 'id) select 1 --': '1' })), /column "id\) select 1 --"/))
+
+test('evidence without an http(s) url is rejected', () =>
+  assert.rejects(loadAndRollback(withAmount({ from: '2030-01-01', to: '2030-04-30', evidence: { url: 'javascript:alert(1)' } })), /domain evidence/))
+
+test('a norm without an http(s) url is rejected', () =>
+  assert.rejects(loadAndRollback({ ...data, norms: [...data.norms, { ...data.norms[0], id: 'test', url: 'data:text/html,x' }] }), /domain web_url/))

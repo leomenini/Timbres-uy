@@ -3,10 +3,14 @@
 
 create extension if not exists btree_gist;
 
+-- Only http(s), so the site never renders a javascript: or data: link.
+create domain web_url as text check (value ~ '^https?://');
+create domain evidence as jsonb check (coalesce(value->>'url', '') ~ '^https?://');
+
 create table agency (
   id text primary key,
   name text not null,
-  url text
+  url web_url
 );
 
 create table norm (
@@ -16,14 +20,14 @@ create table norm (
   year int,
   date date,
   title text,
-  url text not null,
+  url web_url not null,
   validation_code text
 );
 
 create table norm_article (
   norm_id text not null references norm,
   article text not null,
-  url text not null,
+  url web_url not null,
   excerpt text,
   primary key (norm_id, article)
 );
@@ -48,7 +52,7 @@ create table levy_amount (
   quantity numeric(10,2) check (quantity > 0),
   source_norm_id text references norm,
   status text not null check (status in ('verified','unconfirmed','proposed')),
-  evidence jsonb not null check (evidence ? 'url'),
+  evidence evidence not null,
   check (status <> 'verified' or source_norm_id is not null),
   exclude using gist (levy_id with =, coalesce(quantity, 0) with =, validity with &&)
 );
@@ -67,7 +71,7 @@ create table levy_bracket (
   check (step is null or upper is null),
   source_norm_id text references norm,
   status text not null check (status in ('verified','unconfirmed','proposed')),
-  evidence jsonb not null check (evidence ? 'url'),
+  evidence evidence not null,
   check (status <> 'verified' or source_norm_id is not null),
   exclude using gist (levy_id with =, validity with &&, numrange(lower, upper, '(]') with &&)
 );
@@ -90,7 +94,7 @@ create table levy_payment (
   note text,
   source_norm_id text references norm,
   status text not null check (status in ('verified','unconfirmed','proposed')),
-  evidence jsonb not null check (evidence ? 'url'),
+  evidence evidence not null,
   check (status <> 'verified' or source_norm_id is not null),
   exclude using gist (levy_id with =, scope with =, validity with &&)
 );
@@ -104,7 +108,7 @@ create table levy_exemption (
   article text not null,
   validity daterange not null check (not isempty(validity) and lower_inf(validity) is false),
   status text not null check (status in ('verified','unconfirmed','proposed')),
-  evidence jsonb not null check (evidence ? 'url'),
+  evidence evidence not null,
   foreign key (norm_id, article) references norm_article
 );
 
@@ -130,7 +134,7 @@ create table levy_rate (
   check (minimum_amount is null or minimum_factor is null),
   source_norm_id text references norm,
   status text not null check (status in ('verified','unconfirmed','proposed')),
-  evidence jsonb not null check (evidence ? 'url'),
+  evidence evidence not null,
   check (status <> 'verified' or source_norm_id is not null),
   exclude using gist (levy_id with =, validity with &&)
 );
