@@ -1,28 +1,94 @@
-# Timbres UY
+<h1 align="center">Timbres UY</h1>
 
-Current Uruguayan revenue stamp (timbre) values, each linked to the law that sets it and kept up to date from official sources.
+<p align="center">What each Uruguayan stamp duty costs today, and which law backs it.</p>
 
-*Valores vigentes de los timbres uruguayos, cada uno con la ley que lo respalda.*
+<p align="center">
+  <a href="https://github.com/leomenini/Timbres-uy/actions/workflows/ci.yml"><img src="https://github.com/leomenini/Timbres-uy/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/leomenini/Timbres-uy" alt="License"></a>
+  <img src="https://img.shields.io/badge/node-24-339933?logo=nodedotjs&logoColor=white" alt="Node 24">
+  <img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL 17">
+</p>
 
-**Status:** in development. The data model and backend come first; the site and the harness that watches official sources come next.
+An open public reference of Uruguayan stamp duties and levies (professional, notarial, judicial and registry), for professionals and the general public. Every amount carries the norm that creates the levy, the norm that sets the amount, its validity period and a status (`verified`, `unconfirmed` or `proposed`). The data lives as YAML in git. A throwaway PostgreSQL validates it in CI and exports one JSON file for a static site. *Valores vigentes de los timbres uruguayos, cada uno con la ley que lo respalda.*
 
-## How it works
+**Status:** the backend is done. The data currently holds 46 levies, 61 norms and 20 economic index values. The site and the harness that watches official sources come next.
+
+This is not an official source. Check the official source linked to each amount before you rely on it.
+
+## Quick start
+
+Needs Node 24 (through `nvm`) and the PostgreSQL 17 binaries. No Docker and no running database service.
+
+```bash
+git clone https://github.com/leomenini/Timbres-uy.git && cd Timbres-uy
+nvm install
+sudo apt install postgresql && sudo systemctl disable --now postgresql
+npm ci
+```
+
+```bash
+npm run export   # load data/ into a throwaway Postgres, validate it, write out/data.json
+```
+
+If a constraint fails, the loader names the file and the row.
+
+## Usage
+
+| Command | What it does |
+|---|---|
+| `npm run load` | Load `data/` into a throwaway Postgres and print what it loaded |
+| `npm run export` | Same, then write `out/data.json`: every levy's full history, the norms with the levies they back, the indices and the sheets |
+| `npm test` | Database tests, each on a throwaway Postgres |
+| `npm run typecheck` | `tsc --noEmit` |
+
+In `out/data.json`, amounts are exact strings (`"742.00"`), dates are inclusive, and `to: null` means the period has no end date yet. `out/` is not committed.
+
+## Details
+
+<details>
+<summary><b>How it works</b></summary>
 
 ```
-data/*.yaml → PostgreSQL in CI (validates) → JSON → static site
+data/*.yaml → PostgreSQL in CI (validates) → out/data.json → static site
 ```
 
-Every amount carries the norm that sets it, its validity period and a status (`verified`, `unconfirmed` or `proposed`). A scheduled GitHub Action will watch official sources and open PRs with evidence; a human merges them.
+1. `data/` holds agencies, norms, levies, amounts, brackets, rates, payments, exemptions, indices and procedures.
+2. `scripts/with-ephemeral-pg.sh` starts a disposable Postgres, and the same script runs locally and in CI.
+3. `db/schema.sql` applies the rules. Validity periods of one levy can never overlap (`EXCLUDE`), and amounts are stored as `numeric`.
+4. `db/export.sql` resolves everything into JSON.
 
-## Docs
+The site is static because amounts change four or five times a year. Data changes come in as PRs with evidence, and a human merges them. A planned scheduled harness will open those PRs from official sources. It never publishes on its own.
 
-- `AGENTS.md` / `CLAUDE.md`: project brief for contributors and AI agents.
-- `docs/`: sources, legal framework, data model and decisions (in Spanish).
+</details>
 
-## Disclaimer
+<details>
+<summary><b>Sources</b></summary>
 
-This is not an official source. Check the official source linked to each amount before relying on it.
+Official sources first: IMPO, Poder Judicial circulars, decrees on Presidencia, DGI, Caja Notarial and BPS. Trade bodies (AEU) come second. A secondary source on its own leaves an amount `unconfirmed`. The format and pitfalls of each source are in `docs/sources.md`.
+
+</details>
+
+<details>
+<summary><b>Docs</b></summary>
+
+| File | Contents |
+|---|---|
+| `AGENTS.md` / `CLAUDE.md` | Project brief for contributors and AI agents (identical) |
+| `docs/legal-framework.md` | Laws, each levy and its status, the change calendar |
+| `docs/data-model.md` | Schema and its design questions |
+| `docs/sources.md` | Every source's format, pitfalls and test documents |
+| `docs/decisions.md` | Every decision, with the alternatives and its status |
+| `docs/architecture.md` | Why static, hosting, harness design |
+| `docs/glossary.md` | Domain terms and the fixed English identifiers |
+
+The docs are in Spanish.
+
+</details>
+
+## Contributing
+
+Read `AGENTS.md` first. To report an outdated amount, open an issue that includes the official source URL. Amounts without an official source stay `unconfirmed`.
 
 ## License
 
-Code: AGPL-3.0-only, with the additional terms in `timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md`. Data and docs: Licencia de Datos Abiertos – Uruguay (`timbres-uy-licenses/LICENSE-DATA.md`).
+Code: [AGPL-3.0-only](LICENSE), with the additional terms in [`timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md`](timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md). Data and docs: Licencia de Datos Abiertos – Uruguay ([`timbres-uy-licenses/LICENSE-DATA.md`](timbres-uy-licenses/LICENSE-DATA.md)).
