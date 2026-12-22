@@ -42,7 +42,7 @@ export const date = iso => iso ? iso.split('-').reverse().join('/') : 'sin venci
 export const month = ym => { const [y, m] = ym.split('-'); return `${['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'][m - 1]} ${y}`; };
 export const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const fold = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/(\d)\.(?=\d)/g, '$1');
-const ext = (url, label) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : label;
+const ext = (url, label) => /^https?:\/\//.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : label;
 
 // Hash routes: #t-<levy>, #n-<norm>, #p-<procedure>. Only plain #name survives the viewer.
 export const href = (type, id) => `#${{ levy: 't', norm: 'n', procedure: 'p' }[type]}-${id}`;
