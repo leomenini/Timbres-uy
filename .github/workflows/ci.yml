@@ -28,10 +28,10 @@ jobs:
           cache: npm
 
       # Same major as Debian 13 (Leo's machine), from the official PostgreSQL repo.
+      # Key committed, fingerprint B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8 (audit F-8bf27eec68).
       - name: Install PostgreSQL 17
         run: |
-          sudo install -d /usr/share/postgresql-common/pgdg
-          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          sudo install -D -m 644 .github/keys/apt.postgresql.org.asc /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
           echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" \
             | sudo tee /etc/apt/sources.list.d/pgdg-17.list
           sudo apt-get update -qq
