@@ -40,6 +40,8 @@ create table levy (
   basis_norm_id text not null references norm,
   basis_article text,
   adjustment_period text not null check (adjustment_period in ('annual','semiannual','four_monthly','monthly','fixed','computed')),
+  -- Its own sheet column; any levy may also go in the catch-all stamp column.
+  heading text check (heading in ('court-fee','court-tax','professional-stamp','vicesima','montepio')),
   foreign key (basis_norm_id, basis_article) references norm_article
 );
 
@@ -187,3 +189,16 @@ create table procedure_item (
   foreign key (procedure_id, sheet) references procedure (id, sheet),
   foreign key (sheet, heading) references sheet_heading
 );
+
+-- Keeps a levy out of another levy's column, e.g. montepío under court-fee.
+create function procedure_item_heading_check() returns trigger language plpgsql as $$
+begin
+  if new.levy_id is not null and new.heading <> 'stamp'
+     and new.heading is distinct from (select heading from levy where id = new.levy_id) then
+    raise exception 'levy % does not go in column %', new.levy_id, new.heading;
+  end if;
+  return new;
+end $$;
+
+create trigger procedure_item_heading before insert or update on procedure_item
+  for each row execute function procedure_item_heading_check();

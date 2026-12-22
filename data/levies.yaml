@@ -4,6 +4,7 @@
   legal_nature: fee
   basis: { norm: law-16462, article: "149" }
   adjustment_period: four_monthly
+  heading: court-fee
 
 - id: cjppu-tax-return-filing
   name: Declaraciones juradas ante oficinas públicas o instituciones financieras
@@ -11,6 +12,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-general-filing
   name: Escrito o acta de profesional, general
@@ -18,6 +20,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-medical-certificate
   name: Certificados médicos y odontológicos
@@ -25,6 +28,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-psychological-certificate
   name: Certificados psicológicos y de otros profesionales de la salud
@@ -32,6 +36,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-certifier-medical-certificate
   name: Certificados médicos y odontológicos de quien certifica por función
@@ -39,6 +44,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-lab-results
   name: Resultados de análisis de laboratorio
@@ -46,6 +52,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-diagnostic-results
   name: Resultados de exámenes de diagnóstico
@@ -53,6 +60,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-livestock-declaration
   name: Declaraciones juradas de guías de propiedad y tránsito de semovientes
@@ -60,6 +68,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-agronomy-document
   name: Documento de ingenieros agrónomos, químicos industriales, veterinarios e ingenieros químicos o industriales
@@ -67,6 +76,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-court-filing
   name: Escritos o actas ante órganos jurisdiccionales no comprendidos en el art. 88 de la Ley 16.134, y juicios de alimentos de menores
@@ -74,6 +84,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-prescription
   name: Recetas de productos medicamentosos
@@ -81,6 +92,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-pharmacy-prescription-book
   name: Prestación mensual del libro recetario de farmacia
@@ -88,6 +100,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-major-surgery
   name: Intervención de cirugía mayor
@@ -95,6 +108,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-minor-surgery
   name: Intervención de cirugía menor o corriente
@@ -102,6 +116,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-childbirth
   name: Partos en sanatorio, clínica o IAMC
@@ -109,6 +124,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-investment-audit-actuarial
   name: Proyectos de inversión, informes de auditoría y estudios actuariales
@@ -116,6 +132,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-accounting-filing
   name: Solicitudes de inspecciones contables y presentación de estados contables
@@ -123,6 +140,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: cjppu-commerce-books
   name: Certificación de libros de comercio y registros contables
@@ -130,6 +148,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: annual
+  heading: professional-stamp
 
 - id: wills-and-legalizations-stamp
   name: Timbre Registro de Testamentos y Legalizaciones
@@ -144,6 +163,7 @@
   legal_nature: tax
   basis: { norm: law-16134, article: "87" }
   adjustment_period: annual
+  heading: court-tax
 
 - id: court-tax-no-estimate-peace-court
   name: Impuesto judicial, asuntos sin estimación pecuniaria, Juzgados de Paz
@@ -151,6 +171,7 @@
   legal_nature: tax
   basis: { norm: law-16134, article: "87" }
   adjustment_period: annual
+  heading: court-tax
 
 - id: court-tax-no-estimate
   name: Impuesto judicial, asuntos sin estimación pecuniaria, Suprema Corte, Tribunales de Apelaciones y Juzgados Letrados
@@ -158,6 +179,7 @@
   legal_nature: tax
   basis: { norm: law-16134, article: "87" }
   adjustment_period: annual
+  heading: court-tax
 
 - id: court-tax-rent-demand
   name: Impuesto judicial, intimación de pago de alquileres
@@ -165,6 +187,7 @@
   legal_nature: tax
   basis: { norm: law-16134, article: "90" }
   adjustment_period: annual
+  heading: court-tax
 
 - id: court-tax-eviction
   name: Impuesto judicial, intimación de desalojo
@@ -172,6 +195,7 @@
   legal_nature: tax
   basis: { norm: law-16134, article: "90" }
   adjustment_period: annual
+  heading: court-tax
 
 - id: vicesima
   name: Vicésima
@@ -179,6 +203,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: vicesima
 
 - id: notarial-montepio
   name: Montepío notarial
@@ -186,6 +211,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-10062, article: "18" }
   adjustment_period: computed
+  heading: montepio
 
 - id: cjppu-net-worth-return
   name: Prestación sobre el activo fiscalmente ajustado
@@ -193,6 +219,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: professional-stamp
 
 - id: cjppu-construction-plans-architecture
   name: Planos de obra, principalmente de arquitectura
@@ -200,6 +227,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: professional-stamp
 
 - id: cjppu-construction-plans-other
   name: Planos de obra, demás casos
@@ -207,6 +235,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: professional-stamp
 
 - id: cjppu-survey-plans-real-value
   name: Planos de mensura, general
@@ -214,6 +243,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: professional-stamp
 
 - id: cjppu-survey-plans-horizontal-property
   name: Planos de mensura, incorporación al régimen de propiedad por pisos
@@ -221,6 +251,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: professional-stamp
 
 - id: cjppu-survey-plans-other-buildings
   name: Planos de mensura, edificios en propiedad por pisos, demás casos
@@ -228,6 +259,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: professional-stamp
 
 - id: cjppu-survey-plans-transfer
   name: Inscripción de traslación de dominio con referencia a plano de mensura
@@ -235,6 +267,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: professional-stamp
 
 - id: cjppu-human-use-medicines
   name: Venta de específicos de uso humano
@@ -242,6 +275,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: professional-stamp
 
 - id: cjppu-medical-instruments
   name: Importación de instrumental médico
@@ -249,6 +283,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: professional-stamp
 
 - id: cjppu-dental-instruments
   name: Importación de instrumental, equipos o material odontológico
@@ -256,6 +291,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: professional-stamp
 
 - id: cjppu-medical-instruments-manufacturer
   name: Venta por su fabricante de instrumental médico
@@ -263,6 +299,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: professional-stamp
 
 - id: cjppu-dental-instruments-manufacturer
   name: Venta por su fabricante de instrumental, equipos o material odontológico
@@ -270,6 +307,7 @@
   legal_nature: social_security_contribution
   basis: { norm: law-17738, article: "71" }
   adjustment_period: computed
+  heading: professional-stamp
 
 - id: enforcement-tax
   name: Impuesto a las ejecuciones
@@ -277,6 +315,7 @@
   legal_nature: tax
   basis: { norm: law-16170, article: "480" }
   adjustment_period: computed
+  heading: court-tax
 
 - id: registry-certificate
   name: Servicios Registrales, certificados comunes

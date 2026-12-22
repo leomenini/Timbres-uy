@@ -115,9 +115,14 @@ test('a sheet file name outside the 4 sheets is rejected', () =>
 
 test("a cell in a column its sheet doesn't have is rejected", () =>
   assert.rejects(
-    loadAndRollback(withProcedure({ sheet: 'public', items: [{ heading: 'vicesima', levy: 'court-fee' }] })),
+    loadAndRollback(withProcedure({ sheet: 'public', items: [{ heading: 'vicesima', levy: 'vicesima' }] })),
     /foreign key constraint "procedure_item_sheet_heading_fkey"/,
   ))
+
+test("a levy in another levy's column is rejected, but any levy fits the stamp column", async () => {
+  await assert.rejects(loadAndRollback(withProcedure({ sheet: 'notaries', items: [{ heading: 'montepio', levy: 'court-fee' }] })), /does not go in column montepio/)
+  await loadAndRollback(withProcedure({ sheet: 'notaries', items: [{ heading: 'stamp', levy: 'notarial-montepio' }] }))
+})
 
 test('an added row before a printed row on the same sheet is rejected', () =>
   assert.rejects(
