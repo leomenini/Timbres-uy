@@ -62,6 +62,43 @@ The site is static because amounts change four or five times a year. Data change
 </details>
 
 <details>
+<summary><b>Database schema</b></summary>
+
+```
+  agency ◄── levy ──► norm_article ──► norm      (basis: the article that creates it)
+              ▲
+              │ levy_id
+   ┌──────────┬───────────┬───────────┬────────────┐
+   │          │           │           │            │
+levy_amount levy_bracket levy_rate levy_payment levy_exemption
+   └──────────┴───────────┴───────────┴────────────┘
+                          │ source_norm_id / norm_id
+                          ▼
+                         norm                  (the norm that set the value)
+
+  economic_index ──► norm                      (UR, BPC, IPC, IMS by month)
+
+  sheet_heading ◄── procedure_item ──► levy
+        ▲                 │  └───────► levy_exemption
+        │                 ▼
+        └─────────── procedure        (sheets: lawyers, notaries, public)
+```
+
+| Table | Holds |
+|---|---|
+| `norm`, `norm_article` | Laws, decrees, circulars, court rules, resolutions and official tables, with the cited articles and excerpts |
+| `levy` | Each stamp duty or levy, the agency that collects it and the norm article that creates it |
+| `levy_amount` | Fixed amounts, optionally per quantity (montepío per UR) |
+| `levy_bracket`, `levy_rate` | Scales by amount brackets, and rates |
+| `levy_payment`, `levy_exemption` | How and where it is paid, and who is exempt |
+| `economic_index` | Index values by month, such as the UR |
+| `procedure`, `procedure_item`, `sheet_heading` | The printed sheet's procedures and the levy in each column |
+
+Every value table has a validity period. The `EXCLUDE` constraints stop two periods of the same levy from overlapping.
+
+</details>
+
+<details>
 <summary><b>Sources</b></summary>
 
 Official sources first: IMPO, Poder Judicial circulars, decrees on Presidencia, DGI, Caja Notarial and BPS. Trade bodies (AEU) come second. A secondary source on its own leaves an amount `unconfirmed`. The format and pitfalls of each source are in `docs/sources.md`.
