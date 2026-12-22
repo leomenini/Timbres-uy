@@ -63,7 +63,7 @@ const validity = (from: string, to?: string) => `[${from},${to ?? ''}]`
 
 async function insert(db: pg.ClientBase, table: string, row: Row, where: string) {
   const cols = Object.keys(row)
-  const sql = `insert into ${table} (${cols.join(', ')}) values (${cols.map((_, i) => `$${i + 1}`).join(', ')})`
+  const sql = `insert into ${table} (${cols.map(pg.escapeIdentifier).join(', ')}) values (${cols.map((_, i) => `$${i + 1}`).join(', ')})`
   try {
     await db.query(sql, Object.values(row))
   } catch (err: any) {

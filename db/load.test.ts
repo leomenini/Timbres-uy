@@ -170,3 +170,6 @@ test('a rate minimum factor without its index, or with a fixed minimum too, is r
   await assert.rejects(loadAndRollback(withRate({ minimum_factor: '0.15' })), /check constraint/)
   await assert.rejects(loadAndRollback(withRate({ minimum_factor: '0.15', minimum_series: 'BPC', minimum_amount: '1030' })), /check constraint/)
 })
+
+test('keys in data/ cannot inject SQL', () =>
+  assert.rejects(loadAndRollback(withAmount({ from: '2030-01-01', to: '2030-04-30', 'id) select 1 --': '1' })), /column "id\) select 1 --"/))
