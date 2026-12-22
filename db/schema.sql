@@ -82,6 +82,7 @@ create table economic_index (
   reference_month date check (extract(day from reference_month) = 1),
   value numeric(14,4) not null check (value > 0),
   norm_id text not null references norm,
+  check (reference_month < effective_month),
   primary key (series, effective_month)
 );
 

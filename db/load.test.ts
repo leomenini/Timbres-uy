@@ -74,6 +74,9 @@ test('an index without a norm is rejected', () =>
 test('the same series and month twice is rejected', () =>
   assert.rejects(loadAndRollback(withIndices(ur, { ...ur, value: '1922.68' })), /duplicate key/))
 
+test('a reference month not before its effective month is rejected (the UR trap)', () =>
+  assert.rejects(loadAndRollback(withIndices({ ...ur, reference_month: '2026-06' })), /economic_index_check/))
+
 test('procedures take their sheet from the file name and their order from the file', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'data-'))
   try {
