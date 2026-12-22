@@ -176,3 +176,14 @@ Uruleyes trabaja con un flujo muy estricto. Qué conviene adoptar, ordenado por 
 | TDD con un commit por ciclo (rojo, verde, refactor) | Medio | Adoptar en el núcleo del harness (parsers y validadores) |
 | 100 % de mutation testing (Stryker) | Alto | Posponer. Si se adopta, solo sobre los validadores, que son los que deciden si un monto entra |
 | Límites de ESLint (complejidad, líneas por función) | Bajo | Adoptar con valores menos estrictos que los suyos |
+
+## D-019 Valor vigente resuelto en el navegador (Aceptada, 22/12/2026)
+
+El 1 de enero, siete gravámenes se quedan sin período vigente hasta que llegan los decretos y la UR de diciembre, a mediados de enero.
+
+| Opción | A favor | En contra |
+|---|---|---|
+| A. `export.sql` calcula el valor vigente a la fecha del build | Testeable en SQL | Queda viejo al día siguiente del build salvo que se reconstruya a diario; el chequeo de D-015 igual necesita la misma lógica en el navegador |
+| **B. El export queda como historial y una función pura `resolve(períodos, hoy)` en el sitio elige el valor** | Una sola lógica, con la fecha de quien mira; sirve también para copias viejas (D-015) | Se testea en JS, no en SQL |
+
+Elegida: B. Si ningún período cubre hoy, el sitio muestra "pendiente" con el último valor conocido y su fecha de fin. Los valores `unconfirmed` sin fecha de fin se muestran "a confirmar · consultado el X", y "sin revisar desde X" cuando `captured_at` tiene más de N días. Descartado: exigir un `to` como fecha de revisión (inventa un vencimiento que ninguna norma fija) y hacer fallar el CI por antigüedad (rompe PR ajenos según la fecha).

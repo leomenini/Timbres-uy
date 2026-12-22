@@ -37,7 +37,7 @@
   - Formats and traps of each one: `docs/sources.md`.
 
 ## 3. Structure
-The repo exists with the brief, docs, licenses and the HTML prototype; everything else is proposed.
+On `main` today: licenses, `data/`, `db/`, `harness/fixtures/`, `scripts/`, `ci.yml` and `docs/`. The rest is proposed. The site prototypes live only on Leo's local branch `frontend-layouts`.
 ```
 LICENSE             → AGPL-3.0 (at the root so GitHub detects it)
 timbres-uy-licenses/ → LICENSE-ADDITIONAL-TERMS.md (§7 terms), LICENSE-DATA.md (data/ and docs/)
@@ -48,15 +48,16 @@ web/                → the static site
 instances/orion/    → Kiosco Orión config: branding, contact, QR. Never what the shop sells or stocks
 scripts/            → with-ephemeral-pg.sh (disposable Postgres for development)
 .github/workflows/  → ci.yml, harness.yml, deploy.yml
-docs/               → the detail (below)
+docs/               → the detail (below); docs/printed-sheet/ holds the 2026 H2 printed sheet (.html, .md)
 ```
 Docs that already exist (in Spanish), and when to read them:
 - `docs/sources.md`: real format of each source, traps, network conventions and the documents for tests. Read it whole before writing or changing the harness or an adapter.
 - `docs/legal-framework.md`: Constitution, laws, each levy with its status, the UR trap, the change calendar and the corrections to the printed sheet. Read it before loading or changing an amount in `data/`.
-- `docs/data-model.md`: schema draft and its 4 open questions. Read it before touching the schema, the loader or the export.
+- `docs/data-model.md`: the schema draft and its 4 questions, closed on 2026-12-20. `db/schema.sql` wins where they differ. Read it before touching the schema, the loader or the export.
 - `docs/glossary.md`: domain terms and the fixed translations for identifiers (single source). Read it before naming anything.
 - `docs/decisions.md`: every decision, with alternatives and status. Read it before changing architecture, stack or hosting.
 - `docs/architecture.md`: why static, the alternatives, hosting and the harness design.
+- `docs/security-audit.md`: the December 2026 security audit (Cloudflare `security-audit` skill) and the status of each finding. Read it before touching CI, the loader or how the site renders links.
 
 ## 4. How to run it
 - **Install:**
@@ -84,6 +85,7 @@ Docs that already exist (in Spanish), and when to read them:
 | 2026-12-20 | AGPL-3.0-only with §7 terms (b), (c), (e); `data/` and `docs/` under the Licencia de Datos Abiertos – Uruguay (D-012) | Copies keep the attribution and the "not an official source" notice, modified versions can't pass as the original; the data license is the one IMPO uses | AGPL-3.0-or-later, CC BY 4.0 for data |
 | 2026-12-11 | Identifiers in English (D-016) | Changing it later means renaming everything | Domain entities in Spanish |
 | 2026-12-20 | One merged brief, identical in CLAUDE.md and AGENTS.md, in English (D-010) | Every agent reads exactly the same rules; it follows my merged template | CLAUDE.md importing a 250-line AGENTS.md |
+| 2026-12-22 | The site, not the export, picks the value in force for today (D-019) | It uses the viewer's date, so it also covers stale copies (D-015); one piece of logic | The export computing it at build time; a fake `to` on unconfirmed values; CI failing by age |
 
 ## 6. Rules for the AI
 - Don't delete code without telling me what you deleted and why.
@@ -187,23 +189,16 @@ File manipulation must be done using available, built-in tooling. Avoid using sc
 - External contributions: an "outdated amount" issue template that asks for the official source URL, plus `CONTRIBUTING.md`.
 
 ## 7. What I'm working on now
-- **Working on:** phase 1, the backend: the schema, loading the printed sheet with its norms, CI with ephemeral Postgres, and the JSON export.
+- **Working on:** phase 2, the frontend. Phase 1 (backend) closed on 2026-12-22: schema, loading the whole printed sheet into `data/`, CI with ephemeral Postgres, the JSON export, and the fixes from `docs/security-audit.md`.
 - **Next step:**
-  1. Spike: a Claude Code session run from my machine, because the sources need direct network access.
-     - [x] Caja Notarial with `curl` and the project's User-Agent: does it respond? Does it return 403 to non-browser clients? What does the table look like?
-     - [x] IMPO `?json=true` at article level: `/bases/leyes/17738-2004/71?json=true`.
-     - [x] IMPO `?json=true` with a norm that doesn't exist and with an unpublished law: does it return JSON, the login page with status 200, or "Acceso no válido"?
-     - [x] Walk `/bases/decretos/{N}-2026` by number and measure how long a decree takes to reach IMPO from Presidencia. First data point: about 20 days (Decreto 157/026).
-     - [x] Find the GET parameters behind the filters of the Poder Judicial circulars list.
-     - [x] Download the documents listed in `docs/sources.md` into `harness/fixtures/` (index with hashes: `harness/fixtures/manifest.tsv`).
-     - Results: "spike 20/12" in `docs/sources.md`.
-  2. [x] Close the 4 questions in `docs/data-model.md` (recommendations accepted on 2026-12-20).
-  3. [x] `db/schema.sql`, `db/load.ts` and CI. `data/` has only the court fee as a seed.
-  4. [x] Load the rest of the printed sheet into `data/` (mechanical, by levy).
-  5. [x] The JSON export (`db/export.sql` + `db/export.ts`, full history, decided on 2026-12-20).
+  1. Pick the site's design. Prototypes 1 to 4 are on the local branch `frontend-layouts`, and design 4 is the base. I'm also iterating in Google Stitch, so ask before assuming any design choice.
+  2. `resolve(periods, today)` in the site (D-019): the value in force, or "pendiente" with the last known value; open `unconfirmed` values flagged by the age of `captured_at`. With tests.
+  3. Prepare the 2027-01-01 cycle. From that date 7 levies have no value in force: the 5 court-tax levies, `notarial-montepio` and `wills-and-legalizations-stamp`. Their decrees and December's UR arrive around mid-January and apply back to 1/1; each new amount comes in as a PR with evidence.
 - **Stuck on:**
-  - Not blocking the backend: D-005, D-006, D-007 and D-013 to D-018.
-- **Phases:** 0 (done) → 1 backend (now) → 2 frontend → 4 deploy → 5 first real cycle → 3 harness.
+  - D-005 (Astro) decides where the site code and `resolve()` live.
+  - Not blocking yet: D-006, D-007, D-013 to D-015, D-017 and D-018.
+  - The 6 `registry-*` levies wait for an official DGR source (issue #4).
+- **Phases:** 0 and 1 (done) → 2 frontend (now) → 4 deploy → 5 first real cycle → 3 harness.
   - On 2027-01-01 almost every amount changes: that is phase 5's real cycle.
   - The harness comes after January because January's documents are its tests.
 
