@@ -11,7 +11,27 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const q = $<HTMLInputElement>('q'), menu = $('q-menu'), asunto = $<HTMLInputElement>('asunto'), asuntoBox = $('asunto-box');
 const list = $('results'), count = $('count'), clear = $('clear-filters');
 const checked = (name: string) => [...document.querySelectorAll<HTMLInputElement>(`input[name=${name}]:checked`)].map(i => i.value);
+const tabs = document.querySelectorAll<HTMLElement>('.nav-tab[data-profile]');
 let profile = '', picked = '', active = -1, options: Proc[] = [];
+
+// Landing shows only the search box; any search opens the portal and is kept in the URL so Back returns.
+function enter() {
+  const u = new URLSearchParams({ perfil: profile });
+  if (q.value.trim()) u.set('q', q.value.trim());
+  history.pushState(null, '', `?${u}${picked ? `#p-${picked}` : ''}`);
+  document.documentElement.dataset.view = 'portal';
+  document.dispatchEvent(new Event('portal'));
+  render();
+}
+function restore() {
+  const u = new URLSearchParams(location.search), linked = procs.find(p => `#p-${p.id}` === location.hash);
+  profile = u.get('perfil') ?? '';
+  picked = linked?.id ?? '';
+  q.value = linked?.name ?? u.get('q') ?? '';
+  document.documentElement.dataset.view = u.has('perfil') || u.has('q') || linked ? 'portal' : 'landing';
+  document.dispatchEvent(new Event('portal'));
+  render();
+}
 
 // Filters from the sidebar; the text query applies on top.
 const filtered = () => {
@@ -27,7 +47,8 @@ const matching = () => {
 function render() {
   const hits = picked ? procs.filter(p => p.id === picked) : matching();
   const x = parseAmount(asunto.value);
-  for (const b of document.querySelectorAll<HTMLElement>('.profile')) b.setAttribute('aria-pressed', String(b.dataset.profile === profile));
+  const portal = document.documentElement.dataset.view === 'portal';
+  for (const t of tabs) t.toggleAttribute('aria-current', portal && t.dataset.profile === profile);
   for (const e of document.querySelectorAll<HTMLElement>('.example')) e.classList.toggle('is-active', fold(e.dataset.q!) === fold(q.value.trim()));
   clear.hidden = !profile && !document.querySelector('.sidebar input:checked');
   asuntoBox.hidden = !hits.some(p => p.lines.some(l => l.kind === 'scale'));
@@ -57,13 +78,13 @@ function move(step: number) {
   li.scrollIntoView({ block: 'nearest' });
   q.setAttribute('aria-activedescendant', li.id);
 }
-function pick(p: Proc) { q.value = p.name; picked = p.id; closeMenu(); render(); }
+function pick(p: Proc) { q.value = p.name; picked = p.id; closeMenu(); enter(); }
 
 q.addEventListener('focus', openMenu);
 q.addEventListener('input', () => { picked = ''; openMenu(); render(); });
 q.addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (menu.hidden) openMenu(); move(e.key === 'ArrowDown' ? 1 : -1); }
-  else if (e.key === 'Enter') { if (active >= 0) pick(options[active]); else closeMenu(); }
+  else if (e.key === 'Enter') { if (active >= 0) pick(options[active]); else { closeMenu(); enter(); } }
   else if (e.key === 'Escape') closeMenu();
 });
 menu.addEventListener('mousedown', e => {
@@ -82,16 +103,14 @@ document.addEventListener('change', e => {
     t.closest('.card')!.querySelector('.fees')!.innerHTML = feeItems(p.variants![Number(t.value)].lines, c, parseAmount(asunto.value));
   }
 });
-for (const b of document.querySelectorAll<HTMLElement>('.profile')) b.addEventListener('click', () => { profile = b.dataset.profile!; picked = ''; render(); });
-for (const e of document.querySelectorAll<HTMLElement>('.example')) e.addEventListener('click', () => { q.value = e.dataset.q!; picked = ''; render(); });
+for (const t of tabs) t.addEventListener('click', e => { e.preventDefault(); profile = t.dataset.profile!; picked = ''; enter(); });
+for (const e of document.querySelectorAll<HTMLElement>('.example')) e.addEventListener('click', () => { q.value = e.dataset.q!; picked = ''; enter(); });
 $('q-clear').addEventListener('click', () => { q.value = ''; picked = ''; render(); q.focus(); });
 clear.addEventListener('click', () => {
   document.querySelectorAll<HTMLInputElement>('.sidebar input').forEach(i => (i.checked = false));
   profile = ''; picked = ''; render();
 });
 
-const hash = /^#p-(.+)$/.exec(location.hash)?.[1];
-const linked = procs.find(p => p.id === hash);
-if (linked) { q.value = linked.name; picked = linked.id; }
 $('values').innerHTML = values(c);
-render();
+addEventListener('popstate', restore);
+restore();

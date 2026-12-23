@@ -74,7 +74,13 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 32px; }
 
 .topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 14px; }
+.topbar-inner { display: flex; align-items: center; gap: 32px; min-height: 64px; }
+.topbar-inner .icon-btn { margin-left: auto; }
+.nav { display: flex; align-self: stretch; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.nav-tab { display: flex; align-items: center; padding: 0 12px; border-bottom: 2px solid transparent; color: var(--text-2); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.nav-tab:hover { color: var(--text); }
+.nav-tab[aria-current] { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; }
+.nav-tab:last-child { margin-left: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
 .brand-mark { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--accent-fill); color: #FFF; font-size: 19px; }
 .brand-name { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
@@ -99,6 +105,20 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .example { padding: 6px 13px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-2); font-size: 13px; font-weight: 500; cursor: pointer; }
 .example:hover { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
 .example.is-active { border-color: var(--accent-fill); background: var(--accent-fill); color: #FFF; }
+
+[data-view="landing"] .home { justify-content: center; padding-block: 8vh 16vh; }
+[data-view="landing"] .home .workspace { display: none; }
+[data-view="landing"] .hero { width: 100%; max-width: 720px; margin: 0 auto; align-items: center; gap: 20px; text-align: center; }
+[data-view="landing"] .hero h1 { font-size: 34px; }
+[data-view="landing"] .search-box { width: 100%; }
+[data-view="landing"] .examples { justify-content: center; }
+
+.about { max-width: 720px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.65; color: var(--text-2); }
+.about h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -.025em; color: var(--text); }
+.about h2 { margin: 20px 0 0; font-size: 17px; color: var(--text); }
+.about p, .about ul { margin: 0; }
+.about li + li { margin-top: 4px; }
+.about .legend { justify-content: flex-start; }
 
 .workspace { display: grid; grid-template-columns: 260px minmax(0, 1fr) 240px; gap: 28px; align-items: start; }
 .right-col { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 16px; }
@@ -207,11 +227,6 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .opt-meta { flex-shrink: 0; font-size: 12.5px; color: var(--muted); }
 .opt-empty { color: var(--muted); cursor: default; }
 
-.profiles { display: flex; flex-direction: column; gap: 2px; }
-.profile { display: flex; justify-content: space-between; padding: 8px 12px; border: 0; border-left: 2px solid var(--border); border-radius: 0 8px 8px 0; background: none; color: var(--text-2); font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; }
-.profile:hover { background: var(--subtle); color: var(--text); }
-.profile[aria-pressed="true"] { border-left-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
-.profile .n { font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--muted); }
 
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
@@ -249,7 +264,10 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
   .results, .right-col { grid-column: auto; grid-row: auto; }
   .wrap { padding: 0 16px; }
   .main { padding-block: 24px 64px; gap: 24px; }
-  .hero h1 { font-size: 22px; }
+  .hero h1, [data-view="landing"] .hero h1 { font-size: 22px; }
+  .topbar-inner { flex-wrap: wrap; gap: 0 16px; }
+  .nav { order: 1; width: 100%; min-height: 44px; }
+  .nav-tab:last-child { margin-left: 0; }
   .workspace { grid-template-columns: 1fr; gap: 20px; }
   .sidebar { position: static; }
   .card { padding: 16px; }

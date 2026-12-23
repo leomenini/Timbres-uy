@@ -1,0 +1,37 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
+import Base from '../../layouts/Base.astro';
+import { ICON, STATUS } from '../../lib/status.ts';
+
+const repo = 'https://github.com/leomenini/Timbres-uy';
+---
+<Base title="Sobre nosotros">
+  <article class="about">
+    <h1>Sobre nosotros</h1>
+    <p>Timbres UY muestra qué timbres lleva cada trámite en Uruguay (profesionales, notariales, judiciales y registrales) y cuánto cuestan hoy.</p>
+
+    <h2>Por qué existe</h2>
+    <p>Los valores se consultaban en una hoja impresa y una planilla que se actualizaban a mano cada semestre, sin citar fuentes. Una revisión encontró montos vencidos y datos que se contradecían. Este sitio las reemplaza con montos que siempre se pueden rastrear hasta la norma. El relevamiento lo inició Kiosco Orión.</p>
+
+    <h2>De dónde salen los montos</h2>
+    <p>Cada monto se respalda en la norma que crea el tributo y en la que fija su valor, con su fecha de vigencia. Usamos solo fuentes oficiales:</p>
+    <ul>
+      <li>IMPO (leyes y decretos)</li>
+      <li>Circulares del Poder Judicial</li>
+      <li>Decretos publicados por Presidencia</li>
+      <li>DGI, Caja Notarial y BPS</li>
+    </ul>
+    <p class="legend">
+      <span><Fragment set:html={ICON.ok} />{STATUS.ok}</span>
+      <span><Fragment set:html={ICON.pending} />{STATUS.pending}</span>
+    </p>
+    <p>Cuando un valor cambia, la actualización se revisa en público, con el documento oficial como evidencia.</p>
+
+    <h2>No es una fuente oficial</h2>
+    <p>Los montos son orientativos. Antes de pagar o presentar un escrito, verificá la fuente oficial.</p>
+
+    <h2>Código abierto</h2>
+    <p>El código está bajo AGPL-3.0 y los datos bajo la Licencia de Datos Abiertos – Uruguay. Todo está en <a href={repo}>GitHub</a>. Si encontrás un monto desactualizado, abrí un issue con el enlace a la fuente oficial.</p>
+  </article>
+</Base>

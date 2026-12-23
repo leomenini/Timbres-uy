@@ -36,6 +36,7 @@ export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record
     map.fitBounds(URUGUAY);
   };
   toggle.addEventListener('click', () => big(!panel.classList.contains('is-big')));
+  document.addEventListener('portal', () => { map.invalidateSize(); map.fitBounds(URUGUAY); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('is-big')) big(false); });
   return map;
 }

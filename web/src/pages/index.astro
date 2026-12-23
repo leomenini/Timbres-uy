@@ -8,10 +8,9 @@ import { pinStyle } from '../scripts/map.ts';
 
 const agencies = [...new Set(procedures.flatMap(p => p.agencies))];
 const stamps = [...new Set(procedures.flatMap(p => p.stamps))];
-const count = (sheet: string) => procedures.filter(p => !sheet || p.sheet === sheet).length;
 const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCALE_TITLE, profiles: PROFILE, cats: CATEGORY, indices, places, agencyNames: AGENCY });
 ---
-<Base>
+<Base home>
   <section class="hero">
     <h1>¿Qué timbres lleva este trámite y cuánto pago?</h1>
     <div class="search-box">
@@ -31,11 +30,6 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
 
   <div class="workspace">
     <aside class="sidebar" aria-label="Filtros">
-      <nav class="profiles" aria-label="Perfil">
-        {[['', 'Todos'], ...Object.entries(PROFILE)].map(([v, t]) => (
-          <button type="button" class="profile" data-profile={v} aria-pressed={v === '' ? 'true' : 'false'}><span>{t}</span><span class="n">{count(v)}</span></button>
-        ))}
-      </nav>
       <fieldset class="filter">
         <legend class="filter-title">Tipo de trámite</legend>
         {Object.entries(CATEGORY).map(([v, t]) => <label class="check"><input type="checkbox" name="cat" value={v}><span>{t}</span></label>)}
