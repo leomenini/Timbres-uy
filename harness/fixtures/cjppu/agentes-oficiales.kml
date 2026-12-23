@@ -1,0 +1,4336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Locales de venta de timbres profesionales</name>
+    <description/>
+    <Style id="icon-1899-A52714-normal">
+      <IconStyle>
+        <color>ff1427a5</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+        <hotSpot x="32" xunits="pixels" y="64" yunits="insetPixels"/>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1899-A52714-highlight">
+      <IconStyle>
+        <color>ff1427a5</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+        <hotSpot x="32" xunits="pixels" y="64" yunits="insetPixels"/>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1899-A52714">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1899-A52714-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1899-A52714-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Agentes activos</name>
+      <Placemark>
+        <name>Ag. 50061-TOMÁS BLANCO</name>
+        <address>PAYSANDÚ 1341 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: PAYSANDÚ 1341<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>PAYSANDÚ 1341</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>18 DE JULIO 1730 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 1730<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 1730</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50063-ABITAB 10/12</name>
+        <address>RÍO BRANCO 1321 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: RÍO BRANCO 1321<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RÍO BRANCO 1321</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50065-ABITAB AG. VITOLA</name>
+        <address>ANDES 1373 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ANDES 1373<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ANDES 1373</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50075-MA. DOLORES NUÑEZ FRANCO</name>
+        <address>25 DE AGOSTO 895 LIBERTAD SAN JOSÉ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 25 DE AGOSTO 895<br>LOCALIDAD: LIBERTAD<br>DEPARTAMENTO: SAN JOSÉ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>25 DE AGOSTO 895</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>LIBERTAD</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SAN JOSÉ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50088-CÉSAR GESTO</name>
+        <address>AGRACIADA 4109 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AGRACIADA 4109<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AGRACIADA 4109</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50093-VÍCTOR JULIO BOCCHI ARCE</name>
+        <address>GABOTO 1481 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GABOTO 1481<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GABOTO 1481</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50107-CENTRO COM., IND.Y AGRARIO DE TALA</name>
+        <address>25 DE AGOSTO Y 18 DE JULIO TALA CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 25 DE AGOSTO Y 18 DE JULIO<br>LOCALIDAD: TALA<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>25 DE AGOSTO Y 18 DE JULIO</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TALA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50117-GESTORÍA CASIL</name>
+        <address>DR. FERNANDEZ LASCANO S/N TAMBORES TACUAREMBÓ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: DR. FERNANDEZ LASCANO S/N<br>LOCALIDAD: TAMBORES<br>DEPARTAMENTO: TACUAREMBÓ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>DR. FERNANDEZ LASCANO S/N</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TAMBORES</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>TACUAREMBÓ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50123-COLEGIO DE ABOGADOS DE MALDONADO</name>
+        <address>SARANDÍ Y LEDESMA MALDONADO MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: SARANDÍ Y LEDESMA<br>LOCALIDAD: MALDONADO<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>SARANDÍ Y LEDESMA</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50129-BRIAN S.R.L.</name>
+        <address>PARAGUAY 1344 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: PARAGUAY 1344<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>PARAGUAY 1344</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50134-MÓNICA PARARD BARBOZA</name>
+        <address>J. BATLLE Y ORDÓNEZ 674 LAS PIEDRAS CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: J. BATLLE Y ORDÓNEZ 674<br>LOCALIDAD: LAS PIEDRAS<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>J. BATLLE Y ORDÓNEZ 674</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>LAS PIEDRAS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50138-GALERÍA DEL CENTRO LOCAL 6</name>
+        <address>JUAN A. LAVALLEJA 421 TREINTA Y TRES TREINTA Y TRES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: JUAN A. LAVALLEJA 421<br>LOCALIDAD: TREINTA Y TRES<br>DEPARTAMENTO: TREINTA Y TRES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>JUAN A. LAVALLEJA 421</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TREINTA Y TRES</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>TREINTA Y TRES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50141-M.ELIZABETH ARRILLAGA GUTIÉRREZ</name>
+        <address>AV.BATLLE Y ORDONEZ 1215 SAN RAMÓN CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV.BATLLE Y ORDONEZ 1215<br>LOCALIDAD: SAN RAMÓN<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV.BATLLE Y ORDONEZ 1215</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SAN RAMÓN</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50149-GESTORÍA SUSANA VIERA</name>
+        <address>25 DE AGOSTO S/N SANTA CLARA DE OLIMAR TREINTA Y TRES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 25 DE AGOSTO S/N<br>LOCALIDAD: SANTA CLARA DE OLIMAR<br>DEPARTAMENTO: TREINTA Y TRES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>25 DE AGOSTO S/N</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SANTA CLARA DE OLIMAR</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>TREINTA Y TRES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50150-GUSTAVO GALLARDO PEQUENO</name>
+        <address>LUIS A. DE HERRERA 3867 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: LUIS A. DE HERRERA 3867<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>LUIS A. DE HERRERA 3867</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50151-FELIPE VAGO CASTELLANOS</name>
+        <address>MELVIN JONES 989 COLONIA VALDENSE COLONIA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: MELVIN JONES 989<br>LOCALIDAD: COLONIA VALDENSE<br>DEPARTAMENTO: COLONIA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>MELVIN JONES 989</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>COLONIA VALDENSE</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>COLONIA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50157-TAPAS S.R.L.</name>
+        <address>GUAYABOS 1696 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GUAYABOS 1696<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GUAYABOS 1696</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50160-VENCER S.A.</name>
+        <address>18 DE JULIO 604 MALDONADO MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 604<br>LOCALIDAD: MALDONADO<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 604</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50162-PLATAFOR S.A.</name>
+        <address>18 DE JULIO 2063 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 2063<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 2063</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50168-ÁLVARO BELTRAME</name>
+        <address>GUADALUPE 2155 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GUADALUPE 2155<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GUADALUPE 2155</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50191-KIOSCO PLAZA SANTA ROSA</name>
+        <address>PLAZA SANTA ROSA SANTA ROSA CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: PLAZA SANTA ROSA<br>LOCALIDAD: SANTA ROSA<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>PLAZA SANTA ROSA</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SANTA ROSA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50195-WINSTON LENS MORA</name>
+        <address>AV. DEL LIBERTADOR 1945 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. DEL LIBERTADOR 1945<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. DEL LIBERTADOR 1945</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50197-ASOCIACIÓN DE DESPACHANTES DE ADUANA</name>
+        <address>ZABALA 1421 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ZABALA 1421<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ZABALA 1421</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50199-LORENZO Y MA. VERÓNICA FODERE</name>
+        <address>GRAL. ARTIGAS S/N COLONIA MIGUELETE COLONIA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GRAL. ARTIGAS S/N<br>LOCALIDAD: COLONIA MIGUELETE<br>DEPARTAMENTO: COLONIA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GRAL. ARTIGAS S/N</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>COLONIA MIGUELETE</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>COLONIA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50201-ROBERTO CORDERO MÉNDEZ</name>
+        <address>ARTIGAS 632 BIS SALTO SALTO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ARTIGAS 632 BIS<br>LOCALIDAD: SALTO<br>DEPARTAMENTO: SALTO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ARTIGAS 632 BIS</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SALTO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SALTO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50205-MA. LUISA HERNÁNDEZ</name>
+        <address>AV. LIBERTADOR 2014 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. LIBERTADOR 2014<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. LIBERTADOR 2014</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50209-EL PAQUIN LTDA.</name>
+        <address>JUAN BENITO BLANCO 902 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: JUAN BENITO BLANCO 902<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>JUAN BENITO BLANCO 902</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50215-ESTRELLITA PÉREZ VALIENTE</name>
+        <address>CARLOS BARBOZA 25 CARDONA SORIANO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CARLOS BARBOZA 25<br>LOCALIDAD: CARDONA<br>DEPARTAMENTO: SORIANO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CARLOS BARBOZA 25</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>CARDONA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SORIANO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50218-DIEGO FYNN SANÍN</name>
+        <address>RAMBLA DE LOS ARGENTINOS Y SANABRIA PIRIÁPOLIS MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: RAMBLA DE LOS ARGENTINOS Y SANABRIA<br>LOCALIDAD: PIRIÁPOLIS<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RAMBLA DE LOS ARGENTINOS Y SANABRIA</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PIRIÁPOLIS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50222-ABITAB CAMBILEX</name>
+        <address>FLORIDA 808 MALDONADO MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: FLORIDA 808<br>LOCALIDAD: MALDONADO<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>FLORIDA 808</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50225-ANTONIO OLLERO</name>
+        <address>COOPER 2390 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: COOPER 2390<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>COOPER 2390</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50227-ABITAB 41/02</name>
+        <address>COOPER 2117 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: COOPER 2117<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>COOPER 2117</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50229-ANDREA GARCÍA RAPELA</name>
+        <address>AV. FERNÁNDEZ CRESPO 1534 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. FERNÁNDEZ CRESPO 1534<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. FERNÁNDEZ CRESPO 1534</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50240-LOURDES M. LÓPEZ MORAES</name>
+        <address>AV. RÍO DE LA PLATA PARADA 7 PLAYA PASCUAL SAN JOSÉ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. RÍO DE LA PLATA PARADA 7<br>LOCALIDAD: PLAYA PASCUAL<br>DEPARTAMENTO: SAN JOSÉ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. RÍO DE LA PLATA PARADA 7</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PLAYA PASCUAL</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SAN JOSÉ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50259-ESTACIÓN PETROBRAS</name>
+        <address>ARTIGAS 1099 DOLORES SORIANO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ARTIGAS 1099<br>LOCALIDAD: DOLORES<br>DEPARTAMENTO: SORIANO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ARTIGAS 1099</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>DOLORES</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SORIANO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50272-SANTIAGO DELBENE JIMÉNEZ DE ARÉCHAGA</name>
+        <address>CONVENCIÓN 1410 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CONVENCIÓN 1410<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CONVENCIÓN 1410</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50279-ABITAB 15/13</name>
+        <description><![CDATA[DIRECCIÓN: GODAY Y ORIBE<br>LOCALIDAD: CERRO CHATO<br>DEPARTAMENTO: TREINTA Y TRES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GODAY Y ORIBE</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>CERRO CHATO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>TREINTA Y TRES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -55.1310989,-33.1008365,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50287-PATRICIO VICTORICA</name>
+        <address>AV. ROOSEVELT PARADA 7 PUNTA DEL ESTE MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. ROOSEVELT PARADA 7<br>LOCALIDAD: PUNTA DEL ESTE<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. ROOSEVELT PARADA 7</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PUNTA DEL ESTE</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50290-CARLOS VICENTE PAZ ARROCHE</name>
+        <address>PIEDRAS 249 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: PIEDRAS 249<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>PIEDRAS 249</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50293-JORGE FRAGA DOS SANTOS</name>
+        <address>TRANQUERAS 30 VICHADERO RIVERA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: TRANQUERAS 30<br>LOCALIDAD: VICHADERO<br>DEPARTAMENTO: RIVERA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>TRANQUERAS 30</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>VICHADERO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>RIVERA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50297-REDPAGOS 391</name>
+        <address>AV. CENTENARIO S/N CERRO CHATO TREINTA Y TRES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. CENTENARIO S/N<br>LOCALIDAD: CERRO CHATO<br>DEPARTAMENTO: TREINTA Y TRES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. CENTENARIO S/N</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>CERRO CHATO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>TREINTA Y TRES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50303-SHIRLEY BERÓN</name>
+        <address>AV. GRAL. RONDEAU 1707 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. GRAL. RONDEAU 1707<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. GRAL. RONDEAU 1707</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 55240-YOLANDA DÍAZ LARRAÑAGA</name>
+        <address>CERRITO 515 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CERRITO 515<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CERRITO 515</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 55314-EMA FERRAO</name>
+        <address>PEATONAL PEREZ CASTELLANO 1599 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: PEATONAL PEREZ CASTELLANO 1599<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>PEATONAL PEREZ CASTELLANO 1599</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 55515-DIEGO CUADRO COSENZA</name>
+        <address>JUAN BENITO BLANCO 895 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: JUAN BENITO BLANCO 895<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>JUAN BENITO BLANCO 895</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 55592-LUIS ARANCO</name>
+        <address>AV. URUGUAY 1032 BIS MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. URUGUAY 1032 BIS<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. URUGUAY 1032 BIS</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 55599-ABITAB 21/15</name>
+        <address>ARTIGAS 1249 PAYSANDÚ PAYSANDÚ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ARTIGAS 1249<br>LOCALIDAD: PAYSANDÚ<br>DEPARTAMENTO: PAYSANDÚ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ARTIGAS 1249</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PAYSANDÚ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>PAYSANDÚ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 55617- COPISER S.A.</name>
+        <address>AV. GIANNATTASIO KM. 21 LAGOMAR CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. GIANNATTASIO KM. 21<br>LOCALIDAD: LAGOMAR<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. GIANNATTASIO KM. 21</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>LAGOMAR</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 55678-NÉLIDA MIRIAM ESQUIVEL VIZCAINO</name>
+        <address>RAMÍREZ 79 Y 25 DE AGOSTO ROCHA ROCHA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: RAMÍREZ 79 Y 25 DE AGOSTO<br>LOCALIDAD: ROCHA<br>DEPARTAMENTO: ROCHA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RAMÍREZ 79 Y 25 DE AGOSTO</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>ROCHA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>ROCHA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 55711-BRIGNONI STOPINGI HNOS.</name>
+        <address>TREINTA Y TRES 775 SARANDÍ GRANDE FLORIDA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: TREINTA Y TRES 775<br>LOCALIDAD: SARANDÍ GRANDE<br>DEPARTAMENTO: FLORIDA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>TREINTA Y TRES 775</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SARANDÍ GRANDE</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>FLORIDA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 55828-LUCÍA LEITES BRECCIA</name>
+        <address>ITUZAINGÓ 1307 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ITUZAINGÓ 1307<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ITUZAINGÓ 1307</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 55843-WALTER BUSCHIAZZO BENVENUTO</name>
+        <address>JUNCAL 1410  MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: JUNCAL 1410 <br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>JUNCAL 1410 </value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56053-CASA PITIS</name>
+        <description><![CDATA[DIRECCIÓN: LUIS A. DE HERRERA S/N<br>LOCALIDAD: SAN JACINTO<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>LUIS A. DE HERRERA S/N</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SAN JACINTO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -55.8723349,-34.5438254,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56103-ROBERTO VARELA TIZÓN</name>
+        <address>GRAL. ARTIGAS 242 ROCHA ROCHA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GRAL. ARTIGAS 242<br>LOCALIDAD: ROCHA<br>DEPARTAMENTO: ROCHA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GRAL. ARTIGAS 242</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>ROCHA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>ROCHA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name><![CDATA[Ag. 56109-FARMACIA JURADO'S]]></name>
+        <address>LIMA 1801 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: LIMA 1801<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>LIMA 1801</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56120-ESTUDIO CONTABLE MORAES Y MORAES</name>
+        <address>GRAL. RIVERA 330 BELLA UNIÓN ARTIGAS URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GRAL. RIVERA 330<br>LOCALIDAD: BELLA UNIÓN<br>DEPARTAMENTO: ARTIGAS<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GRAL. RIVERA 330</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>BELLA UNIÓN</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>ARTIGAS</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56121-SANTIAGO LICHERO</name>
+        <address>ARTIGAS 798 SALTO SALTO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ARTIGAS 798<br>LOCALIDAD: SALTO<br>DEPARTAMENTO: SALTO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ARTIGAS 798</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SALTO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SALTO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56126-SALÓN CIUDADELA</name>
+        <address>JUNCAL 1327 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: JUNCAL 1327<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>JUNCAL 1327</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56144-ERNESTO GONZÁLEZ DUARTE</name>
+        <address>AV. PEREZ BUTLER MANZANA 223 SOLAR 15 EL PINAR CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. PEREZ BUTLER MANZANA 223 SOLAR 15<br>LOCALIDAD: EL PINAR<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. PEREZ BUTLER MANZANA 223 SOLAR 15</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>EL PINAR</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56145-C.U.T.C.S.A.</name>
+        <description><![CDATA[DIRECCIÓN: AV. JOSÉ P. VARELA 3385<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. JOSÉ P. VARELA 3385</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -56.1612919,-34.8670973,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56146-GRUPO VERITAS CHUY S.R.L.</name>
+        <address>AV. BRASIL 611 BIS CHUY ROCHA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. BRASIL 611 BIS<br>LOCALIDAD: CHUY<br>DEPARTAMENTO: ROCHA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. BRASIL 611 BIS</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>CHUY</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>ROCHA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56147-MITRIBA S.R.L.</name>
+        <address>25 DE MAYO 452 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 25 DE MAYO 452<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>25 DE MAYO 452</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56151-CARMEN CIMINO</name>
+        <address>AV. ARTIGAS 304 COLONIA COLONIA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. ARTIGAS 304<br>LOCALIDAD: COLONIA<br>DEPARTAMENTO: COLONIA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. ARTIGAS 304</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>COLONIA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>COLONIA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56155-LA CASA DEL REGALO</name>
+        <address>CARLOS PUIG Y FRANCISCO PRESTES DOLORES SORIANO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CARLOS PUIG Y FRANCISCO PRESTES<br>LOCALIDAD: DOLORES<br>DEPARTAMENTO: SORIANO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CARLOS PUIG Y FRANCISCO PRESTES</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>DOLORES</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SORIANO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56157-ABITAB 14/20</name>
+        <address>CARMELO 2202 TARARIRAS COLONIA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CARMELO 2202<br>LOCALIDAD: TARARIRAS<br>DEPARTAMENTO: COLONIA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CARMELO 2202</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TARARIRAS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>COLONIA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56158-CECILIA DOS SANTOS TRÍAS</name>
+        <address>AV. ITALIA 3498 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. ITALIA 3498<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. ITALIA 3498</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56159-ABISUIZ S.R.L.</name>
+        <address>FRAU VOGUEL 1090 NUEVA HELVECIA COLONIA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: FRAU VOGUEL 1090<br>LOCALIDAD: NUEVA HELVECIA<br>DEPARTAMENTO: COLONIA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>FRAU VOGUEL 1090</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>NUEVA HELVECIA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>COLONIA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56161-BRIMAR SERVICIOS FINANCIEROS</name>
+        <address>MISIONES 1476 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: MISIONES 1476<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>MISIONES 1476</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56166-ABITAB 29/10</name>
+        <address>MANUEL MELÉNDEZ 650 TREINTA Y TRES TREINTA Y TRES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: MANUEL MELÉNDEZ 650<br>LOCALIDAD: TREINTA Y TRES<br>DEPARTAMENTO: TREINTA Y TRES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>MANUEL MELÉNDEZ 650</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TREINTA Y TRES</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>TREINTA Y TRES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56170-STELLA MARY DI BRANA</name>
+        <address>RIO NEGRO 1457 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: RIO NEGRO 1457<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RIO NEGRO 1457</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56180-JORGE PREVE</name>
+        <address>LUIS A. DE HERRERA 3365 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: LUIS A. DE HERRERA 3365<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>LUIS A. DE HERRERA 3365</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56182-MILTON RAMÍREZ</name>
+        <address>PZA. ISABEL DE CASTILLA - AV. GRAL. RONDEAU MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: PZA. ISABEL DE CASTILLA - AV. GRAL. RONDEAU<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>PZA. ISABEL DE CASTILLA - AV. GRAL. RONDEAU</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56190-SANTIAGO ÁLVAREZ</name>
+        <address>AV. RIVERA 3850 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. RIVERA 3850<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. RIVERA 3850</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56201-MARÍA LOURDES DIDE</name>
+        <address>FLORIDA 715 MALDONADO MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: FLORIDA 715<br>LOCALIDAD: MALDONADO<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>FLORIDA 715</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56205-KARINA DE MATTOS</name>
+        <address>CÉSAR ORTIZ 278 TACUAREMBÓ TACUAREMBÓ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CÉSAR ORTIZ 278<br>LOCALIDAD: TACUAREMBÓ<br>DEPARTAMENTO: TACUAREMBÓ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CÉSAR ORTIZ 278</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TACUAREMBÓ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>TACUAREMBÓ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56216-MARISA ICCARDI GÓMEZ</name>
+        <address>MISIONES 1414 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: MISIONES 1414<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>MISIONES 1414</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56231-MÓNICA MACHÍN RODRÍGUEZ</name>
+        <address>PEREIRA DE MAROTTE S/N SAN ANTONIO CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: PEREIRA DE MAROTTE S/N<br>LOCALIDAD: SAN ANTONIO<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>PEREIRA DE MAROTTE S/N</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SAN ANTONIO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56237-MIGUEL POGGI ARAUJO</name>
+        <description><![CDATA[DIRECCIÓN: URUGUAY 1199<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>URUGUAY 1199</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -56.1907446,-34.9028971,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56241-CAMILO PREVE</name>
+        <address>YAGUARÓN 1450 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: YAGUARÓN 1450<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>YAGUARÓN 1450</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56242-RED SARMIENTO</name>
+        <address>GRAL. ARTIGAS 499 DURAZNO DURAZNO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GRAL. ARTIGAS 499<br>LOCALIDAD: DURAZNO<br>DEPARTAMENTO: DURAZNO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GRAL. ARTIGAS 499</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>DURAZNO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>DURAZNO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56255-MOLESON S.R.L.</name>
+        <address>TREINTA Y TRES 1118 NUEVA HELVECIA COLONIA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: TREINTA Y TRES 1118<br>LOCALIDAD: NUEVA HELVECIA<br>DEPARTAMENTO: COLONIA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>TREINTA Y TRES 1118</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>NUEVA HELVECIA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>COLONIA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56266-DANIEL CARLOS FARALDO PEREZ</name>
+        <address>18 DE JULIO 1870 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 1870<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 1870</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56267-EXPANDIR S.A.</name>
+        <description><![CDATA[DIRECCIÓN: ENRIQUE GARCÍA PENA 2715<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ENRIQUE GARCÍA PENA 2715</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -56.1867251,-34.8758109,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56270-CARLOS AURELIO VIGO VÁZQUEZ</name>
+        <address>URUGUAY 1252 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: URUGUAY 1252<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>URUGUAY 1252</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56271-FERNANDO RAÚL DOTI TORI</name>
+        <address>25 DE MAYO 3139 FRAY BENTOS RÍO NEGRO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 25 DE MAYO 3139<br>LOCALIDAD: FRAY BENTOS<br>DEPARTAMENTO: RÍO NEGRO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>25 DE MAYO 3139</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>FRAY BENTOS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>RÍO NEGRO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56279-DALIA GISSELE GIURIA REDELICO</name>
+        <description><![CDATA[DIRECCIÓN: AV. GIANNATASSIO KLM. 27,700<br>LOCALIDAD: MÉDANOS DE SOLYMAR<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. GIANNATASSIO KLM. 27,700</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MÉDANOS DE SOLYMAR</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -55.9270384,-34.8044279,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56281-GUSTAVO CÉSAR BONORA MIRANDA</name>
+        <address>CONSTITUYENTE 1460 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CONSTITUYENTE 1460<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CONSTITUYENTE 1460</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56297-DIEGO NASSO VIGO</name>
+        <address>CONVENCIÓN 1366 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CONVENCIÓN 1366<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CONVENCIÓN 1366</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56298-JUAN CARLOS ARDAO</name>
+        <address>RIVERA Y PODESTÁ JOSÉ PEDRO VARELA LAVALLEJA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: RIVERA Y PODESTÁ<br>LOCALIDAD: JOSÉ PEDRO VARELA<br>DEPARTAMENTO: LAVALLEJA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RIVERA Y PODESTÁ</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>JOSÉ PEDRO VARELA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>LAVALLEJA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56299-JAVIER NUÑEZ GRIECO</name>
+        <address>18 DE JULIO 849 SAN CARLOS MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 849<br>LOCALIDAD: SAN CARLOS<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 849</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SAN CARLOS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56306-GERARDO FELDER </name>
+        <address>MERCEDES 1151 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: MERCEDES 1151<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>MERCEDES 1151</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56315-ABITAB 21/14</name>
+        <address>18 DE JULIO 1008 PAYSANDÚ PAYSANDÚ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 1008<br>LOCALIDAD: PAYSANDÚ<br>DEPARTAMENTO: PAYSANDÚ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 1008</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PAYSANDÚ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>PAYSANDÚ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56322-MARY MABEL MONFORT GARCÍA</name>
+        <address>BATLLE Y ORDOÑEZ 1050 CASUPÁ FLORIDA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: BATLLE Y ORDOÑEZ 1050<br>LOCALIDAD: CASUPÁ<br>DEPARTAMENTO: FLORIDA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>BATLLE Y ORDOÑEZ 1050</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>CASUPÁ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>FLORIDA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56323-ABITAB 10/27</name>
+        <address>ITUZAINGÓ 1433 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ITUZAINGÓ 1433<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ITUZAINGÓ 1433</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56324-ABITAB 20/23</name>
+        <address>ROOSEVELT PARADA 10 Y 1/2 MALDONADO MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ROOSEVELT PARADA 10 Y 1/2<br>LOCALIDAD: MALDONADO<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ROOSEVELT PARADA 10 Y 1/2</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56325-ABITAB 20/20</name>
+        <address>JOAQUÍN DE VIANA ESQ. FLORIDA MALDONADO MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: JOAQUÍN DE VIANA ESQ. FLORIDA<br>LOCALIDAD: MALDONADO<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>JOAQUÍN DE VIANA ESQ. FLORIDA</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56338-ABITAB 10/21</name>
+        <address>COLÓN 1499 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: COLÓN 1499<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>COLÓN 1499</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56340-ABITAB 72/12</name>
+        <address>SHOPPPING DE LAS PIEDRAS LOCAL 21 LAS PIEDRAS CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: SHOPPPING DE LAS PIEDRAS LOCAL 21<br>LOCALIDAD: LAS PIEDRAS<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>SHOPPPING DE LAS PIEDRAS LOCAL 21</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>LAS PIEDRAS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56357-ABITAB 42/00</name>
+        <address>COLONIA 1169 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: COLONIA 1169<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>COLONIA 1169</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56358-CENTRO COM. E INDUSTRIAL DE CARMELO</name>
+        <address>ZORRILLA DE SAN MARTÍN 379 CARMELO COLONIA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ZORRILLA DE SAN MARTÍN 379<br>LOCALIDAD: CARMELO<br>DEPARTAMENTO: COLONIA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ZORRILLA DE SAN MARTÍN 379</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>CARMELO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>COLONIA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56360-COOPERATIVA DE LAS FF.AA.</name>
+        <address>EDUARDO VICTOR HAEDO 2258 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: EDUARDO VICTOR HAEDO 2258<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>EDUARDO VICTOR HAEDO 2258</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56370-DINAVOX S.A.</name>
+        <address>CONSTITUYENTE 1477 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CONSTITUYENTE 1477<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CONSTITUYENTE 1477</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56371-PASAJE DIAMANTE</name>
+        <address>18 DE JULIO 1047 MALDONADO MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 1047<br>LOCALIDAD: MALDONADO<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 1047</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56374-ABITAB 19/29</name>
+        <address>SAN MARTÍN 2654 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: SAN MARTÍN 2654<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>SAN MARTÍN 2654</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56375-PAPELERÍA FRIDA</name>
+        <address>GRAL. ARTIGAS 275 CHUY ROCHA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GRAL. ARTIGAS 275<br>LOCALIDAD: CHUY<br>DEPARTAMENTO: ROCHA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GRAL. ARTIGAS 275</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>CHUY</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>ROCHA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56377-ADRIANA MERCEDES MIRAZÓN MOTTA</name>
+        <address>18 DE JULIO 277 TACUAREMBÓ  TACUAREMBÓ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 277<br>LOCALIDAD: TACUAREMBÓ <br>DEPARTAMENTO: TACUAREMBÓ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 277</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TACUAREMBÓ </value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>TACUAREMBÓ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56382-ABITAB AGENCIA CAMPUS</name>
+        <address>E. BURNET ESQ. FRANCISCO ACUÑA DE FIGUEROA MALDONADO MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: E. BURNET ESQ. FRANCISCO ACUÑA DE FIGUEROA<br>LOCALIDAD: MALDONADO<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>E. BURNET ESQ. FRANCISCO ACUÑA DE FIGUEROA</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56383-PIERINA LATAPIÉ</name>
+        <address>18 DE JULIO 317 BIS TACUAREMBÓ TACUAREMBÓ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 317 BIS<br>LOCALIDAD: TACUAREMBÓ<br>DEPARTAMENTO: TACUAREMBÓ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 317 BIS</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TACUAREMBÓ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>TACUAREMBÓ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56388-AGUSTINA LAFOURCADE CHEBATAROFF</name>
+        <address>SARANDÍ 1232 PAYSANDÚ PAYSANDÚ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: SARANDÍ 1232<br>LOCALIDAD: PAYSANDÚ<br>DEPARTAMENTO: PAYSANDÚ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>SARANDÍ 1232</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PAYSANDÚ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>PAYSANDÚ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56401-ABITAB 12/68</name>
+        <address>RUTA 74 KLM.24 SOLAR 19 BARROS BLANCOS CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: RUTA 74 KLM.24 SOLAR 19<br>LOCALIDAD: BARROS BLANCOS<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RUTA 74 KLM.24 SOLAR 19</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>BARROS BLANCOS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56402-SANTIAGO ANDRÉS GEHR MAGLIONE</name>
+        <address>PEDRO ACOSTA 1501 BELLA UNION ARTIGAS URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: PEDRO ACOSTA 1501<br>LOCALIDAD: BELLA UNION<br>DEPARTAMENTO: ARTIGAS<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>PEDRO ACOSTA 1501</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>BELLA UNION</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>ARTIGAS</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56403-JOSÉ RODRIGO GOÑI ROMERO</name>
+        <address>AVDA. AGRACIADA 1902 SALTO SALTO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AVDA. AGRACIADA 1902<br>LOCALIDAD: SALTO<br>DEPARTAMENTO: SALTO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AVDA. AGRACIADA 1902</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SALTO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SALTO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56404-PAPELERÍA FANTASÍAS</name>
+        <address>CARLOS PRESTES 1259 DOLORES SORIANO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CARLOS PRESTES 1259<br>LOCALIDAD: DOLORES<br>DEPARTAMENTO: SORIANO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CARLOS PRESTES 1259</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>DOLORES</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SORIANO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57274-ABITAB 58/04</name>
+        <address>AV. ITALIA 4474 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. ITALIA 4474<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. ITALIA 4474</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57289-EL CARNET PLÁSTICO</name>
+        <address>EJIDO 1291 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: EJIDO 1291<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>EJIDO 1291</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57303-MARÍA CAROLINA DE LEÓN DELGADO</name>
+        <address>AV. BOLIVIA 1408 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. BOLIVIA 1408<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. BOLIVIA 1408</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57325-PATRICIA SUSANA CABOT BORGES</name>
+        <address>18 DE JULIO 1927 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 1927<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 1927</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57370-CARLOS VASCONCELLOS Y JAVIER RODRÍGUEZ</name>
+        <address>SARANDÍ 339 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: SARANDÍ 339<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>SARANDÍ 339</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57380-ESTUDIO CONTABLE BANIZI Y BERTOLA</name>
+        <address>SANTIAGO RODRÍGUEZ 830 SAN JOSÉ SAN JOSÉ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: SANTIAGO RODRÍGUEZ 830<br>LOCALIDAD: SAN JOSÉ<br>DEPARTAMENTO: SAN JOSÉ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>SANTIAGO RODRÍGUEZ 830</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SAN JOSÉ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SAN JOSÉ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57415-BEHETTI Y ASOCIADOS</name>
+        <address>RUTA 6 KLM 22,800 - SILVESTRE GUILLÉN TOLEDO CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: RUTA 6 KLM 22,800 - SILVESTRE GUILLÉN<br>LOCALIDAD: TOLEDO<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RUTA 6 KLM 22,800 - SILVESTRE GUILLÉN</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TOLEDO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57416-ENCENDIDO INFORMÁTICO</name>
+        <address>18 DE JULIO 364 TACUAREMBÓ TACUAREMBÓ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 364<br>LOCALIDAD: TACUAREMBÓ<br>DEPARTAMENTO: TACUAREMBÓ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 364</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TACUAREMBÓ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>TACUAREMBÓ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57419-SILVANA FIGUERON Y ALEXIS POSENTE</name>
+        <address>EJIDO 1202 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: EJIDO 1202<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>EJIDO 1202</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57435-ORTOPEDIA URUGUAYA</name>
+        <address>8 DE OCTUBRE 2532 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 8 DE OCTUBRE 2532<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>8 DE OCTUBRE 2532</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57437-ABITAB AGENCIA 27</name>
+        <address>JUSTICIA 2301 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: JUSTICIA 2301<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>JUSTICIA 2301</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57458-CAMBIO MAIORANO</name>
+        <address>18 DE JULIO 1997 ROCHA ROCHA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 1997<br>LOCALIDAD: ROCHA<br>DEPARTAMENTO: ROCHA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 1997</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>ROCHA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>ROCHA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57607-PAPELERÍA SMILES</name>
+        <address>AV. CENTENARIO 2753 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. CENTENARIO 2753<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. CENTENARIO 2753</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57620-SECE LTDA.</name>
+        <address>CHINA 2003 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CHINA 2003<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CHINA 2003</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57673-FANY FERREIRA VARCUS LARRE BORGES</name>
+        <address>MARIO CASSINONI 1528 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: MARIO CASSINONI 1528<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>MARIO CASSINONI 1528</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57725-ANALUISA ARAUJO</name>
+        <address>JUNCAL 1303 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: JUNCAL 1303<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>JUNCAL 1303</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57853-MARÍA DE LOS ÁNGELES PERAZA BRITOS</name>
+        <address>MARIO BÉRTOLA 965 RODRIGUEZ SAN JOSÉ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: MARIO BÉRTOLA 965<br>LOCALIDAD: RODRIGUEZ<br>DEPARTAMENTO: SAN JOSÉ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>MARIO BÉRTOLA 965</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>RODRIGUEZ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SAN JOSÉ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57857-ABITAB 72/19</name>
+        <address>RUTA INTERBALNEARIA KLM. 51 PARQUE DEL PLATA CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: RUTA INTERBALNEARIA KLM. 51<br>LOCALIDAD: PARQUE DEL PLATA<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RUTA INTERBALNEARIA KLM. 51</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PARQUE DEL PLATA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57859-REDPAGOS 214</name>
+        <address>GUTIÉRREZ RUIZ 221 SALTO SALTO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GUTIÉRREZ RUIZ 221<br>LOCALIDAD: SALTO<br>DEPARTAMENTO: SALTO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GUTIÉRREZ RUIZ 221</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SALTO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SALTO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57860-ABITAB 12/65</name>
+        <address>RUTA 101 KM. 22 MANZANA C SOLAR 5 COLONIA NICOLICH CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: RUTA 101 KM. 22 MANZANA C SOLAR 5<br>LOCALIDAD: COLONIA NICOLICH<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RUTA 101 KM. 22 MANZANA C SOLAR 5</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>COLONIA NICOLICH</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>CAJA DE PROFESIONALES UNIVERSITARIOS</name>
+        <address>ANDES 1521 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ANDES 1521<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ANDES 1521</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>GENERAL APARICIO SARAVIA 428 ARTIGAS ARTIGAS URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GENERAL APARICIO SARAVIA 428<br>LOCALIDAD: ARTIGAS<br>DEPARTAMENTO: ARTIGAS<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GENERAL APARICIO SARAVIA 428</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>ARTIGAS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>ARTIGAS</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>BATLLE Y ORDÓÑEZ 686 CANELONES CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: BATLLE Y ORDÓÑEZ 686<br>LOCALIDAD: CANELONES<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>BATLLE Y ORDÓÑEZ 686</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>CRISANTEMO MANZANA 18 SOLAR 12 PARQUE CARRASCO CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CRISANTEMO MANZANA 18 SOLAR 12<br>LOCALIDAD: PARQUE CARRASCO<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CRISANTEMO MANZANA 18 SOLAR 12</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PARQUE CARRASCO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>JUSTINO MUNIZ 616 MELO CERRO LARGO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: JUSTINO MUNIZ 616<br>LOCALIDAD: MELO<br>DEPARTAMENTO: CERRO LARGO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>JUSTINO MUNIZ 616</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MELO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CERRO LARGO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>ITUZAINGÓ 176 COLONIA DEL SACRAMENTO COLONIA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ITUZAINGÓ 176<br>LOCALIDAD: COLONIA DEL SACRAMENTO<br>DEPARTAMENTO: COLONIA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ITUZAINGÓ 176</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>COLONIA DEL SACRAMENTO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>COLONIA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>URUGUAY 247 CARMELO COLONIA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: URUGUAY 247<br>LOCALIDAD: CARMELO<br>DEPARTAMENTO: COLONIA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>URUGUAY 247</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>CARMELO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>COLONIA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>LEOPOLDO FUICA 256 ROSARIO COLONIA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: LEOPOLDO FUICA 256<br>LOCALIDAD: ROSARIO<br>DEPARTAMENTO: COLONIA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>LEOPOLDO FUICA 256</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>ROSARIO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>COLONIA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>18 DE JULIO 537 DURAZNO DURAZNO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 537<br>LOCALIDAD: DURAZNO<br>DEPARTAMENTO: DURAZNO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 537</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>DURAZNO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>DURAZNO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>25 DE AGOSTO 590 TRINIDAD FLORES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 25 DE AGOSTO 590<br>LOCALIDAD: TRINIDAD<br>DEPARTAMENTO: FLORES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>25 DE AGOSTO 590</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TRINIDAD</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>FLORES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>JUAN IGNACIO CARDOZO 473
+ FLORIDA FLORIDA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: JUAN IGNACIO CARDOZO 473<br><br>LOCALIDAD: FLORIDA<br>DEPARTAMENTO: FLORIDA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>JUAN IGNACIO CARDOZO 473
+</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>FLORIDA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>FLORIDA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>BATLLE Y ORDÓÑEZ 537 MINAS LAVALLEJA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: BATLLE Y ORDÓÑEZ 537<br>LOCALIDAD: MINAS<br>DEPARTAMENTO: LAVALLEJA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>BATLLE Y ORDÓÑEZ 537</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MINAS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>LAVALLEJA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>BALTASAR BRUM 790 LAS PIEDRAS CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: BALTASAR BRUM 790<br>LOCALIDAD: LAS PIEDRAS<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>BALTASAR BRUM 790</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>LAS PIEDRAS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>18 DE JULIO ESQ. FLORIDA - ED. CAMPANARIO MALDONADO MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO ESQ. FLORIDA - ED. CAMPANARIO<br>LOCALIDAD: MALDONADO<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO ESQ. FLORIDA - ED. CAMPANARIO</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>TREINTA Y TRES ESQ. SARANDI MALDONADO MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: TREINTA Y TRES ESQ. SARANDI<br>LOCALIDAD: MALDONADO<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>TREINTA Y TRES ESQ. SARANDI</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>INDEPENDENCIA 930 PANDO CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: INDEPENDENCIA 930<br>LOCALIDAD: PANDO<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>INDEPENDENCIA 930</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PANDO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>FLORIDA 989 PAYSANDÚ PAYSANDÚ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: FLORIDA 989<br>LOCALIDAD: PAYSANDÚ<br>DEPARTAMENTO: PAYSANDÚ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>FLORIDA 989</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PAYSANDÚ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>PAYSANDÚ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>25 DE MAYO 3277 FRAY BENTOS RÍO NEGRO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 25 DE MAYO 3277<br>LOCALIDAD: FRAY BENTOS<br>DEPARTAMENTO: RÍO NEGRO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>25 DE MAYO 3277</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>FRAY BENTOS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>RÍO NEGRO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>LAVALLEJA 1019 RIVERA RIVERA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: LAVALLEJA 1019<br>LOCALIDAD: RIVERA<br>DEPARTAMENTO: RIVERA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>LAVALLEJA 1019</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>RIVERA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>RIVERA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>25 DE AGOSTO 108 ROCHA ROCHA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 25 DE AGOSTO 108<br>LOCALIDAD: ROCHA<br>DEPARTAMENTO: ROCHA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>25 DE AGOSTO 108</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>ROCHA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>ROCHA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <description><![CDATA[DIRECCIÓN: BRASIL 930<br>LOCALIDAD: SALTO<br>DEPARTAMENTO: SALTO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>BRASIL 930</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SALTO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SALTO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -57.9633757,-31.3867013,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>BATLLE Y ORDÓÑEZ 627 SAN JOSÉ SAN JOSÉ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: BATLLE Y ORDÓÑEZ 627<br>LOCALIDAD: SAN JOSÉ<br>DEPARTAMENTO: SAN JOSÉ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>BATLLE Y ORDÓÑEZ 627</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SAN JOSÉ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SAN JOSÉ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>18 DE JULIO 531 BIS SANTA LUCÍA CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 531 BIS<br>LOCALIDAD: SANTA LUCÍA<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 531 BIS</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SANTA LUCÍA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>18 DE JULIO 318 MERCEDES SORIANO</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 318<br>LOCALIDAD: MERCEDES<br>DEPARTAMENTO: SORIANO<br>PAÍS: ]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 318</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MERCEDES</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SORIANO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>GRAL FLORES 306 TACUAREMBÓ TACUAREMBÓ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GRAL FLORES 306<br>LOCALIDAD: TACUAREMBÓ<br>DEPARTAMENTO: TACUAREMBÓ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GRAL FLORES 306</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TACUAREMBÓ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>TACUAREMBÓ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50062-ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY</name>
+        <address>SANTIAGO GADEA 269 TREINTA Y TRES TREINTA Y TRES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: SANTIAGO GADEA 269<br>LOCALIDAD: TREINTA Y TRES<br>DEPARTAMENTO: TREINTA Y TRES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>SANTIAGO GADEA 269</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TREINTA Y TRES</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>TREINTA Y TRES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57867-PABLO RUIZ</name>
+        <address>AV. MILLÁN 2764 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. MILLÁN 2764<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. MILLÁN 2764</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57869-NATALIA ALFONSO FEGLIA</name>
+        <description><![CDATA[DIRECCIÓN: ASTIAZARÁN ENTRE BERRO Y VIDAL DE PEREIRA<br>LOCALIDAD: SARANDÍ DEL YI<br>DEPARTAMENTO: DURAZNO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ASTIAZARÁN ENTRE BERRO Y VIDAL DE PEREIRA</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SARANDÍ DEL YI</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>DURAZNO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -55.62996,-33.3445947,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57868-PAPELERÍA LOS GURISES</name>
+        <address>AV. FABINI Y JOSÉ PEDRO VARELA SOLÍS DE MATAOJO LAVALLEJA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. FABINI Y JOSÉ PEDRO VARELA<br>LOCALIDAD: SOLÍS DE MATAOJO<br>DEPARTAMENTO: LAVALLEJA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. FABINI Y JOSÉ PEDRO VARELA</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SOLÍS DE MATAOJO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>LAVALLEJA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57871-ABITAB 91/3</name>
+        <address>BUXAREO 1151 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: BUXAREO 1151<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>BUXAREO 1151</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57873-PAPELERÍA RENACER</name>
+        <address>AV. CALCAGNO MANZANA 40 SOLAR 8 SHANGRILÁ CANELONES</address>
+        <description><![CDATA[DIRECCIÓN: AV. CALCAGNO MANZANA 40 SOLAR 8<br>LOCALIDAD: SHANGRILÁ<br>DEPARTAMENTO: CANELONES<br>PAÍS: ]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. CALCAGNO MANZANA 40 SOLAR 8</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SHANGRILÁ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56282-ABITAB 12/08</name>
+        <address>TREINTA Y TRES 328 CANELONES CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: TREINTA Y TRES 328<br>LOCALIDAD: CANELONES<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>TREINTA Y TRES 328</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56236-CENTRO MÉD. VET. DE CERRO LARGO</name>
+        <address>APARICIO SARAVIA 928 MELO CERRO LARGO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: APARICIO SARAVIA 928<br>LOCALIDAD: MELO<br>DEPARTAMENTO: CERRO LARGO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>APARICIO SARAVIA 928</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MELO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CERRO LARGO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57406-REDPAGOS 945</name>
+        <address>RUTA 101 KM. 163 ESQ. SARANDÍ MANANTIALES MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: RUTA 101 KM. 163 ESQ. SARANDÍ<br>LOCALIDAD: MANANTIALES<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RUTA 101 KM. 163 ESQ. SARANDÍ</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MANANTIALES</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50180-AMELIA TERESA CONTETI</name>
+        <address>AV. GRAL. FLORES 2287 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. GRAL. FLORES 2287<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. GRAL. FLORES 2287</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50161-PABLO GALAIN</name>
+        <address>EJIDO 1000 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: EJIDO 1000<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>EJIDO 1000</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50080-BANCO DE PREVISIÓN SOCIAL - ATYR</name>
+        <address>SARANDÍ 570 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: SARANDÍ 570<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>SARANDÍ 570</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50173-FARMASHOP</name>
+        <address>AV. BOLIVIA 1381 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. BOLIVIA 1381<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. BOLIVIA 1381</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50242-GIOVANNA GODOY VAGNER</name>
+        <address>ENRIQUE AMORÍN 2427 SALTO SALTO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ENRIQUE AMORÍN 2427<br>LOCALIDAD: SALTO<br>DEPARTAMENTO: SALTO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ENRIQUE AMORÍN 2427</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SALTO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SALTO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57264-ABITAB 27/11</name>
+        <description><![CDATA[DIRECCIÓN: RUTA 2 Y 25 DE AGOSTO<br>LOCALIDAD: JOSÉ E. RODÓ<br>DEPARTAMENTO: SORIANO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RUTA 2 Y 25 DE AGOSTO</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>JOSÉ E. RODÓ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SORIANO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -57.5327036,-33.698421,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50118-JORGE DE VIVO</name>
+        <address>ATANASIO SIERRA Y TUCUMÁN PIRIÁPOLIS MALDONADO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ATANASIO SIERRA Y TUCUMÁN<br>LOCALIDAD: PIRIÁPOLIS<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ATANASIO SIERRA Y TUCUMÁN</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PIRIÁPOLIS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50182-COLEGIO DE ABOGADOS DE PAYSANDÚ</name>
+        <address>ZORRILLA Y 18 DE JULIO PAYSANDÚ PAYSANDÚ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ZORRILLA Y 18 DE JULIO<br>LOCALIDAD: PAYSANDÚ<br>DEPARTAMENTO: PAYSANDÚ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ZORRILLA Y 18 DE JULIO</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PAYSANDÚ</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>PAYSANDÚ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50190-JUAN CARLOS BAFFA</name>
+        <address>21 DE SETIEMBRE 2458 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 21 DE SETIEMBRE 2458<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>21 DE SETIEMBRE 2458</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50200-CENTRO COMERCIAL E INDUSTRIAL DE SAUCE</name>
+        <address>PONCE DE LEÓN 2305 SAUCE CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: PONCE DE LEÓN 2305<br>LOCALIDAD: SAUCE<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>PONCE DE LEÓN 2305</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SAUCE</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50208-MA. DE LOURDES Y MA. DEL LUJÁN RODRÍGUEZ</name>
+        <address>CYRO GIAMBRUNO 31 FRAY MARCOS FLORIDA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CYRO GIAMBRUNO 31<br>LOCALIDAD: FRAY MARCOS<br>DEPARTAMENTO: FLORIDA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CYRO GIAMBRUNO 31</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>FRAY MARCOS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>FLORIDA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50213-ABITAB MAIORANO</name>
+        <address>ANDES 1288 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ANDES 1288<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ANDES 1288</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 50251-WILFREDO BONILLA</name>
+        <address>AV. MILLÁN 3771 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. MILLÁN 3771<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. MILLÁN 3771</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 55911-EDUARDO ANDRÉS BECEIRO MASDEU</name>
+        <address>ANDES 1422 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ANDES 1422<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ANDES 1422</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56118-JUAN PABLO FERRARA TIERNEY</name>
+        <address>COLONIA 836 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: COLONIA 836<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>COLONIA 836</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56225-CARLOS TABAREZ</name>
+        <address>BV. ARTIGAS 1649 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: BV. ARTIGAS 1649<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>BV. ARTIGAS 1649</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56239-NICOLÁS PEREYRA TRINGOLO</name>
+        <address>AV. 18 DE JULIO 1395 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. 18 DE JULIO 1395<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. 18 DE JULIO 1395</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56326-GALES EMP. DE SERVICIOS FINANCIEROS</name>
+        <address>RUTA 8 - KM 17500 - ED. BIOTEC L. 07 MONTEVIDE MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: RUTA 8 - KM 17500 - ED. BIOTEC L. 07<br>LOCALIDAD: MONTEVIDE<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RUTA 8 - KM 17500 - ED. BIOTEC L. 07</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDE</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56336-MARÍA ANGÉLICA CARUSO BARREIRO</name>
+        <address>URUGUAY 1032 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: URUGUAY 1032<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>URUGUAY 1032</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56335-MAURICIO RICHARD OLIVERA GARCIA</name>
+        <address>GRECIA 3552 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GRECIA 3552<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GRECIA 3552</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56339-PUNTA PLANOS</name>
+        <description><![CDATA[DIRECCIÓN: PATAGONIA S/N Y AV. ITALIA<br>LOCALIDAD: PUNTA DEL ESTE<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>PATAGONIA S/N Y AV. ITALIA</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PUNTA DEL ESTE</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -54.9350865,-34.9471926,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56350-DINAVOX S.A.</name>
+        <address>AV. 18 DE JULIO 1676 YOUNG RÍO NEGRO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. 18 DE JULIO 1676<br>LOCALIDAD: YOUNG<br>DEPARTAMENTO: RÍO NEGRO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. 18 DE JULIO 1676</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>YOUNG</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>RÍO NEGRO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56366-MARÍA FLORENCIA MIERS LENS</name>
+        <address>8 DE OCTUBRE 3412 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 8 DE OCTUBRE 3412<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>8 DE OCTUBRE 3412</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56396-SHEILA CAMEJO GARCÍA </name>
+        <address>25 DE AGOSTO S/N TALA CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 25 DE AGOSTO S/N<br>LOCALIDAD: TALA<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>25 DE AGOSTO S/N</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>TALA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56420-REDPAGOS SUPERMERCADO DISCO ATLÁNTIDA</name>
+        <description><![CDATA[DIRECCIÓN: AV. ARTIGAS S/N<br>LOCALIDAD: ATLÁNTIDA<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. ARTIGAS S/N</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>ATLÁNTIDA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -55.7614463,-34.7714875,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 56423-NATHALIE VICTORIA GARCÍA LABANDERA</name>
+        <address>CALLE 4 M59 S5 CIUDAD DEL PLATA SAN JOSÉ URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CALLE 4 M59 S5<br>LOCALIDAD: CIUDAD DEL PLATA<br>DEPARTAMENTO: SAN JOSÉ<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CALLE 4 M59 S5</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>CIUDAD DEL PLATA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SAN JOSÉ</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57717-ALMACÉN RURAL</name>
+        <address>RUTA 5 KM 95,500 FLORIDA FLORIDA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: RUTA 5 KM 95,500<br>LOCALIDAD: FLORIDA<br>DEPARTAMENTO: FLORIDA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>RUTA 5 KM 95,500</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>FLORIDA</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>FLORIDA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57779-ABITAB 91/00</name>
+        <address>18 DE JULIO 1552 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 1552<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 1552</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57821-REDPAGOS CLÍNICAS</name>
+        <address>AV. ITALIA 2905 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. ITALIA 2905<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. ITALIA 2905</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57852-REDPAGOS 435</name>
+        <address>JUAN CARUSO ESQ. DIAGONAL HONDURAS SAN LUIS CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: JUAN CARUSO ESQ. DIAGONAL HONDURAS<br>LOCALIDAD: SAN LUIS<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>JUAN CARUSO ESQ. DIAGONAL HONDURAS</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SAN LUIS</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57863-CAMBIO SUIZO</name>
+        <address>GALICIA 1200 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GALICIA 1200<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GALICIA 1200</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57864-REDPAGOS SODIMAC SAYAGO</name>
+        <address>CAMINO ARIEL 4620 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CAMINO ARIEL 4620<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CAMINO ARIEL 4620</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57866-KIOSKO KARIMAR</name>
+        <address>MISIONES 1359 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: MISIONES 1359<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>MISIONES 1359</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57875-ÁNGELA GAMA</name>
+        <address>VIRREY ARREDONDO 1149 RÍO BRANCO CERRO LARGO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: VIRREY ARREDONDO 1149<br>LOCALIDAD: RÍO BRANCO<br>DEPARTAMENTO: CERRO LARGO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>VIRREY ARREDONDO 1149</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>RÍO BRANCO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CERRO LARGO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57876-SALÓN ALFA 2005</name>
+        <address>CAMINO ARIEL 4626 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: CAMINO ARIEL 4626<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>CAMINO ARIEL 4626</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 57890-ABITAB 19/18</name>
+        <address>MISIONES 1482 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: MISIONES 1482<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>MISIONES 1482</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 58031-SALÓN BILDIGERNO</name>
+        <address>21 DE SETIEMBRE 3008 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 21 DE SETIEMBRE 3008<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>21 DE SETIEMBRE 3008</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 58078-PATRICIA SOLEDAD SILVERA FERREIRA</name>
+        <address>FLORENCIO SÁNCHEZ 1165 MELO CERRO LARGO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: FLORENCIO SÁNCHEZ 1165<br>LOCALIDAD: MELO<br>DEPARTAMENTO: CERRO LARGO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>FLORENCIO SÁNCHEZ 1165</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MELO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CERRO LARGO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 58112-ABITAB 20/91</name>
+        <description><![CDATA[DIRECCIÓN: FRANCISCO SALAZAR S/N PARADA 2<br>LOCALIDAD: PUNTA DEL ESTE<br>DEPARTAMENTO: MALDONADO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>FRANCISCO SALAZAR S/N PARADA 2</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>PUNTA DEL ESTE</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MALDONADO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>
+            -54.9362897,-34.9527823,0
+          </coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 58159-CASA DE CAMBIO FANÁTICOS</name>
+        <address>URUGUAY 508 SALTO SALTO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: URUGUAY 508<br>LOCALIDAD: SALTO<br>DEPARTAMENTO: SALTO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>URUGUAY 508</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SALTO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>SALTO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 58642-INTENDENCIA DE COLONIA</name>
+        <address>GENERAL FLORES 467 COLONIA DEL SACRAMENTO COLONIA URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: GENERAL FLORES 467<br>LOCALIDAD: COLONIA DEL SACRAMENTO<br>DEPARTAMENTO: COLONIA<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>GENERAL FLORES 467</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>COLONIA DEL SACRAMENTO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>COLONIA</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 58906-QUISCO PARADA 8</name>
+        <address>18 DE JULIO 637 DURAZNO DURAZNO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: 18 DE JULIO 637<br>LOCALIDAD: DURAZNO<br>DEPARTAMENTO: DURAZNO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>18 DE JULIO 637</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>DURAZNO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>DURAZNO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 58643-KIOSCO PUNTO TALA</name>
+        <address>ITUZAINGÓ 1324 MONTEVIDEO MONTEVIDEO URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: ITUZAINGÓ 1324<br>LOCALIDAD: MONTEVIDEO<br>DEPARTAMENTO: MONTEVIDEO<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>ITUZAINGÓ 1324</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>MONTEVIDEO</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Ag. 58907-PAPELERÍA ORANGE</name>
+        <address>AV. GIANATTASIO KM 22,200 SOLYMAR CANELONES URUGUAY</address>
+        <description><![CDATA[DIRECCIÓN: AV. GIANATTASIO KM 22,200<br>LOCALIDAD: SOLYMAR<br>DEPARTAMENTO: CANELONES<br>PAÍS: URUGUAY]]></description>
+        <styleUrl>#icon-1899-A52714</styleUrl>
+        <ExtendedData>
+          <Data name="DIRECCIÓN">
+            <value>AV. GIANATTASIO KM 22,200</value>
+          </Data>
+          <Data name="LOCALIDAD">
+            <value>SOLYMAR</value>
+          </Data>
+          <Data name="DEPARTAMENTO">
+            <value>CANELONES</value>
+          </Data>
+          <Data name="PAÍS">
+            <value>URUGUAY</value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

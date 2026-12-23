@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 import Base from '../layouts/Base.astro';
-import { procedures, scales, legal, indices, SCALE_TITLE, AGENCY, CATEGORY, PROFILE, EXAMPLES } from '../lib/data.ts';
+import { procedures, scales, legal, indices, places, agentCounts, SCALE_TITLE, AGENCY, CATEGORY, PROFILE, EXAMPLES } from '../lib/data.ts';
 import { ICON, STATUS } from '../lib/status.ts';
+import { pinStyle } from '../scripts/map.ts';
 
 const agencies = [...new Set(procedures.flatMap(p => p.agencies))];
 const stamps = [...new Set(procedures.flatMap(p => p.stamps))];
 const count = (sheet: string) => procedures.filter(p => !sheet || p.sheet === sheet).length;
-const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCALE_TITLE, profiles: PROFILE, cats: CATEGORY, indices });
+const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCALE_TITLE, profiles: PROFILE, cats: CATEGORY, indices, places, agencyNames: AGENCY });
 ---
 <Base>
   <section class="hero">
@@ -69,12 +70,38 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
       </p>
     </section>
 
-    <aside class="values-panel" aria-labelledby="values-title">
-      <h2 id="values-title" class="filter-title">Valores de referencia</h2>
-      <div id="values"></div>
-    </aside>
+    <div class="right-col">
+      <aside class="values-panel" aria-labelledby="values-title">
+        <h2 id="values-title" class="filter-title">Valores de referencia</h2>
+        <div id="values"></div>
+      </aside>
+      <section class="map-panel" aria-labelledby="map-title">
+        <div class="map-head">
+          <h2 id="map-title" class="filter-title">Agentes de venta</h2>
+          <button type="button" class="link-btn map-toggle" aria-expanded="false">Ampliar</button>
+        </div>
+        <div id="map" class="map" role="region" aria-label="Mapa de agentes de venta"></div>
+        <ul class="map-legend">
+          <li><span class="pin" style={`background:${pinStyle(['cjppu'])}`}></span>Caja de Profesionales<span class="n">{agentCounts.cjppu}</span></li>
+          <li><span class="pin" style={`background:${pinStyle(['caja-notarial'])}`}></span>Caja Notarial<span class="n">{agentCounts['caja-notarial']}</span></li>
+          <li><span class="pin" style={`background:${pinStyle(['poder-judicial'])}`}></span>Poder Judicial<span class="n">sin fuente oficial</span></li>
+          <li><span class="pin pin-multi" style={`background:${pinStyle(['cjppu', 'caja-notarial', 'poder-judicial'])}`}></span>Varias cajas en la misma dirección</li>
+          <li><span class="pin pin-approx" style={`background:${pinStyle(['cjppu'])}`}></span>Ubicación aproximada (centro de la localidad)</li>
+        </ul>
+        <p class="hint">Listas oficiales de cada caja. Ubicación con OpenStreetMap (Nominatim); algunas son aproximadas.</p>
+      </section>
+    </div>
   </div>
 
   <script type="application/json" id="site-data" set:html={siteData} />
   <script>import '../scripts/search.ts';</script>
+  <script>
+    import L from 'leaflet';
+    import 'leaflet/dist/leaflet.css';
+    import { mountMap } from '../scripts/map.ts';
+    import { payload } from '../scripts/ui.ts';
+
+    const { places, agencyNames } = payload<{ places: any[]; agencyNames: Record<string, string> }>('site-data');
+    mountMap(L, document.getElementById('map')!, places, agencyNames);
+  </script>
 </Base>

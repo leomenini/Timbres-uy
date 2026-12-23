@@ -19,6 +19,7 @@ export type Data = {
   exemptions: Row[]
   indices: Row[]
   procedures: Row[]
+  salesAgents: Row[]
 }
 
 // failsafe: every scalar stays a string, so amounts never pass through a float.
@@ -56,6 +57,7 @@ export async function readData(dir: string): Promise<Data> {
     procedures: await readEach(dir, 'procedures', (doc, file) =>
       doc.map((row: Row, i: number) => ({ ...row, sheet: file.slice(0, -'.yaml'.length), position: String(i + 1) })),
     ),
+    salesAgents: await readEach(dir, 'sales-agents', (doc) => doc.agents.map((row: Row) => ({ ...row, agency: doc.agency, evidence: doc.evidence }))),
   }
 }
 
@@ -134,6 +136,18 @@ export async function load(db: pg.ClientBase, data: Data) {
       }
       await insert(db, 'procedure_item', row, `${where} item ${i + 1}`)
     }
+  }
+  for (const { agency, location, evidence, where, ...agent } of data.salesAgents) {
+    const row = {
+      ...agent,
+      agency_id: agency,
+      latitude: location?.latitude,
+      longitude: location?.longitude,
+      location_source: location?.source,
+      location_precision: location?.precision,
+      evidence,
+    }
+    await insert(db, 'sales_agent', row, where)
   }
   const { rows: misplaced } = await db.query(
     `select a.sheet, a.name from procedure a join procedure p on p.sheet = a.sheet

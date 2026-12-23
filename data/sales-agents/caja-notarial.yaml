@@ -1,0 +1,771 @@
+# Agentes oficiales de venta de valores, según la lista del organismo. Ubicación: ver docs/sales-agents.md.
+agency: caja-notarial
+evidence:
+  url: "https://www.cajanotarial.org.uy:443/innovaportal/v/5044/1/caja2026/montevideo.html"
+  sha256: 4d1b8d452d277e5573f094a02a8bceabe088cabd0fffb4c101836774297309de
+  captured_at: 2026-12-23T02:02:33Z
+  also:
+    - url: "https://www.cajanotarial.org.uy:443/innovaportal/v/5045/1/caja2026/interior.html"
+      sha256: 958493c1bc0265c51360e1fcfe9278062e26f762edc4de375ad64aaeb2f9f42e
+      captured_at: 2026-12-23T02:02:33Z
+agents:
+  - id: caja-notarial-nombre-montevideo
+    name: "Nombre"
+    address: "Dirección"
+    cross_streets: "Esquina o entre calles"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.900661"
+      longitude: "-56.175214"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-redpagos-jimbo-montevideo
+    name: "Redpagos Jimbo"
+    address: "Av. San Martín 2366"
+    cross_streets: "Esq. Marcelino Berthelot"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.882998"
+      longitude: "-56.186492"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-cambio-obelisco-ii-montevideo
+    name: "Cambio Obelisco II"
+    address: "Av. San Martín 3699"
+    cross_streets: "Esq. José Revuelta"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.857121"
+      longitude: "-56.175523"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-cambio-gales-montevideo
+    name: "Cambio Gales"
+    address: "Av. de las Américas 6000, local 003"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.881345"
+      longitude: "-56.266286"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-cambio-gales-montevideo-2
+    name: "Cambio Gales"
+    address: "Av. Luis A. de Herrera 1248, local 20"
+    cross_streets: "Esq. Luis Lamas"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905892"
+      longitude: "-56.191310"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-redpagos-don-julio-montevideo
+    name: "Redpagos Don Julio"
+    address: "Av. Bolivia 1408"
+    cross_streets: "Bostón y 6 de Abril"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.893120"
+      longitude: "-56.065647"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-cambio-gales-montevideo-3
+    name: "Cambio Gales"
+    address: "Arocena 1625"
+    cross_streets: "Esq. Otero"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.888259"
+      longitude: "-56.057722"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-abitab-cooper-montevideo
+    name: "Abitab Cooper"
+    address: "Cooper 2115/17"
+    cross_streets: "Costa Rica y Alberdi"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.882468"
+      longitude: "-56.065786"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-cambio-gales-montevideo-4
+    name: "Cambio Gales"
+    address: "18 de Julio 1046"
+    cross_streets: "Esq. Río Negro"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906225"
+      longitude: "-56.193805"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-blanco-montevideo
+    name: "Blanco"
+    address: "Paysandú 1341"
+    cross_streets: "Curiales y Ejido"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.901743"
+      longitude: "-56.187503"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-brian-srl-montevideo
+    name: "Brian SRL"
+    address: "Paraguay 1344, local 014"
+    cross_streets: "San José y 18 de Julio"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906248"
+      longitude: "-56.192363"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-alzugaray-signorelli-montevideo
+    name: "Alzugaray Signorelli"
+    address: "Ferreira Aldunate 1321"
+    cross_streets: "18 de Julio y San José"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906840"
+      longitude: "-56.195898"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-bazinga-montevideo
+    name: "Bazinga"
+    address: "Av. Uruguay 1032"
+    cross_streets: "Río Negro y Julio Herrera y Obes"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.903376"
+      longitude: "-56.194379"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-agencia-abitab-35-00-montevideo
+    name: "Agencia Abitab 35/00"
+    address: "Av. Uruguay 1252"
+    cross_streets: "Esq. Yi"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.902995"
+      longitude: "-56.189238"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-kiosco-diagonal-montevideo
+    name: "Kiosco Diagonal"
+    address: "Av. Rondeau s/n"
+    cross_streets: "Esq. Galicia"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.891833"
+      longitude: "-56.192882"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-cambio-suizo-montevideo
+    name: "Cambio Suizo"
+    address: "Galicia 1200"
+    cross_streets: "Esq. Cuareim"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.900279"
+      longitude: "-56.191016"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-delbene-montevideo
+    name: "Delbene"
+    address: "Convención 1410"
+    cross_streets: "Esq. Colonia"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905179"
+      longitude: "-56.197016"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-vitola-castro-hnos-montevideo
+    name: "Vitola Castro Hnos."
+    address: "Andes 1373"
+    cross_streets: "18 de Julio y Colonia"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905944"
+      longitude: "-56.198263"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-fco-bonanata-montevideo
+    name: "Fco. Bonanata"
+    address: "Río Negro 1540"
+    cross_streets: "Paysandú y Av. Uruguay"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.902498"
+      longitude: "-56.193899"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-redpagos-talita-montevideo
+    name: "Redpagos Talita"
+    address: "Ejido 1202"
+    cross_streets: "Canelones y Soriano"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.908253"
+      longitude: "-56.186479"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-el-carnet-plastico-montevideo
+    name: "El Carnet Plástico"
+    address: "Ejido 1291"
+    cross_streets: "Soriano y San José"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906791"
+      longitude: "-56.186927"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-abitab-iccardi-varela-montevideo
+    name: "Abitab Iccardi - Varela"
+    address: "Misiones 1414"
+    cross_streets: "Rincón y 25 de Mayo"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906742"
+      longitude: "-56.206367"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-salon-vabelu-montevideo
+    name: "Salón Vabelu"
+    address: "Ituzaingó 1307"
+    cross_streets: "Esq. Buenos Aires"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.907882"
+      longitude: "-56.203601"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-cambio-gales-montevideo-5
+    name: "Cambio Gales"
+    address: "25 de Mayo 266"
+    cross_streets: "Esq. Cerrito"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.907421"
+      longitude: "-56.210251"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-salon-ciudadela-montevideo
+    name: "Salón Ciudadela"
+    address: "Juncal 1327, local 30"
+    cross_streets: "Sarandí y Buenos Aires"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906835"
+      longitude: "-56.200973"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-kiosco-orion-montevideo
+    name: "Kiosco Orion"
+    address: "Juncal 1303"
+    cross_streets: "Esq. Buenos Aires"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.907031"
+      longitude: "-56.200932"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-cambio-gales-montevideo-6
+    name: "Cambio Gales"
+    address: "Rincón 483"
+    cross_streets: "Treinta y Tres y Misiones"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906655"
+      longitude: "-56.205573"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-alquimia-ii-montevideo
+    name: "Alquimia II"
+    address: "Juncal 1410"
+    cross_streets: "Esq. Rincón"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905148"
+      longitude: "-56.201276"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-salon-anipao-montevideo
+    name: "Salón Anipao"
+    address: "Cerrito 513"
+    cross_streets: "Treinta y Tres e Ituzaingó"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.904880"
+      longitude: "-56.205746"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-abitab-10-11-paz-montevideo
+    name: "Abitab 10/11 - Paz"
+    address: "Piedras 249"
+    cross_streets: "Esq. Pérez Castellanos"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906054"
+      longitude: "-56.211557"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-cambio-misiones-montevideo
+    name: "Cambio Misiones"
+    address: "25 de Mayo 452"
+    cross_streets: "Esq. Misiones"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906242"
+      longitude: "-56.206571"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-abitab-19-18-montevideo
+    name: "Abitab 19/18"
+    address: "Misiones 1482"
+    cross_streets: "Cerrito"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905735"
+      longitude: "-56.206841"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-de-souza-juan-montevideo
+    name: "De Souza, Juan"
+    address: "Av. Garzón 1980 bis"
+    cross_streets: "Esq. Lezica"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.803785"
+      longitude: "-56.223000"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-kiosco-gran-canal-montevideo
+    name: "Kiosco Gran Canal"
+    address: "18 de Julio 1870, local 29"
+    cross_streets: "Esq. Eduardo Acevedo"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.902040"
+      longitude: "-56.175937"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-bless-montevideo
+    name: "Bless"
+    address: "Constituyente 1460"
+    cross_streets: "Esq. Barrios Amorín"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905753"
+      longitude: "-56.184353"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-red-rodo-montevideo
+    name: "Red Rodó"
+    address: "Rodó 1801"
+    cross_streets: "Esq. Gaboto"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.904578"
+      longitude: "-56.177350"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-bocchi-montevideo
+    name: "Bocchi"
+    address: "Gaboto 1481"
+    cross_streets: "18 de Julio y Colonia"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.902313"
+      longitude: "-56.178969"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-garcia-rapela-montevideo
+    name: "García Rapela"
+    address: "Fernández Crespo 1534"
+    cross_streets: "18 de Julio y Colonia"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.898699"
+      longitude: "-56.177920"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-redpagos-bhu-montevideo
+    name: "Redpagos BHU"
+    address: "18 de Julio 1923"
+    cross_streets: "Esq. Fernández Crespo"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.901159"
+      longitude: "-56.174416"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-salon-calyfa-montevideo
+    name: "Salón Calyfa"
+    address: "Guayabo 1718, local 002"
+    cross_streets: "Magallanes y Gaboto"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.904010"
+      longitude: "-56.178696"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-cambio-obelisco-montevideo
+    name: "Cambio Obelisco"
+    address: "18 de Julio 2063"
+    cross_streets: "Esq. Martín C. Martínez"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.899713"
+      longitude: "-56.170677"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-agencia-abitab-13-2-montevideo
+    name: "Agencia Abitab 13/2"
+    address: "Pablo de María 1446"
+    cross_streets: "Ana Monterroso y Rivera"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905892"
+      longitude: "-56.191310"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-cutcsa-montevideo
+    name: "CUTCSA"
+    address: "José Pedro Varela 3385"
+    cross_streets: "Esq. Propios"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.867484"
+      longitude: "-56.161912"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-farmacia-jurado-s-montevideo
+    name: "Farmacia Jurado's"
+    address: "Lima 1801"
+    cross_streets: "Esq. Justicia"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.892632"
+      longitude: "-56.178637"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-el-paquin-ltda-montevideo
+    name: "El Paquin Ltda."
+    address: "Juan Benito Blanco 902"
+    cross_streets: "Esq. Bulevar España"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.919314"
+      longitude: "-56.151060"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-cambio-gales-montevideo-7
+    name: "Cambio Gales"
+    address: "21 de Setiembre 2850"
+    cross_streets: "Esq. José Ellauri"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.918929"
+      longitude: "-56.156196"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-papeleria-bytefast-montevideo
+    name: "Papelería Bytefast"
+    address: "Millán 3771"
+    cross_streets: "Esq. Av. Luis A. de Herrera"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.858527"
+      longitude: "-56.196164"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-abitab-parque-posadas-montevideo
+    name: "Abitab Parque Posadas"
+    address: "Felipe Carapé 4502"
+    cross_streets: "Esq. Eusebio Valdenegro"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.852598"
+      longitude: "-56.194821"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-cambio-gales-montevideo-8
+    name: "Cambio Gales"
+    address: "Juan Carlos Patrón 1804"
+    cross_streets: "Esq. Justicia"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905892"
+      longitude: "-56.191310"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-abitab-27-00-montevideo
+    name: "Abitab 27/00"
+    address: "Justicia 2301"
+    cross_streets: "Esq. Juan José de Amézaga"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.887117"
+      longitude: "-56.179475"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-red-rivera-montevideo
+    name: "Red Rivera"
+    address: "Av. Gral. Rivera 3240"
+    cross_streets: "Buxareo y La Gaceta"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905892"
+      longitude: "-56.191310"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-nombre-ciudad
+    name: "Nombre"
+    address: "Dirección"
+    locality: "Ciudad"
+    department: null
+  - id: caja-notarial-parard-monica-canelones
+    name: "Parard, Mónica"
+    address: "Batlle y Ordóñez 674"
+    locality: "Canelones"
+    department: "Canelones"
+    location:
+      latitude: "-34.726023"
+      longitude: "-56.218644"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-cambio-gales-zonamerica
+    name: "Cambio Gales"
+    address: "Ruta 8, km 17,500, edificio Explora, local 007"
+    locality: "Zonamérica"
+    department: "Canelones"
+  - id: caja-notarial-estudio-juridico-camejo-tala
+    name: "Estudio Jurídico Camejo"
+    address: "25 de Agosto s/n, entre Artigas y 18 de Julio"
+    locality: "Tala"
+    department: "Canelones"
+    location:
+      latitude: "-34.343080"
+      longitude: "-55.764711"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-abitab-72-20-ciudad-de-la-costa
+    name: "Abitab 72/20"
+    address: "Av. del Parque s/n esq. Ecuador, local 2, Parque Carrasco"
+    locality: "Ciudad de la Costa"
+    department: "Canelones"
+    location:
+      latitude: "-34.856013"
+      longitude: "-56.000947"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-redpagos-san-luis-san-luis
+    name: "Redpagos San Luis"
+    address: "Juan Caruzo y Baltasar Brum"
+    locality: "San Luis"
+    department: "Canelones"
+    location:
+      latitude: "-34.767717"
+      longitude: "-55.590331"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-abitab-72-19-parque-del-plata
+    name: "Abitab 72/19"
+    address: "Av. Argentina, entre B y C"
+    locality: "Parque del Plata"
+    department: "Canelones"
+    location:
+      latitude: "-34.750343"
+      longitude: "-55.710059"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-fodere-maria-veronica-ombues-de-lavalle
+    name: "Fodere, María Verónica"
+    address: "Dr. Horacio Carnelli 491"
+    locality: "Ombúes de Lavalle"
+    department: "Colonia"
+    location:
+      latitude: "-33.940888"
+      longitude: "-57.810271"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-abitab-cutinella-tarariras
+    name: "Abitab Cutinella"
+    address: "Carmelo 2202 esq. Piedras"
+    locality: "Tarariras"
+    department: "Colonia"
+    location:
+      latitude: "-34.263787"
+      longitude: "-57.613495"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-rp-sarandi-sas-sarandi-grande
+    name: "RP Sarandí SAS"
+    address: "Av. Artigas 973"
+    locality: "Sarandí Grande"
+    department: "Florida"
+    location:
+      latitude: "-33.725482"
+      longitude: "-56.326205"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-vencer-sa-maldonado
+    name: "Vencer SA"
+    address: "18 de Julio 604"
+    locality: "Maldonado"
+    department: "Maldonado"
+    location:
+      latitude: "-34.912614"
+      longitude: "-54.958455"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-mini-shop-san-carlos
+    name: "Mini Shop"
+    address: "18 de Julio 849"
+    locality: "San Carlos"
+    department: "Maldonado"
+    location:
+      latitude: "-34.792780"
+      longitude: "-54.914940"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-kiosco-de-los-argentinos-piriapolis
+    name: "Kiosco de los Argentinos"
+    address: "Rambla de los Argentinos y Sanabria"
+    locality: "Piriápolis"
+    department: "Maldonado"
+    location:
+      latitude: "-34.868904"
+      longitude: "-55.272447"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-punta-planos-srl-punta-del-este
+    name: "Punta Planos SRL"
+    address: "Patagonia, entre Sierra Nevada y San Francisco"
+    locality: "Punta del Este"
+    department: "Maldonado"
+    location:
+      latitude: "-34.946581"
+      longitude: "-54.930242"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-cambio-gales-punta-del-este
+    name: "Cambio Gales"
+    address: "Av. Gorlero y calle 29"
+    locality: "Punta del Este"
+    department: "Maldonado"
+    location:
+      latitude: "-34.963234"
+      longitude: "-54.943998"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-cordero-roberto-salto
+    name: "Cordero, Roberto"
+    address: "Artigas 622"
+    locality: "Salto"
+    department: "Salto"
+    location:
+      latitude: "-31.388592"
+      longitude: "-57.968015"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-sep-consultores-ciudad-del-plata
+    name: "SEP Consultores"
+    address: "Ruta 1, km 28,500"
+    locality: "Ciudad del Plata"
+    department: "San José"
+    location:
+      latitude: "-34.783751"
+      longitude: "-56.355051"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-nunez-maria-libertad
+    name: "Núñez, María"
+    address: "25 de Agosto 895"
+    locality: "Libertad"
+    department: "San José"
+    location:
+      latitude: "-34.632835"
+      longitude: "-56.617767"
+      source: nominatim
+      precision: exact
+  - id: caja-notarial-marymar-playa-pascual
+    name: "Marymar"
+    address: "Boca Juniors, M. 28, S. 23"
+    locality: "Playa Pascual"
+    department: "San José"
+    location:
+      latitude: "-34.742647"
+      longitude: "-56.454922"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-papeleria-bellota-dolores
+    name: "Papelería Bellota"
+    address: "Francisco Prestes 1550"
+    locality: "Dolores"
+    department: "Soriano"
+    location:
+      latitude: "-33.529180"
+      longitude: "-58.218372"
+      source: nominatim
+      precision: locality
+  - id: caja-notarial-encendido-informatico-fierro-tacuarembo
+    name: "Encendido Informático - Fierro"
+    address: "18 de julio 0364"
+    locality: "Tacuarembó"
+    department: "Tacuarembó"
+    location:
+      latitude: "-31.729204"
+      longitude: "-55.997809"
+      source: nominatim
+      precision: locality

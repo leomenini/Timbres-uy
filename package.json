@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "astro": "7.4.14",
+    "leaflet": "1.9.4",
     "pg": "8.23.1",
     "yaml": "2.9.1"
   },

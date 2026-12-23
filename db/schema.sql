@@ -202,3 +202,20 @@ end $$;
 
 create trigger procedure_item_heading before insert or update on procedure_item
   for each row execute function procedure_item_heading_check();
+
+-- Official sales agents of an agency, as its own list publishes them. Location is optional and says where it came from.
+create table sales_agent (
+  id text primary key,
+  agency_id text not null references agency,
+  name text not null,
+  address text not null,
+  cross_streets text,
+  locality text not null,
+  department text not null,
+  latitude numeric(9,6) check (latitude between -35.1 and -30),
+  longitude numeric(9,6) check (longitude between -58.5 and -53),
+  location_source text check (location_source in ('agency','nominatim')),
+  location_precision text check (location_precision in ('exact','street','locality')),
+  evidence evidence not null,
+  check ((latitude is null) = (longitude is null) and (latitude is null) = (location_source is null) and (latitude is null) = (location_precision is null))
+);

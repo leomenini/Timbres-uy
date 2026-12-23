@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
-import { view, resolve, bracketsAt, quantityRows, indexAt, monthName, money, ur, date, type Legal, type Line, type NormLink, type Scales, type Series, type View } from '../lib/resolve.ts';
+import { esc, view, resolve, bracketsAt, quantityRows, indexAt, monthName, money, ur, date, type IndexValue, type Legal, type Line, type NormLink, type Scales, type Series, type View } from '../lib/resolve.ts';
 import { ICON, STATUS } from '../lib/status.ts';
 
-export const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+export { esc };
 export const payload = <T>(id: string): T => JSON.parse(document.getElementById(id)!.textContent!);
 
 export type Proc = { id: string; name: string; sheet: string; cat: string; agencies: string[]; stamps: string[]; key: string; lines: Line[]; variants?: { label: string; lines: Line[] }[] };
@@ -54,14 +54,58 @@ function legalRow(l: Line, c: Ctx) {
 
 export const feeItems = (lines: Line[], c: Ctx, asunto = 0) => lines.map(l => fee(l, view(l, c.scales, c.d, asunto), c)).join('');
 
+// Line chart of past values: 2px line, light area, end point marked, crosshair on hover.
+function trend(vs: IndexValue[]) {
+  const W = 200, H = 84, P = { l: 4, r: 4, t: 8, b: 4 };
+  const ys = vs.map(v => Number(v.value)), lo = Math.min(...ys), hi = Math.max(...ys);
+  const x = (i: number) => P.l + (i / (vs.length - 1)) * (W - P.l - P.r);
+  const y = (v: number) => P.t + (1 - (v - lo) / (hi - lo || 1)) * (H - P.t - P.b);
+  const pts = vs.map((v, i) => `${x(i).toFixed(1)},${y(Number(v.value)).toFixed(1)}`);
+  const last = pts.at(-1)!.split(',');
+  return `<div class="trend" data-points='${esc(JSON.stringify(vs.map((v, i) => [x(i), y(Number(v.value)), monthName(v.month), money(v.value)])))}'>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="UR de ${monthName(vs[0].month)} a ${monthName(vs.at(-1)!.month)}: de ${money(vs[0].value)} a ${money(vs.at(-1)!.value)}">
+      <line class="trend-grid" x1="${P.l}" x2="${W - P.r}" y1="${y(hi)}" y2="${y(hi)}"/><line class="trend-grid" x1="${P.l}" x2="${W - P.r}" y1="${y(lo)}" y2="${y(lo)}"/>
+      <polygon class="trend-area" points="${P.l},${H - P.b} ${pts.join(' ')} ${W - P.r},${H - P.b}"/>
+      <polyline class="trend-line" points="${pts.join(' ')}"/>
+      <circle class="trend-end" cx="${last[0]}" cy="${last[1]}" r="3.5"/>
+      <line class="trend-cross" y1="${P.t}" y2="${H - P.b}" hidden/><circle class="trend-dot" r="4" hidden/>
+    </svg>
+    <p class="trend-tip">${monthName(vs.at(-1)!.month)} · ${money(vs.at(-1)!.value)}</p>
+    <div class="trend-scale"><span>${monthName(vs[0].month)}</span><span>máx. ${money(hi)} · mín. ${money(lo)}</span></div>
+    <table class="sr"><caption>UR por mes</caption><tbody>${vs.map(v => `<tr><td>${monthName(v.month)}</td><td>${money(v.value)}</td></tr>`).join('')}</tbody></table>
+  </div>`;
+}
+
 export const values = (c: Ctx) => c.indices.map(s => {
   const { cur, pending } = indexAt(s, c.d);
+  const past = s.values.filter(v => v.month <= c.d.slice(0, 7));
+  const chart = past.length > 2;
   return `<div class="value">
     <p class="value-name">${esc(s.name)}</p>
-    <p class="value-amount">${cur ? money(cur.value) : '—'}<span class="fee-status">${icon(pending)}</span></p>
+    <p class="value-amount">${chart ? `<button type="button" class="value-btn" aria-expanded="false">${cur ? money(cur.value) : '—'}${chevron}</button>` : cur ? money(cur.value) : '—'}<span class="fee-status">${icon(pending)}</span></p>
     ${cur ? `<p class="value-meta">${s.yearly ? `Año ${cur.month.slice(0, 4)}` : `Vigente en ${monthName(cur.month)}`} · ${norm(cur.norm)}</p>` : ''}
+    ${chart ? `<div class="value-chart" hidden>${trend(past)}</div>` : ''}
   </div>`;
 }).join('');
+
+document.addEventListener('pointermove', e => {
+  const svg = (e.target as Element).closest?.('.trend svg');
+  if (!svg) return;
+  const box = svg.closest<HTMLElement>('.trend')!, pts: [number, number, string, string][] = JSON.parse(box.dataset.points!);
+  const r = svg.getBoundingClientRect(), vx = ((e.clientX - r.left) / r.width) * 200;
+  const p = pts.reduce((a, b) => Math.abs(b[0] - vx) < Math.abs(a[0] - vx) ? b : a);
+  const cross = svg.querySelector('.trend-cross')!, dot = svg.querySelector('.trend-dot')!;
+  cross.setAttribute('x1', String(p[0])); cross.setAttribute('x2', String(p[0])); dot.setAttribute('cx', String(p[0])); dot.setAttribute('cy', String(p[1]));
+  cross.removeAttribute('hidden'); dot.removeAttribute('hidden');
+  box.querySelector('.trend-tip')!.textContent = `${p[2]} · ${p[3]}`;
+});
+document.addEventListener('pointerout', e => {
+  const svg = (e.target as Element).closest?.('.trend svg');
+  if (!svg || svg.contains(e.relatedTarget as Node)) return;
+  svg.querySelectorAll('.trend-cross, .trend-dot').forEach(n => n.setAttribute('hidden', ''));
+  const pts = JSON.parse(svg.closest<HTMLElement>('.trend')!.dataset.points!), p = pts.at(-1);
+  svg.closest('.trend')!.querySelector('.trend-tip')!.textContent = `${p[2]} · ${p[3]}`;
+});
 
 export function card(p: Proc, c: Ctx, asunto = 0, open = false) {
   const levyLines = p.lines.filter((l, i, a) => l.levy && a.findIndex(x => x.levy === l.levy) === i);
@@ -83,6 +127,13 @@ document.addEventListener('click', e => {
     const open = trigger.getAttribute('aria-expanded') !== 'true';
     trigger.setAttribute('aria-expanded', String(open));
     trigger.closest('.fee')!.querySelector<HTMLElement>('.scale-panel')!.hidden = !open;
+    return;
+  }
+  const vb = t.closest<HTMLButtonElement>('.value-btn');
+  if (vb) {
+    const open = vb.getAttribute('aria-expanded') !== 'true';
+    vb.setAttribute('aria-expanded', String(open));
+    vb.closest('.value')!.querySelector<HTMLElement>('.value-chart')!.hidden = !open;
     return;
   }
   const head = t.closest<HTMLButtonElement>('.card-head');

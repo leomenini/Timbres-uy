@@ -187,3 +187,14 @@ test('evidence without an http(s) url is rejected', () =>
 
 test('a norm without an http(s) url is rejected', () =>
   assert.rejects(loadAndRollback({ ...data, norms: [...data.norms, { ...data.norms[0], id: 'test', url: 'data:text/html,x' }] }), /domain web_url/))
+
+const withAgent = (extra: object): Data => ({
+  ...data,
+  salesAgents: [...data.salesAgents, { id: 'test-agent', agency: 'cjppu', name: 'Test', address: 'Calle 1', locality: 'Montevideo', department: 'Montevideo', evidence: { url: 'https://example.org' }, where: 'test', ...extra }],
+})
+
+test('a sales agent located outside Uruguay is rejected', () =>
+  assert.rejects(loadAndRollback(withAgent({ location: { latitude: '-12.0', longitude: '-77.0', source: 'nominatim', precision: 'exact' } })), /check constraint/))
+
+test('a sales agent location without its source is rejected', () =>
+  assert.rejects(loadAndRollback(withAgent({ location: { latitude: '-34.9', longitude: '-56.2' } })), /check constraint/))

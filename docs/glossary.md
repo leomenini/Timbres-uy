@@ -48,6 +48,7 @@ Es la única fuente de traducciones. Si aparece un concepto nuevo, se agrega ac�
 | Gravamen porcentual (tasa, base, mínimo, máximo) | `levy_rate` (`rate`, `base`, `minimum_amount`, `minimum_factor`, `minimum_series`, `maximum_amount`) |
 | Cantidad (por ejemplo, UR de un acto notarial) | `quantity` |
 | Hojas de la planilla: Abogados, Escribanos, Público | `lawyers` / `notaries` / `public` |
+| Agente oficial de venta de valores (timbres) de un organismo; su ubicación, de dónde sale y qué tan precisa es | `sales_agent` (`location_source`: `agency` / `nominatim`; `location_precision`: `exact` / `street` / `locality`) |
 | Secciones de una hoja: resumen y detalle por acto (Abogados); actos, registrales, profesionales y judiciales (Escribanos) | `section`: `summary` / `detail`; `acts` / `registry` / `professional` / `judicial` |
 
 Los nombres de instituciones se usan como slug, sin traducir: `cjppu`, `caja-notarial`, `impo`, `dgi`, `aeu`, `bps`, `presidencia`. Los términos jurídicos sin equivalente exacto se transliteran dentro del id: `notarial-montepio-1ur`, `vicesima-minimum`.

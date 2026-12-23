@@ -96,5 +96,14 @@ select json_build_object(
       'reference_month', to_char(i.reference_month, 'YYYY-MM'), 'value', i.value::text, 'norm', i.norm_id
     ) order by i.series, i.effective_month)
     from economic_index i
+  ), '[]'),
+  'sales_agents', coalesce((
+    select json_agg(json_build_object(
+      'id', a.id, 'agency', a.agency_id, 'name', a.name, 'address', a.address, 'cross_streets', a.cross_streets,
+      'locality', a.locality, 'department', a.department,
+      'location', case when a.latitude is null then null else json_build_object(
+        'latitude', a.latitude::text, 'longitude', a.longitude::text, 'source', a.location_source, 'precision', a.location_precision) end
+    ) order by a.agency_id, a.department, a.locality, a.name)
+    from sales_agent a
   ), '[]')
 ) as data;

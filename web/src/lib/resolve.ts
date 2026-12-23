@@ -34,7 +34,8 @@ export const money = (s: string | number) => '$ ' + num(s);
 export const pct = (s: string) => num(Number(s) * 100, 3) + ' %';
 export const ur = (q: string) => num(q) + ' UR';
 export const date = (iso: string | null) => iso ? iso.split('-').reverse().join('/') : '';
-export const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/(\d)\.(?=\d)/g, '$1');
+export const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+export const fold =(s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/(\d)\.(?=\d)/g, '$1');
 export const parseAmount = (s: string) => Number(s.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
 
 export const bracketsAt = (bs: Bracket[] = [], d: string) => {

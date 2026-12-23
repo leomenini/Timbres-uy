@@ -1,0 +1,2122 @@
+# Agentes oficiales de venta de valores, según la lista del organismo. Ubicación: ver docs/sales-agents.md.
+agency: cjppu
+evidence:
+  url: "https://www.google.com/maps/d/kml?mid=1LqoecJ1m4MvnYRt-9gktMfypbGgOPyw&forcekml=1"
+  sha256: 268792174027c329cd6b3d9e1f89175640fe5467fa886cae7e60bc65b7e4c677
+  captured_at: 2026-12-23T02:02:33Z
+agents:
+  - id: cjppu-50061
+    name: "TOMÁS BLANCO"
+    address: "PAYSANDÚ 1341"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.901743"
+      longitude: "-56.187503"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "18 DE JULIO 1730"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.903368"
+      longitude: "-56.178724"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50063
+    name: "ABITAB 10/12"
+    address: "RÍO BRANCO 1321"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.904341"
+      longitude: "-56.196061"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50065
+    name: "ABITAB AG. VITOLA"
+    address: "ANDES 1373"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905944"
+      longitude: "-56.198263"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50075
+    name: "MA. DOLORES NUÑEZ FRANCO"
+    address: "25 DE AGOSTO 895"
+    locality: "Libertad"
+    department: "San José"
+    location:
+      latitude: "-34.632835"
+      longitude: "-56.617767"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50088
+    name: "CÉSAR GESTO"
+    address: "AGRACIADA 4109"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.858384"
+      longitude: "-56.217779"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50093
+    name: "VÍCTOR JULIO BOCCHI ARCE"
+    address: "GABOTO 1481"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.902313"
+      longitude: "-56.178969"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50107
+    name: "CENTRO COM., IND.Y AGRARIO DE TALA"
+    address: "25 DE AGOSTO Y 18 DE JULIO"
+    locality: "Tala"
+    department: "Canelones"
+    location:
+      latitude: "-34.344296"
+      longitude: "-55.761758"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50117
+    name: "GESTORÍA CASIL"
+    address: "DR. FERNANDEZ LASCANO S/N"
+    locality: "Tambores"
+    department: "Tacuarembó"
+    location:
+      latitude: "-31.875895"
+      longitude: "-56.240709"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50123
+    name: "COLEGIO DE ABOGADOS DE MALDONADO"
+    address: "SARANDÍ Y LEDESMA"
+    locality: "Maldonado"
+    department: "Maldonado"
+    location:
+      latitude: "-34.908716"
+      longitude: "-54.958272"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50129
+    name: "BRIAN S.R.L."
+    address: "PARAGUAY 1344"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906248"
+      longitude: "-56.192363"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50134
+    name: "MÓNICA PARARD BARBOZA"
+    address: "J. BATLLE Y ORDÓNEZ 674"
+    locality: "Las Piedras"
+    department: "Canelones"
+    location:
+      latitude: "-34.726024"
+      longitude: "-56.215226"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50138
+    name: "GALERÍA DEL CENTRO LOCAL 6"
+    address: "JUAN A. LAVALLEJA 421"
+    locality: "Treinta Y Tres"
+    department: "Treinta Y Tres"
+    location:
+      latitude: "-34.377626"
+      longitude: "-55.238186"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50141
+    name: "M.ELIZABETH ARRILLAGA GUTIÉRREZ"
+    address: "AV.BATLLE Y ORDONEZ 1215"
+    locality: "San Ramón"
+    department: "Canelones"
+    location:
+      latitude: "-34.298746"
+      longitude: "-55.957878"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50149
+    name: "GESTORÍA SUSANA VIERA"
+    address: "25 DE AGOSTO S/N"
+    locality: "Santa Clara De Olimar"
+    department: "Treinta Y Tres"
+    location:
+      latitude: "-32.922755"
+      longitude: "-54.950564"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50150
+    name: "GUSTAVO GALLARDO PEQUENO"
+    address: "LUIS A. DE HERRERA 3867"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905892"
+      longitude: "-56.191310"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50151
+    name: "FELIPE VAGO CASTELLANOS"
+    address: "MELVIN JONES 989"
+    locality: "Colonia Valdense"
+    department: "Colonia"
+    location:
+      latitude: "-34.337784"
+      longitude: "-57.263152"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50157
+    name: "TAPAS S.R.L."
+    address: "GUAYABOS 1696"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.904189"
+      longitude: "-56.179158"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50160
+    name: "VENCER S.A."
+    address: "18 DE JULIO 604"
+    locality: "Maldonado"
+    department: "Maldonado"
+    location:
+      latitude: "-34.912614"
+      longitude: "-54.958455"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50162
+    name: "PLATAFOR S.A."
+    address: "18 DE JULIO 2063"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.899713"
+      longitude: "-56.170677"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50168
+    name: "ÁLVARO BELTRAME"
+    address: "GUADALUPE 2155"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.880057"
+      longitude: "-56.171577"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50191
+    name: "KIOSCO PLAZA SANTA ROSA"
+    address: "PLAZA SANTA ROSA"
+    locality: "Santa Rosa"
+    department: "Canelones"
+    location:
+      latitude: "-34.770141"
+      longitude: "-55.805358"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50195
+    name: "WINSTON LENS MORA"
+    address: "AV. DEL LIBERTADOR 1945"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905892"
+      longitude: "-56.191310"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50197
+    name: "ASOCIACIÓN DE DESPACHANTES DE ADUANA"
+    address: "ZABALA 1421"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906934"
+      longitude: "-56.207508"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50199
+    name: "LORENZO Y MA. VERÓNICA FODERE"
+    address: "GRAL. ARTIGAS S/N"
+    locality: "Colonia Miguelete"
+    department: "Colonia"
+    location:
+      latitude: "-34.007439"
+      longitude: "-57.647180"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50201
+    name: "ROBERTO CORDERO MÉNDEZ"
+    address: "ARTIGAS 632 BIS"
+    locality: "Salto"
+    department: "Salto"
+    location:
+      latitude: "-31.390023"
+      longitude: "-57.902624"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50205
+    name: "MA. LUISA HERNÁNDEZ"
+    address: "AV. LIBERTADOR 2014"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.894039"
+      longitude: "-56.188275"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50209
+    name: "EL PAQUIN LTDA."
+    address: "JUAN BENITO BLANCO 902"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.911918"
+      longitude: "-56.147055"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50215
+    name: "ESTRELLITA PÉREZ VALIENTE"
+    address: "CARLOS BARBOZA 25"
+    locality: "Cardona"
+    department: "Soriano"
+    location:
+      latitude: "-33.866666"
+      longitude: "-57.368998"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50218
+    name: "DIEGO FYNN SANÍN"
+    address: "RAMBLA DE LOS ARGENTINOS Y SANABRIA"
+    locality: "Piriápolis"
+    department: "Maldonado"
+    location:
+      latitude: "-34.868904"
+      longitude: "-55.272447"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50222
+    name: "ABITAB CAMBILEX"
+    address: "FLORIDA 808"
+    locality: "Maldonado"
+    department: "Maldonado"
+    location:
+      latitude: "-34.908331"
+      longitude: "-54.958218"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50225
+    name: "ANTONIO OLLERO"
+    address: "COOPER 2390"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.882468"
+      longitude: "-56.065786"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50227
+    name: "ABITAB 41/02"
+    address: "COOPER 2117"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.874144"
+      longitude: "-56.068986"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50229
+    name: "ANDREA GARCÍA RAPELA"
+    address: "AV. FERNÁNDEZ CRESPO 1534"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.898699"
+      longitude: "-56.177920"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50240
+    name: "LOURDES M. LÓPEZ MORAES"
+    address: "AV. RÍO DE LA PLATA PARADA 7"
+    locality: "Playa Pascual"
+    department: "San José"
+    location:
+      latitude: "-34.742647"
+      longitude: "-56.454922"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50259
+    name: "ESTACIÓN PETROBRAS"
+    address: "ARTIGAS 1099"
+    locality: "Dolores"
+    department: "Soriano"
+    location:
+      latitude: "-33.524553"
+      longitude: "-58.209589"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50272
+    name: "SANTIAGO DELBENE JIMÉNEZ DE ARÉCHAGA"
+    address: "CONVENCIÓN 1410"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905179"
+      longitude: "-56.197016"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50279
+    name: "ABITAB 15/13"
+    address: "GODAY Y ORIBE"
+    locality: "Cerro Chato"
+    department: "Treinta Y Tres"
+    location:
+      latitude: "-33.100836"
+      longitude: "-55.131099"
+      source: agency
+      precision: exact
+  - id: cjppu-50287
+    name: "PATRICIO VICTORICA"
+    address: "AV. ROOSEVELT PARADA 7"
+    locality: "Punta Del Este"
+    department: "Maldonado"
+    location:
+      latitude: "-34.963234"
+      longitude: "-54.943998"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50290
+    name: "CARLOS VICENTE PAZ ARROCHE"
+    address: "PIEDRAS 249"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906054"
+      longitude: "-56.211557"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50293
+    name: "JORGE FRAGA DOS SANTOS"
+    address: "TRANQUERAS 30"
+    locality: "Vichadero"
+    department: "Rivera"
+    location:
+      latitude: "-31.774652"
+      longitude: "-54.685258"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50297
+    name: "REDPAGOS 391"
+    address: "AV. CENTENARIO S/N"
+    locality: "Cerro Chato"
+    department: "Treinta Y Tres"
+    location:
+      latitude: "-33.102999"
+      longitude: "-55.130725"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50303
+    name: "SHIRLEY BERÓN"
+    address: "AV. GRAL. RONDEAU 1707"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905892"
+      longitude: "-56.191310"
+      source: nominatim
+      precision: locality
+  - id: cjppu-55240
+    name: "YOLANDA DÍAZ LARRAÑAGA"
+    address: "CERRITO 515"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.904880"
+      longitude: "-56.205746"
+      source: nominatim
+      precision: exact
+  - id: cjppu-55314
+    name: "EMA FERRAO"
+    address: "PEATONAL PEREZ CASTELLANO 1599"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905892"
+      longitude: "-56.191310"
+      source: nominatim
+      precision: locality
+  - id: cjppu-55515
+    name: "DIEGO CUADRO COSENZA"
+    address: "JUAN BENITO BLANCO 895"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.915314"
+      longitude: "-56.149850"
+      source: nominatim
+      precision: exact
+  - id: cjppu-55592
+    name: "LUIS ARANCO"
+    address: "AV. URUGUAY 1032 BIS"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.903376"
+      longitude: "-56.194379"
+      source: nominatim
+      precision: exact
+  - id: cjppu-55599
+    name: "ABITAB 21/15"
+    address: "ARTIGAS 1249"
+    locality: "Paysandú"
+    department: "Paysandú"
+    location:
+      latitude: "-32.323213"
+      longitude: "-58.081122"
+      source: nominatim
+      precision: exact
+  - id: cjppu-55617
+    name: "COPISER S.A."
+    address: "AV. GIANNATTASIO KM. 21"
+    locality: "Lagomar"
+    department: "Canelones"
+    location:
+      latitude: "-34.839064"
+      longitude: "-55.989195"
+      source: nominatim
+      precision: exact
+  - id: cjppu-55678
+    name: "NÉLIDA MIRIAM ESQUIVEL VIZCAINO"
+    address: "RAMÍREZ 79 Y 25 DE AGOSTO"
+    locality: "Rocha"
+    department: "Rocha"
+    location:
+      latitude: "-34.481009"
+      longitude: "-54.336561"
+      source: nominatim
+      precision: locality
+  - id: cjppu-55711
+    name: "BRIGNONI STOPINGI HNOS."
+    address: "TREINTA Y TRES 775"
+    locality: "Sarandí Grande"
+    department: "Florida"
+    location:
+      latitude: "-33.723096"
+      longitude: "-56.329967"
+      source: nominatim
+      precision: exact
+  - id: cjppu-55828
+    name: "LUCÍA LEITES BRECCIA"
+    address: "ITUZAINGÓ 1307"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.907882"
+      longitude: "-56.203601"
+      source: nominatim
+      precision: exact
+  - id: cjppu-55843
+    name: "WALTER BUSCHIAZZO BENVENUTO"
+    address: "JUNCAL 1410"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905148"
+      longitude: "-56.201276"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56053
+    name: "CASA PITIS"
+    address: "LUIS A. DE HERRERA S/N"
+    locality: "San Jacinto"
+    department: "Canelones"
+    location:
+      latitude: "-34.543825"
+      longitude: "-55.872335"
+      source: agency
+      precision: exact
+  - id: cjppu-56103
+    name: "ROBERTO VARELA TIZÓN"
+    address: "GRAL. ARTIGAS 242"
+    locality: "Rocha"
+    department: "Rocha"
+    location:
+      latitude: "-34.481009"
+      longitude: "-54.336561"
+      source: nominatim
+      precision: locality
+  - id: cjppu-
+    name: ""
+    address: "LIMA 1801"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.892630"
+      longitude: "-56.178544"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56120
+    name: "ESTUDIO CONTABLE MORAES Y MORAES"
+    address: "GRAL. RIVERA 330"
+    locality: "Bella Unión"
+    department: "Artigas"
+    location:
+      latitude: "-30.261230"
+      longitude: "-57.605900"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56121
+    name: "SANTIAGO LICHERO"
+    address: "ARTIGAS 798"
+    locality: "Salto"
+    department: "Salto"
+    location:
+      latitude: "-31.388834"
+      longitude: "-57.965941"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56126
+    name: "SALÓN CIUDADELA"
+    address: "JUNCAL 1327"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906835"
+      longitude: "-56.200973"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56144
+    name: "ERNESTO GONZÁLEZ DUARTE"
+    address: "AV. PEREZ BUTLER MANZANA 223 SOLAR 15"
+    locality: "El Pinar"
+    department: "Canelones"
+    location:
+      latitude: "-34.796898"
+      longitude: "-55.907669"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56145
+    name: "C.U.T.C.S.A."
+    address: "AV. JOSÉ P. VARELA 3385"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.867097"
+      longitude: "-56.161292"
+      source: agency
+      precision: exact
+  - id: cjppu-56146
+    name: "GRUPO VERITAS CHUY S.R.L."
+    address: "AV. BRASIL 611 BIS"
+    locality: "Chuy"
+    department: "Rocha"
+    location:
+      latitude: "-33.692071"
+      longitude: "-53.468810"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56147
+    name: "MITRIBA S.R.L."
+    address: "25 DE MAYO 452"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906242"
+      longitude: "-56.206571"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56151
+    name: "CARMEN CIMINO"
+    address: "AV. ARTIGAS 304"
+    locality: "Colonia"
+    department: "Colonia"
+    location:
+      latitude: "-34.430963"
+      longitude: "-57.442494"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56155
+    name: "LA CASA DEL REGALO"
+    address: "CARLOS PUIG Y FRANCISCO PRESTES"
+    locality: "Dolores"
+    department: "Soriano"
+    location:
+      latitude: "-33.530070"
+      longitude: "-58.217067"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56157
+    name: "ABITAB 14/20"
+    address: "CARMELO 2202"
+    locality: "Tarariras"
+    department: "Colonia"
+    location:
+      latitude: "-34.263787"
+      longitude: "-57.613495"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56158
+    name: "CECILIA DOS SANTOS TRÍAS"
+    address: "AV. ITALIA 3498"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.886839"
+      longitude: "-56.138643"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56159
+    name: "ABISUIZ S.R.L."
+    address: "FRAU VOGUEL 1090"
+    locality: "Nueva Helvecia"
+    department: "Colonia"
+    location:
+      latitude: "-34.284969"
+      longitude: "-57.233673"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56161
+    name: "BRIMAR SERVICIOS FINANCIEROS"
+    address: "MISIONES 1476"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905735"
+      longitude: "-56.206841"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56166
+    name: "ABITAB 29/10"
+    address: "MANUEL MELÉNDEZ 650"
+    locality: "Treinta Y Tres"
+    department: "Treinta Y Tres"
+    location:
+      latitude: "-33.230657"
+      longitude: "-54.390906"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56170
+    name: "STELLA MARY DI BRANA"
+    address: "RIO NEGRO 1457"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.904003"
+      longitude: "-56.193888"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56180
+    name: "JORGE PREVE"
+    address: "LUIS A. DE HERRERA 3365"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905892"
+      longitude: "-56.191310"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56182
+    name: "MILTON RAMÍREZ"
+    address: "PZA. ISABEL DE CASTILLA - AV. GRAL. RONDEAU"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905892"
+      longitude: "-56.191310"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56190
+    name: "SANTIAGO ÁLVAREZ"
+    address: "AV. RIVERA 3850"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.899924"
+      longitude: "-56.129921"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56201
+    name: "MARÍA LOURDES DIDE"
+    address: "FLORIDA 715"
+    locality: "Maldonado"
+    department: "Maldonado"
+    location:
+      latitude: "-34.908438"
+      longitude: "-54.956912"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56205
+    name: "KARINA DE MATTOS"
+    address: "CÉSAR ORTIZ 278"
+    locality: "Tacuarembó"
+    department: "Tacuarembó"
+    location:
+      latitude: "-31.717852"
+      longitude: "-55.981880"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56216
+    name: "MARISA ICCARDI GÓMEZ"
+    address: "MISIONES 1414"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906742"
+      longitude: "-56.206367"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56231
+    name: "MÓNICA MACHÍN RODRÍGUEZ"
+    address: "PEREIRA DE MAROTTE S/N"
+    locality: "San Antonio"
+    department: "Canelones"
+    location:
+      latitude: "-34.451301"
+      longitude: "-56.080255"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56237
+    name: "MIGUEL POGGI ARAUJO"
+    address: "URUGUAY 1199"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.902897"
+      longitude: "-56.190745"
+      source: agency
+      precision: exact
+  - id: cjppu-56241
+    name: "CAMILO PREVE"
+    address: "YAGUARÓN 1450"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.903934"
+      longitude: "-56.188091"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56242
+    name: "RED SARMIENTO"
+    address: "GRAL. ARTIGAS 499"
+    locality: "Durazno"
+    department: "Durazno"
+    location:
+      latitude: "-33.380125"
+      longitude: "-56.522499"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56255
+    name: "MOLESON S.R.L."
+    address: "TREINTA Y TRES 1118"
+    locality: "Nueva Helvecia"
+    department: "Colonia"
+    location:
+      latitude: "-34.285198"
+      longitude: "-57.231734"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56266
+    name: "DANIEL CARLOS FARALDO PEREZ"
+    address: "18 DE JULIO 1870"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.902040"
+      longitude: "-56.175937"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56267
+    name: "EXPANDIR S.A."
+    address: "ENRIQUE GARCÍA PENA 2715"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.875811"
+      longitude: "-56.186725"
+      source: agency
+      precision: exact
+  - id: cjppu-56270
+    name: "CARLOS AURELIO VIGO VÁZQUEZ"
+    address: "URUGUAY 1252"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.902995"
+      longitude: "-56.189238"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56271
+    name: "FERNANDO RAÚL DOTI TORI"
+    address: "25 DE MAYO 3139"
+    locality: "Fray Bentos"
+    department: "Río Negro"
+    location:
+      latitude: "-33.118011"
+      longitude: "-58.314090"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56279
+    name: "DALIA GISSELE GIURIA REDELICO"
+    address: "AV. GIANNATASSIO KLM. 27,700"
+    locality: "Médanos De Solymar"
+    department: "Canelones"
+    location:
+      latitude: "-34.804428"
+      longitude: "-55.927038"
+      source: agency
+      precision: exact
+  - id: cjppu-56281
+    name: "GUSTAVO CÉSAR BONORA MIRANDA"
+    address: "CONSTITUYENTE 1460"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905753"
+      longitude: "-56.184353"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56297
+    name: "DIEGO NASSO VIGO"
+    address: "CONVENCIÓN 1366"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906035"
+      longitude: "-56.196927"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56298
+    name: "JUAN CARLOS ARDAO"
+    address: "RIVERA Y PODESTÁ"
+    locality: "José Pedro Varela"
+    department: "Lavalleja"
+    location:
+      latitude: "-33.456469"
+      longitude: "-54.535345"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56299
+    name: "JAVIER NUÑEZ GRIECO"
+    address: "18 DE JULIO 849"
+    locality: "San Carlos"
+    department: "Maldonado"
+    location:
+      latitude: "-34.792780"
+      longitude: "-54.914940"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56306
+    name: "GERARDO FELDER"
+    address: "MERCEDES 1151"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.903911"
+      longitude: "-56.191413"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56315
+    name: "ABITAB 21/14"
+    address: "18 DE JULIO 1008"
+    locality: "Paysandú"
+    department: "Paysandú"
+    location:
+      latitude: "-32.316994"
+      longitude: "-58.085797"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56322
+    name: "MARY MABEL MONFORT GARCÍA"
+    address: "BATLLE Y ORDOÑEZ 1050"
+    locality: "Casupá"
+    department: "Florida"
+    location:
+      latitude: "-34.096322"
+      longitude: "-55.646317"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56323
+    name: "ABITAB 10/27"
+    address: "ITUZAINGÓ 1433"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905855"
+      longitude: "-56.204566"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56324
+    name: "ABITAB 20/23"
+    address: "ROOSEVELT PARADA 10 Y 1/2"
+    locality: "Maldonado"
+    department: "Maldonado"
+    location:
+      latitude: "-34.908716"
+      longitude: "-54.958272"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56325
+    name: "ABITAB 20/20"
+    address: "JOAQUÍN DE VIANA ESQ. FLORIDA"
+    locality: "Maldonado"
+    department: "Maldonado"
+    location:
+      latitude: "-34.910401"
+      longitude: "-54.963100"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56338
+    name: "ABITAB 10/21"
+    address: "COLÓN 1499"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906522"
+      longitude: "-56.209953"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56340
+    name: "ABITAB 72/12"
+    address: "SHOPPPING DE LAS PIEDRAS LOCAL 21"
+    locality: "Las Piedras"
+    department: "Canelones"
+    location:
+      latitude: "-34.727490"
+      longitude: "-56.216498"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56357
+    name: "ABITAB 42/00"
+    address: "COLONIA 1169"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.904819"
+      longitude: "-56.190984"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56358
+    name: "CENTRO COM. E INDUSTRIAL DE CARMELO"
+    address: "ZORRILLA DE SAN MARTÍN 379"
+    locality: "Carmelo"
+    department: "Colonia"
+    location:
+      latitude: "-33.997605"
+      longitude: "-58.286003"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56360
+    name: "COOPERATIVA DE LAS FF.AA."
+    address: "EDUARDO VICTOR HAEDO 2258"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.896329"
+      longitude: "-56.168206"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56370
+    name: "DINAVOX S.A."
+    address: "CONSTITUYENTE 1477"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905531"
+      longitude: "-56.184279"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56371
+    name: "PASAJE DIAMANTE"
+    address: "18 DE JULIO 1047"
+    locality: "Maldonado"
+    department: "Maldonado"
+    location:
+      latitude: "-34.792704"
+      longitude: "-54.920678"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56374
+    name: "ABITAB 19/29"
+    address: "SAN MARTÍN 2654"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.877301"
+      longitude: "-56.186015"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56375
+    name: "PAPELERÍA FRIDA"
+    address: "GRAL. ARTIGAS 275"
+    locality: "Chuy"
+    department: "Rocha"
+    location:
+      latitude: "-33.693795"
+      longitude: "-53.456111"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56377
+    name: "ADRIANA MERCEDES MIRAZÓN MOTTA"
+    address: "18 DE JULIO 277"
+    locality: "Tacuarembó"
+    department: "Tacuarembó"
+    location:
+      latitude: "-31.714945"
+      longitude: "-55.982408"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56382
+    name: "ABITAB AGENCIA CAMPUS"
+    address: "E. BURNET ESQ. FRANCISCO ACUÑA DE FIGUEROA"
+    locality: "Maldonado"
+    department: "Maldonado"
+    location:
+      latitude: "-34.908716"
+      longitude: "-54.958272"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56383
+    name: "PIERINA LATAPIÉ"
+    address: "18 DE JULIO 317 BIS"
+    locality: "Tacuarembó"
+    department: "Tacuarembó"
+    location:
+      latitude: "-31.729204"
+      longitude: "-55.997809"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56388
+    name: "AGUSTINA LAFOURCADE CHEBATAROFF"
+    address: "SARANDÍ 1232"
+    locality: "Paysandú"
+    department: "Paysandú"
+    location:
+      latitude: "-32.319467"
+      longitude: "-58.081004"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56401
+    name: "ABITAB 12/68"
+    address: "RUTA 74 KLM.24 SOLAR 19"
+    locality: "Barros Blancos"
+    department: "Canelones"
+    location:
+      latitude: "-34.752023"
+      longitude: "-56.000281"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56402
+    name: "SANTIAGO ANDRÉS GEHR MAGLIONE"
+    address: "PEDRO ACOSTA 1501"
+    locality: "Bella Union"
+    department: "Artigas"
+    location:
+      latitude: "-30.264678"
+      longitude: "-57.594101"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56403
+    name: "JOSÉ RODRIGO GOÑI ROMERO"
+    address: "AVDA. AGRACIADA 1902"
+    locality: "Salto"
+    department: "Salto"
+    location:
+      latitude: "-31.388890"
+      longitude: "-57.960888"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56404
+    name: "PAPELERÍA FANTASÍAS"
+    address: "CARLOS PRESTES 1259"
+    locality: "Dolores"
+    department: "Soriano"
+    location:
+      latitude: "-33.530070"
+      longitude: "-58.217067"
+      source: nominatim
+      precision: locality
+  - id: cjppu-57274
+    name: "ABITAB 58/04"
+    address: "AV. ITALIA 4474"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.887575"
+      longitude: "-56.112502"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57289
+    name: "EL CARNET PLÁSTICO"
+    address: "EJIDO 1291"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.906791"
+      longitude: "-56.186927"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57303
+    name: "MARÍA CAROLINA DE LEÓN DELGADO"
+    address: "AV. BOLIVIA 1408"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.893120"
+      longitude: "-56.065647"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57325
+    name: "PATRICIA SUSANA CABOT BORGES"
+    address: "18 DE JULIO 1927"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.901125"
+      longitude: "-56.174388"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57370
+    name: "CARLOS VASCONCELLOS Y JAVIER RODRÍGUEZ"
+    address: "SARANDÍ 339"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.908511"
+      longitude: "-56.208064"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57380
+    name: "ESTUDIO CONTABLE BANIZI Y BERTOLA"
+    address: "SANTIAGO RODRÍGUEZ 830"
+    locality: "San José"
+    department: "San José"
+    location:
+      latitude: "-34.383050"
+      longitude: "-56.540569"
+      source: nominatim
+      precision: locality
+  - id: cjppu-57415
+    name: "BEHETTI Y ASOCIADOS"
+    address: "RUTA 6 KLM 22,800 - SILVESTRE GUILLÉN"
+    locality: "Toledo"
+    department: "Canelones"
+    location:
+      latitude: "-34.739804"
+      longitude: "-56.089292"
+      source: nominatim
+      precision: locality
+  - id: cjppu-57416
+    name: "ENCENDIDO INFORMÁTICO"
+    address: "18 DE JULIO 364"
+    locality: "Tacuarembó"
+    department: "Tacuarembó"
+    location:
+      latitude: "-31.716835"
+      longitude: "-55.984071"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57419
+    name: "SILVANA FIGUERON Y ALEXIS POSENTE"
+    address: "EJIDO 1202"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.908253"
+      longitude: "-56.186479"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57435
+    name: "ORTOPEDIA URUGUAYA"
+    address: "8 DE OCTUBRE 2532"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.892240"
+      longitude: "-56.162343"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57437
+    name: "ABITAB AGENCIA 27"
+    address: "JUSTICIA 2301"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.887117"
+      longitude: "-56.179475"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57458
+    name: "CAMBIO MAIORANO"
+    address: "18 DE JULIO 1997"
+    locality: "Rocha"
+    department: "Rocha"
+    location:
+      latitude: "-34.479476"
+      longitude: "-54.336023"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57607
+    name: "PAPELERÍA SMILES"
+    address: "AV. CENTENARIO 2753"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.890819"
+      longitude: "-56.155733"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57620
+    name: "SECE LTDA."
+    address: "CHINA 2003"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.881383"
+      longitude: "-56.256734"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57673
+    name: "FANY FERREIRA VARCUS LARRE BORGES"
+    address: "MARIO CASSINONI 1528"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.896036"
+      longitude: "-56.165922"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57725
+    name: "ANALUISA ARAUJO"
+    address: "JUNCAL 1303"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.907031"
+      longitude: "-56.200932"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57853
+    name: "MARÍA DE LOS ÁNGELES PERAZA BRITOS"
+    address: "MARIO BÉRTOLA 965"
+    locality: "Rodriguez"
+    department: "San José"
+    location:
+      latitude: "-34.380730"
+      longitude: "-56.539936"
+      source: nominatim
+      precision: locality
+  - id: cjppu-57857
+    name: "ABITAB 72/19"
+    address: "RUTA INTERBALNEARIA KLM. 51"
+    locality: "Parque Del Plata"
+    department: "Canelones"
+    location:
+      latitude: "-34.765726"
+      longitude: "-55.717943"
+      source: nominatim
+      precision: locality
+  - id: cjppu-57859
+    name: "REDPAGOS 214"
+    address: "GUTIÉRREZ RUIZ 221"
+    locality: "Salto"
+    department: "Salto"
+    location:
+      latitude: "-31.386537"
+      longitude: "-57.954161"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57860
+    name: "ABITAB 12/65"
+    address: "RUTA 101 KM. 22 MANZANA C SOLAR 5"
+    locality: "Colonia Nicolich"
+    department: "Canelones"
+    location:
+      latitude: "-34.817336"
+      longitude: "-56.020973"
+      source: nominatim
+      precision: locality
+  - id: cjppu-caja-de-profesionales-universitarios
+    name: "CAJA DE PROFESIONALES UNIVERSITARIOS"
+    address: "ANDES 1521"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.903169"
+      longitude: "-56.198561"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-2
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "GENERAL APARICIO SARAVIA 428"
+    locality: "Artigas"
+    department: "Artigas"
+    location:
+      latitude: "-32.834751"
+      longitude: "-54.762808"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-3
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "BATLLE Y ORDÓÑEZ 686"
+    locality: "Canelones"
+    department: "Canelones"
+    location:
+      latitude: "-34.726024"
+      longitude: "-56.215226"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50062-4
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "CRISANTEMO MANZANA 18 SOLAR 12"
+    locality: "Parque Carrasco"
+    department: "Canelones"
+    location:
+      latitude: "-34.854388"
+      longitude: "-56.011004"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50062-5
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "JUSTINO MUNIZ 616"
+    locality: "Melo"
+    department: "Cerro Largo"
+    location:
+      latitude: "-32.370984"
+      longitude: "-54.169776"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-6
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "ITUZAINGÓ 176"
+    locality: "Colonia Del Sacramento"
+    department: "Colonia"
+    location:
+      latitude: "-34.471112"
+      longitude: "-57.849288"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-7
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "URUGUAY 247"
+    locality: "Carmelo"
+    department: "Colonia"
+    location:
+      latitude: "-34.000054"
+      longitude: "-58.285474"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-8
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "LEOPOLDO FUICA 256"
+    locality: "Rosario"
+    department: "Colonia"
+    location:
+      latitude: "-34.311503"
+      longitude: "-57.350330"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-9
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "18 DE JULIO 537"
+    locality: "Durazno"
+    department: "Durazno"
+    location:
+      latitude: "-33.378434"
+      longitude: "-56.523300"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-10
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "25 DE AGOSTO 590"
+    locality: "Trinidad"
+    department: "Flores"
+    location:
+      latitude: "-33.515808"
+      longitude: "-56.904734"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50062-11
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "JUAN IGNACIO CARDOZO 473"
+    locality: "Florida"
+    department: "Florida"
+    location:
+      latitude: "-34.097598"
+      longitude: "-56.217544"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-12
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "BATLLE Y ORDÓÑEZ 537"
+    locality: "Minas"
+    department: "Lavalleja"
+    location:
+      latitude: "-34.376196"
+      longitude: "-55.234595"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-13
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "BALTASAR BRUM 790"
+    locality: "Las Piedras"
+    department: "Canelones"
+    location:
+      latitude: "-34.730181"
+      longitude: "-56.229518"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50062-14
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "18 DE JULIO ESQ. FLORIDA - ED. CAMPANARIO"
+    locality: "Maldonado"
+    department: "Maldonado"
+    location:
+      latitude: "-34.897264"
+      longitude: "-54.960256"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50062-15
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "TREINTA Y TRES ESQ. SARANDI"
+    locality: "Maldonado"
+    department: "Maldonado"
+    location:
+      latitude: "-34.911816"
+      longitude: "-54.956045"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50062-16
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "INDEPENDENCIA 930"
+    locality: "Pando"
+    department: "Canelones"
+    location:
+      latitude: "-34.720080"
+      longitude: "-55.962153"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-17
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "FLORIDA 989"
+    locality: "Paysandú"
+    department: "Paysandú"
+    location:
+      latitude: "-32.315762"
+      longitude: "-58.086076"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-18
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "25 DE MAYO 3277"
+    locality: "Fray Bentos"
+    department: "Río Negro"
+    location:
+      latitude: "-33.116096"
+      longitude: "-58.311932"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-19
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "LAVALLEJA 1019"
+    locality: "Rivera"
+    department: "Rivera"
+    location:
+      latitude: "-30.902979"
+      longitude: "-55.544014"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-20
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "25 DE AGOSTO 108"
+    locality: "Rocha"
+    department: "Rocha"
+    location:
+      latitude: "-34.480036"
+      longitude: "-54.336170"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-21
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "BRASIL 930"
+    locality: "Salto"
+    department: "Salto"
+    location:
+      latitude: "-31.386701"
+      longitude: "-57.963376"
+      source: agency
+      precision: exact
+  - id: cjppu-50062-22
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "BATLLE Y ORDÓÑEZ 627"
+    locality: "San José"
+    department: "San José"
+    location:
+      latitude: "-34.338970"
+      longitude: "-56.711208"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-23
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "18 DE JULIO 531 BIS"
+    locality: "Santa Lucía"
+    department: "Canelones"
+    location:
+      latitude: "-34.450478"
+      longitude: "-56.392009"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50062-24
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "18 DE JULIO 318"
+    locality: "Mercedes"
+    department: "Soriano"
+    location:
+      latitude: "-33.250385"
+      longitude: "-58.031411"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50062-25
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "GRAL FLORES 306"
+    locality: "Tacuarembó"
+    department: "Tacuarembó"
+    location:
+      latitude: "-31.711018"
+      longitude: "-55.978876"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50062-26
+    name: "ASOCIACIÓN DE ESCRIBANOS DEL URUGUAY"
+    address: "SANTIAGO GADEA 269"
+    locality: "Treinta Y Tres"
+    department: "Treinta Y Tres"
+    location:
+      latitude: "-33.234630"
+      longitude: "-54.392078"
+      source: nominatim
+      precision: locality
+  - id: cjppu-57867
+    name: "PABLO RUIZ"
+    address: "AV. MILLÁN 2764"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.875720"
+      longitude: "-56.187666"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57869
+    name: "NATALIA ALFONSO FEGLIA"
+    address: "ASTIAZARÁN ENTRE BERRO Y VIDAL DE PEREIRA"
+    locality: "Sarandí Del Yi"
+    department: "Durazno"
+    location:
+      latitude: "-33.344595"
+      longitude: "-55.629960"
+      source: agency
+      precision: exact
+  - id: cjppu-57868
+    name: "PAPELERÍA LOS GURISES"
+    address: "AV. FABINI Y JOSÉ PEDRO VARELA"
+    locality: "Solís De Mataojo"
+    department: "Lavalleja"
+    location:
+      latitude: "-34.599162"
+      longitude: "-55.466568"
+      source: nominatim
+      precision: locality
+  - id: cjppu-57871
+    name: "ABITAB 91/3"
+    address: "BUXAREO 1151"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.908110"
+      longitude: "-56.143639"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57873
+    name: "PAPELERÍA RENACER"
+    address: "AV. CALCAGNO MANZANA 40 SOLAR 8"
+    locality: "Shangrilá"
+    department: "Canelones"
+    location:
+      latitude: "-34.847479"
+      longitude: "-55.997927"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56282
+    name: "ABITAB 12/08"
+    address: "TREINTA Y TRES 328"
+    locality: "Canelones"
+    department: "Canelones"
+    location:
+      latitude: "-34.765461"
+      longitude: "-56.227338"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56236
+    name: "CENTRO MÉD. VET. DE CERRO LARGO"
+    address: "APARICIO SARAVIA 928"
+    locality: "Melo"
+    department: "Cerro Largo"
+    location:
+      latitude: "-32.365262"
+      longitude: "-54.167859"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57406
+    name: "REDPAGOS 945"
+    address: "RUTA 101 KM. 163 ESQ. SARANDÍ"
+    locality: "Manantiales"
+    department: "Maldonado"
+    location:
+      latitude: "-34.905909"
+      longitude: "-54.823862"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50180
+    name: "AMELIA TERESA CONTETI"
+    address: "AV. GRAL. FLORES 2287"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905892"
+      longitude: "-56.191310"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50161
+    name: "PABLO GALAIN"
+    address: "EJIDO 1000"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.912389"
+      longitude: "-56.186036"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50080
+    name: "BANCO DE PREVISIÓN SOCIAL - ATYR"
+    address: "SARANDÍ 570"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.907108"
+      longitude: "-56.203412"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50173
+    name: "FARMASHOP"
+    address: "AV. BOLIVIA 1381"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.893688"
+      longitude: "-56.064846"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50242
+    name: "GIOVANNA GODOY VAGNER"
+    address: "ENRIQUE AMORÍN 2427"
+    locality: "Salto"
+    department: "Salto"
+    location:
+      latitude: "-31.378649"
+      longitude: "-57.941314"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57264
+    name: "ABITAB 27/11"
+    address: "RUTA 2 Y 25 DE AGOSTO"
+    locality: "José E. Rodó"
+    department: "Soriano"
+    location:
+      latitude: "-33.698421"
+      longitude: "-57.532704"
+      source: agency
+      precision: exact
+  - id: cjppu-50118
+    name: "JORGE DE VIVO"
+    address: "ATANASIO SIERRA Y TUCUMÁN"
+    locality: "Piriápolis"
+    department: "Maldonado"
+    location:
+      latitude: "-34.868904"
+      longitude: "-55.272447"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50182
+    name: "COLEGIO DE ABOGADOS DE PAYSANDÚ"
+    address: "ZORRILLA Y 18 DE JULIO"
+    locality: "Paysandú"
+    department: "Paysandú"
+    location:
+      latitude: "-32.321726"
+      longitude: "-58.089214"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50190
+    name: "JUAN CARLOS BAFFA"
+    address: "21 DE SETIEMBRE 2458"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.913502"
+      longitude: "-56.162297"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50200
+    name: "CENTRO COMERCIAL E INDUSTRIAL DE SAUCE"
+    address: "PONCE DE LEÓN 2305"
+    locality: "Sauce"
+    department: "Canelones"
+    location:
+      latitude: "-34.649180"
+      longitude: "-56.063563"
+      source: nominatim
+      precision: locality
+  - id: cjppu-50208
+    name: "MA. DE LOURDES Y MA. DEL LUJÁN RODRÍGUEZ"
+    address: "CYRO GIAMBRUNO 31"
+    locality: "Fray Marcos"
+    department: "Florida"
+    location:
+      latitude: "-34.195852"
+      longitude: "-55.737832"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50213
+    name: "ABITAB MAIORANO"
+    address: "ANDES 1288"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.907687"
+      longitude: "-56.197888"
+      source: nominatim
+      precision: exact
+  - id: cjppu-50251
+    name: "WILFREDO BONILLA"
+    address: "AV. MILLÁN 3771"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.858527"
+      longitude: "-56.196164"
+      source: nominatim
+      precision: exact
+  - id: cjppu-55911
+    name: "EDUARDO ANDRÉS BECEIRO MASDEU"
+    address: "ANDES 1422"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905006"
+      longitude: "-56.198169"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56118
+    name: "JUAN PABLO FERRARA TIERNEY"
+    address: "COLONIA 836"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905565"
+      longitude: "-56.198605"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56225
+    name: "CARLOS TABAREZ"
+    address: "BV. ARTIGAS 1649"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905892"
+      longitude: "-56.191310"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56239
+    name: "NICOLÁS PEREYRA TRINGOLO"
+    address: "AV. 18 DE JULIO 1395"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905404"
+      longitude: "-56.186179"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56326
+    name: "GALES EMP. DE SERVICIOS FINANCIEROS"
+    address: "RUTA 8 - KM 17500 - ED. BIOTEC L. 07"
+    locality: "Montevide"
+    department: "Montevideo"
+  - id: cjppu-56336
+    name: "MARÍA ANGÉLICA CARUSO BARREIRO"
+    address: "URUGUAY 1032"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.903376"
+      longitude: "-56.194379"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56335
+    name: "MAURICIO RICHARD OLIVERA GARCIA"
+    address: "GRECIA 3552"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.887422"
+      longitude: "-56.248593"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56339
+    name: "PUNTA PLANOS"
+    address: "PATAGONIA S/N Y AV. ITALIA"
+    locality: "Punta Del Este"
+    department: "Maldonado"
+    location:
+      latitude: "-34.947193"
+      longitude: "-54.935086"
+      source: agency
+      precision: exact
+  - id: cjppu-56350
+    name: "DINAVOX S.A."
+    address: "AV. 18 DE JULIO 1676"
+    locality: "Young"
+    department: "Río Negro"
+    location:
+      latitude: "-32.708901"
+      longitude: "-57.642498"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56366
+    name: "MARÍA FLORENCIA MIERS LENS"
+    address: "8 DE OCTUBRE 3412"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.879129"
+      longitude: "-56.147450"
+      source: nominatim
+      precision: exact
+  - id: cjppu-56396
+    name: "SHEILA CAMEJO GARCÍA"
+    address: "25 DE AGOSTO S/N"
+    locality: "Tala"
+    department: "Canelones"
+    location:
+      latitude: "-34.343080"
+      longitude: "-55.764711"
+      source: nominatim
+      precision: locality
+  - id: cjppu-56420
+    name: "REDPAGOS SUPERMERCADO DISCO ATLÁNTIDA"
+    address: "AV. ARTIGAS S/N"
+    locality: "Atlántida"
+    department: "Canelones"
+    location:
+      latitude: "-34.771487"
+      longitude: "-55.761446"
+      source: agency
+      precision: exact
+  - id: cjppu-56423
+    name: "NATHALIE VICTORIA GARCÍA LABANDERA"
+    address: "CALLE 4 M59 S5"
+    locality: "Ciudad Del Plata"
+    department: "San José"
+    location:
+      latitude: "-34.751531"
+      longitude: "-56.420575"
+      source: nominatim
+      precision: locality
+  - id: cjppu-57717
+    name: "ALMACÉN RURAL"
+    address: "RUTA 5 KM 95,500"
+    locality: "Florida"
+    department: "Florida"
+    location:
+      latitude: "-34.101363"
+      longitude: "-56.214752"
+      source: nominatim
+      precision: locality
+  - id: cjppu-57779
+    name: "ABITAB 91/00"
+    address: "18 DE JULIO 1552"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.904463"
+      longitude: "-56.182178"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57821
+    name: "REDPAGOS CLÍNICAS"
+    address: "AV. ITALIA 2905"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.890123"
+      longitude: "-56.151887"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57852
+    name: "REDPAGOS 435"
+    address: "JUAN CARUSO ESQ. DIAGONAL HONDURAS"
+    locality: "San Luis"
+    department: "Canelones"
+    location:
+      latitude: "-34.767508"
+      longitude: "-55.590702"
+      source: nominatim
+      precision: locality
+  - id: cjppu-57863
+    name: "CAMBIO SUIZO"
+    address: "GALICIA 1200"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.900279"
+      longitude: "-56.191016"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57864
+    name: "REDPAGOS SODIMAC SAYAGO"
+    address: "CAMINO ARIEL 4620"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.835479"
+      longitude: "-56.209970"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57866
+    name: "KIOSKO KARIMAR"
+    address: "MISIONES 1359"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.907727"
+      longitude: "-56.205995"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57875
+    name: "ÁNGELA GAMA"
+    address: "VIRREY ARREDONDO 1149"
+    locality: "Río Branco"
+    department: "Cerro Largo"
+    location:
+      latitude: "-32.592410"
+      longitude: "-53.382262"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57876
+    name: "SALÓN ALFA 2005"
+    address: "CAMINO ARIEL 4626"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.835349"
+      longitude: "-56.210972"
+      source: nominatim
+      precision: exact
+  - id: cjppu-57890
+    name: "ABITAB 19/18"
+    address: "MISIONES 1482"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.905735"
+      longitude: "-56.206841"
+      source: nominatim
+      precision: exact
+  - id: cjppu-58031
+    name: "SALÓN BILDIGERNO"
+    address: "21 DE SETIEMBRE 3008"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.919936"
+      longitude: "-56.152020"
+      source: nominatim
+      precision: exact
+  - id: cjppu-58078
+    name: "PATRICIA SOLEDAD SILVERA FERREIRA"
+    address: "FLORENCIO SÁNCHEZ 1165"
+    locality: "Melo"
+    department: "Cerro Largo"
+    location:
+      latitude: "-32.368624"
+      longitude: "-54.178569"
+      source: nominatim
+      precision: locality
+  - id: cjppu-58112
+    name: "ABITAB 20/91"
+    address: "FRANCISCO SALAZAR S/N PARADA 2"
+    locality: "Punta Del Este"
+    department: "Maldonado"
+    location:
+      latitude: "-34.952782"
+      longitude: "-54.936290"
+      source: agency
+      precision: exact
+  - id: cjppu-58159
+    name: "CASA DE CAMBIO FANÁTICOS"
+    address: "URUGUAY 508"
+    locality: "Salto"
+    department: "Salto"
+    location:
+      latitude: "-31.387217"
+      longitude: "-57.969296"
+      source: nominatim
+      precision: exact
+  - id: cjppu-58642
+    name: "INTENDENCIA DE COLONIA"
+    address: "GENERAL FLORES 467"
+    locality: "Colonia Del Sacramento"
+    department: "Colonia"
+    location:
+      latitude: "-34.470515"
+      longitude: "-57.846845"
+      source: nominatim
+      precision: locality
+  - id: cjppu-58906
+    name: "QUISCO PARADA 8"
+    address: "18 DE JULIO 637"
+    locality: "Durazno"
+    department: "Durazno"
+    location:
+      latitude: "-33.379264"
+      longitude: "-56.521395"
+      source: nominatim
+      precision: exact
+  - id: cjppu-58643
+    name: "KIOSCO PUNTO TALA"
+    address: "ITUZAINGÓ 1324"
+    locality: "Montevideo"
+    department: "Montevideo"
+    location:
+      latitude: "-34.907639"
+      longitude: "-56.203575"
+      source: nominatim
+      precision: exact
+  - id: cjppu-58907
+    name: "PAPELERÍA ORANGE"
+    address: "AV. GIANATTASIO KM 22,200"
+    locality: "Solymar"
+    department: "Canelones"
+    location:
+      latitude: "-34.824849"
+      longitude: "-55.970729"
+      source: nominatim
+      precision: locality

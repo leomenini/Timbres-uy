@@ -95,6 +95,19 @@ export const indices: Series[] = Object.entries(SERIES).map(([id, s]) => ({ id, 
   values: data.indices.filter((i: any) => i.series === id).sort((a: any, b: any) => a.effective_month.localeCompare(b.effective_month))
     .map((i: any) => ({ month: i.effective_month, value: i.value, norm: link(i.norm) })) }));
 
+// Sales agents with a location, merged into one place when they sit within ~40 m of each other.
+const located = (data.sales_agents ?? []).filter((a: any) => a.location);
+export const places: { lat: number; lng: number; agents: { name: string; address: string; agency: string; precision: string }[] }[] = [];
+for (const a of located) {
+  const lat = Number(a.location.latitude), lng = Number(a.location.longitude);
+  const agent = { name: a.name, address: [a.address, a.locality].join(', '), agency: a.agency, precision: a.location.precision };
+  const approx = agent.precision === 'locality';
+  const near = places.find(p => (p.agents[0].precision === 'locality') === approx && Math.abs(p.lat - lat) < 0.0004 && Math.abs(p.lng - lng) < 0.0004);
+  if (near) near.agents.push(agent);
+  else places.push({ lat, lng, agents: [agent] });
+}
+export const agentCounts: Record<string, number> = Object.fromEntries(Object.keys(AGENCY).map(id => [id, located.filter((a: any) => a.agency === id).length]));
+
 // Legal detail shown when a card is expanded.
 export const legal: Record<string, Legal> = Object.fromEntries([...new Set(procedures.flatMap(p => p.lines.flatMap(l => l.levy ? [l.levy] : [])))].map(id => {
   const l = levies.get(id);
