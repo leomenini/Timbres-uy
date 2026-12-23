@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
+
+import { fold, parseAmount, today } from '../lib/resolve.ts';
+import { card, esc, payload, type Ctx, type Proc } from './ui.ts';
+
+const { procs, ...rest } = payload<Omit<Ctx, 'd'> & { procs: Proc[] }>('site-data');
+const c: Ctx = { ...rest, d: today() };
+
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const q = $<HTMLInputElement>('q'), menu = $('q-menu'), asunto = $<HTMLInputElement>('asunto'), asuntoBox = $('asunto-box');
+const list = $('results'), count = $('count'), clear = $('clear-filters');
+const checked = (name: string) => [...document.querySelectorAll<HTMLInputElement>(`input[name=${name}]:checked`)].map(i => i.value);
+let profile = '', picked = '', active = -1, options: Proc[] = [];
+
+// Filters from the sidebar; the text query applies on top.
+const filtered = () => {
+  const cats = checked('cat'), ags = checked('agency'), stamps = checked('stamp');
+  return procs.filter(p => (!profile || p.sheet === profile) && (!cats.length || cats.includes(p.cat))
+    && (!ags.length || p.agencies.some(a => ags.includes(a))) && (!stamps.length || p.stamps.some(s => stamps.includes(s))));
+};
+const matching = () => {
+  const words = fold(q.value).split(/\s+/).filter(Boolean);
+  return filtered().filter(p => words.every(w => p.key.includes(w)));
+};
+
+function render() {
+  const hits = picked ? procs.filter(p => p.id === picked) : matching();
+  const x = parseAmount(asunto.value);
+  for (const b of document.querySelectorAll<HTMLElement>('.profile')) b.setAttribute('aria-pressed', String(b.dataset.profile === profile));
+  for (const e of document.querySelectorAll<HTMLElement>('.example')) e.classList.toggle('is-active', fold(e.dataset.q!) === fold(q.value.trim()));
+  clear.hidden = !profile && !document.querySelector('.sidebar input:checked');
+  asuntoBox.hidden = !hits.some(p => p.lines.some(l => l.kind === 'scale'));
+  const text = q.value.trim();
+  count.textContent = `${hits.length} trámite${hits.length === 1 ? '' : 's'}${text ? ` para «${text}»` : ''}${profile ? ` · ${c.profiles[profile]}` : ''}`;
+  list.innerHTML = hits.length
+    ? hits.map(p => card(p, c, x, !!picked)).join('')
+    : `<div class="empty">No encontramos trámites con esa búsqueda. Probá con otra palabra o quitá filtros.</div>`;
+}
+
+function openMenu() {
+  options = matching();
+  active = -1;
+  menu.innerHTML = options.length
+    ? options.map((p, i) => `<li role="option" id="opt-${i}" data-i="${i}" aria-selected="false"><span>${esc(p.name)}</span><span class="opt-meta">${esc(c.profiles[p.sheet])} · ${esc(c.cats[p.cat])}</span></li>`).join('')
+    : '<li class="opt-empty">Ningún trámite coincide.</li>';
+  menu.hidden = false;
+  q.setAttribute('aria-expanded', 'true');
+}
+function closeMenu() { menu.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); }
+function move(step: number) {
+  if (!options.length) return;
+  menu.querySelector(`[aria-selected=true]`)?.setAttribute('aria-selected', 'false');
+  active = (active + step + options.length) % options.length;
+  const li = $(`opt-${active}`);
+  li.setAttribute('aria-selected', 'true');
+  li.scrollIntoView({ block: 'nearest' });
+  q.setAttribute('aria-activedescendant', li.id);
+}
+function pick(p: Proc) { q.value = p.name; picked = p.id; closeMenu(); render(); }
+
+q.addEventListener('focus', openMenu);
+q.addEventListener('input', () => { picked = ''; openMenu(); render(); });
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (menu.hidden) openMenu(); move(e.key === 'ArrowDown' ? 1 : -1); }
+  else if (e.key === 'Enter') { if (active >= 0) pick(options[active]); else closeMenu(); }
+  else if (e.key === 'Escape') closeMenu();
+});
+menu.addEventListener('mousedown', e => {
+  const li = (e.target as Element).closest<HTMLElement>('[data-i]');
+  if (li) { e.preventDefault(); pick(options[Number(li.dataset.i)]); }
+});
+document.addEventListener('click', e => { if (!(e.target as Element).closest('.search-box')) closeMenu(); });
+
+asunto.addEventListener('input', render);
+asunto.addEventListener('blur', () => { const x = parseAmount(asunto.value); asunto.value = x ? x.toLocaleString('es-UY') : ''; });
+document.addEventListener('change', e => { if ((e.target as Element).matches('.sidebar input')) { picked = ''; render(); } });
+for (const b of document.querySelectorAll<HTMLElement>('.profile')) b.addEventListener('click', () => { profile = b.dataset.profile!; picked = ''; render(); });
+for (const e of document.querySelectorAll<HTMLElement>('.example')) e.addEventListener('click', () => { q.value = e.dataset.q!; picked = ''; render(); });
+$('q-clear').addEventListener('click', () => { q.value = ''; picked = ''; render(); q.focus(); });
+clear.addEventListener('click', () => {
+  document.querySelectorAll<HTMLInputElement>('.sidebar input').forEach(i => (i.checked = false));
+  profile = ''; picked = ''; render();
+});
+
+const hash = /^#p-(.+)$/.exec(location.hash)?.[1];
+const linked = procs.find(p => p.id === hash);
+if (linked) { q.value = linked.name; picked = linked.id; }
+render();

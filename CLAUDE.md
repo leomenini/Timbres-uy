@@ -21,8 +21,8 @@
 
 ## 2. Stack
 - **Language / framework:**
-  - TypeScript on Node 24 LTS (`.nvmrc`), run natively with no build step, for loading, export, the harness and the site. npm.
-  - The site in Astro *(proposed, D-005)*. Astro 6 needs Node ≥ 22.12, and Node 24 covers it.
+  - TypeScript on Node 24 LTS (`.nvmrc`), run natively with no build step, for loading, export and the harness. npm.
+  - The site in Astro 7 (D-005), in `web/`. It needs Node ≥ 22.23, and Node 24 covers it.
 - **Database:** PostgreSQL 17. In v1 it is ephemeral: it only lives while CI runs, validates the data and generates the JSON (D-003). Locally and in CI it runs through the same script, `scripts/with-ephemeral-pg.sh`, with no Docker.
 - **Where it runs (server, cloud):**
   - GitHub Actions: CI and the harness cron.
@@ -67,6 +67,7 @@ Docs that already exist (in Spanish), and when to read them:
 - **Run locally:** `npm run load` starts a throwaway Postgres, applies `db/schema.sql`, loads `data/` and prints what it loaded. If a constraint fails, it says which file and row.
 - **Export:** `npm run export` loads the same way and writes `out/data.json`: the full history of every levy and the sheets, each cell already resolved into periods (`db/sheets.sql`), which the site reads. `out/` is not committed. Amounts go out as exact strings (`"742.00"`) and dates are inclusive; `to: null` means it has no expiry date yet.
 - **Run the tests:** `npm test` (database tests on a throwaway Postgres) and `npm run typecheck`. CI (`.github/workflows/ci.yml`) runs typecheck, tests and the export on every PR.
+- **Site:** `npm run dev` (local server) or `npm run build` (static files in `web/dist/`). Both read `out/data.json`, so run `npm run export` first.
 - **Deploy:** — (pending: phase 4)
 
 ## 5. Decisions (and why)
@@ -195,7 +196,6 @@ File manipulation must be done using available, built-in tooling. Avoid using sc
   2. `resolve(periods, today)` in the site (D-019): the value in force, or "pendiente" with the last known value; open `unconfirmed` values flagged by the age of `captured_at`. With tests.
   3. Prepare the 2027-01-01 cycle. From that date 7 levies have no value in force: the 5 court-tax levies, `notarial-montepio` and `wills-and-legalizations-stamp`. Their decrees and December's UR arrive around mid-January and apply back to 1/1; each new amount comes in as a PR with evidence.
 - **Stuck on:**
-  - D-005 (Astro) decides where the site code and `resolve()` live.
   - Not blocking yet: D-006, D-007, D-013 to D-015, D-017 and D-018.
   - The 6 `registry-*` levies wait for an official DGR source (issue #4).
 - **Phases:** 0 and 1 (done) → 2 frontend (now) → 4 deploy → 5 first real cycle → 3 harness.

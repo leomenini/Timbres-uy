@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
+
+export type Period = { from: string; to: string | null; status?: string; amount?: string | null; rate?: string; minimum?: string | null; maximum?: string | null; base?: string };
+export type Bracket = Period & { lower: string; upper: string | null; amount: string; step: string | null; step_amount: string | null };
+export type QtyAmount = Period & { quantity: string; amount: string };
+export type Line = { label: string; kind: string; levy?: string; quantity?: string; note?: string; exempt?: string; periods: Period[] };
+export type NormLink = { name: string; url: string | null };
+export type Legal = { name: string; agency: string; creates: NormLink; sets: NormLink[] };
+export type Scales ={ brackets: Record<string, Bracket[]>; quantities: Record<string, QtyAmount[]> };
+
+export const today = () => new Date().toLocaleDateString('sv');
+const inForce = (p: Period, d: string) => p.from <= d && (!p.to || p.to >= d);
+
+// D-019: the period in force today; if none, the last known one, marked pending.
+export function resolve<T extends Period>(ps: T[], d: string) {
+  const cur = ps.find(p => inForce(p, d));
+  if (cur) return { cur, pending: cur.status !== 'verified' };
+  return { cur: ps.filter(p => p.from <= d).at(-1), pending: true };
+}
+
+const num = (s: string | number, max = 2) => Number(s).toLocaleString('es-UY', { maximumFractionDigits: max });
+export const money = (s: string | number) => '$ ' + num(s);
+export const pct = (s: string) => num(Number(s) * 100, 3) + ' %';
+export const ur = (q: string) => num(q) + ' UR';
+export const date = (iso: string | null) => iso ? iso.split('-').reverse().join('/') : '';
+export const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/(\d)\.(?=\d)/g, '$1');
+export const parseAmount = (s: string) => Number(s.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+
+export const bracketsAt = (bs: Bracket[] = [], d: string) => {
+  const from = resolve(bs, d).cur?.from;
+  return bs.filter(b => b.from === from).sort((a, b) => Number(a.lower) - Number(b.lower));
+};
+export const quantitiesAt = (qs: QtyAmount[] = [], d: string) => {
+  const from = resolve(qs, d).cur?.from;
+  return qs.filter(q => q.from === from).sort((a, b) => Number(a.quantity) - Number(b.quantity));
+};
+
+export function courtTax(bs: Bracket[], x: number) {
+  const i = bs.findIndex(b => x > Number(b.lower) && (!b.upper || x <= Number(b.upper)));
+  if (i < 0) return null;
+  const b = bs[i];
+  const extra = b.step ? Math.ceil((x - Number(b.lower)) / Number(b.step)) * Number(b.step_amount) : 0;
+  return { index: i, amount: Number(b.amount) + extra };
+}
+
+export type View = { main: string; sub?: string; muted?: boolean; pending?: boolean; scale?: string; row?: number; qty?: { quantity: string; amount: string } };
+
+// The UR table, with the procedure's own quantity added when the official table lacks it.
+export function quantityRows(qs: QtyAmount[] = [], d: string, own?: View['qty']) {
+  const rows: { quantity: string; amount: string }[] = quantitiesAt(qs, d);
+  if (own && !rows.some(q => Number(q.quantity) === Number(own.quantity))) rows.push(own);
+  return rows.sort((a, b) => Number(a.quantity) - Number(b.quantity));
+}
+
+export function view(l: Line, s: Scales, d: string, asunto = 0): View {
+  if (l.kind === 'note') return { main: l.note ?? '', muted: true };
+  if (l.kind === 'exemption') return { main: 'Exento', sub: l.exempt, muted: true };
+  const { cur, pending } = resolve(l.periods, d);
+  if (!cur) return { main: '—', muted: true };
+  if (l.kind === 'scale') {
+    const bs = bracketsAt(s.brackets[l.levy!], d);
+    const hit = asunto ? courtTax(bs, asunto) : null;
+    return hit ? { main: money(hit.amount), sub: 'según el monto del asunto', pending, scale: l.levy, row: hit.index }
+      : { main: 'Según escala', pending, scale: l.levy };
+  }
+  if (l.kind === 'rate') {
+    const sub = [cur.minimum && `mín. ${money(cur.minimum)}`, cur.maximum && `máx. ${money(cur.maximum)}`].filter(Boolean).join(' · ');
+    return { main: pct(cur.rate!), sub: sub || undefined, pending };
+  }
+  if (l.kind === 'quantity') return { main: money(cur.amount!), sub: ur(l.quantity!), pending, scale: l.levy, qty: { quantity: l.quantity!, amount: cur.amount! } };
+  return { main: money(cur.amount!), pending };
+}

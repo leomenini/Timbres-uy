@@ -48,7 +48,7 @@ Recomendación: el cluster descartable. Si se adapta el script de Uruleyes, va c
 
 Los parsers son específicos por fuente y se validan contra los documentos reales de 2024–2026. Un LLM solo puede usarse como respaldo cuando un parser falla, y siempre terminando en un PR con estado `proposed`.
 
-## D-005 Stack del frontend (Propuesta, a confirmar con Leo)
+## D-005 Stack del frontend (Aceptada, 22/12/2026)
 
 | Opción | A favor | En contra |
 |---|---|---|
@@ -57,7 +57,7 @@ Los parsers son específicos por fuente y se validan contra los documentos reale
 | Vite + React (SPA) | Lo más cercano al bootcamp | Todo se dibuja en el navegador: primera carga más lenta y peor para buscadores |
 | Eleventy | Muy simple, HTML puro | Las calculadoras se escriben en JS a mano, sin TSX |
 
-Recomendación: Astro. Antes de fijarlo hay que confirmarlo con Leo.
+Elegida: Astro (versión 7, la vigente al aceptarla). El sitio vive en `web/`, lee `out/data.json` en el build y resuelve el valor vigente en el navegador (D-019).
 
 ## D-006 Hosting estático (Abierta)
 

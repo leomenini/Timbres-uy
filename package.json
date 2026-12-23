@@ -8,11 +8,15 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "scripts/with-ephemeral-pg.sh node --test \"db/**/*.test.ts\"",
+    "test": "scripts/with-ephemeral-pg.sh node --test \"db/**/*.test.ts\" \"web/**/*.test.ts\"",
     "load": "scripts/with-ephemeral-pg.sh node db/load.ts",
-    "export": "scripts/with-ephemeral-pg.sh node db/export.ts"
+    "export": "scripts/with-ephemeral-pg.sh node db/export.ts",
+    "dev": "astro dev --root web",
+    "build": "astro build --root web",
+    "preview": "astro preview --root web"
   },
   "dependencies": {
+    "astro": "7.4.14",
     "pg": "8.23.1",
     "yaml": "2.9.1"
   },

@@ -1,0 +1,84 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
+
+import { view, resolve, bracketsAt, quantityRows, money, ur, date, type Legal, type Line, type NormLink, type Scales, type View } from '../lib/resolve.ts';
+import { ICON, STATUS } from '../lib/status.ts';
+
+export const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+export const payload = <T>(id: string): T => JSON.parse(document.getElementById(id)!.textContent!);
+
+export type Proc = { id: string; name: string; sheet: string; cat: string; agencies: string[]; stamps: string[]; key: string; lines: Line[] };
+export type Ctx = { scales: Scales; titles: Record<string, string>; legal: Record<string, Legal>; profiles: Record<string, string>; cats: Record<string, string>; d: string };
+
+const icon = (pending?: boolean) => `<span class="st-wrap" title="${pending ? STATUS.pending : STATUS.ok}"><span class="sr">${pending ? STATUS.pending : STATUS.ok}</span>${pending ? ICON.pending : ICON.ok}</span>`;
+const chevron = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
+
+function scaleTable(levy: string, c: Ctx, v: View) {
+  const tr = (hit: boolean, a: string, b: string) => `<tr${hit ? ' class="hit"' : ''}><td>${a}</td><td>${b}</td></tr>`;
+  const bs = bracketsAt(c.scales.brackets[levy], c.d);
+  const rows = bs.length
+    ? bs.map((b, i) => tr(i === v.row, b.upper ? `hasta ${money(b.upper).slice(2)}` : `más de ${money(b.lower).slice(2)}`,
+        money(b.amount) + (b.step ? ` + ${money(b.step_amount!)} por cada ${money(b.step)} o fracción` : '')))
+    : quantityRows(c.scales.quantities[levy], c.d, v.qty).map(q => tr(Number(q.quantity) === Number(v.qty?.quantity), ur(q.quantity), money(q.amount)));
+  return `<table class="scale">${bs.length ? '<thead><tr><th>Monto del asunto ($)</th><th>Importe</th></tr></thead>' : ''}<tbody>${rows.join('')}</tbody></table>`;
+}
+
+function fee(l: Line, v: View, c: Ctx) {
+  const amount = v.scale
+    ? `<button type="button" class="scale-trigger" aria-expanded="false">${esc(v.main)}${chevron}</button>`
+    : `<span class="fee-amount${v.muted ? ' muted' : ''}">${esc(v.main)}</span>`;
+  return `<li class="fee">
+    <span class="fee-name">${esc(l.label)}</span>
+    <span class="fee-right">${amount}</span>
+    <span class="fee-status">${v.muted ? '' : icon(v.pending)}</span>
+    ${v.sub ? `<span class="fee-sub">${esc(v.sub)}</span>` : ''}
+    ${v.scale ? `<div class="scale-panel" hidden><p class="scale-title">${esc(c.titles[v.scale])}</p>${scaleTable(v.scale, c, v)}</div>` : ''}
+  </li>`;
+}
+
+const norm = (n: NormLink) => n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.name)}</a>` : esc(n.name);
+
+function legalRow(l: Line, c: Ctx) {
+  const g = c.legal[l.levy!], { cur, pending } = resolve(l.periods, c.d);
+  const validity = cur ? `Vigente desde el ${date(cur.from)}${cur.to ? ` hasta el ${date(cur.to)}` : ', sin fecha de vencimiento'}.` : 'Sin valor vigente.';
+  return `<div class="legal-row">
+    <div class="legal-head"><strong>${esc(g.name)}</strong><span class="pill ${pending ? 'pill-pending' : 'pill-ok'}">${pending ? ICON.pending : ICON.ok}${pending ? STATUS.pending : STATUS.ok}</span></div>
+    <dl>
+      <dt>Organismo</dt><dd>${esc(g.agency)}</dd>
+      <dt>Vigencia</dt><dd>${validity}</dd>
+      <dt>Lo crea</dt><dd>${norm(g.creates)}</dd>
+      ${g.sets.length ? `<dt>Fija el monto</dt><dd>${g.sets.map(norm).join(', ')}</dd>` : ''}
+    </dl>
+  </div>`;
+}
+
+export function card(p: Proc, c: Ctx, asunto = 0, open = false) {
+  const levyLines = p.lines.filter((l, i, a) => l.levy && a.findIndex(x => x.levy === l.levy) === i);
+  return `<article class="card${open ? ' is-open' : ''}" id="p-${p.id}">
+    <button type="button" class="card-head" aria-expanded="${open}">
+      <span><span class="card-title">${esc(p.name)}</span><span class="card-meta">${esc(c.profiles[p.sheet])} · ${esc(c.cats[p.cat])}</span></span>
+      <span class="card-toggle">${open ? 'Ocultar' : 'Ver'} fundamento${chevron}</span>
+    </button>
+    <ul class="fees">${p.lines.map(l => fee(l, view(l, c.scales, c.d, asunto), c)).join('')}</ul>
+    ${levyLines.length ? `<div class="card-legal"${open ? '' : ' hidden'}>${levyLines.map(l => legalRow(l, c)).join('')}</div>` : ''}
+  </article>`;
+}
+
+document.addEventListener('click', e => {
+  const t = e.target as Element;
+  const trigger = t.closest<HTMLButtonElement>('.scale-trigger');
+  if (trigger) {
+    const open = trigger.getAttribute('aria-expanded') !== 'true';
+    trigger.setAttribute('aria-expanded', String(open));
+    trigger.closest('.fee')!.querySelector<HTMLElement>('.scale-panel')!.hidden = !open;
+    return;
+  }
+  const head = t.closest<HTMLButtonElement>('.card-head');
+  if (!head) return;
+  const art = head.closest('.card')!, open = !art.classList.contains('is-open');
+  art.classList.toggle('is-open', open);
+  head.setAttribute('aria-expanded', String(open));
+  head.querySelector('.card-toggle')!.innerHTML = `${open ? 'Ocultar' : 'Ver'} fundamento${chevron}`;
+  const legal = art.querySelector<HTMLElement>('.card-legal');
+  if (legal) legal.hidden = !open;
+});

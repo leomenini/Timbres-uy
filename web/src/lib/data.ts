@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
+
+import raw from '../../../out/data.json';
+import { fold, type Legal, type Line, type Scales } from './resolve.ts';
+
+const data = raw as any;
+const levies = new Map<string, any>(data.levies.map((l: any) => [l.id, l]));
+const norms = new Map<string, any>(data.norms.map((n: any) => [n.id, n]));
+const exemptions = new Map<string, any>(data.levies.flatMap((l: any) => l.exemptions.map((e: any) => [e.id, e])));
+
+export const AGENCY: Record<string, string> = { 'poder-judicial': 'Poder Judicial', cjppu: 'Caja de Profesionales', 'caja-notarial': 'Caja Notarial', dgr: 'Registros' };
+export const PROFILE = { lawyers: 'Abogados', notaries: 'Escribanos', public: 'Público' };
+export const CATEGORY = { judicial: 'Judiciales', notarial: 'Notariales', certificates: 'Certificados y recetas', filings: 'Declaraciones y registros' };
+export const EXAMPLES = ['demanda civil', 'carta poder', 'declaración jurada', 'certificado médico', 'sucesión'];
+export const generated = data.generated_at.slice(0, 10).split('-').reverse().join('/');
+
+const LABEL: Record<string, string> = {
+  'court-fee': 'Tasa judicial', 'court-tax': 'Impuesto judicial', 'court-tax-eviction': 'Impuesto judicial (desalojo)',
+  'court-tax-no-estimate': 'Impuesto judicial (sin estimación)', 'court-tax-no-estimate-peace-court': 'Impuesto judicial (Juzgado de Paz)',
+  vicesima: 'Vicésima', 'notarial-montepio': 'Montepío notarial', 'enforcement-tax': 'Impuesto a las ejecuciones',
+};
+const label = (c: any, h: string) => !c.levy ? h : c.levy.startsWith('cjppu-') ? 'Timbre profesional' : LABEL[c.levy] ?? levies.get(c.levy).name;
+const clean = (s: string | null) => s?.replace(/\.?\s*Revisión: R\d+\.?/g, '').trim();
+const byFrom = (a: any, b: any) => a.from.localeCompare(b.from);
+const CERT = /medical-certificate|prescription|lab-|diagnostic|surgery|childbirth|psycholog|agronomy/;
+
+function category(sheet: string, section: string | null, levyIds: string[]): keyof typeof CATEGORY {
+  if (sheet === 'lawyers' || section === 'judicial') return 'judicial';
+  if (sheet === 'notaries') return section === 'acts' ? 'notarial' : 'filings';
+  return levyIds.some(id => CERT.test(id)) ? 'certificates' : 'filings';
+}
+
+export const procedures = data.sheets.flatMap((s: any) => s.rows.map((r: any) => {
+  const lines: Line[] = s.headings.flatMap((h: any) => r.cells.filter((c: any) => c.heading === h.heading).map((c: any) => ({
+    label: label(c, h.label), kind: c.kind, levy: c.levy ?? undefined, quantity: c.quantity ?? undefined,
+    note: clean(c.note) || undefined, exempt: c.exemption ? exemptions.get(c.exemption)?.scope : undefined,
+    periods: [...c.periods].sort(byFrom),
+  })));
+  const levyIds = lines.flatMap(l => l.levy ? [l.levy] : []);
+  const cat = category(s.sheet, r.section, levyIds);
+  const agencies = [...new Set(levyIds.map(id => levies.get(id).agency.id as string))];
+  const stamps = [...new Set(lines.flatMap(l => l.levy ? [l.label] : []))];
+  return { id: r.id as string, name: r.name as string, sheet: s.sheet as keyof typeof PROFILE, cat, agencies, stamps, lines,
+    key: fold([r.name, CATEGORY[cat], ...agencies.map(a => AGENCY[a]), ...stamps].join(' ')) };
+}));
+export type Procedure = (typeof procedures)[number];
+
+export const scales: Scales = { brackets: {}, quantities: {} };
+for (const l of data.levies) {
+  if (l.brackets.length) scales.brackets[l.id] = l.brackets.map(({ evidence, source, ...b }: any) => b).sort(byFrom);
+  const qs = l.amounts.filter((a: any) => a.quantity);
+  if (qs.length) scales.quantities[l.id] = qs.map(({ evidence, source, ...a }: any) => a).sort(byFrom);
+}
+export const SCALE_TITLE: Record<string, string> = Object.fromEntries(
+  [...Object.keys(scales.brackets).map(id => [id, `Escala: ${levies.get(id).name}`]), ...Object.keys(scales.quantities).map(id => [id, `${levies.get(id).name} por UR`])]);
+
+export function normName(id: string) {
+  const n = norms.get(id);
+  if (!n) return id;
+  const y = String(n.year ?? '');
+  const nr = Number(n.number).toLocaleString('es-UY');
+  switch (n.kind) {
+    case 'law': return `Ley ${nr}`;
+    case 'decree': return id.startsWith('decree-law') ? `Decreto-ley ${nr}` : `Decreto ${n.number}/${y.slice(1)}`;
+    case 'circular': return `Circular ${n.number}/${y}`;
+    case 'court_rule': return `Acordada ${n.number}/${y}`;
+    case 'resolution': return `Resolución ${n.number}/${y}`;
+    default: return n.title ?? id;
+  }
+}
+const sourceId = (p: any) => typeof p.source === 'object' ? p.source?.id : p.source;
+const link = (id: string, article?: string) => ({ name: normName(id) + (article ? `, art. ${article}` : ''), url: /^https?:/.test(norms.get(id)?.url ?? '') ? norms.get(id).url : null });
+
+// Legal detail shown when a card is expanded.
+export const legal: Record<string, Legal> = Object.fromEntries([...new Set(procedures.flatMap(p => p.lines.flatMap(l => l.levy ? [l.levy] : [])))].map(id => {
+  const l = levies.get(id);
+  const sources = [...new Set([...l.amounts, ...l.brackets, ...l.rates].filter((p: any) => !p.to || p.to >= data.generated_at.slice(0, 10)).map(sourceId).filter(Boolean))] as string[];
+  return [id, { name: l.name, agency: l.agency.name, creates: link(l.basis.norm, l.basis.article), sets: sources.map(s => link(s)) }];
+}));

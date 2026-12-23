@@ -1,0 +1,75 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
+import Base from '../layouts/Base.astro';
+import { procedures, scales, legal, SCALE_TITLE, AGENCY, CATEGORY, PROFILE, EXAMPLES } from '../lib/data.ts';
+import { ICON, STATUS } from '../lib/status.ts';
+
+const agencies = [...new Set(procedures.flatMap(p => p.agencies))];
+const stamps = [...new Set(procedures.flatMap(p => p.stamps))];
+const count = (sheet: string) => procedures.filter(p => !sheet || p.sheet === sheet).length;
+const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCALE_TITLE, profiles: PROFILE, cats: CATEGORY });
+---
+<Base>
+  <section class="hero">
+    <h1>¿Qué timbres lleva este trámite y cuánto pago?</h1>
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-menu" aria-autocomplete="list"
+        placeholder="Buscá un trámite, ej. demanda civil, carta poder…" aria-label="Buscar trámite">
+      <button type="button" id="q-clear" class="search-clear" aria-label="Limpiar búsqueda">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <ul id="q-menu" class="menu" role="listbox" aria-label="Trámites" hidden></ul>
+    </div>
+    <div class="examples">
+      <span class="examples-label">Ejemplos:</span>
+      {EXAMPLES.map(q => <button type="button" class="example" data-q={q}>{q}</button>)}
+    </div>
+  </section>
+
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Filtros">
+      <nav class="profiles" aria-label="Perfil">
+        {[['', 'Todos'], ...Object.entries(PROFILE)].map(([v, t]) => (
+          <button type="button" class="profile" data-profile={v} aria-pressed={v === '' ? 'true' : 'false'}><span>{t}</span><span class="n">{count(v)}</span></button>
+        ))}
+      </nav>
+      <fieldset class="filter">
+        <legend class="filter-title">Tipo de trámite</legend>
+        {Object.entries(CATEGORY).map(([v, t]) => <label class="check"><input type="checkbox" name="cat" value={v}><span>{t}</span></label>)}
+      </fieldset>
+      <fieldset class="filter">
+        <legend class="filter-title">Organismo</legend>
+        {agencies.map(a => <label class="check"><input type="checkbox" name="agency" value={a}><span>{AGENCY[a] ?? a}</span></label>)}
+      </fieldset>
+      <fieldset class="filter">
+        <legend class="filter-title">Timbre</legend>
+        {stamps.map(s => <label class="check"><input type="checkbox" name="stamp" value={s}><span>{s}</span></label>)}
+      </fieldset>
+    </aside>
+
+    <section class="results" aria-label="Resultados">
+      <div class="results-head">
+        <p id="count" class="count" aria-live="polite"></p>
+        <button type="button" id="clear-filters" class="link-btn" hidden>Limpiar filtros</button>
+      </div>
+      <div id="asunto-box" class="asunto" hidden>
+        <label class="filter-title" for="asunto">Monto del asunto (aproximado)</label>
+        <div class="amount-field">
+          <span class="amount-prefix">$</span>
+          <input id="asunto" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej. 300.000">
+        </div>
+        <p class="hint">Opcional. Con el monto calculamos el escalón del impuesto judicial.</p>
+      </div>
+      <div id="results" class="cards"></div>
+      <p class="legend">
+        <span><Fragment set:html={ICON.ok} />{STATUS.ok}</span>
+        <span><Fragment set:html={ICON.pending} />{STATUS.pending}</span>
+      </p>
+    </section>
+  </div>
+
+  <script type="application/json" id="site-data" set:html={siteData} />
+  <script>import '../scripts/search.ts';</script>
+</Base>

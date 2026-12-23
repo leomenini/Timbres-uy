@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { resolve, courtTax, view, quantityRows, type Bracket } from './resolve.ts';
+
+const b = (lower: number, upper: number | null, amount: number, step?: number, stepAmount?: number): Bracket =>
+  ({ from: '2026-01-01', to: '2026-12-31', status: 'verified', lower: String(lower), upper: upper === null ? null : String(upper), amount: String(amount), step: step ? String(step) : null, step_amount: stepAmount ? String(stepAmount) : null });
+const scale = [b(0, 115969, 130), b(115969, 227802, 388), b(227802, 574899, 575), b(5798630, null, 1190, 2312769, 309)];
+
+test('resolve picks the period in force, else the last one as pending', () => {
+  const ps = [{ from: '2026-09-01', to: '2026-12-31', status: 'verified', amount: '742.00' }];
+  assert.deepEqual(resolve(ps, '2026-12-22'), { cur: ps[0], pending: false });
+  assert.deepEqual(resolve(ps, '2027-01-05'), { cur: ps[0], pending: true });
+  assert.equal(resolve(ps, '2026-01-01').cur, undefined);
+});
+
+test('courtTax finds the bracket, upper bound inclusive', () => {
+  assert.deepEqual(courtTax(scale, 300000), { index: 2, amount: 575 });
+  assert.deepEqual(courtTax(scale, 115969), { index: 0, amount: 130 });
+  assert.equal(courtTax(scale, 0), null);
+});
+
+test('courtTax adds each started step above the top bracket', () => {
+  assert.equal(courtTax(scale, 5798631)?.amount, 1190 + 309);
+  assert.equal(courtTax(scale, 5798630 + 2312769 + 1)?.amount, 1190 + 2 * 309);
+});
+
+test('view computes the court tax only when the amount is given', () => {
+  const line = { label: 'Impuesto judicial', kind: 'scale', levy: 'court-tax', periods: [{ from: '2026-01-01', to: '2026-12-31', status: 'verified' }] };
+  const s = { brackets: { 'court-tax': scale }, quantities: {} };
+  assert.equal(view(line, s, '2026-12-22').main, 'Según escala');
+  assert.equal(view(line, s, '2026-12-22', 300000).row, 2);
+});
+
+test('quantityRows adds the procedure quantity missing from the official table', () => {
+  const q = (quantity: string, amount: string) => ({ from: '2026-07-01', to: '2026-12-31', quantity, amount });
+  const rows = quantityRows([q('3.00', '1095.00'), q('6.00', '2191.00')], '2026-12-22', { quantity: '4.00', amount: '1460.00' });
+  assert.deepEqual(rows.map(r => r.quantity), ['3.00', '4.00', '6.00']);
+});
