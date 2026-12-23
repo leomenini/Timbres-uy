@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
-import { view, resolve, bracketsAt, quantityRows, money, ur, date, type Legal, type Line, type NormLink, type Scales, type View } from '../lib/resolve.ts';
+import { view, resolve, bracketsAt, quantityRows, indexAt, monthName, money, ur, date, type Legal, type Line, type NormLink, type Scales, type Series, type View } from '../lib/resolve.ts';
 import { ICON, STATUS } from '../lib/status.ts';
 
 export const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 export const payload = <T>(id: string): T => JSON.parse(document.getElementById(id)!.textContent!);
 
-export type Proc = { id: string; name: string; sheet: string; cat: string; agencies: string[]; stamps: string[]; key: string; lines: Line[] };
-export type Ctx = { scales: Scales; titles: Record<string, string>; legal: Record<string, Legal>; profiles: Record<string, string>; cats: Record<string, string>; d: string };
+export type Proc = { id: string; name: string; sheet: string; cat: string; agencies: string[]; stamps: string[]; key: string; lines: Line[]; variants?: { label: string; lines: Line[] }[] };
+export type Ctx = { scales: Scales; titles: Record<string, string>; legal: Record<string, Legal>; profiles: Record<string, string>; cats: Record<string, string>; indices: Series[]; d: string };
 
 const icon = (pending?: boolean) => `<span class="st-wrap" title="${pending ? STATUS.pending : STATUS.ok}"><span class="sr">${pending ? STATUS.pending : STATUS.ok}</span>${pending ? ICON.pending : ICON.ok}</span>`;
 const chevron = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
@@ -52,6 +52,17 @@ function legalRow(l: Line, c: Ctx) {
   </div>`;
 }
 
+export const feeItems = (lines: Line[], c: Ctx, asunto = 0) => lines.map(l => fee(l, view(l, c.scales, c.d, asunto), c)).join('');
+
+export const values = (c: Ctx) => c.indices.map(s => {
+  const { cur, pending } = indexAt(s, c.d);
+  return `<div class="value">
+    <p class="value-name">${esc(s.name)}</p>
+    <p class="value-amount">${cur ? money(cur.value) : '—'}<span class="fee-status">${icon(pending)}</span></p>
+    ${cur ? `<p class="value-meta">${s.yearly ? `Año ${cur.month.slice(0, 4)}` : `Vigente en ${monthName(cur.month)}`} · ${norm(cur.norm)}</p>` : ''}
+  </div>`;
+}).join('');
+
 export function card(p: Proc, c: Ctx, asunto = 0, open = false) {
   const levyLines = p.lines.filter((l, i, a) => l.levy && a.findIndex(x => x.levy === l.levy) === i);
   return `<article class="card${open ? ' is-open' : ''}" id="p-${p.id}">
@@ -59,7 +70,8 @@ export function card(p: Proc, c: Ctx, asunto = 0, open = false) {
       <span><span class="card-title">${esc(p.name)}</span><span class="card-meta">${esc(c.profiles[p.sheet])} · ${esc(c.cats[p.cat])}</span></span>
       <span class="card-toggle">${open ? 'Ocultar' : 'Ver'} fundamento${chevron}</span>
     </button>
-    <ul class="fees">${p.lines.map(l => fee(l, view(l, c.scales, c.d, asunto), c)).join('')}</ul>
+    ${p.variants ? `<label class="variant">Fojas <select class="variant-select" data-id="${p.id}">${p.variants.map((v, i) => `<option value="${i}">${esc(v.label)}</option>`).join('')}</select></label>` : ''}
+    <ul class="fees">${feeItems(p.lines, c, asunto)}</ul>
     ${levyLines.length ? `<div class="card-legal"${open ? '' : ' hidden'}>${levyLines.map(l => legalRow(l, c)).join('')}</div>` : ''}
   </article>`;
 }

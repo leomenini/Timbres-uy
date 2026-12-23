@@ -2,7 +2,7 @@
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
 import raw from '../../../out/data.json';
-import { fold, type Legal, type Line, type Scales } from './resolve.ts';
+import { fold, type Legal, type Line, type Scales, type Series } from './resolve.ts';
 
 const data = raw as any;
 const levies = new Map<string, any>(data.levies.map((l: any) => [l.id, l]));
@@ -31,7 +31,7 @@ function category(sheet: string, section: string | null, levyIds: string[]): key
   return levyIds.some(id => CERT.test(id)) ? 'certificates' : 'filings';
 }
 
-export const procedures = data.sheets.flatMap((s: any) => s.rows.map((r: any) => {
+const rows = data.sheets.flatMap((s: any) => s.rows.map((r: any) => {
   const lines: Line[] = s.headings.flatMap((h: any) => r.cells.filter((c: any) => c.heading === h.heading).map((c: any) => ({
     label: label(c, h.label), kind: c.kind, levy: c.levy ?? undefined, quantity: c.quantity ?? undefined,
     note: clean(c.note) || undefined, exempt: c.exemption ? exemptions.get(c.exemption)?.scope : undefined,
@@ -42,9 +42,28 @@ export const procedures = data.sheets.flatMap((s: any) => s.rows.map((r: any) =>
   const agencies = [...new Set(levyIds.map(id => levies.get(id).agency.id as string))];
   const stamps = [...new Set(lines.flatMap(l => l.levy ? [l.label] : []))];
   return { id: r.id as string, name: r.name as string, sheet: s.sheet as keyof typeof PROFILE, cat, agencies, stamps, lines,
-    key: fold([r.name, CATEGORY[cat], ...agencies.map(a => AGENCY[a]), ...stamps].join(' ')) };
+    key: fold([r.name, CATEGORY[cat], ...agencies.map(a => AGENCY[a]), ...stamps].join(' ')), variants: undefined as Variant[] | undefined };
 }));
+type Variant = { label: string; lines: Line[] };
+
+// Rows that differ only by sheet count ("Testimonio por exhibición (3 fojas)") become one card with a selector.
+const SHEETS = /^(.+?) \((\d+ fojas|cada foja siguiente)\)$/;
+const order = (l: string) => Number.parseInt(l) || Infinity;
+export const procedures = rows.flatMap((p: (typeof rows)[number], _: number, all: typeof rows) => {
+  const m = SHEETS.exec(p.name);
+  if (!m) return [p];
+  const group = all.filter(o => SHEETS.exec(o.name)?.[1] === m[1]);
+  if (group.length < 3) return [p];
+  if (group[0] !== p) return [];
+  const variants = group.map(o => ({ label: SHEETS.exec(o.name)![2].replace(/^c/, 'C'), lines: o.lines })).sort((a, b) => order(a.label) - order(b.label));
+  return [{ ...p, name: m[1], key: fold(`${m[1]} fojas ${p.key}`), lines: variants[0].lines, variants }];
+});
 export type Procedure = (typeof procedures)[number];
+
+const SERIES: Record<string, { name: string; yearly: boolean }> = {
+  UR: { name: 'Unidad Reajustable (UR)', yearly: false },
+  BPC: { name: 'Base de Prestaciones y Contribuciones (BPC)', yearly: true },
+};
 
 export const scales: Scales = { brackets: {}, quantities: {} };
 for (const l of data.levies) {
@@ -71,6 +90,10 @@ export function normName(id: string) {
 }
 const sourceId = (p: any) => typeof p.source === 'object' ? p.source?.id : p.source;
 const link = (id: string, article?: string) => ({ name: normName(id) + (article ? `, art. ${article}` : ''), url: /^https?:/.test(norms.get(id)?.url ?? '') ? norms.get(id).url : null });
+
+export const indices: Series[] = Object.entries(SERIES).map(([id, s]) => ({ id, ...s,
+  values: data.indices.filter((i: any) => i.series === id).sort((a: any, b: any) => a.effective_month.localeCompare(b.effective_month))
+    .map((i: any) => ({ month: i.effective_month, value: i.value, norm: link(i.norm) })) }));
 
 // Legal detail shown when a card is expanded.
 export const legal: Record<string, Legal> = Object.fromEntries([...new Set(procedures.flatMap(p => p.lines.flatMap(l => l.levy ? [l.levy] : [])))].map(id => {

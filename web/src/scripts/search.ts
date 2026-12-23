@@ -2,7 +2,7 @@
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
 import { fold, parseAmount, today } from '../lib/resolve.ts';
-import { card, esc, payload, type Ctx, type Proc } from './ui.ts';
+import { card, esc, feeItems, payload, values, type Ctx, type Proc } from './ui.ts';
 
 const { procs, ...rest } = payload<Omit<Ctx, 'd'> & { procs: Proc[] }>('site-data');
 const c: Ctx = { ...rest, d: today() };
@@ -74,7 +74,14 @@ document.addEventListener('click', e => { if (!(e.target as Element).closest('.s
 
 asunto.addEventListener('input', render);
 asunto.addEventListener('blur', () => { const x = parseAmount(asunto.value); asunto.value = x ? x.toLocaleString('es-UY') : ''; });
-document.addEventListener('change', e => { if ((e.target as Element).matches('.sidebar input')) { picked = ''; render(); } });
+document.addEventListener('change', e => {
+  const t = e.target as HTMLSelectElement;
+  if (t.matches('.sidebar input')) { picked = ''; render(); }
+  if (t.matches('.variant-select')) {
+    const p = procs.find(p => p.id === t.dataset.id)!;
+    t.closest('.card')!.querySelector('.fees')!.innerHTML = feeItems(p.variants![Number(t.value)].lines, c, parseAmount(asunto.value));
+  }
+});
 for (const b of document.querySelectorAll<HTMLElement>('.profile')) b.addEventListener('click', () => { profile = b.dataset.profile!; picked = ''; render(); });
 for (const e of document.querySelectorAll<HTMLElement>('.example')) e.addEventListener('click', () => { q.value = e.dataset.q!; picked = ''; render(); });
 $('q-clear').addEventListener('click', () => { q.value = ''; picked = ''; render(); q.focus(); });
@@ -86,4 +93,5 @@ clear.addEventListener('click', () => {
 const hash = /^#p-(.+)$/.exec(location.hash)?.[1];
 const linked = procs.find(p => p.id === hash);
 if (linked) { q.value = linked.name; picked = linked.id; }
+$('values').innerHTML = values(c);
 render();

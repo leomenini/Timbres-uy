@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 import Base from '../layouts/Base.astro';
-import { procedures, scales, legal, SCALE_TITLE, AGENCY, CATEGORY, PROFILE, EXAMPLES } from '../lib/data.ts';
+import { procedures, scales, legal, indices, SCALE_TITLE, AGENCY, CATEGORY, PROFILE, EXAMPLES } from '../lib/data.ts';
 import { ICON, STATUS } from '../lib/status.ts';
 
 const agencies = [...new Set(procedures.flatMap(p => p.agencies))];
 const stamps = [...new Set(procedures.flatMap(p => p.stamps))];
 const count = (sheet: string) => procedures.filter(p => !sheet || p.sheet === sheet).length;
-const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCALE_TITLE, profiles: PROFILE, cats: CATEGORY });
+const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCALE_TITLE, profiles: PROFILE, cats: CATEGORY, indices });
 ---
 <Base>
   <section class="hero">
@@ -68,6 +68,11 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
         <span><Fragment set:html={ICON.pending} />{STATUS.pending}</span>
       </p>
     </section>
+
+    <aside class="values-panel" aria-labelledby="values-title">
+      <h2 id="values-title" class="filter-title">Valores de referencia</h2>
+      <div id="values"></div>
+    </aside>
   </div>
 
   <script type="application/json" id="site-data" set:html={siteData} />

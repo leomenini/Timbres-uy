@@ -7,7 +7,17 @@ export type QtyAmount = Period & { quantity: string; amount: string };
 export type Line = { label: string; kind: string; levy?: string; quantity?: string; note?: string; exempt?: string; periods: Period[] };
 export type NormLink = { name: string; url: string | null };
 export type Legal = { name: string; agency: string; creates: NormLink; sets: NormLink[] };
-export type Scales ={ brackets: Record<string, Bracket[]>; quantities: Record<string, QtyAmount[]> };
+export type IndexValue = { month: string; value: string; norm: NormLink };
+export type Series = { id: string; name: string; yearly: boolean; values: IndexValue[] };
+
+// The index in force this month (UR) or year (BPC); pending when that one isn't published yet.
+export function indexAt(s: Series, d: string) {
+  const m = d.slice(0, 7), cur = s.values.filter(v => v.month <= m).at(-1);
+  return { cur, pending: !cur || (s.yearly ? cur.month.slice(0, 4) !== m.slice(0, 4) : cur.month !== m) };
+}
+export const monthName = (ym: string) => `${['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'][Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
+
+export type Scales = { brackets: Record<string, Bracket[]>; quantities: Record<string, QtyAmount[]> };
 
 export const today = () => new Date().toLocaleDateString('sv');
 const inForce = (p: Period, d: string) => p.from <= d && (!p.to || p.to >= d);

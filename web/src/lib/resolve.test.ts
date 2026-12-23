@@ -3,7 +3,17 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolve, courtTax, view, quantityRows, type Bracket } from './resolve.ts';
+import { resolve, courtTax, view, quantityRows, indexAt, type Bracket } from './resolve.ts';
+
+test('indexAt marks the UR pending until the month has its value, the BPC until the year does', () => {
+  const norm = { name: 'Decreto', url: null };
+  const ur = { id: 'UR', name: 'UR', yearly: false, values: [{ month: '2026-11', value: '1', norm }, { month: '2026-12', value: '2', norm }] };
+  const bpc = { id: 'BPC', name: 'BPC', yearly: true, values: [{ month: '2026-01', value: '6864', norm }] };
+  assert.deepEqual([indexAt(ur, '2026-12-22').cur?.value, indexAt(ur, '2026-12-22').pending], ['2', false]);
+  assert.deepEqual([indexAt(ur, '2027-01-05').cur?.value, indexAt(ur, '2027-01-05').pending], ['2', true]);
+  assert.equal(indexAt(bpc, '2026-12-22').pending, false);
+  assert.equal(indexAt(bpc, '2027-01-05').pending, true);
+});
 
 const b = (lower: number, upper: number | null, amount: number, step?: number, stepAmount?: number): Bracket =>
   ({ from: '2026-01-01', to: '2026-12-31', status: 'verified', lower: String(lower), upper: upper === null ? null : String(upper), amount: String(amount), step: step ? String(step) : null, step_amount: stepAmount ? String(stepAmount) : null });
