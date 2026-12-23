@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timbres UY · V3 A1+B3 · Demanda</title>
+  <style>
+    :root {
+      --bg: #F6F7F8;
+      --surface: #FFFFFF;
+      --surface-alt: #F0F2F4;
+      --accent-soft: #EDF4F7;
+      --accent: #1F5F7A;
+      --text: #14181D;
+      --text-muted: #525B65;
+      --border: #D4D9DF;
+      --border-strong: #9AA3AD;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      max-width: 375px;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 64px;
+    }
+
+    /* Header & Segmented Control */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .consulta-fecha {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 4px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .seg-btn:last-child {
+      border-right: 0;
+    }
+
+    .seg-btn.is-active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Main */
+    .main {
+      padding: 12px 12px;
+      flex: 1;
+    }
+
+    /* A1: Buscador primero (caja grande) */
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .search-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 4px;
+      padding: 11px 12px;
+      outline: none;
+    }
+
+    .monto-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .monto-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .monto-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      padding: 0 8px;
+      width: 146px;
+    }
+
+    .monto-input-wrap:focus-within {
+      border-color: var(--accent);
+    }
+
+    .monto-prefix {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .monto-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      color: var(--text);
+      padding: 6px 0;
+      outline: none;
+    }
+
+    /* B3: Filas apiladas en tabla HTML densa */
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .result-header {
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .result-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .result-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .stacked-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .stacked-table tr.gravamen-row > td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .stacked-table tr.gravamen-row.is-selected > td {
+      background: var(--accent-soft);
+      border-bottom-color: var(--accent);
+    }
+
+    .stacked-table tr.gravamen-row:last-child > td {
+      border-bottom: 0;
+    }
+
+    .col-name-cell {
+      width: 54%;
+      padding-right: 8px;
+    }
+
+    .col-amount-cell {
+      width: 46%;
+      text-align: right;
+    }
+
+    .gravamen-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .gravamen-row.is-selected .gravamen-name {
+      color: var(--accent);
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .status-line.is-pending {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .icon-svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .next-year {
+      display: block;
+      margin-top: 5px;
+      font-size: 11px;
+      line-height: 1.3;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .next-year strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Botón táctil sobre el monto */
+    .amount-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 4px 6px;
+      margin: -4px -6px 0 0;
+      border-radius: 4px;
+      text-align: right;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      width: 100%;
+      display: block;
+    }
+
+    .gravamen-row.is-selected .amount-btn {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .amount-value {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .amount-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .amount-vigencia {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 3px;
+    }
+
+    .tap-hint {
+      display: block;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Fila expandible de Norma debajo del gravamen tocado */
+    .norma-row {
+      display: none;
+    }
+
+    .norma-row.is-open {
+      display: table-row;
+    }
+
+    .norma-row > td {
+      padding: 0;
+      border-bottom: 2px solid var(--accent);
+      background: var(--surface);
+    }
+
+    .norma-panel {
+      border-top: 1px solid var(--accent);
+    }
+
+    .norma-header {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .norma-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .norma-close {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .norma-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .norma-table th,
+    .norma-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .norma-table th {
+      width: 42%;
+      color: var(--text-muted);
+      font-weight: 600;
+      background: var(--surface-alt);
+    }
+
+    .norma-table td {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .escala-box {
+      border-top: 1px solid var(--border);
+      padding: 8px 10px;
+      background: var(--surface-alt);
+    }
+
+    .escala-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px 0;
+    }
+
+    .escala-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .escala-table th,
+    .escala-table td {
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .escala-table th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      font-size: 11px;
+    }
+
+    .escala-table td.num,
+    .escala-table th.num {
+      text-align: right;
+    }
+
+    .escala-table tr.is-tramo {
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .escala-table tr.is-tramo td {
+      color: var(--accent);
+      border-top: 1px solid var(--accent);
+      border-bottom: 1px solid var(--accent);
+    }
+
+    .norma-footer {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+    }
+
+    .impo-link {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Fixed Footer */
+    .fixed-footer {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 375px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--text-muted);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <h1 class="site-title">Timbres UY</h1>
+        <span class="consulta-fecha">Consulta: 22/12/2026</span>
+      </div>
+      <nav class="segmented" aria-label="Hojas">
+        <button type="button" class="seg-btn is-active" aria-current="page">Abogados</button>
+        <button type="button" class="seg-btn">Escribanos</button>
+        <button type="button" class="seg-btn">Público</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="search-panel" aria-label="Buscador de trámite">
+        <label class="search-label" for="busqueda">Buscar trámite</label>
+        <input id="busqueda" class="search-input" type="search" value="Demandas letradas, civil, familia" placeholder="Escribí el trámite que querés consultar...">
+        <div class="monto-row">
+          <label class="monto-label" for="monto-asunto">Monto del asunto</label>
+          <div class="monto-input-wrap">
+            <span class="monto-prefix">$</span>
+            <input id="monto-asunto" class="monto-input" type="text" value="300.000" inputmode="numeric">
+          </div>
+        </div>
+      </section>
+
+      <article class="result-card" aria-label="Resultado del trámite">
+        <header class="result-header">
+          <h2 class="result-title">Demandas letradas, civil, familia</h2>
+          <span class="result-tag">Abogados</span>
+        </header>
+
+        <table class="stacked-table">
+          <tbody>
+            <!-- 1. Tasa judicial -->
+            <tr class="gravamen-row" data-row="tasa">
+              <td class="col-name-cell">
+                <span class="gravamen-name">Tasa judicial</span>
+                <span class="status-line">
+                  <svg class="icon-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8.5L6.5 12L13 4.5" stroke="#14181D" stroke-width="2" stroke-linecap="square"/>
+                  </svg>
+                  Verificado
+                </span>
+                <span class="next-year"><strong>Desde 01/01/2027:</strong> $ 754 hasta 30/04/2027, Verificado (Circular 146/2026)</span>
+              </td>
+              <td class="col-amount-cell">
+                <button type="button" class="amount-btn" data-col="tasa" aria-expanded="false">
+                  <span class="amount-value">$ 742</span>
+                  <span class="amount-vigencia">01/09/2026 – 31/12/2026</span>
+                  <span class="tap-hint">Tocá para ver norma</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="norma-row" id="norma-tasa">
+              <td colspan="2">
+                <div class="norma-panel">
+                  <header class="norma-header">
+                    <h3 class="norma-title">Norma · Tasa judicial</h3>
+                    <button type="button" class="norma-close" data-close="tasa">Cerrar</button>
+                  </header>
+                  <table class="norma-table">
+                    <tbody>
+                      <tr><th scope="row">Norma que crea el gravamen</th><td>Ley 16.462 art. 149</td></tr>
+                      <tr><th scope="row">Norma que fija el monto</th><td>Circular SCJ 88/2026</td></tr>
+                      <tr><th scope="row">Vigencia</th><td>01/09/2026 – 31/12/2026</td></tr>
+                      <tr><th scope="row">Estado</th><td>✓ Verificado</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="norma-footer">
+                    <span class="consulta-fecha">Desde 01/01/2027: $ 754 (Circ. 146/2026)</span>
+                    <a href="#impo" class="impo-link">Ver en IMPO</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 2. Impuesto judicial (tocado y abierto) -->
+            <tr class="gravamen-row is-selected" data-row="impuesto">
+              <td class="col-name-cell">
+                <span class="gravamen-name">Impuesto judicial</span>
+                <span class="status-line">
+                  <svg class="icon-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8.5L6.5 12L13 4.5" stroke="#1F5F7A" stroke-width="2" stroke-linecap="square"/>
+                  </svg>
+                  Verificado
+                </span>
+                <span class="next-year"><strong>Desde 01/01/2027:</strong> Pendiente: el decreto 2027 llega a mediados de enero</span>
+              </td>
+              <td class="col-amount-cell">
+                <button type="button" class="amount-btn" data-col="impuesto" aria-expanded="true">
+                  <span class="amount-value">$ 575</span>
+                  <span class="amount-sub">tramo $ 227.802 a $ 574.899</span>
+                  <span class="amount-vigencia">01/01/2026 – 31/12/2026</span>
+                  <span class="tap-hint">Norma abierta</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="norma-row is-open" id="norma-impuesto">
+              <td colspan="2">
+                <div class="norma-panel">
+                  <header class="norma-header">
+                    <h3 class="norma-title">Norma · Impuesto judicial</h3>
+                    <button type="button" class="norma-close" data-close="impuesto">Cerrar</button>
+                  </header>
+                  <table class="norma-table">
+                    <tbody>
+                      <tr>
+                        <th scope="row">Norma que crea el gravamen</th>
+                        <td>Ley 16.134 art. 87</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Norma que fija el monto</th>
+                        <td>Decreto 3/026</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Vigencia</th>
+                        <td>01/01/2026 – 31/12/2026</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Estado</th>
+                        <td>
+                          <span class="status-line">
+                            <svg class="icon-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                              <path d="M3 8.5L6.5 12L13 4.5" stroke="#14181D" stroke-width="2" stroke-linecap="square"/>
+                            </svg>
+                            Verificado
+                          </span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Desde 01/01/2027</th>
+                        <td>
+                          <span class="status-line is-pending">
+                            <svg class="icon-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                              <circle cx="8" cy="8" r="6" stroke="#525B65" stroke-width="1.5"/>
+                              <path d="M8 4.5V8L10.5 9.5" stroke="#525B65" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            Pendiente: el decreto 2027 llega a mediados de enero
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <div class="escala-box">
+                    <p class="escala-title">Escala del impuesto judicial (2026, Decreto 3/026) · Asunto $ 300.000</p>
+                    <table class="escala-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Monto del asunto</th>
+                          <th scope="col" class="num">Impuesto</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>hasta $ 115.969</td>
+                          <td class="num">$ 130</td>
+                        </tr>
+                        <tr>
+                          <td>hasta $ 227.802</td>
+                          <td class="num">$ 388</td>
+                        </tr>
+                        <tr class="is-tramo">
+                          <td>hasta $ 574.899 (tramo actual)</td>
+                          <td class="num">$ 575</td>
+                        </tr>
+                        <tr>
+                          <td>hasta $ 1.161.396</td>
+                          <td class="num">$ 789</td>
+                        </tr>
+                        <tr>
+                          <td>hasta $ 2.312.769</td>
+                          <td class="num">$ 901</td>
+                        </tr>
+                        <tr>
+                          <td>hasta $ 5.798.630</td>
+                          <td class="num">$ 1.190</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="norma-footer">
+                    <span class="consulta-fecha">No se suma al total</span>
+                    <a href="#impo" class="impo-link">Ver en IMPO</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 3. Timbre profesional -->
+            <tr class="gravamen-row" data-row="timbre">
+              <td class="col-name-cell">
+                <span class="gravamen-name">Timbre profesional</span>
+                <span class="status-line">
+                  <svg class="icon-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8.5L6.5 12L13 4.5" stroke="#14181D" stroke-width="2" stroke-linecap="square"/>
+                  </svg>
+                  Verificado
+                </span>
+                <span class="next-year"><strong>Desde 01/01/2027:</strong> $ 290 hasta 31/12/2027, Verificado (Diario Oficial Nº 32.045)</span>
+              </td>
+              <td class="col-amount-cell">
+                <button type="button" class="amount-btn" data-col="timbre" aria-expanded="false">
+                  <span class="amount-value">$ 270</span>
+                  <span class="amount-vigencia">01/01/2026 – 31/12/2026</span>
+                  <span class="tap-hint">Tocá para ver norma</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="norma-row" id="norma-timbre">
+              <td colspan="2">
+                <div class="norma-panel">
+                  <header class="norma-header">
+                    <h3 class="norma-title">Norma · Timbre profesional</h3>
+                    <button type="button" class="norma-close" data-close="timbre">Cerrar</button>
+                  </header>
+                  <table class="norma-table">
+                    <tbody>
+                      <tr><th scope="row">Norma que crea el gravamen</th><td>Ley 17.738 art. 71</td></tr>
+                      <tr><th scope="row">Norma que fija el monto</th><td>Diario Oficial Nº 31.802</td></tr>
+                      <tr><th scope="row">Vigencia</th><td>01/01/2026 – 31/12/2026</td></tr>
+                      <tr><th scope="row">Estado</th><td>✓ Verificado</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="norma-footer">
+                    <span class="consulta-fecha">Desde 01/01/2027: $ 290 (DO Nº 32.045)</span>
+                    <a href="#impo" class="impo-link">Ver en IMPO</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 4. Vicésima -->
+            <tr class="gravamen-row" data-row="vicesima">
+              <td class="col-name-cell">
+                <span class="gravamen-name">Vicésima</span>
+                <span class="status-line">
+                  <svg class="icon-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8.5L6.5 12L13 4.5" stroke="#14181D" stroke-width="2" stroke-linecap="square"/>
+                  </svg>
+                  Verificado
+                </span>
+                <span class="next-year"><strong>Desde 01/01/2027:</strong> Mínimo 2027: Pendiente</span>
+              </td>
+              <td class="col-amount-cell">
+                <button type="button" class="amount-btn" data-col="vicesima" aria-expanded="false">
+                  <span class="amount-value">$ 1.030</span>
+                  <span class="amount-sub">5 % del honorario, mínimo</span>
+                  <span class="amount-vigencia">mínimo: 01/01/2026 – 31/12/2026</span>
+                  <span class="tap-hint">Tocá para ver norma</span>
+                </button>
+              </td>
+            </tr>
+            <tr class="norma-row" id="norma-vicesima">
+              <td colspan="2">
+                <div class="norma-panel">
+                  <header class="norma-header">
+                    <h3 class="norma-title">Norma · Vicésima</h3>
+                    <button type="button" class="norma-close" data-close="vicesima">Cerrar</button>
+                  </header>
+                  <table class="norma-table">
+                    <tbody>
+                      <tr><th scope="row">Norma que crea el gravamen</th><td>Ley 17.738 art. 71</td></tr>
+                      <tr><th scope="row">Norma que fija el monto</th><td>Ley 17.738 art. 71</td></tr>
+                      <tr><th scope="row">Vigencia</th><td>mínimo: 01/01/2026 – 31/12/2026</td></tr>
+                      <tr><th scope="row">Estado</th><td>✓ Verificado</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="norma-footer">
+                    <span class="consulta-fecha">Mínimo 2027: Pendiente</span>
+                    <a href="#impo" class="impo-link">Ver en IMPO</a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </main>
+
+    <footer class="fixed-footer">
+      Este sitio no es una fuente oficial. Ante cualquier diferencia, vale la norma publicada. Datos al 22/12/2026.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btns = document.querySelectorAll('.amount-btn');
+      var closes = document.querySelectorAll('.norma-close');
+
+      function closeAll() {
+        document.querySelectorAll('.gravamen-row').forEach(function (r) { r.classList.remove('is-selected'); });
+        document.querySelectorAll('.norma-row').forEach(function (n) { n.classList.remove('is-open'); });
+        btns.forEach(function (b) {
+          b.setAttribute('aria-expanded', 'false');
+          var hint = b.querySelector('.tap-hint');
+          if (hint) hint.textContent = 'Tocá para ver norma';
+        });
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-col');
+          var row = document.querySelector('.gravamen-row[data-row="' + key + '"]');
+          var norma = document.getElementById('norma-' + key);
+          var alreadyOpen = norma.classList.contains('is-open');
+          closeAll();
+          if (!alreadyOpen) {
+            row.classList.add('is-selected');
+            norma.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+            var hint = btn.querySelector('.tap-hint');
+            if (hint) hint.textContent = 'Norma abierta';
+          }
+        });
+      });
+
+      closes.forEach(function (c) {
+        c.addEventListener('click', closeAll);
+      });
+    })();
+  </script>
+</body>
+</html>

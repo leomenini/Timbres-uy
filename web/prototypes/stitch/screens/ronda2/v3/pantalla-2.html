@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timbres UY · Demanda civil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+      --accent: #1F5F7A;
+      --accent-hover: #174B61;
+      --accent-soft: #EDF4F7;
+      --accent-border: #B8D4E0;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+      --shadow-popover: 0 16px 36px -6px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Minimal Top Header */
+    .topbar {
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Search Protagonist */
+    .search-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 8px 8px 8px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(31, 95, 122, 0.10);
+    }
+
+    .search-field-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .search-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 10px 0;
+      outline: none;
+    }
+
+    .monto-divider {
+      width: 1px;
+      height: 36px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .monto-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      min-width: 230px;
+      flex-shrink: 0;
+    }
+
+    .monto-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .monto-input-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .monto-prefix {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .monto-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      padding: 0;
+      outline: none;
+    }
+
+    /* V3: Filtros como chips debajo del buscador */
+    .filters-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 13px;
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+
+    .filter-chip.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .filter-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-strong);
+      margin: 0 4px;
+    }
+
+    /* V3 Results: First result large & expanded, others compact below */
+    .results-area {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      padding: 28px 32px;
+      position: relative;
+    }
+
+    .featured-title {
+      margin: 0 0 20px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .item-row:last-child {
+      padding-bottom: 4px;
+    }
+
+    .item-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .item-amount {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .item-amount-detail {
+      font-size: 16px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .status-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Interactive Scale Trigger */
+    .scale-trigger {
+      appearance: none;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .scale-trigger:hover,
+    .scale-trigger.is-open {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .scale-chevron {
+      width: 14px;
+      height: 14px;
+      opacity: 0.85;
+    }
+
+    /* Popover de Escala */
+    .scale-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: var(--shadow-popover);
+      padding: 16px;
+      z-index: 40;
+      display: none;
+    }
+
+    .scale-popover.is-open {
+      display: block;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .popover-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .popover-close {
+      appearance: none;
+      border: 0;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .scale-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .scale-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+
+    .scale-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .scale-table td.col-val {
+      text-align: right;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .scale-table tr.is-highlighted {
+      background: var(--accent-soft);
+    }
+
+    .scale-table tr.is-highlighted td {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .scale-table tr.is-highlighted td:first-child {
+      border-top-left-radius: 6px;
+      border-bottom-left-radius: 6px;
+    }
+
+    .scale-table tr.is-highlighted td:last-child {
+      border-top-right-radius: 6px;
+      border-bottom-right-radius: 6px;
+    }
+
+    .scale-extra-note {
+      margin: 10px 0 0;
+      padding: 8px 10px;
+      background: var(--surface-subtle);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+    }
+
+    /* Compact Secondary Result Below */
+    .compact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      transition: border-color 120ms ease;
+    }
+
+    .compact-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .compact-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .compact-summary {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .compact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .compact-pill strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer {
+      width: 100%;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#" class="brand" aria-label="Timbres UY">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="3"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </span>
+          <span class="brand-name">Timbres UY</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Search Bar + Optional Monto del Asunto -->
+      <section aria-label="Buscador de trámites">
+        <div class="search-box">
+          <div class="search-field-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="busqueda"
+              class="search-input"
+              type="search"
+              value="demanda civil"
+              placeholder="Escribí un trámite..."
+            >
+          </div>
+
+          <div class="monto-divider" aria-hidden="true"></div>
+
+          <div class="monto-field">
+            <label class="monto-label" for="monto-asunto">Monto del asunto (aproximado)</label>
+            <div class="monto-input-row">
+              <span class="monto-prefix">$</span>
+              <input
+                id="monto-asunto"
+                class="monto-input"
+                type="text"
+                inputmode="numeric"
+                value="300.000"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- V3: Filtros como chips debajo del buscador -->
+        <div class="filters-bar" aria-label="Filtros">
+          <button type="button" class="filter-chip is-active">Judiciales</button>
+          <button type="button" class="filter-chip">Notariales</button>
+          <button type="button" class="filter-chip">Certificados y recetas</button>
+          <button type="button" class="filter-chip">Declaraciones y registros</button>
+          <span class="filter-sep" aria-hidden="true"></span>
+          <button type="button" class="filter-chip">Poder Judicial</button>
+          <button type="button" class="filter-chip">Caja de Profesionales</button>
+          <button type="button" class="filter-chip">Caja Notarial</button>
+        </div>
+      </section>
+
+      <!-- V3 Results: First large & expanded, others compact below -->
+      <section class="results-area" aria-label="Resultados">
+        <!-- Featured Result -->
+        <article class="featured-card">
+          <h1 class="featured-title">Demanda civil</h1>
+
+          <div class="items-list">
+            <!-- 1. Tasa judicial -->
+            <div class="item-row">
+              <span class="item-name">Tasa judicial</span>
+              <div class="item-right">
+                <span class="item-amount">$ 742</span>
+                <span class="status-icon" title="Confirmado" aria-label="Confirmado">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- 2. Impuesto judicial (calculado por el monto, con vista previa de la escala abierta) -->
+            <div class="item-row">
+              <span class="item-name">Impuesto judicial</span>
+              <div class="item-right">
+                <button type="button" class="scale-trigger is-open" id="trigger-escala-judicial" aria-expanded="true" aria-controls="popover-escala-judicial">
+                  <span>$ 575</span>
+                  <svg class="scale-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4"/>
+                  </svg>
+                </button>
+                <span class="status-icon" title="Confirmado" aria-label="Confirmado">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+
+                <!-- Popover de escala abierto -->
+                <div class="scale-popover is-open" id="popover-escala-judicial" role="dialog" aria-label="Escala del impuesto judicial">
+                  <div class="popover-header">
+                    <h2 class="popover-title">Escala del impuesto judicial</h2>
+                    <button type="button" class="popover-close" id="close-escala-judicial" aria-label="Cerrar">×</button>
+                  </div>
+                  <table class="scale-table">
+                    <tbody>
+                      <tr>
+                        <td>hasta $ 115.969</td>
+                        <td class="col-val">$ 130</td>
+                      </tr>
+                      <tr>
+                        <td>hasta $ 227.802</td>
+                        <td class="col-val">$ 388</td>
+                      </tr>
+                      <tr class="is-highlighted">
+                        <td>hasta $ 574.899</td>
+                        <td class="col-val">$ 575</td>
+                      </tr>
+                      <tr>
+                        <td>hasta $ 1.161.396</td>
+                        <td class="col-val">$ 789</td>
+                      </tr>
+                      <tr>
+                        <td>hasta $ 2.312.769</td>
+                        <td class="col-val">$ 901</td>
+                      </tr>
+                      <tr>
+                        <td>hasta $ 5.798.630</td>
+                        <td class="col-val">$ 1.190</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <p class="scale-extra-note">
+                    más de $ 5.798.630: $ 1.190 + $ 309 por cada $ 2.312.769 o fracción que exceda.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Timbre profesional -->
+            <div class="item-row">
+              <span class="item-name">Timbre profesional</span>
+              <div class="item-right">
+                <span class="item-amount">$ 270</span>
+                <span class="status-icon" title="Confirmado" aria-label="Confirmado">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- 4. Vicésima -->
+            <div class="item-row">
+              <span class="item-name">Vicésima</span>
+              <div class="item-right">
+                <span class="item-amount-detail">5 % del honorario, mín. $ 1.030</span>
+                <span class="status-icon" title="Confirmado" aria-label="Confirmado">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Compact Result Below -->
+        <article class="compact-card">
+          <h2 class="compact-name">Sucesión</h2>
+          <div class="compact-summary">
+            <span class="compact-pill">Tasa judicial <strong>$ 742</strong></span>
+            <span>·</span>
+            <span class="compact-pill">Impuesto judicial <strong>$ 575</strong></span>
+            <span>·</span>
+            <span class="compact-pill">Timbre profesional <strong>$ 270</strong></span>
+            <span>·</span>
+            <span class="compact-pill">Vicésima <strong>5 %, mín. $ 1.030</strong></span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      No es una fuente oficial. Valores al 22/12/2026.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var trigger = document.getElementById('trigger-escala-judicial');
+      var popover = document.getElementById('popover-escala-judicial');
+      var closeBtn = document.getElementById('close-escala-judicial');
+
+      function setOpen(open) {
+        popover.classList.toggle('is-open', open);
+        trigger.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+      }
+
+      trigger.addEventListener('click', function () {
+        setOpen(!popover.classList.contains('is-open'));
+      });
+
+      closeBtn.addEventListener('click', function () {
+        setOpen(false);
+      });
+
+      document.querySelectorAll('.filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chip.classList.toggle('is-active');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

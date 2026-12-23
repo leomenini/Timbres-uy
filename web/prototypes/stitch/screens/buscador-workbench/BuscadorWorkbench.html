@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timbres UY — Split Workbench (Civic Emerald)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'canvas': '#F8FAFC',
+            'card': '#FFFFFF',
+            'card-alt': '#F1F5F9',
+            'ink': '#0F172A',
+            'ink-muted': '#475569',
+            'border-line': '#CBD5E1',
+            'emerald-brand': '#0D5C4B',
+            'emerald-hover': '#094337',
+            'emerald-soft': '#E6F4F1',
+            'amber-accent': '#B45309',
+            'amber-soft': '#FEF3C7',
+          },
+          fontFamily: {
+            'headline': ['"Outfit"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"IBM Plex Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Command Header -->
+    <header class="bg-card border-b border-border-line sticky top-0 z-10">
+      <div class="max-w-6xl mx-auto px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-brand text-white flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">account_balance</span>
+          </div>
+          <div>
+            <span class="font-headline font-semibold text-lg text-ink block leading-tight">Timbres UY</span>
+            <span class="text-xs text-ink-muted">Mesa de consulta rápida · Vigencia 2026</span>
+          </div>
+        </div>
+
+        <form id="wb-search-form" class="flex-1 max-w-md flex items-center gap-2 bg-card-alt border border-border-line rounded-lg px-3 py-2 focus-within:border-emerald-brand focus-within:bg-card">
+          <span class="material-symbols-outlined text-lg text-ink-muted" aria-hidden="true">search</span>
+          <input id="wb-search" type="search" placeholder="Filtrar trámite, timbre o ley..." aria-label="Filtrar" class="w-full bg-transparent border-0 p-0 text-sm text-ink placeholder:text-ink-muted focus:ring-0" />
+        </form>
+
+        <div class="flex items-center gap-1.5 bg-card-alt p-1 rounded-lg border border-border-line" role="group" aria-label="Colección">
+          <button data-scope="all" type="button" class="wb-scope px-3 py-1 rounded-md text-xs font-medium bg-card text-ink shadow-sm">Todo</button>
+          <button data-scope="procedure" type="button" class="wb-scope px-3 py-1 rounded-md text-xs font-medium text-ink-muted hover:text-ink">Trámites</button>
+          <button data-scope="levy" type="button" class="wb-scope px-3 py-1 rounded-md text-xs font-medium text-ink-muted hover:text-ink">Timbres</button>
+          <button data-scope="norm" type="button" class="wb-scope px-3 py-1 rounded-md text-xs font-medium text-ink-muted hover:text-ink">Normas</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Split Workbench -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Scannable List (7 cols) -->
+      <section aria-label="Resultados" class="lg:col-span-7 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline font-semibold text-xl text-ink">Índice de consulta</h1>
+          <span id="wb-count" class="font-mono text-xs text-ink-muted bg-card-alt px-2.5 py-1 rounded-full border border-border-line">6 registros</span>
+        </div>
+
+        <div id="wb-list" class="flex flex-col gap-2">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Right: Pinned Live Inspector (5 cols) -->
+      <aside aria-label="Inspector de detalle" class="lg:col-span-5 bg-card border border-border-line rounded-xl p-6 shadow-sm flex flex-col gap-5 lg:sticky lg:top-20">
+        <div id="wb-inspector">
+          <!-- Rendered by JS -->
+        </div>
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const DATA = [
+        {
+          id: 'sucesiones',
+          type: 'procedure',
+          badge: 'Trámite · Abogados',
+          title: 'Sucesiones',
+          value: 'Según escala',
+          agency: 'Poder Judicial · CJPPU',
+          norm: 'Ley 17.738 art. 71 y Tasa Judicial',
+          payment: 'Timbre profesional físico + Tasa Judicial en redes de cobranza',
+          vigencia: '01/01/2026 – 31/12/2026',
+          notes: 'El monto de Tasa Judicial varía según la cuantía del acervo sucesorio.'
+        },
+        {
+          id: 'cert-medico',
+          type: 'levy',
+          badge: 'Timbre · Público',
+          title: 'Certificados médicos y odontológicos',
+          value: '$ 44',
+          agency: 'CJPPU',
+          norm: 'Ley 17.738 art. 71 · DO N° 31.802',
+          payment: 'Timbre físico o comprobante de depósito CJPPU',
+          vigencia: '01/01/2026 – 31/12/2026',
+          notes: 'Próximo ajuste confirmado para 01/01/2027: $ 47.'
+        },
+        {
+          id: 'carta-poder',
+          type: 'procedure',
+          badge: 'Trámite · Escribanos',
+          title: 'Carta poder automotor',
+          value: '$ 650',
+          agency: 'Caja Notarial · CJPPU',
+          norm: 'Arancel Notarial · Ley 17.738',
+          payment: 'Montepío notarial + Timbre profesional',
+          vigencia: '01/01/2026 – 31/12/2026',
+          notes: 'Aplica a poderes especiales para transferencia de automotores.'
+        },
+        {
+          id: 'libros',
+          type: 'levy',
+          badge: 'Timbre · Escribanos',
+          title: 'Certificación de libros de comercio',
+          value: '$ 1.690',
+          agency: 'CJPPU · Registro Público',
+          norm: 'Ley 17.738 art. 71 · DO N° 31.802',
+          payment: 'Timbre físico al presentar libros ante el Registro',
+          vigencia: '01/01/2026 – 31/12/2026',
+          notes: 'Próximo ajuste confirmado para 01/01/2027: $ 1.790.'
+        },
+        {
+          id: 'inspecciones',
+          type: 'levy',
+          badge: 'Timbre · Abogados',
+          title: 'Inspecciones y estados contables',
+          value: '$ 270',
+          agency: 'CJPPU',
+          norm: 'Ley 17.738 art. 71 · Dec. 67/005',
+          payment: 'Timbre físico o depósito CJPPU',
+          vigencia: '01/01/2026 – 31/12/2026',
+          notes: 'Próximo ajuste confirmado para 01/01/2027: $ 290.'
+        },
+        {
+          id: 'ley-17738',
+          type: 'norm',
+          badge: 'Norma · Ley',
+          title: 'Ley 17.738 (Art. 71)',
+          value: '18 timbres',
+          agency: 'IMPO · CJPPU',
+          norm: 'Ley N° 17.738 de 07/01/2004',
+          payment: 'Crea gravámenes fijos y porcentuales',
+          vigencia: 'Vigente sin vencimiento',
+          notes: 'Los valores fijos se reajustan anualmente por publicación en Diario Oficial.'
+        }
+      ];
+
+      let state = { q: '', scope: 'all', selectedId: 'sucesiones' };
+      const listEl = document.getElementById('wb-list');
+      const inspEl = document.getElementById('wb-inspector');
+      const countEl = document.getElementById('wb-count');
+
+      function render() {
+        const q = state.q.trim().toLowerCase();
+        const items = DATA.filter(d =>
+          (state.scope === 'all' || d.type === state.scope) &&
+          (!q || [d.title, d.badge, d.agency, d.norm].join(' ').toLowerCase().includes(q))
+        );
+
+        if (items.length && !items.some(i => i.id === state.selectedId)) {
+          state.selectedId = items[0].id;
+        }
+
+        countEl.textContent = `${items.length} registros`;
+
+        listEl.innerHTML = items.map(item => {
+          const active = item.id === state.selectedId;
+          return `
+            <button type="button" data-select="${item.id}" class="w-full text-left p-4 rounded-xl border transition-colors flex items-center justify-between gap-4 ${active ? 'bg-emerald-soft border-emerald-brand' : 'bg-card border-border-line hover:border-emerald-brand/50'}">
+              <div class="min-w-0">
+                <span class="text-xs font-medium ${active ? 'text-emerald-brand' : 'text-ink-muted'}">${item.badge}</span>
+                <div class="font-headline font-semibold text-base text-ink truncate">${item.title}</div>
+              </div>
+              <span class="font-mono font-semibold text-base text-emerald-brand tabular-nums shrink-0">${item.value}</span>
+            </button>
+          `;
+        }).join('') || '<p class="text-sm text-ink-muted p-4 bg-card rounded-xl border border-border-line">Sin resultados para ese filtro.</p>';
+
+        const sel = items.find(i => i.id === state.selectedId);
+        if (!sel) {
+          inspEl.innerHTML = '<p class="text-sm text-ink-muted">Seleccioná un elemento de la lista para ver su detalle.</p>';
+          return;
+        }
+
+        inspEl.innerHTML = `
+          <div class="flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-soft text-emerald-brand">${sel.badge}</span>
+                <h2 class="font-headline font-bold text-2xl text-ink mt-2">${sel.title}</h2>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-soft text-amber-accent shrink-0">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">verified</span>
+                Verificado
+              </span>
+            </div>
+
+            <div class="p-4 rounded-lg bg-card-alt border border-border-line flex items-baseline justify-between">
+              <span class="text-xs font-medium uppercase tracking-wider text-ink-muted">Valor vigente 2026</span>
+              <span class="font-mono font-semibold text-2xl text-emerald-brand tabular-nums">${sel.value}</span>
+            </div>
+
+            <dl class="grid grid-cols-1 gap-3 text-sm">
+              <div class="border-b border-border-line pb-2">
+                <dt class="text-xs text-ink-muted">Organismo</dt>
+                <dd class="font-medium text-ink mt-0.5">${sel.agency}</dd>
+              </div>
+              <div class="border-b border-border-line pb-2">
+                <dt class="text-xs text-ink-muted">Norma de respaldo</dt>
+                <dd class="font-medium text-ink mt-0.5">${sel.norm}</dd>
+              </div>
+              <div class="border-b border-border-line pb-2">
+                <dt class="text-xs text-ink-muted">Forma de pago</dt>
+                <dd class="text-ink mt-0.5">${sel.payment}</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-ink-muted">Vigencia y notas</dt>
+                <dd class="text-ink-muted mt-0.5">${sel.vigencia} · ${sel.notes}</dd>
+              </div>
+            </dl>
+          </div>
+        `;
+      }
+
+      document.getElementById('wb-search').addEventListener('input', e => {
+        state.q = e.target.value;
+        render();
+      });
+      document.getElementById('wb-search-form').addEventListener('submit', e => e.preventDefault());
+      document.querySelectorAll('.wb-scope').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scope = btn.dataset.scope;
+          document.querySelectorAll('.wb-scope').forEach(b => {
+            const active = b.dataset.scope === state.scope;
+            b.className = active
+              ? 'wb-scope px-3 py-1 rounded-md text-xs font-medium bg-card text-ink shadow-sm'
+              : 'wb-scope px-3 py-1 rounded-md text-xs font-medium text-ink-muted hover:text-ink';
+          });
+          render();
+        });
+      });
+      listEl.addEventListener('click', e => {
+        const btn = e.target.closest('[data-select]');
+        if (!btn) return;
+        state.selectedId = btn.dataset.select;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

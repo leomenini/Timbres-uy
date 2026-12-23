@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timbres UY — Buscador y Explorador</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Bar -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">balance</span>
+          <a href="#" class="font-headline text-headline-md text-light-on-surface tracking-tight" data-design-text-token="headline-md">Timbres UY</a>
+          <span class="hidden sm:inline-block font-body text-body-md text-light-on-surface-variant pl-gutter-sm border-l border-light-outline-variant" data-design-text-token="body-md">
+            Repositorio de timbres, trámites y normas
+          </span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: badge-success -->
+          <span
+            data-component-id="badge-success"
+            data-component-type="badge"
+            data-component-variant="success"
+            role="status"
+            class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm"
+          >
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-sm">Valores 2026</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-page-margin py-section flex flex-col gap-section">
+
+      <!-- Command-First Hero -->
+      <section aria-labelledby="hero-title" class="flex flex-col items-center text-center gap-gutter-lg max-w-3xl mx-auto w-full">
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 id="hero-title" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface text-balance">
+            ¿Qué trámite, timbre o norma necesitás consultar?
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-2xl mx-auto">
+            Valores vigentes en pesos uruguayos, forma de pago y respaldo normativo en segundos.
+          </p>
+        </div>
+
+        <!-- COMPONENT: searchbar-standard -->
+        <form
+          id="search-form"
+          data-component-id="searchbar-standard"
+          data-component-type="searchbar"
+          data-component-variant="standard"
+          role="search"
+          class="flex items-center gap-gutter-sm w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm shadow-sm focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">search</span>
+          <input
+            id="search-input"
+            type="search"
+            aria-label="Buscar trámite, timbre o norma"
+            placeholder="Ej.: sucesión, certificado médico, carta poder, Ley 17.738"
+            class="w-full bg-transparent border-0 p-0 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0"
+          />
+          <button
+            type="submit"
+            aria-label="Buscar"
+            class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <span data-design-text-token="label-lg">Buscar</span>
+          </button>
+        </form>
+
+        <!-- Quick Suggestions -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm" aria-label="Búsquedas frecuentes">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Frecuentes:</span>
+          <!-- COMPONENT: chip-with-icon -->
+          <button
+            data-component-id="chip-with-icon"
+            data-component-type="chip"
+            data-component-variant="with-icon"
+            data-query="sucesión"
+            type="button"
+            class="quick-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">gavel</span>
+            <span data-design-text-token="label-sm">Sucesiones</span>
+          </button>
+          <button
+            data-component-id="chip-with-icon"
+            data-component-type="chip"
+            data-component-variant="with-icon"
+            data-query="médico"
+            type="button"
+            class="quick-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">medical_services</span>
+            <span data-design-text-token="label-sm">Certificado médico</span>
+          </button>
+          <button
+            data-component-id="chip-with-icon"
+            data-component-type="chip"
+            data-component-variant="with-icon"
+            data-query="carta poder"
+            type="button"
+            class="quick-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">directions_car</span>
+            <span data-design-text-token="label-sm">Carta poder automotor</span>
+          </button>
+          <button
+            data-component-id="chip-with-icon"
+            data-component-type="chip"
+            data-component-variant="with-icon"
+            data-query="17.738"
+            type="button"
+            class="quick-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-sm">Ley 17.738</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3 Collection Entry Cards -->
+      <section aria-labelledby="collections-title" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 id="collections-title" data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface">
+            Explorar por colección
+          </h2>
+          <!-- Audience Filter Row -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filtrar por público">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Público:</span>
+            <button data-audience="all" aria-pressed="true" type="button" class="audience-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Todos</span>
+            </button>
+            <button data-audience="lawyers" aria-pressed="false" type="button" class="audience-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-sm">Abogados</span>
+            </button>
+            <button data-audience="notaries" aria-pressed="false" type="button" class="audience-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-sm">Escribanos</span>
+            </button>
+            <button data-audience="public" aria-pressed="false" type="button" class="audience-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-sm">Público general</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- COMPONENT: card-interactive-2 -->
+          <div
+            role="button"
+            tabindex="0"
+            data-collection="procedure"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="collection-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">description</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Por trámite</h3>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">142</span>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Qué timbres lleva cada gestión judicial, notarial o civil.</p>
+            </div>
+          </div>
+
+          <div
+            role="button"
+            tabindex="0"
+            data-collection="levy"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="collection-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">receipt_long</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Por timbre</h3>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">46</span>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Valor vigente en pesos, historial y cómo se paga.</p>
+            </div>
+          </div>
+
+          <div
+            role="button"
+            tabindex="0"
+            data-collection="norm"
+            data-component-id="card-interactive-2"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="collection-card h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">account_balance</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Por norma</h3>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">61</span>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Leyes, decretos y acordadas que crean o fijan cada valor.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Instant-Answer Results -->
+      <section aria-labelledby="results-title" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="results-title" data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface">
+              Respuestas rápidas
+            </h2>
+            <span id="results-count" data-design-text-token="mono-sm" class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm tabular-nums">6</span>
+          </div>
+          <button id="reset-filters" type="button" hidden class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-sm">Limpiar filtros</span>
+          </button>
+        </div>
+
+        <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <!-- Populated dynamically by inline script -->
+        </div>
+
+        <div id="empty-state" hidden class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">search_off</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No encontramos resultados con esos filtros</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Probá con otra palabra clave o limpiá los filtros activos.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          <strong class="font-label text-light-on-surface">Este sitio no es una fuente oficial.</strong> Cada valor cita la norma que lo fija; ante cualquier diferencia, vale la norma publicada.
+        </p>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">Datos al 21/12/2026</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const ITEMS = [
+        {
+          id: 'proc-sucesiones',
+          type: 'procedure',
+          typeLabel: 'Trámite',
+          audience: 'lawyers',
+          title: 'Sucesiones',
+          sub: 'Abogados · Judiciales',
+          value: 'Según escala',
+          status: 'verified',
+          statusLabel: 'Verificado',
+          basis: 'Ley 17.738 art. 71 · Tasa Judicial según cuantía',
+          payment: 'Timbre profesional físico + Tasa Judicial en Abitab/Redpagos',
+          vigencia: '01/01/2026 – 31/12/2026',
+          nextNote: 'Ajuste anual en enero 2027 según UR e IPC.'
+        },
+        {
+          id: 'levy-cert-medico',
+          type: 'levy',
+          typeLabel: 'Timbre',
+          audience: 'public',
+          title: 'Certificados médicos y odontológicos',
+          sub: 'CJPPU · Prestación de seguridad social',
+          value: '$ 44',
+          status: 'verified',
+          statusLabel: 'Verificado',
+          basis: 'Ley 17.738 art. 71 · Diario Oficial N° 31.802',
+          payment: 'Timbre físico o comprobante de depósito CJPPU',
+          vigencia: '01/01/2026 – 31/12/2026',
+          nextNote: 'Desde 01/01/2027: $ 47'
+        },
+        {
+          id: 'proc-carta-poder',
+          type: 'procedure',
+          typeLabel: 'Trámite',
+          audience: 'notaries',
+          title: 'Carta poder automotor',
+          sub: 'Escribanos · Actos notariales',
+          value: '$ 650',
+          status: 'verified',
+          statusLabel: 'Verificado',
+          basis: 'Arancel Notarial · Ley 17.738 y Caja Notarial',
+          payment: 'Montepío notarial + Timbre profesional',
+          vigencia: '01/01/2026 – 31/12/2026',
+          nextNote: 'Valor sujeto a actualización semestral de UR.'
+        },
+        {
+          id: 'levy-libros-comercio',
+          type: 'levy',
+          typeLabel: 'Timbre',
+          audience: 'notaries',
+          title: 'Certificación de libros de comercio',
+          sub: 'CJPPU · Registros contables',
+          value: '$ 1.690',
+          status: 'verified',
+          statusLabel: 'Verificado',
+          basis: 'Ley 17.738 art. 71 · Diario Oficial N° 31.802',
+          payment: 'Timbre físico en Registro Público de Comercio',
+          vigencia: '01/01/2026 – 31/12/2026',
+          nextNote: 'Desde 01/01/2027: $ 1.790'
+        },
+        {
+          id: 'levy-inspecciones',
+          type: 'levy',
+          typeLabel: 'Timbre',
+          audience: 'lawyers',
+          title: 'Inspecciones y estados contables',
+          sub: 'CJPPU · Presentación ante organismos',
+          value: '$ 270',
+          status: 'verified',
+          statusLabel: 'Verificado',
+          basis: 'Ley 17.738 art. 71 · Decreto 67/005 art. 2',
+          payment: 'Timbre físico o depósito bancario CJPPU',
+          vigencia: '01/01/2026 – 31/12/2026',
+          nextNote: 'Desde 01/01/2027: $ 290'
+        },
+        {
+          id: 'norm-17738',
+          type: 'norm',
+          typeLabel: 'Norma',
+          audience: 'all',
+          title: 'Ley 17.738 (Art. 71)',
+          sub: 'Caja de Jubilaciones de Profesionales',
+          value: '18 timbres',
+          status: 'verified',
+          statusLabel: 'Vigente',
+          basis: 'Publicada en IMPO · Crea gravámenes fijos y porcentuales',
+          payment: 'Regula sustitución por comprobante de depósito',
+          vigencia: 'Vigente sin fecha de vencimiento',
+          nextNote: 'Valores reajustados anualmente por Diario Oficial.'
+        }
+      ];
+
+      const state = { q: '', collection: '', audience: 'all', expandedId: null };
+      const grid = document.getElementById('results-grid');
+      const countEl = document.getElementById('results-count');
+      const emptyEl = document.getElementById('empty-state');
+      const resetBtn = document.getElementById('reset-filters');
+      const searchInput = document.getElementById('search-input');
+
+      function render() {
+        const q = state.q.trim().toLowerCase();
+        const filtered = ITEMS.filter(item => {
+          const matchQ = !q || [item.title, item.sub, item.basis, item.typeLabel].join(' ').toLowerCase().includes(q);
+          const matchCol = !state.collection || item.type === state.collection;
+          const matchAud = state.audience === 'all' || item.audience === state.audience || item.audience === 'all';
+          return matchQ && matchCol && matchAud;
+        });
+
+        countEl.textContent = String(filtered.length);
+        resetBtn.hidden = !(state.q || state.collection || state.audience !== 'all');
+        emptyEl.hidden = filtered.length > 0;
+
+        grid.innerHTML = filtered.map(item => {
+          const isOpen = state.expandedId === item.id;
+          const badgeClass = item.status === 'verified'
+            ? 'bg-success-container text-on-success-container'
+            : 'bg-warning-container text-on-warning-container';
+          return `
+            <article
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="elevated"
+              class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm shadow-sm transition-colors duration-state-change ease-state-change hover:border-light-primary"
+            >
+              <header class="flex items-start justify-between gap-gutter-md">
+                <div class="min-w-0 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">${item.typeLabel}</span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${badgeClass} font-label text-label-sm">
+                      <span data-design-text-token="label-sm">${item.statusLabel}</span>
+                    </span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${item.title}</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">${item.sub}</p>
+                </div>
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums shrink-0">${item.value}</span>
+              </header>
+
+              <div class="pt-gutter-xs flex items-center justify-between border-t border-light-outline-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant truncate">${item.basis}</span>
+                <button
+                  type="button"
+                  data-toggle="${item.id}"
+                  aria-expanded="${isOpen}"
+                  class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary shrink-0 ml-gutter-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                >
+                  <span data-design-text-token="label-sm">${isOpen ? 'Ocultar detalle' : 'Ver detalle'}</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">${isOpen ? 'expand_less' : 'expand_more'}</span>
+                </button>
+              </div>
+
+              ${isOpen ? `
+                <div class="mt-gutter-xs p-gutter-md rounded bg-light-surface-container-low flex flex-col gap-gutter-xs">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Forma de pago</span>
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">${item.payment}</p>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">${item.vigencia}</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">${item.nextNote}</span>
+                  </div>
+                </div>
+              ` : ''}
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('search-form').addEventListener('submit', e => {
+        e.preventDefault();
+        state.q = searchInput.value;
+        render();
+      });
+
+      searchInput.addEventListener('input', e => {
+        state.q = e.target.value;
+        render();
+      });
+
+      document.querySelectorAll('.quick-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.q = btn.dataset.query;
+          searchInput.value = state.q;
+          render();
+        });
+      });
+
+      document.querySelectorAll('.collection-card').forEach(card => {
+        const toggle = () => {
+          const col = card.dataset.collection;
+          state.collection = state.collection === col ? '' : col;
+          document.querySelectorAll('.collection-card').forEach(c => {
+            const active = c.dataset.collection === state.collection;
+            c.classList.toggle('border-light-primary', active);
+            c.classList.toggle('bg-light-surface-container-low', active);
+          });
+          render();
+        };
+        card.addEventListener('click', toggle);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+
+      document.querySelectorAll('.audience-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.audience = chip.dataset.audience;
+          document.querySelectorAll('.audience-chip').forEach(c => {
+            const active = c.dataset.audience === state.audience;
+            c.setAttribute('aria-pressed', String(active));
+            c.className = active
+              ? 'audience-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change'
+              : 'audience-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low';
+          });
+          render();
+        });
+      });
+
+      grid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-toggle]');
+        if (!btn) return;
+        const id = btn.dataset.toggle;
+        state.expandedId = state.expandedId === id ? null : id;
+        render();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        state.q = '';
+        state.collection = '';
+        state.audience = 'all';
+        state.expandedId = null;
+        searchInput.value = '';
+        document.querySelectorAll('.collection-card').forEach(c => {
+          c.classList.remove('border-light-primary', 'bg-light-surface-container-low');
+        });
+        document.querySelectorAll('.audience-chip').forEach(c => {
+          const active = c.dataset.audience === 'all';
+          c.setAttribute('aria-pressed', String(active));
+          c.className = active
+            ? 'audience-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change'
+            : 'audience-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low';
+        });
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

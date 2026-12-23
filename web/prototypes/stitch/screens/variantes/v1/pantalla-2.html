@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timbres UY · V1 A1+B1 · Carta poder</title>
+  <style>
+    :root {
+      --bg: #F6F7F8;
+      --surface: #FFFFFF;
+      --surface-alt: #F0F2F4;
+      --accent-soft: #EDF4F7;
+      --accent: #1F5F7A;
+      --text: #14181D;
+      --text-muted: #525B65;
+      --border: #D4D9DF;
+      --border-strong: #9AA3AD;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      max-width: 390px;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 64px;
+    }
+
+    /* Header & Segmented Control */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .consulta-fecha {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 4px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .seg-btn:last-child {
+      border-right: 0;
+    }
+
+    .seg-btn.is-active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 12px 14px;
+      flex: 1;
+    }
+
+    /* Search Panel */
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 10px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Result Card (2x2 Grid for Mobile) */
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .result-header {
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .result-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .result-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: var(--border);
+      gap: 1px;
+    }
+
+    .cell-btn {
+      appearance: none;
+      border: 0;
+      background: var(--surface);
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: inherit;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .cell-btn.is-selected {
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .cell-btn.is-empty {
+      cursor: default;
+      background: var(--surface);
+    }
+
+    .cell-col-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cell-amount-block {
+      text-align: right;
+      margin-bottom: 6px;
+    }
+
+    .cell-amount {
+      display: block;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .cell-amount-unit {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 2px;
+    }
+
+    .cell-vigencia {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      margin-top: 3px;
+    }
+
+    .cell-meta {
+      border-top: 1px solid var(--surface-alt);
+      padding-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .status-line.is-pending {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .icon-svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .calc-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 6px 8px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-box strong {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .next-year {
+      font-size: 11px;
+      line-height: 1.3;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .next-year strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .tap-hint {
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Calculation & Norma summary row below 2x2 */
+    .detail-strip {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 10px 12px;
+    }
+
+    .norma-panel {
+      margin-top: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      border-radius: 4px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .norma-header {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .norma-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .norma-close {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .norma-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .norma-table th,
+    .norma-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .norma-table th {
+      width: 42%;
+      color: var(--text-muted);
+      font-weight: 600;
+      background: var(--surface-alt);
+    }
+
+    .norma-table td {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .norma-footer {
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      background: var(--surface);
+    }
+
+    .impo-link {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Fixed Footer */
+    .fixed-footer {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border-strong);
+      padding: 8px 14px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--text-muted);
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <h1 class="site-title">Timbres UY</h1>
+        <span class="consulta-fecha">Consulta: 22/12/2026</span>
+      </div>
+      <nav class="segmented" aria-label="Hojas">
+        <button type="button" class="seg-btn">Abogados</button>
+        <button type="button" class="seg-btn is-active" aria-current="page">Escribanos</button>
+        <button type="button" class="seg-btn">Público</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="search-panel" aria-label="Buscador de trámite">
+        <label class="search-label" for="busqueda">Buscar trámite</label>
+        <input id="busqueda" class="search-input" type="search" value="Carta poder automotor" placeholder="Ej.: carta poder, compraventa...">
+      </section>
+
+      <article class="result-card" aria-label="Resultado del trámite">
+        <header class="result-header">
+          <h2 class="result-title">Carta poder automotor</h2>
+          <span class="result-tag">Escribanos</span>
+        </header>
+
+        <div class="grid-2x2">
+          <!-- Columna 1: Montepío -->
+          <button type="button" class="cell-btn" id="btn-montepio" aria-expanded="false">
+            <div>
+              <div class="cell-col-name">
+                <span>Montepío</span>
+              </div>
+              <div class="cell-amount-block">
+                <span class="cell-amount-unit">4 UR =</span>
+                <span class="cell-amount">$ 1.460</span>
+                <span class="cell-vigencia">01/07/2026 – 31/12/2026</span>
+              </div>
+            </div>
+            <div class="cell-meta">
+              <span class="status-line">
+                <svg class="icon-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6.5" stroke="#14181D" stroke-width="1.3" stroke-dasharray="2.2 1.8"/>
+                  <text x="8" y="11.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14181D" font-family="sans-serif">?</text>
+                </svg>
+                A confirmar
+              </span>
+              <span class="next-year"><strong>Desde 01/01/2027:</strong> Pendiente (se calcula con la UR de diciembre)</span>
+              <span class="tap-hint">Tocá el monto para ver norma</span>
+            </div>
+          </button>
+
+          <!-- Columna 2: Timbre -->
+          <div class="cell-btn is-empty">
+            <div>
+              <div class="cell-col-name">
+                <span>Timbre</span>
+              </div>
+              <div class="cell-amount-block">
+                <span class="cell-amount" style="color: var(--text-muted);">—</span>
+                <span class="cell-vigencia">Sin monto asignado</span>
+              </div>
+            </div>
+            <div class="cell-meta">
+              <span class="next-year">Solo corresponde Montepío en esta hoja para este trámite.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-strip">
+          <div class="calc-box">
+            <strong>Cálculo a la vista (Montepío)</strong>
+            19 % × 4 UR × UR vigente en junio ($ 1.921,36) = $ 1.460
+          </div>
+        </div>
+      </article>
+
+      <!-- Panel de norma (se abre al tocar el monto) -->
+      <section class="norma-panel" id="norma-panel" aria-label="Respaldo normativo">
+        <header class="norma-header">
+          <h3 class="norma-title">Norma · Montepío (Carta poder automotor)</h3>
+          <button type="button" class="norma-close" id="norma-cerrar">Cerrar</button>
+        </header>
+        <table class="norma-table">
+          <tbody>
+            <tr>
+              <th scope="row">Norma que crea el gravamen</th>
+              <td>Ley 10.062 art. 18</td>
+            </tr>
+            <tr>
+              <th scope="row">Norma que fija el monto</th>
+              <td>Tabla de la Caja Notarial</td>
+            </tr>
+            <tr>
+              <th scope="row">Vigencia</th>
+              <td>01/07/2026 – 31/12/2026</td>
+            </tr>
+            <tr>
+              <th scope="row">Estado</th>
+              <td>
+                <span class="status-line">
+                  <svg class="icon-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6.5" stroke="#14181D" stroke-width="1.3" stroke-dasharray="2.2 1.8"/>
+                    <text x="8" y="11.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14181D" font-family="sans-serif">?</text>
+                  </svg>
+                  A confirmar
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Desde 01/01/2027</th>
+              <td>
+                <span class="status-line is-pending">
+                  <svg class="icon-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6" stroke="#525B65" stroke-width="1.5"/>
+                    <path d="M8 4.5V8L10.5 9.5" stroke="#525B65" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  Pendiente (se calcula con la UR de diciembre)
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="norma-footer">
+          <a href="#impo" class="impo-link">Ver en IMPO</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="fixed-footer">
+      Este sitio no es una fuente oficial. Ante cualquier diferencia, vale la norma publicada. Datos al 22/12/2026.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('btn-montepio');
+      var panel = document.getElementById('norma-panel');
+      var cerrar = document.getElementById('norma-cerrar');
+      btn.addEventListener('click', function () {
+        var open = panel.style.display === 'block';
+        panel.style.display = open ? 'none' : 'block';
+        btn.classList.toggle('is-selected', !open);
+        btn.setAttribute('aria-expanded', String(!open));
+      });
+      cerrar.addEventListener('click', function () {
+        panel.style.display = 'none';
+        btn.classList.remove('is-selected');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

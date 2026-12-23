@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timbres UY · R2 V5 oscuro · Demanda civil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1220;
+      --surface: #121C2E;
+      --surface-subtle: #19263C;
+      --accent: #5AB4D6;
+      --accent-hover: #74C4E2;
+      --accent-fill: #226682;
+      --accent-fill-border: #388CAE;
+      --accent-soft: rgba(90, 180, 214, 0.14);
+      --accent-border: rgba(90, 180, 214, 0.34);
+      --text: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: #1E2C44;
+      --border-strong: #2D3F5E;
+      --shadow-sm: 0 1px 2px rgba(2, 6, 15, 0.35);
+      --shadow-md: 0 4px 14px rgba(2, 6, 15, 0.45);
+      --shadow-popover: 0 16px 38px rgba(2, 6, 15, 0.65), 0 2px 10px rgba(2, 6, 15, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color-scheme: dark;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent-fill);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* Main Container */
+    .main {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 36px 32px 120px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Hero Search Section */
+    .search-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(90, 180, 214, 0.18), var(--shadow-md);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 16px 48px 16px 50px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      border-radius: 12px;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .search-input:focus {
+      outline: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 14px;
+      appearance: none;
+      border: 0;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .examples-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .examples-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .example-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .example-chip:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .example-chip.is-active {
+      background: var(--accent-fill);
+      border-color: var(--accent-fill-border);
+      color: #FFFFFF;
+    }
+
+    /* V5 Two-Column Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 276px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sidebar Filters */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .filter-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-block + .filter-block {
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .amount-field {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--accent);
+      border-radius: 8px;
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 0 0 3px rgba(90, 180, 214, 0.16);
+    }
+
+    .amount-prefix {
+      padding: 9px 10px 9px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-right: 1px solid var(--accent-border);
+    }
+
+    .amount-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .amount-input:focus {
+      outline: none;
+    }
+
+    .amount-hint {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      user-select: none;
+      padding: 2px 0;
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent-fill);
+      border-color: var(--accent-fill-border);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.2 6.2L4.8 8.8L9.8 3.4' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    /* Results Column */
+    .results-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 24px;
+    }
+
+    .results-count {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clear-filters-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .clear-filters-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tramite-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tramite-title {
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .fee-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fee-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 0;
+      border-top: 1px solid var(--surface-subtle);
+    }
+
+    .fee-row:first-child {
+      border-top: 0;
+      padding-top: 2px;
+    }
+
+    .fee-row:last-child {
+      padding-bottom: 2px;
+    }
+
+    .fee-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .fee-right {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fee-amount {
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .scale-trigger {
+      appearance: none;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scale-trigger:hover,
+    .scale-trigger[aria-expanded="true"] {
+      background: var(--accent-fill);
+      border-color: var(--accent-fill-border);
+      color: #FFFFFF;
+    }
+
+    .status-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Scale Popover */
+    .scale-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 410px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: var(--shadow-popover);
+      padding: 16px;
+      z-index: 40;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .popover-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .popover-close {
+      appearance: none;
+      border: 0;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popover-close:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .scale-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scale-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+
+    .scale-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .scale-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .scale-table tr.is-highlighted td {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .scale-table tr.is-highlighted td:first-child {
+      border-top-left-radius: 6px;
+      border-bottom-left-radius: 6px;
+    }
+
+    .scale-table tr.is-highlighted td:last-child {
+      border-top-right-radius: 6px;
+      border-bottom-right-radius: 6px;
+    }
+
+    .scale-table tr.is-long-note td:last-child {
+      white-space: normal;
+      font-size: 11.5px;
+      line-height: 1.35;
+      max-width: 210px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Discreet Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 32px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#" class="brand" aria-label="Timbres UY inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 20h14"/>
+              <path d="M7 16h10v4H7z"/>
+              <path d="M10 16v-4a2 2 0 1 1 4 0v4"/>
+              <circle cx="12" cy="7" r="3"/>
+            </svg>
+          </span>
+          <span class="brand-name">Timbres UY</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="search-hero" aria-label="Buscador de timbres">
+        <h1 class="hero-title">¿Qué timbres lleva este trámite y cuánto pago?</h1>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            value="demanda civil"
+            placeholder="Buscá un trámite, ej. demanda civil, carta poder..."
+            aria-label="Buscar trámite"
+          >
+          <button type="button" id="search-clear" class="search-clear" aria-label="Limpiar búsqueda">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="examples-row" aria-label="Ejemplos de búsqueda">
+          <span class="examples-label">Ejemplos:</span>
+          <button type="button" class="example-chip is-active" data-query="demanda civil">demanda civil</button>
+          <button type="button" class="example-chip" data-query="carta poder">carta poder</button>
+          <button type="button" class="example-chip" data-query="declaración jurada">declaración jurada</button>
+          <button type="button" class="example-chip" data-query="certificado médico">certificado médico</button>
+          <button type="button" class="example-chip" data-query="sucesión">sucesión</button>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <aside class="sidebar" aria-label="Filtros y monto">
+          <div class="filter-block">
+            <label class="filter-title" for="monto-asunto">Monto del asunto (aproximado)</label>
+            <div class="amount-field">
+              <span class="amount-prefix">$</span>
+              <input
+                id="monto-asunto"
+                class="amount-input"
+                type="text"
+                inputmode="numeric"
+                value="300.000"
+                placeholder="Ej. 300.000"
+              >
+            </div>
+            <p class="amount-hint">Opcional. Si lo completás, calculamos el escalón del impuesto judicial.</p>
+          </div>
+
+          <div class="filter-block">
+            <h2 class="filter-title">Tipo de trámite</h2>
+            <div class="check-list">
+              <label class="check-item">
+                <input type="checkbox" name="tipo" value="Judiciales">
+                <span>Judiciales</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="tipo" value="Notariales">
+                <span>Notariales</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="tipo" value="Certificados y recetas">
+                <span>Certificados y recetas</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="tipo" value="Declaraciones y registros">
+                <span>Declaraciones y registros</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h2 class="filter-title">Organismo</h2>
+            <div class="check-list">
+              <label class="check-item">
+                <input type="checkbox" name="organismo" value="Poder Judicial">
+                <span>Poder Judicial</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="organismo" value="Caja de Profesionales">
+                <span>Caja de Profesionales</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" name="organismo" value="Caja Notarial">
+                <span>Caja Notarial</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <section class="results-col" aria-label="Resultados">
+          <div class="results-header">
+            <p class="results-count" id="results-count">1 resultado para «demanda civil»</p>
+            <button type="button" id="clear-filters" class="clear-filters-btn">Limpiar filtros</button>
+          </div>
+          <div class="cards-list" id="cards-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      No es una fuente oficial. Valores al 22/12/2026.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var ESCALA_JUDICIAL = [
+        { max: 115969, label: 'Hasta $ 115.969', monto: '$ 130', val: 130 },
+        { max: 227802, label: 'Hasta $ 227.802', monto: '$ 388', val: 388 },
+        { max: 574899, label: 'Hasta $ 574.899', monto: '$ 575', val: 575 },
+        { max: 1161396, label: 'Hasta $ 1.161.396', monto: '$ 789', val: 789 },
+        { max: 2312769, label: 'Hasta $ 2.312.769', monto: '$ 901', val: 901 },
+        { max: 5798630, label: 'Hasta $ 5.798.630', monto: '$ 1.190', val: 1190 },
+        { max: Infinity, label: 'Más de $ 5.798.630', monto: '$ 1.190 + $ 309 por cada $ 2.312.769 o fracción que exceda', val: null, longNote: true }
+      ];
+
+      var ESCALA_NOTARIAL = [
+        { ur: '0,5 UR', monto: '$ 183' },
+        { ur: '1 UR', monto: '$ 365' },
+        { ur: '2 UR', monto: '$ 730' },
+        { ur: '3 UR', monto: '$ 1.095' },
+        { ur: '4 UR', monto: '$ 1.460' },
+        { ur: '6 UR', monto: '$ 2.191' },
+        { ur: '12 UR', monto: '$ 4.381' }
+      ];
+
+      var TRAMITES = [
+        {
+          id: 'demanda-civil',
+          nombre: 'Demanda civil',
+          tipo: 'Judiciales',
+          organismos: ['Poder Judicial', 'Caja de Profesionales'],
+          items: [
+            { nombre: 'Tasa judicial', monto: '$ 742', confirmado: true },
+            { nombre: 'Impuesto judicial', monto: 'según escala', confirmado: true, scaleType: 'judicial' },
+            { nombre: 'Timbre profesional', monto: '$ 270', confirmado: true },
+            { nombre: 'Vicésima', monto: '5 % del honorario, mín. $ 1.030', confirmado: true }
+          ]
+        },
+        {
+          id: 'sucesion',
+          nombre: 'Sucesión',
+          tipo: 'Judiciales',
+          organismos: ['Poder Judicial', 'Caja de Profesionales'],
+          items: [
+            { nombre: 'Tasa judicial', monto: '$ 742', confirmado: true },
+            { nombre: 'Impuesto judicial', monto: 'según escala', confirmado: true, scaleType: 'judicial' },
+            { nombre: 'Timbre profesional', monto: '$ 270', confirmado: true },
+            { nombre: 'Vicésima', monto: '5 %, mín. $ 1.030', confirmado: true }
+          ]
+        },
+        {
+          id: 'carta-poder-automotor',
+          nombre: 'Carta poder automotor',
+          tipo: 'Notariales',
+          organismos: ['Caja Notarial'],
+          items: [
+            { nombre: 'Montepío', monto: '$ 1.460 (4 UR)', confirmado: false, scaleType: 'notarial', highlightUr: '4 UR' }
+          ]
+        },
+        {
+          id: 'carta-poder-motos',
+          nombre: 'Carta poder motos',
+          tipo: 'Notariales',
+          organismos: ['Caja Notarial'],
+          items: [
+            { nombre: 'Montepío', monto: '$ 1.095 (3 UR)', confirmado: false, scaleType: 'notarial', highlightUr: '3 UR' }
+          ]
+        },
+        {
+          id: 'declaracion-jurada',
+          nombre: 'Declaración jurada',
+          tipo: 'Declaraciones y registros',
+          organismos: ['Caja de Profesionales'],
+          items: [
+            { nombre: 'Timbre profesional', monto: '$ 270', confirmado: true }
+          ]
+        },
+        {
+          id: 'certificado-medico',
+          nombre: 'Certificado médico',
+          tipo: 'Certificados y recetas',
+          organismos: ['Caja de Profesionales'],
+          items: [
+            { nombre: 'Timbre profesional', monto: '$ 170', confirmado: true }
+          ]
+        }
+      ];
+
+      var ICON_CHECK = '<span class="status-icon" title="Confirmado" aria-label="Confirmado"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.2L6.4 11.4L12.8 4.6" stroke="#5AB4D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      var ICON_CLOCK = '<span class="status-icon" title="Pendiente" aria-label="Pendiente"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.8" stroke="#94A3B8" stroke-width="1.5"/><path d="M8 4.8V8.2L10.3 9.6" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+      var searchInput = document.getElementById('search-input');
+      var searchClear = document.getElementById('search-clear');
+      var montoInput = document.getElementById('monto-asunto');
+      var cardsList = document.getElementById('cards-list');
+      var resultsCount = document.getElementById('results-count');
+      var clearFiltersBtn = document.getElementById('clear-filters');
+      var exampleChips = document.querySelectorAll('.example-chip');
+      var tipoChecks = document.querySelectorAll('input[name="tipo"]');
+      var orgChecks = document.querySelectorAll('input[name="organismo"]');
+
+      // Opened by default on Pantalla 2: Impuesto judicial of Demanda civil
+      var openPopoverId = 'demanda-civil-1';
+
+      function normalizeText(str) {
+        return (str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .trim();
+      }
+
+      function parseMonto(raw) {
+        var digits = (raw || '').replace(/[^\d]/g, '');
+        if (!digits) return null;
+        var num = parseInt(digits, 10);
+        return isNaN(num) || num <= 0 ? null : num;
+      }
+
+      function calcJudicialRow(monto) {
+        if (!monto) return null;
+        for (var i = 0; i < ESCALA_JUDICIAL.length; i++) {
+          if (monto <= ESCALA_JUDICIAL[i].max) {
+            if (ESCALA_JUDICIAL[i].val !== null) {
+              return { index: i, montoText: ESCALA_JUDICIAL[i].monto };
+            }
+            var excedente = monto - 5798630;
+            var fracciones = Math.ceil(excedente / 2312769);
+            var total = 1190 + fracciones * 309;
+            return { index: i, montoText: '$ ' + total.toLocaleString('es-UY') };
+          }
+        }
+        return null;
+      }
+
+      function buildPopoverHtml(item, key, judicialCalc) {
+        var isJudicial = item.scaleType === 'judicial';
+        var title = isJudicial ? 'Escala del impuesto judicial' : 'Escala notarial (montepío por UR)';
+        var rowsHtml = '';
+
+        if (isJudicial) {
+          ESCALA_JUDICIAL.forEach(function (row, idx) {
+            var active = judicialCalc && judicialCalc.index === idx;
+            var cls = [];
+            if (active) cls.push('is-highlighted');
+            if (row.longNote) cls.push('is-long-note');
+            rowsHtml += '<tr class="' + cls.join(' ') + '">' +
+              '<td>' + row.label + '</td>' +
+              '<td>' + row.monto + '</td>' +
+              '</tr>';
+          });
+        } else {
+          ESCALA_NOTARIAL.forEach(function (row) {
+            var active = item.highlightUr === row.ur;
+            rowsHtml += '<tr class="' + (active ? 'is-highlighted' : '') + '">' +
+              '<td>' + row.ur + '</td>' +
+              '<td>' + row.monto + '</td>' +
+              '</tr>';
+          });
+        }
+
+        return '<div class="scale-popover" id="popover-' + key + '" role="dialog" aria-label="' + title + '">' +
+          '<div class="popover-header">' +
+            '<h4 class="popover-title">' + title + '</h4>' +
+            '<button type="button" class="popover-close" data-close-popover="' + key + '" aria-label="Cerrar escala">' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+            '</button>' +
+          '</div>' +
+          '<table class="scale-table"><tbody>' + rowsHtml + '</tbody></table>' +
+        '</div>';
+      }
+
+      function render() {
+        var q = normalizeText(searchInput.value);
+        searchClear.hidden = !searchInput.value.trim();
+
+        exampleChips.forEach(function (chip) {
+          chip.classList.toggle('is-active', normalizeText(chip.getAttribute('data-query')) === q && q !== '');
+        });
+
+        var selectedTipos = Array.from(tipoChecks).filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+        var selectedOrgs = Array.from(orgChecks).filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+        var montoVal = parseMonto(montoInput.value);
+        var judicialCalc = calcJudicialRow(montoVal);
+
+        var filtered = TRAMITES.filter(function (t) {
+          var matchQuery = !q || normalizeText(t.nombre).indexOf(q) !== -1;
+          var matchTipo = selectedTipos.length === 0 || selectedTipos.indexOf(t.tipo) !== -1;
+          var matchOrg = selectedOrgs.length === 0 || t.organismos.some(function (o) { return selectedOrgs.indexOf(o) !== -1; });
+          return matchQuery && matchTipo && matchOrg;
+        });
+
+        var hasFilters = q !== '' || selectedTipos.length > 0 || selectedOrgs.length > 0 || montoVal !== null;
+        clearFiltersBtn.hidden = !hasFilters;
+
+        if (q) {
+          resultsCount.textContent = filtered.length === 1
+            ? '1 resultado para «' + searchInput.value.trim() + '»'
+            : filtered.length + ' resultados para «' + searchInput.value.trim() + '»';
+        } else {
+          resultsCount.textContent = filtered.length === 1
+            ? '1 trámite disponible'
+            : filtered.length + ' trámites disponibles';
+        }
+
+        if (filtered.length === 0) {
+          cardsList.innerHTML = '<div class="empty-state"><p>No encontramos trámites con esos filtros.</p></div>';
+          return;
+        }
+
+        var html = '';
+        filtered.forEach(function (t) {
+          html += '<article class="tramite-card">';
+          html += '<h3 class="tramite-title">' + t.nombre + '</h3>';
+          html += '<div class="fee-list">';
+          t.items.forEach(function (item, idx) {
+            var key = t.id + '-' + idx;
+            var displayAmount = item.monto;
+            if (item.scaleType === 'judicial' && judicialCalc) {
+              displayAmount = judicialCalc.montoText;
+            }
+            var iconHtml = item.confirmado ? ICON_CHECK : ICON_CLOCK;
+            var isOpen = openPopoverId === key;
+
+            html += '<div class="fee-row">';
+            html += '<span class="fee-name">' + item.nombre + '</span>';
+            html += '<div class="fee-right">';
+
+            if (item.scaleType) {
+              html += '<button type="button" class="scale-trigger" data-popover-key="' + key + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+                '<span>' + displayAmount + '</span>' +
+                '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              '</button>';
+              if (isOpen) {
+                html += buildPopoverHtml(item, key, judicialCalc);
+              }
+            } else {
+              html += '<span class="fee-amount">' + displayAmount + '</span>';
+            }
+
+            html += iconHtml;
+            html += '</div></div>';
+          });
+          html += '</div></article>';
+        });
+
+        cardsList.innerHTML = html;
+      }
+
+      searchInput.addEventListener('input', function () {
+        openPopoverId = null;
+        render();
+      });
+
+      searchClear.addEventListener('click', function () {
+        searchInput.value = '';
+        openPopoverId = null;
+        render();
+        searchInput.focus();
+      });
+
+      montoInput.addEventListener('input', function () {
+        render();
+      });
+
+      exampleChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          searchInput.value = chip.getAttribute('data-query');
+          openPopoverId = null;
+          render();
+        });
+      });
+
+      tipoChecks.forEach(function (c) { c.addEventListener('change', function () { openPopoverId = null; render(); }); });
+      orgChecks.forEach(function (c) { c.addEventListener('change', function () { openPopoverId = null; render(); }); });
+
+      clearFiltersBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        montoInput.value = '';
+        tipoChecks.forEach(function (c) { c.checked = false; });
+        orgChecks.forEach(function (c) { c.checked = false; });
+        openPopoverId = null;
+        render();
+      });
+
+      cardsList.addEventListener('click', function (e) {
+        var trigger = e.target.closest('[data-popover-key]');
+        if (trigger) {
+          var key = trigger.getAttribute('data-popover-key');
+          openPopoverId = openPopoverId === key ? null : key;
+          render();
+          return;
+        }
+        var closeBtn = e.target.closest('[data-close-popover]');
+        if (closeBtn) {
+          openPopoverId = null;
+          render();
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!openPopoverId) return;
+        if (!e.target.closest('.fee-right')) {
+          openPopoverId = null;
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timbres UY — R2 V1 A1+B1 · Carta poder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F9FA;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F4F6;
+      --accent: #1F5F7A;
+      --accent-hover: #17495E;
+      --accent-soft: #EBF3F6;
+      --accent-border: #B8D2DD;
+      --text: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 12px 32px rgba(17, 24, 39, 0.10), 0 2px 8px rgba(17, 24, 39, 0.05);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-tagline {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 32px 120px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Search Hero */
+    .search-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-bar-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      align-items: stretch;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-bar-card:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(31, 95, 122, 0.12);
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      position: relative;
+    }
+
+    .search-icon {
+      color: var(--accent);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .search-input::placeholder {
+      color: #9CA3AF;
+      font-weight: 400;
+    }
+
+    .clear-btn {
+      appearance: none;
+      border: 0;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .clear-btn.is-visible {
+      display: flex;
+    }
+
+    .clear-btn:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .amount-input-wrap {
+      border-left: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      background: #FAFBFB;
+      border-top-right-radius: var(--radius-lg);
+      border-bottom-right-radius: var(--radius-lg);
+    }
+
+    .amount-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .amount-field-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .currency-prefix {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .amount-input {
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amount-input::placeholder {
+      color: #9CA3AF;
+      font-weight: 400;
+    }
+
+    /* Examples row */
+    .examples-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .examples-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .example-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .example-chip:hover,
+    .example-chip.is-active {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Filters (V1: chips below search) */
+    .filters-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-group-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 112px;
+    }
+
+    .filter-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-chip.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Results List (V1: compact list, one row per trámite with amounts inline) */
+    .results-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .results-count {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .results-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .result-row:last-child {
+      border-bottom: 0;
+    }
+
+    .result-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      flex-shrink: 0;
+      min-width: 180px;
+    }
+
+    .result-items {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px 10px;
+    }
+
+    .fee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      position: relative;
+    }
+
+    .fee-sep {
+      color: #D1D5DB;
+      font-size: 13px;
+      user-select: none;
+    }
+
+    .fee-name {
+      color: var(--text-secondary);
+    }
+
+    .fee-value {
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fee-scale-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fee-scale-trigger:hover {
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .status-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .status-icon--confirmed {
+      color: var(--accent);
+    }
+
+    .status-icon--pending {
+      color: #9CA3AF;
+    }
+
+    /* Scale Popover */
+    .scale-popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 300px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 16px 18px;
+      z-index: 40;
+      display: none;
+    }
+
+    .scale-popover::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      right: 54px;
+      transform: rotate(45deg);
+      width: 10px;
+      height: 10px;
+      background: var(--surface);
+      border-left: 1px solid var(--border-strong);
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .scale-popover.is-open {
+      display: block;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .popover-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .popover-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scale-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .scale-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scale-row.is-highlighted {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--accent-border);
+    }
+
+    .scale-row-range {
+      flex: 1;
+    }
+
+    .scale-row-amount {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 32px 28px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#" class="brand" onclick="return false;">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 20h14"/>
+              <path d="M7 16h10l-1-4H8l-1 4z"/>
+              <path d="M12 12V7a3 3 0 1 0-3-3"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Timbres UY</span>
+            <span class="brand-tagline">¿Qué timbres lleva este trámite y cuánto pago?</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="search-section" aria-label="Buscador de trámites">
+        <div class="search-bar-card">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+            </span>
+            <input
+              id="searchInput"
+              type="text"
+              class="search-input"
+              value="carta poder"
+              placeholder="Ej. demanda civil, carta poder, sucesión..."
+              autocomplete="off"
+              aria-label="Buscar trámite"
+            >
+            <button id="clearSearchBtn" type="button" class="clear-btn is-visible" aria-label="Limpiar búsqueda">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="amount-input-wrap">
+            <label for="amountInput" class="amount-label">Monto del asunto (aproximado)</label>
+            <div class="amount-field-row">
+              <span class="currency-prefix">$</span>
+              <input
+                id="amountInput"
+                type="text"
+                inputmode="numeric"
+                class="amount-input"
+                placeholder="Ej. 300.000"
+                autocomplete="off"
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="examples-row">
+          <span class="examples-label">Probá con:</span>
+          <button type="button" class="example-chip" data-query="demanda civil">demanda civil</button>
+          <button type="button" class="example-chip is-active" data-query="carta poder">carta poder</button>
+          <button type="button" class="example-chip" data-query="declaración jurada">declaración jurada</button>
+          <button type="button" class="example-chip" data-query="certificado médico">certificado médico</button>
+          <button type="button" class="example-chip" data-query="sucesión">sucesión</button>
+        </div>
+
+        <div class="filters-bar" aria-label="Filtros">
+          <div class="filter-group" role="group" aria-label="Tipo de trámite">
+            <span class="filter-group-label">Tipo de trámite</span>
+            <button type="button" class="filter-chip is-active" data-filter-type="tipo" data-value="todos">Todos</button>
+            <button type="button" class="filter-chip" data-filter-type="tipo" data-value="Judiciales">Judiciales</button>
+            <button type="button" class="filter-chip" data-filter-type="tipo" data-value="Notariales">Notariales</button>
+            <button type="button" class="filter-chip" data-filter-type="tipo" data-value="Certificados y recetas">Certificados y recetas</button>
+            <button type="button" class="filter-chip" data-filter-type="tipo" data-value="Declaraciones y registros">Declaraciones y registros</button>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Organismo">
+            <span class="filter-group-label">Organismo</span>
+            <button type="button" class="filter-chip is-active" data-filter-type="organismo" data-value="todos">Todos</button>
+            <button type="button" class="filter-chip" data-filter-type="organismo" data-value="Poder Judicial">Poder Judicial</button>
+            <button type="button" class="filter-chip" data-filter-type="organismo" data-value="Caja de Profesionales">Caja de Profesionales</button>
+            <button type="button" class="filter-chip" data-filter-type="organismo" data-value="Caja Notarial">Caja Notarial</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-section" aria-label="Resultados">
+        <div class="results-header">
+          <span id="resultsCount" class="results-count">2 trámites encontrados</span>
+        </div>
+        <div id="resultsList" class="results-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      No es una fuente oficial. Valores al 22/12/2026.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const JUDICIAL_SCALE = [
+        { max: 115969, label: 'Hasta $ 115.969', amount: '$ 130', value: 130 },
+        { max: 227802, label: 'Hasta $ 227.802', amount: '$ 388', value: 388 },
+        { max: 574899, label: 'Hasta $ 574.899', amount: '$ 575', value: 575 },
+        { max: 1161396, label: 'Hasta $ 1.161.396', amount: '$ 789', value: 789 },
+        { max: 2312769, label: 'Hasta $ 2.312.769', amount: '$ 901', value: 901 },
+        { max: 5798630, label: 'Hasta $ 5.798.630', amount: '$ 1.190', value: 1190 },
+        { max: Infinity, label: 'Más de $ 5.798.630', amount: '$ 1.190 + $ 309 c/ $ 2.312.769', value: null }
+      ];
+
+      const NOTARIAL_SCALE = [
+        { ur: 0.5, label: '0,5 UR', amount: '$ 183' },
+        { ur: 1, label: '1 UR', amount: '$ 365' },
+        { ur: 2, label: '2 UR', amount: '$ 730' },
+        { ur: 3, label: '3 UR', amount: '$ 1.095' },
+        { ur: 4, label: '4 UR', amount: '$ 1.460' },
+        { ur: 6, label: '6 UR', amount: '$ 2.191' },
+        { ur: 12, label: '12 UR', amount: '$ 4.381' }
+      ];
+
+      const TRAMITES = [
+        {
+          id: 'demanda-civil',
+          nombre: 'Demanda civil',
+          tipo: 'Judiciales',
+          organismos: ['Poder Judicial', 'Caja de Profesionales'],
+          items: [
+            { nombre: 'Tasa judicial', valor: '$ 742', estado: 'confirmado' },
+            { nombre: 'Impuesto judicial', tipoEscala: 'judicial', estado: 'confirmado' },
+            { nombre: 'Timbre profesional', valor: '$ 270', estado: 'confirmado' },
+            { nombre: 'Vicésima', valor: '5 % del honorario, mín. $ 1.030', estado: 'confirmado' }
+          ]
+        },
+        {
+          id: 'sucesion',
+          nombre: 'Sucesión',
+          tipo: 'Judiciales',
+          organismos: ['Poder Judicial', 'Caja de Profesionales'],
+          items: [
+            { nombre: 'Tasa judicial', valor: '$ 742', estado: 'confirmado' },
+            { nombre: 'Impuesto judicial', tipoEscala: 'judicial', estado: 'confirmado' },
+            { nombre: 'Timbre profesional', valor: '$ 270', estado: 'confirmado' },
+            { nombre: 'Vicésima', valor: '5 %, mín. $ 1.030', estado: 'confirmado' }
+          ]
+        },
+        {
+          id: 'carta-poder-automotor',
+          nombre: 'Carta poder automotor',
+          tipo: 'Notariales',
+          organismos: ['Caja Notarial'],
+          items: [
+            { nombre: 'Montepío', valor: '$ 1.460 (4 UR)', tipoEscala: 'notarial', ur: 4, estado: 'pendiente' }
+          ]
+        },
+        {
+          id: 'carta-poder-motos',
+          nombre: 'Carta poder motos',
+          tipo: 'Notariales',
+          organismos: ['Caja Notarial'],
+          items: [
+            { nombre: 'Montepío', valor: '$ 1.095 (3 UR)', tipoEscala: 'notarial', ur: 3, estado: 'pendiente' }
+          ]
+        },
+        {
+          id: 'declaracion-jurada',
+          nombre: 'Declaración jurada',
+          tipo: 'Declaraciones y registros',
+          organismos: ['Caja de Profesionales'],
+          items: [
+            { nombre: 'Timbre profesional', valor: '$ 270', estado: 'confirmado' }
+          ]
+        },
+        {
+          id: 'certificado-medico',
+          nombre: 'Certificado médico',
+          tipo: 'Certificados y recetas',
+          organismos: ['Caja de Profesionales'],
+          items: [
+            { nombre: 'Timbre profesional', valor: '$ 170', estado: 'confirmado' }
+          ]
+        }
+      ];
+
+      let state = {
+        query: 'carta poder',
+        amountRaw: '',
+        tipo: 'todos',
+        organismo: 'todos',
+        openPopoverKey: 'carta-poder-automotor__0'
+      };
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const amountInput = document.getElementById('amountInput');
+      const resultsList = document.getElementById('resultsList');
+      const resultsCount = document.getElementById('resultsCount');
+
+      function normalize(str) {
+        return (str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function parseAmount(raw) {
+        const digits = (raw || '').replace(/[^\d]/g, '');
+        if (!digits) return null;
+        return parseInt(digits, 10);
+      }
+
+      function formatNumber(n) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function getJudicialStep(amountNum) {
+        if (!amountNum || amountNum <= 0) return null;
+        for (let i = 0; i < JUDICIAL_SCALE.length; i++) {
+          if (amountNum <= JUDICIAL_SCALE[i].max) {
+            return { index: i, step: JUDICIAL_SCALE[i] };
+          }
+        }
+        return { index: JUDICIAL_SCALE.length - 1, step: JUDICIAL_SCALE[JUDICIAL_SCALE.length - 1] };
+      }
+
+      function iconCheck() {
+        return '<span class="status-icon status-icon--confirmed" title="Confirmado" aria-label="Confirmado"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>';
+      }
+
+      function iconClock() {
+        return '<span class="status-icon status-icon--pending" title="Pendiente" aria-label="Pendiente"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>';
+      }
+
+      function buildPopoverHtml(item, amountNum, isOpen) {
+        if (item.tipoEscala === 'judicial') {
+          const matched = getJudicialStep(amountNum);
+          const sub = amountNum ? 'Asunto: $ ' + formatNumber(amountNum) : 'Según monto del asunto';
+          const rows = JUDICIAL_SCALE.map(function (row, idx) {
+            const highlighted = matched && matched.index === idx ? ' is-highlighted' : '';
+            return '<div class="scale-row' + highlighted + '"><span class="scale-row-range">' + row.label + '</span><span class="scale-row-amount">' + row.amount + '</span></div>';
+          }).join('');
+          return '<div class="scale-popover' + (isOpen ? ' is-open' : '') + '"><div class="popover-header"><span class="popover-title">Escala · Impuesto judicial</span><span class="popover-sub">' + sub + '</span></div><div class="scale-rows">' + rows + '</div></div>';
+        }
+        if (item.tipoEscala === 'notarial') {
+          const rows = NOTARIAL_SCALE.map(function (row) {
+            const highlighted = item.ur === row.ur ? ' is-highlighted' : '';
+            return '<div class="scale-row' + highlighted + '"><span class="scale-row-range">' + row.label + '</span><span class="scale-row-amount">' + row.amount + '</span></div>';
+          }).join('');
+          return '<div class="scale-popover' + (isOpen ? ' is-open' : '') + '"><div class="popover-header"><span class="popover-title">Escala notarial · Montepío</span><span class="popover-sub">Por UR</span></div><div class="scale-rows">' + rows + '</div></div>';
+        }
+        return '';
+      }
+
+      function render() {
+        const q = normalize(state.query.trim());
+        const amountNum = parseAmount(state.amountRaw);
+
+        clearSearchBtn.classList.toggle('is-visible', state.query.length > 0);
+
+        const filtered = TRAMITES.filter(function (t) {
+          const matchQuery = !q || normalize(t.nombre).includes(q);
+          const matchTipo = state.tipo === 'todos' || t.tipo === state.tipo;
+          const matchOrg = state.organismo === 'todos' || t.organismos.includes(state.organismo);
+          return matchQuery && matchTipo && matchOrg;
+        });
+
+        resultsCount.textContent = filtered.length === 1
+          ? '1 trámite encontrado'
+          : filtered.length + ' trámites encontrados';
+
+        if (filtered.length === 0) {
+          resultsList.innerHTML = '<div class="empty-state">No encontramos trámites con esos filtros. Probá limpiar la búsqueda o cambiar de filtro.</div>';
+          return;
+        }
+
+        resultsList.innerHTML = filtered.map(function (t) {
+          const itemsHtml = t.items.map(function (item, idx) {
+            const sep = idx > 0 ? '<span class="fee-sep" aria-hidden="true">·</span>' : '';
+            const statusHtml = item.estado === 'confirmado' ? iconCheck() : iconClock();
+            const key = t.id + '__' + idx;
+            const isOpen = state.openPopoverKey === key;
+
+            let valueText = item.valor;
+            if (item.tipoEscala === 'judicial') {
+              const matched = getJudicialStep(amountNum);
+              if (matched && matched.step.value !== null) {
+                valueText = matched.step.amount;
+              } else if (matched && matched.step.value === null) {
+                valueText = 'Más de $ 1.190';
+              } else {
+                valueText = 'según escala';
+              }
+            }
+
+            const valueHtml = item.tipoEscala
+              ? '<span class="fee-scale-trigger" data-popover-key="' + key + '">' + valueText + '</span>'
+              : '<span class="fee-value">' + valueText + '</span>';
+
+            const popoverHtml = item.tipoEscala ? buildPopoverHtml(item, amountNum, isOpen) : '';
+
+            return sep +
+              '<div class="fee-item" data-fee-key="' + key + '">' +
+                '<span class="fee-name">' + item.nombre + '</span> ' +
+                valueHtml +
+                statusHtml +
+                popoverHtml +
+              '</div>';
+          }).join('');
+
+          return '<div class="result-row"><div class="result-title">' + t.nombre + '</div><div class="result-items">' + itemsHtml + '</div></div>';
+        }).join('');
+      }
+
+      searchInput.addEventListener('input', function (e) {
+        state.query = e.target.value;
+        state.openPopoverKey = null;
+        render();
+      });
+
+      clearSearchBtn.addEventListener('click', function () {
+        state.query = '';
+        searchInput.value = '';
+        state.openPopoverKey = null;
+        render();
+        searchInput.focus();
+      });
+
+      amountInput.addEventListener('input', function (e) {
+        const digits = e.target.value.replace(/[^\d]/g, '');
+        state.amountRaw = digits;
+        e.target.value = digits ? formatNumber(parseInt(digits, 10)) : '';
+        render();
+      });
+
+      document.querySelectorAll('.example-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.query = btn.getAttribute('data-query');
+          searchInput.value = state.query;
+          state.openPopoverKey = null;
+          render();
+        });
+      });
+
+      document.querySelectorAll('.filter-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filterType = btn.getAttribute('data-filter-type');
+          const value = btn.getAttribute('data-value');
+          state[filterType] = value;
+          document.querySelectorAll('.filter-chip[data-filter-type="' + filterType + '"]').forEach(function (other) {
+            other.classList.toggle('is-active', other === btn);
+          });
+          state.openPopoverKey = null;
+          render();
+        });
+      });
+
+      resultsList.addEventListener('click', function (e) {
+        const trigger = e.target.closest('[data-popover-key]');
+        if (trigger) {
+          e.stopPropagation();
+          const key = trigger.getAttribute('data-popover-key');
+          state.openPopoverKey = state.openPopoverKey === key ? null : key;
+          render();
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.scale-popover') && !e.target.closest('[data-popover-key]')) {
+          if (state.openPopoverKey !== null) {
+            state.openPopoverKey = null;
+            render();
+          }
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

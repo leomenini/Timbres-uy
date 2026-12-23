@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sucesiones — Calculadora (Midnight Navy)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'night': '#0F172A',
+            'night-card': '#1E293B',
+            'night-elevated': '#273549',
+            'night-border': '#334155',
+            'ice': '#F8FAFC',
+            'ice-muted': '#94A3B8',
+            'brass': '#F59E0B',
+            'mint': '#34D399',
+          },
+          fontFamily: {
+            'headline': ['"Space Grotesk"', 'sans-serif'],
+            'body': ['"DM Sans"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-night text-ice font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Dark Bar -->
+    <header class="border-b border-night-border bg-night-card">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="#" class="inline-flex items-center gap-2 text-sm text-brass hover:underline">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+          Directorio
+        </a>
+        <span class="font-mono text-xs text-mint">TRÁMITE JUDICIAL · VIGENCIA 2026</span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-8 flex flex-col gap-8">
+
+      <!-- Calculator-First Hero -->
+      <section class="bg-night-card border border-night-border rounded-xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-2">
+          <span class="text-xs font-mono uppercase tracking-wider text-brass">Liquidación interactiva</span>
+          <h1 class="font-headline font-bold text-3xl text-ice">Sucesiones</h1>
+          <p class="text-sm text-ice-muted">Ajustá la cuantía del acervo para calcular en tiempo real el total de timbres y tasas.</p>
+        </div>
+
+        <div class="lg:col-span-6 bg-night-elevated border border-night-border rounded-xl p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-4">
+            <label for="calc-range" class="text-xs font-medium text-ice-muted">Cuantía estimada ($)</label>
+            <span id="calc-val-label" class="font-mono font-semibold text-lg text-ice tabular-nums">$ 400.000</span>
+          </div>
+          <input id="calc-range" type="range" min="25000" max="1500000" step="25000" value="400000" class="w-full accent-amber-500" />
+          <div class="flex items-baseline justify-between pt-3 border-t border-night-border">
+            <span class="text-sm text-ice-muted">Total a abonar</span>
+            <span id="calc-total" class="font-mono font-bold text-3xl text-brass tabular-nums">$ 1.910</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Column Stamp Matrix -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+        <article class="bg-night-card border border-night-border rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono text-mint">CJPPU</span>
+            <h2 class="font-headline font-semibold text-lg text-ice mt-1">Timbre Profesional</h2>
+            <p class="text-sm text-ice-muted mt-1">Ley 17.738 art. 71 · Escrito de inicio</p>
+          </div>
+          <div class="font-mono font-bold text-2xl text-ice tabular-nums">$ 270</div>
+        </article>
+
+        <article class="bg-night-card border border-brass/50 rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono text-brass">PODER JUDICIAL</span>
+            <h2 class="font-headline font-semibold text-lg text-ice mt-1">Tasa Judicial</h2>
+            <p id="calc-tasa-desc" class="text-sm text-ice-muted mt-1">Tramo: $ 200.001 a $ 600.000</p>
+          </div>
+          <div id="calc-tasa-val" class="font-mono font-bold text-2xl text-brass tabular-nums">$ 1.450</div>
+        </article>
+
+        <article class="bg-night-card border border-night-border rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono text-mint">DGR</span>
+            <h2 class="font-headline font-semibold text-lg text-ice mt-1">Registro de Testamentos</h2>
+            <p class="text-sm text-ice-muted mt-1">Certificado obligatorio de vigencia</p>
+          </div>
+          <div class="font-mono font-bold text-2xl text-ice tabular-nums">$ 190</div>
+        </article>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const range = document.getElementById('calc-range');
+      const valLbl = document.getElementById('calc-val-label');
+      const totalEl = document.getElementById('calc-total');
+      const tasaDesc = document.getElementById('calc-tasa-desc');
+      const tasaVal = document.getElementById('calc-tasa-val');
+
+      function update() {
+        const v = Number(range.value);
+        let tasa = 520, desc = 'Tramo: Hasta $ 50.000';
+        if (v > 50000 && v <= 200000) { tasa = 980; desc = 'Tramo: $ 50.001 a $ 200.000'; }
+        else if (v > 200000 && v <= 600000) { tasa = 1450; desc = 'Tramo: $ 200.001 a $ 600.000'; }
+        else if (v > 600000) { tasa = 2400; desc = 'Tramo: Más de $ 600.000'; }
+        valLbl.textContent = '$ ' + v.toLocaleString('es-UY');
+        tasaDesc.textContent = desc;
+        tasaVal.textContent = '$ ' + tasa.toLocaleString('es-UY');
+        totalEl.textContent = '$ ' + (270 + tasa + 190).toLocaleString('es-UY');
+      }
+      range.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

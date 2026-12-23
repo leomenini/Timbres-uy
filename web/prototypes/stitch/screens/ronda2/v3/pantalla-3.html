@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timbres UY · Carta poder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+      --accent: #1F5F7A;
+      --accent-hover: #174B61;
+      --accent-soft: #EDF4F7;
+      --accent-border: #B8D4E0;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+      --shadow-popover: 0 16px 36px -6px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Minimal Top Header */
+    .topbar {
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Search Protagonist */
+    .search-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 8px 8px 8px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(31, 95, 122, 0.10);
+    }
+
+    .search-field-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .search-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 10px 0;
+      outline: none;
+    }
+
+    .monto-divider {
+      width: 1px;
+      height: 36px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .monto-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      min-width: 230px;
+      flex-shrink: 0;
+    }
+
+    .monto-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .monto-input-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .monto-prefix {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .monto-input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      padding: 0;
+      outline: none;
+    }
+
+    .monto-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* V3: Filtros como chips debajo del buscador */
+    .filters-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 13px;
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+
+    .filter-chip.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .filter-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-strong);
+      margin: 0 4px;
+    }
+
+    /* V3 Results: First large & expanded, others compact below */
+    .results-area {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      padding: 28px 32px;
+      position: relative;
+    }
+
+    .featured-title {
+      margin: 0 0 20px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    .item-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .status-icon-pending {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Interactive Scale Trigger */
+    .scale-trigger {
+      appearance: none;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .scale-trigger:hover,
+    .scale-trigger.is-open {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .scale-sub {
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .scale-chevron {
+      width: 14px;
+      height: 14px;
+      opacity: 0.85;
+    }
+
+    /* Popover de Escala Notarial */
+    .scale-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: var(--shadow-popover);
+      padding: 16px;
+      z-index: 40;
+      display: none;
+    }
+
+    .scale-popover.is-open {
+      display: block;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .popover-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .popover-close {
+      appearance: none;
+      border: 0;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .scale-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .scale-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+
+    .scale-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .scale-table td.col-val {
+      text-align: right;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .scale-table tr.is-highlighted {
+      background: var(--accent-soft);
+    }
+
+    .scale-table tr.is-highlighted td {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .scale-table tr.is-highlighted td:first-child {
+      border-top-left-radius: 6px;
+      border-bottom-left-radius: 6px;
+    }
+
+    .scale-table tr.is-highlighted td:last-child {
+      border-top-right-radius: 6px;
+      border-bottom-right-radius: 6px;
+    }
+
+    /* Compact Secondary Result Below */
+    .compact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      transition: border-color 120ms ease;
+    }
+
+    .compact-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .compact-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .compact-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .compact-right strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer {
+      width: 100%;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#" class="brand" aria-label="Timbres UY">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="3"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </span>
+          <span class="brand-name">Timbres UY</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Search Bar -->
+      <section aria-label="Buscador de trámites">
+        <div class="search-box">
+          <div class="search-field-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="busqueda"
+              class="search-input"
+              type="search"
+              value="carta poder"
+              placeholder="Escribí un trámite..."
+            >
+          </div>
+
+          <div class="monto-divider" aria-hidden="true"></div>
+
+          <div class="monto-field">
+            <label class="monto-label" for="monto-asunto">Monto del asunto (aproximado)</label>
+            <div class="monto-input-row">
+              <span class="monto-prefix">$</span>
+              <input
+                id="monto-asunto"
+                class="monto-input"
+                type="text"
+                inputmode="numeric"
+                placeholder="Opcional"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- V3: Filtros como chips debajo del buscador -->
+        <div class="filters-bar" aria-label="Filtros">
+          <button type="button" class="filter-chip">Judiciales</button>
+          <button type="button" class="filter-chip is-active">Notariales</button>
+          <button type="button" class="filter-chip">Certificados y recetas</button>
+          <button type="button" class="filter-chip">Declaraciones y registros</button>
+          <span class="filter-sep" aria-hidden="true"></span>
+          <button type="button" class="filter-chip">Poder Judicial</button>
+          <button type="button" class="filter-chip">Caja de Profesionales</button>
+          <button type="button" class="filter-chip">Caja Notarial</button>
+        </div>
+      </section>
+
+      <!-- V3 Results: First large & expanded, second compact below -->
+      <section class="results-area" aria-label="Resultados">
+        <!-- Featured Result -->
+        <article class="featured-card">
+          <h1 class="featured-title">Carta poder automotor</h1>
+
+          <div class="item-row">
+            <span class="item-name">Montepío</span>
+            <div class="item-right">
+              <button type="button" class="scale-trigger is-open" id="trigger-escala-notarial" aria-expanded="true" aria-controls="popover-escala-notarial">
+                <span>$ 1.460</span>
+                <span class="scale-sub">(4 UR)</span>
+                <svg class="scale-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4"/>
+                </svg>
+              </button>
+              <span class="status-icon-pending" title="Pendiente" aria-label="Pendiente">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M8 4.5V8L10.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+
+              <!-- Popover Escala Notarial abierto con 4 UR resaltado -->
+              <div class="scale-popover is-open" id="popover-escala-notarial" role="dialog" aria-label="Escala notarial (montepío por UR)">
+                <div class="popover-header">
+                  <h2 class="popover-title">Escala notarial (montepío por UR)</h2>
+                  <button type="button" class="popover-close" id="close-escala-notarial" aria-label="Cerrar">×</button>
+                </div>
+                <table class="scale-table">
+                  <tbody>
+                    <tr>
+                      <td>0,5 UR</td>
+                      <td class="col-val">$ 183</td>
+                    </tr>
+                    <tr>
+                      <td>1 UR</td>
+                      <td class="col-val">$ 365</td>
+                    </tr>
+                    <tr>
+                      <td>2 UR</td>
+                      <td class="col-val">$ 730</td>
+                    </tr>
+                    <tr>
+                      <td>3 UR</td>
+                      <td class="col-val">$ 1.095</td>
+                    </tr>
+                    <tr class="is-highlighted">
+                      <td>4 UR</td>
+                      <td class="col-val">$ 1.460</td>
+                    </tr>
+                    <tr>
+                      <td>6 UR</td>
+                      <td class="col-val">$ 2.191</td>
+                    </tr>
+                    <tr>
+                      <td>12 UR</td>
+                      <td class="col-val">$ 4.381</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Compact Result Below -->
+        <article class="compact-card">
+          <h2 class="compact-name">Carta poder motos</h2>
+          <div class="compact-right">
+            <span>Montepío <strong>$ 1.095</strong> (3 UR)</span>
+            <span class="status-icon-pending" title="Pendiente" aria-label="Pendiente">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 4.5V8L10.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      No es una fuente oficial. Valores al 22/12/2026.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var trigger = document.getElementById('trigger-escala-notarial');
+      var popover = document.getElementById('popover-escala-notarial');
+      var closeBtn = document.getElementById('close-escala-notarial');
+
+      function setOpen(open) {
+        popover.classList.toggle('is-open', open);
+        trigger.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+      }
+
+      trigger.addEventListener('click', function () {
+        setOpen(!popover.classList.contains('is-open'));
+      });
+
+      closeBtn.addEventListener('click', function () {
+        setOpen(false);
+      });
+
+      document.querySelectorAll('.filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chip.classList.toggle('is-active');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

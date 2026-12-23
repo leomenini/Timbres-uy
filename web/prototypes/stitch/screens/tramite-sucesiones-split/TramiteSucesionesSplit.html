@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sucesiones — Split Inspector (Civic Emerald)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'canvas': '#F8FAFC',
+            'card': '#FFFFFF',
+            'card-alt': '#F1F5F9',
+            'ink': '#0F172A',
+            'ink-muted': '#475569',
+            'border-line': '#CBD5E1',
+            'emerald-brand': '#0D5C4B',
+            'emerald-soft': '#E6F4F1',
+            'amber-accent': '#B45309',
+            'amber-soft': '#FEF3C7',
+          },
+          fontFamily: {
+            'headline': ['"Outfit"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'mono': ['"IBM Plex Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Contextual Header -->
+    <header class="bg-card border-b border-border-line sticky top-0 z-10">
+      <div class="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <a href="#" class="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-brand hover:underline">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+            Volver al buscador
+          </a>
+          <span class="text-border-line">|</span>
+          <span class="text-xs font-medium text-ink-muted">Trámite · Abogados · Judiciales</span>
+        </div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-soft text-emerald-brand">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">verified</span>
+          Verificado 2026
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Split Layout -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left: Procedural Timeline (7 cols) -->
+      <section class="lg:col-span-7 flex flex-col gap-6">
+        <div>
+          <h1 class="font-headline font-bold text-3xl text-ink">Sucesiones</h1>
+          <p class="text-sm text-ink-muted mt-1">Desglose de timbres y tasas por etapa procesal ante el Poder Judicial.</p>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <article class="bg-card border border-border-line rounded-xl p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-brand">Etapa 1 · Escrito inicial</span>
+              <span class="font-mono font-semibold text-base text-ink tabular-nums">$ 270</span>
+            </div>
+            <h2 class="font-headline font-semibold text-lg text-ink">Timbre Profesional (CJPPU)</h2>
+            <p class="text-sm text-ink-muted">Exigible en la primera comparecencia letrada. Ley 17.738 art. 71.</p>
+            <div class="text-xs text-ink-muted pt-2 border-t border-border-line">Pago: Timbre físico adherido al escrito o comprobante CJPPU.</div>
+          </article>
+
+          <article class="bg-card border border-border-line rounded-xl p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-brand">Etapa 2 · Según cuantía</span>
+              <span id="split-tasa-badge" class="font-mono font-semibold text-base text-emerald-brand tabular-nums">$ 1.450</span>
+            </div>
+            <h2 class="font-headline font-semibold text-lg text-ink">Tasa Judicial (Poder Judicial)</h2>
+            <p class="text-sm text-ink-muted">Se liquida según el monto imponible del acervo sucesorio en tramos vigentes.</p>
+            <div class="text-xs text-ink-muted pt-2 border-t border-border-line">Pago: Abitab, Redpagos o boleto electrónico del Poder Judicial.</div>
+          </article>
+
+          <article class="bg-card border border-border-line rounded-xl p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-brand">Etapa 3 · Vicentenario / Edictos</span>
+              <span class="font-mono font-semibold text-base text-ink tabular-nums">$ 190</span>
+            </div>
+            <h2 class="font-headline font-semibold text-lg text-ink">Timbre Registro de Testamentos</h2>
+            <p class="text-sm text-ink-muted">Solicitud de certificado de testamentos ante la Dirección General de Registros.</p>
+            <div class="text-xs text-ink-muted pt-2 border-t border-border-line">Pago: Timbre registral o pago en caja de DGR.</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Right: Sticky Scale Calculator (5 cols) -->
+      <aside class="lg:col-span-5 bg-card border border-border-line rounded-xl p-6 shadow-sm flex flex-col gap-5 lg:sticky lg:top-20">
+        <div>
+          <h2 class="font-headline font-semibold text-xl text-ink">Calculadora de cuantía</h2>
+          <p class="text-xs text-ink-muted mt-1">Ingresá el monto estimado del asunto para calcular la Tasa Judicial.</p>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span class="text-xs font-medium text-ink-muted">Monto del acervo ($)</span>
+          <input id="split-amount" type="number" min="0" step="10000" value="350000" class="w-full rounded-lg border-border-line bg-card-alt font-mono text-base text-ink px-3 py-2 focus:border-emerald-brand focus:ring-emerald-brand" />
+        </label>
+
+        <div class="p-4 rounded-lg bg-emerald-soft border border-emerald-brand/20 flex flex-col gap-2">
+          <div class="flex justify-between text-sm">
+            <span class="text-ink-muted">Tramo aplicable</span>
+            <span id="split-bracket" class="font-medium text-emerald-brand">Más de $ 200.000</span>
+          </div>
+          <div class="flex justify-between items-baseline pt-2 border-t border-emerald-brand/20">
+            <span class="text-sm font-medium text-ink">Total estimado de timbres</span>
+            <span id="split-total" class="font-mono font-bold text-2xl text-emerald-brand tabular-nums">$ 1.910</span>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const input = document.getElementById('split-amount');
+      const bracketEl = document.getElementById('split-bracket');
+      const tasaEl = document.getElementById('split-tasa-badge');
+      const totalEl = document.getElementById('split-total');
+
+      function calc() {
+        const v = Number(input.value) || 0;
+        let tasa = 520, label = 'Hasta $ 50.000';
+        if (v > 50000 && v <= 200000) { tasa = 980; label = '$ 50.001 a $ 200.000'; }
+        else if (v > 200000 && v <= 600000) { tasa = 1450; label = '$ 200.001 a $ 600.000'; }
+        else if (v > 600000) { tasa = 2400; label = 'Más de $ 600.000'; }
+        const total = 270 + tasa + 190;
+        bracketEl.textContent = label;
+        tasaEl.textContent = '$ ' + tasa.toLocaleString('es-UY');
+        totalEl.textContent = '$ ' + total.toLocaleString('es-UY');
+      }
+      input.addEventListener('input', calc);
+      calc();
+    })();
+  </script>
+</body>
+</html>

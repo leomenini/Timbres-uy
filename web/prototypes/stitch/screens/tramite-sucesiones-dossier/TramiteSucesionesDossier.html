@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sucesiones — Dossier Editorial (Ivory &amp; Burgundy)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ivory': '#FDFBF7',
+            'parchment': '#FFFFFF',
+            'rose-tint': '#F9F1F3',
+            'charcoal': '#1C1917',
+            'warm-grey': '#57534E',
+            'burgundy': '#881337',
+            'cobalt': '#1D4ED8',
+            'rule': '#E7E5E4',
+          },
+          fontFamily: {
+            'headline': ['"Libre Baskerville"', 'serif'],
+            'body': ['"Source Sans 3"', 'sans-serif'],
+            'mono': ['"IBM Plex Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-ivory text-charcoal font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Editorial Header -->
+    <header class="border-b border-rule bg-parchment">
+      <div class="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-burgundy hover:underline">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+          Timbres UY
+        </a>
+        <span class="font-mono text-xs text-warm-grey">Ficha de trámite · 2026</span>
+      </div>
+    </header>
+
+    <!-- Single-Column Editorial Dossier -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-6 py-10 flex flex-col gap-8">
+
+      <header class="flex flex-col gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-burgundy">Abogados · Judiciales</span>
+        <h1 class="font-headline font-bold text-3xl text-charcoal">Sucesiones</h1>
+        <p class="text-base text-warm-grey">Resumen ejecutivo de gravámenes exigibles para la tramitación sucesoria.</p>
+      </header>
+
+      <!-- Summary Banner with 1-Tap Presets -->
+      <section class="bg-rose-tint border border-burgundy/20 rounded-xl p-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-burgundy">Total estimado según cuantía</span>
+            <div id="dos-total" class="font-mono font-bold text-4xl text-burgundy mt-1 tabular-nums">$ 1.440</div>
+          </div>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Elegir cuantía">
+            <button data-tasa="520" type="button" class="dos-preset px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment border border-rule text-charcoal">Hasta $ 50.000</button>
+            <button data-tasa="980" type="button" class="dos-preset px-3 py-1.5 rounded-full text-xs font-semibold bg-burgundy text-white">Hasta $ 200.000</button>
+            <button data-tasa="2400" type="button" class="dos-preset px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment border border-rule text-charcoal">Más de $ 600.000</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clean Itemized Breakdown -->
+      <section class="bg-parchment border border-rule rounded-xl overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-rule text-xs font-semibold uppercase tracking-wider text-warm-grey bg-ivory">
+              <th class="py-3 px-5">Gravamen</th>
+              <th class="py-3 px-4">Organismo</th>
+              <th class="py-3 px-5 text-right">Importe</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-rule text-sm">
+            <tr>
+              <td class="py-3.5 px-5 font-semibold text-charcoal">Timbre Profesional</td>
+              <td class="py-3.5 px-4 text-warm-grey">CJPPU (Ley 17.738 art. 71)</td>
+              <td class="py-3.5 px-5 text-right font-mono font-semibold text-charcoal tabular-nums">$ 270</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5 font-semibold text-charcoal">Tasa Judicial</td>
+              <td class="py-3.5 px-4 text-warm-grey">Poder Judicial (según tramo)</td>
+              <td id="dos-tasa" class="py-3.5 px-5 text-right font-mono font-semibold text-burgundy tabular-nums">$ 980</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-5 font-semibold text-charcoal">Registro de Testamentos</td>
+              <td class="py-3.5 px-4 text-warm-grey">Dirección Gral. de Registros</td>
+              <td class="py-3.5 px-5 text-right font-mono font-semibold text-charcoal tabular-nums">$ 190</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Progressive Disclosure Legal Evidence -->
+      <details class="bg-parchment border border-rule rounded-xl p-5">
+        <summary class="cursor-pointer font-semibold text-sm text-burgundy">Respaldo normativo y forma de pago</summary>
+        <div class="mt-3 pt-3 border-t border-rule text-sm text-warm-grey flex flex-col gap-2">
+          <p><strong>Ley 17.738, art. 71:</strong> El timbre profesional puede sustituirse por comprobante de depósito de la Caja.</p>
+          <p><strong>Tasa Judicial:</strong> Se abona en redes de cobranza habilitadas previo al ingreso del escrito inicial.</p>
+        </div>
+      </details>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const tasaEl = document.getElementById('dos-tasa');
+      const totalEl = document.getElementById('dos-total');
+      document.querySelectorAll('.dos-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tasa = Number(btn.dataset.tasa);
+          document.querySelectorAll('.dos-preset').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'dos-preset px-3 py-1.5 rounded-full text-xs font-semibold bg-burgundy text-white'
+              : 'dos-preset px-3 py-1.5 rounded-full text-xs font-semibold bg-parchment border border-rule text-charcoal';
+          });
+          tasaEl.textContent = '$ ' + tasa.toLocaleString('es-UY');
+          totalEl.textContent = '$ ' + (270 + tasa + 190).toLocaleString('es-UY');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

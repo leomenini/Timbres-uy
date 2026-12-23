@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timbres UY · V4 A2+B1 · Carta poder</title>
+  <style>
+    :root {
+      --bg: #F6F7F8;
+      --surface: #FFFFFF;
+      --surface-alt: #F0F2F4;
+      --accent: #1F5F7A;
+      --accent-soft: #EDF4F7;
+      --text: #14181D;
+      --text-muted: #525B65;
+      --border: #D4D9DF;
+      --border-strong: #9AA3AD;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.35;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      max-width: 375px;
+      margin: 0 auto;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 68px;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 12px 10px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .consulta-fecha {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Segmented control */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 4px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .seg-btn:last-child {
+      border-right: 0;
+    }
+
+    .seg-btn.is-active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Main */
+    .main {
+      padding: 10px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Search bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .filter-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .filter-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .filter-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: -1px;
+    }
+
+    .sheet-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 0 2px;
+    }
+
+    .sheet-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Card per trámite (B1: 2x2 grid) */
+    .tramite-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .tramite-header {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tramite-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .cols-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--border);
+      gap: 1px;
+    }
+
+    .col-cell {
+      appearance: none;
+      border: 0;
+      background: var(--surface);
+      padding: 10px 10px 9px;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .col-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .col-tap-hint {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .col-amount-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin-top: 2px;
+    }
+
+    .amount-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amount-val {
+      font-size: 20px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      color: var(--text);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .amount-empty {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vigencia {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .status-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .status-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .calc-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 6px 7px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .calc-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+
+    .norm-inline {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .norm-inline strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .next-2027 {
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--surface-alt);
+      padding-top: 5px;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .next-2027 strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .tap-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 0 2px;
+    }
+
+    /* Fixed Footer */
+    .fixed-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      font-size: 11px;
+      line-height: 1.3;
+      color: var(--text-muted);
+      text-align: center;
+      z-index: 20;
+    }
+
+    .fixed-footer-inner {
+      max-width: 375px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <h1 class="site-title">Timbres UY</h1>
+        <span class="consulta-fecha">Consulta: 22/12/2026</span>
+      </div>
+      <nav class="segmented" aria-label="Hojas de consulta">
+        <button type="button" class="seg-btn" aria-pressed="false">Abogados</button>
+        <button type="button" class="seg-btn is-active" aria-pressed="true">Escribanos</button>
+        <button type="button" class="seg-btn" aria-pressed="false">Público</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <div class="filter-bar">
+        <label class="filter-label" for="filtro-tramite">Filtrar en hoja Escribanos</label>
+        <input id="filtro-tramite" class="filter-input" type="search" placeholder="Buscar trámite en esta hoja…" value="">
+      </div>
+
+      <div class="sheet-meta">
+        <span>Hoja: <strong>Escribanos</strong></span>
+        <span>2 columnas</span>
+      </div>
+
+      <section class="tramite-card" aria-label="Carta poder automotor">
+        <div class="tramite-header">
+          <h2 class="tramite-title">Carta poder automotor</h2>
+        </div>
+
+        <div class="cols-grid" role="group" aria-label="Tributos de Carta poder automotor">
+          <!-- 1. Montepío -->
+          <button type="button" class="col-cell" aria-expanded="false">
+            <div>
+              <div class="col-name">
+                <span>Montepío</span>
+                <span class="col-tap-hint">Norma</span>
+              </div>
+              <div class="col-amount-block">
+                <span class="amount-sub">4 UR =</span>
+                <span class="amount-val">$ 1.460</span>
+                <span class="vigencia">01/07/2026 – 31/12/2026</span>
+              </div>
+            </div>
+
+            <div class="status-row">
+              <!-- Signo de pregunta en círculo punteado -->
+              <svg class="status-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.5" stroke="#1F5F7A" stroke-width="1.3" stroke-dasharray="2.2 1.8"/>
+                <path d="M6.4 6.2C6.4 5.3 7.1 4.7 8 4.7C8.9 4.7 9.6 5.3 9.6 6.1C9.6 6.8 9.1 7.2 8.5 7.6C8.1 7.9 8 8.2 8 8.8V9.2" stroke="#1F5F7A" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="8" cy="11.2" r="0.75" fill="#1F5F7A"/>
+              </svg>
+              <span>A confirmar</span>
+            </div>
+
+            <div class="calc-box">
+              <span class="calc-label">Cálculo a la vista</span>
+              19 % × 4 UR × UR vigente en junio ($ 1.921,36)
+            </div>
+
+            <div class="norm-inline">
+              <strong>Norma:</strong> Ley 10.062 art. 18 / tabla de la Caja Notarial
+            </div>
+
+            <div class="next-2027">
+              <div class="status-row" style="font-size:11px; margin-bottom:2px;">
+                <svg class="status-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="width:12px;height:12px;">
+                  <circle cx="8" cy="8" r="6" stroke="#525B65" stroke-width="1.4"/>
+                  <path d="M8 4.8V8.2L10.3 9.5" stroke="#525B65" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                <span>Desde 01/01/2027: Pendiente</span>
+              </div>
+              (se calcula con la UR de diciembre)
+            </div>
+          </button>
+
+          <!-- 2. Timbre -->
+          <button type="button" class="col-cell" aria-expanded="false">
+            <div>
+              <div class="col-name">
+                <span>Timbre</span>
+              </div>
+              <div class="col-amount-block">
+                <span class="amount-empty">—</span>
+              </div>
+            </div>
+            <div class="norm-inline">
+              Sin valor aplicable en esta hoja para este trámite.
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <div class="tap-note">
+        Tocá cualquier monto para abrir la norma y el enlace a IMPO.
+      </div>
+    </main>
+
+    <footer class="fixed-footer">
+      <div class="fixed-footer-inner">
+        Este sitio no es una fuente oficial. Ante cualquier diferencia, vale la norma publicada. Datos al 22/12/2026.
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
