@@ -11,6 +11,11 @@ export type Proc = { id: string; name: string; title: string; sheet: string; cat
 export type Ctx = { scales: Scales; titles: Record<string, string>; legal: Record<string, Legal>; profiles: Record<string, string>; cats: Record<string, string>; indices: Series[]; agencyNames: Record<string, string>; mapAgencies: string[]; base: string; d: string };
 
 const icon = (pending?: boolean, text = STATUS.pending) => pending ? `<span class="st-wrap">${ICON.pending}<span class="st-text">${text}</span></span>` : '';
+const mark = (pending?: boolean, text = STATUS.pending) => pending ? `<span class="st-wrap" title="${text}">${ICON.pending}<span class="sr">${text}</span></span>` : '';
+// Long text shows one line with "Ver por qué"; short text shows whole.
+const why = (text: string, cls: string, extra = '') => text.length > 70
+  ? `<details class="${cls} why"><summary><span class="why-lead">${esc(text)}${extra}</span><span class="why-btn">Ver por qué</span></summary></details>`
+  : `<span class="${cls}">${esc(text)}${extra}</span>`;
 const chevron = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
 
 function scaleTable(levy: string, c: Ctx, v: View) {
@@ -36,11 +41,12 @@ function fee(l: Line, v: View, c: Ctx) {
     ? `<button type="button" class="scale-trigger" aria-expanded="false">${esc(v.main)}${chevron}</button>`
     : `<span class="fee-amount${v.muted ? ' muted' : ''}">${esc(v.main)}</span>`;
   return `<li class="fee">
-    <span class="fee-name">${esc(l.label)}${agencyTag(l, c)}</span>
-    <span class="fee-right">${amount}</span>
-    <span class="fee-status">${v.muted ? '' : icon(v.pending, l.unconfirmed ? STATUS.applies : STATUS.pending)}</span>
-    ${v.sub ? `<span class="fee-sub">${esc(v.sub)}</span>` : ''}
-    ${conditions(l).map(t => `<span class="fee-cond">${esc(t)}</span>`).join('')}
+    <div class="fee-text">
+      <span class="fee-name">${esc(l.label)}</span>${agencyTag(l, c)}
+      ${v.sub ? `<span class="fee-sub">${esc(v.sub)}</span>` : ''}
+      ${conditions(l).map(k => why(k.text, 'fee-cond', mark(k.pending))).join('')}
+    </div>
+    <div class="fee-right">${amount}${v.muted ? '' : mark(v.pending, l.unconfirmed ? STATUS.applies : STATUS.pending)}</div>
     ${v.scale ? `<div class="scale-panel" hidden><p class="scale-title">${esc(c.titles[v.scale])}</p>${scaleTable(v.scale, c, v)}</div>` : ''}
   </li>`;
 }
@@ -51,13 +57,13 @@ function legalRow(l: Line, c: Ctx) {
   const g = c.legal[l.levy!], { cur, pending } = resolve(l.periods, c.d);
   const validity = cur ? `Vigente desde el ${date(cur.from)}${cur.to ? ` hasta el ${date(cur.to)}` : ', sin fecha de vencimiento'}.` : 'Sin valor vigente.';
   return `<div class="legal-row">
-    <div class="legal-head"><strong>${esc(g.name)}</strong>${pending ? `<span class="pill pill-pending">${ICON.pending}${STATUS.pending}</span>` : ''}</div>
+    <div class="legal-head"><strong>${esc(g.name)}</strong>${mark(pending)}</div>
     <dl>
       <dt>Organismo</dt><dd>${esc(g.agency)}</dd>
       <dt>Vigencia</dt><dd>${validity}</dd>
       <dt>Lo crea</dt><dd>${norm(g.creates)}</dd>
       ${g.sets.length ? `<dt>Fija el monto</dt><dd>${g.sets.map(norm).join(', ')}</dd>` : ''}
-      ${l.scope ? `<dt>Aclaración</dt><dd>${esc(l.scope)}</dd>` : ''}
+      ${l.scope ? `<dt>Aclaración</dt><dd>${why(l.scope, 'legal-text')}</dd>` : ''}
       ${l.printed ? `<dt>Corrección</dt><dd>La planilla impresa decía ${money(l.printed)}.</dd>` : ''}
     </dl>
   </div>`;

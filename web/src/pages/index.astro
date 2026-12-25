@@ -86,9 +86,8 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
           <li><span class="pin" style={`background:${pinStyle(['caja-notarial'])}`}></span>Caja Notarial<span class="n">{agentCounts['caja-notarial']}</span></li>
           <li><span class="pin" style={`background:${pinStyle(['poder-judicial'])}`}></span>Poder Judicial<span class="n">sin fuente oficial</span></li>
           <li><span class="pin pin-multi" style={`background:${pinStyle(['cjppu', 'caja-notarial', 'poder-judicial'])}`}></span>Varias cajas en la misma dirección</li>
-          <li><span class="pin pin-approx" style={`background:${pinStyle(['cjppu'])}`}></span>Ubicación aproximada (centro de la localidad)</li>
         </ul>
-        <p class="hint">Listas oficiales de cada caja. Ubicación con OpenStreetMap (Nominatim); algunas son aproximadas.</p>
+        <p class="hint">Listas oficiales de cada caja. Ubicación con OpenStreetMap (Nominatim).</p>
       </section>
     </div>
   </div>
@@ -99,18 +98,19 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
     import L from 'leaflet';
     import 'leaflet/dist/leaflet.css';
     import { mountMap } from '../scripts/map.ts';
+    import { placePicker } from '../scripts/place-picker.ts';
     import { payload } from '../scripts/ui.ts';
 
     const { places, agencyNames } = payload<{ places: any[]; agencyNames: Record<string, string> }>('site-data');
     const { filter } = mountMap(L, document.getElementById('map')!, places, agencyNames);
-    const panel = document.querySelector<HTMLElement>('.map-panel')!, bar = panel.querySelector<HTMLElement>('.map-filter')!, input = document.getElementById('map-q') as HTMLSelectElement;
-    let agency = '';
+    const panel = document.querySelector<HTMLElement>('.map-panel')!, bar = panel.querySelector<HTMLElement>('.map-filter')!;
+    let agency = '', place = '';
     const apply = () => {
       bar.hidden = !agency;
       bar.querySelector('strong')!.textContent = agencyNames[agency] ?? '';
-      filter(agency ? [agency] : [], input.value);
+      filter(agency ? [agency] : [], place);
     };
-    input.addEventListener('change', apply);
+    placePicker(v => { place = v; apply(); });
     bar.querySelector('button')!.addEventListener('click', () => { agency = ''; apply(); });
     document.addEventListener('click', e => {
       const a = (e.target as Element).closest<HTMLElement>('a.fee-agency');

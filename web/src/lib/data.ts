@@ -104,10 +104,10 @@ export const indices: Series[] = Object.entries(SERIES).map(([id, s]) => ({ id, 
 // Sales agents with a location, merged into one place when they sit within ~40 m of each other.
 const dept = (d: string) => d.replace(/ Y /g, ' y ');
 const located = (data.sales_agents ?? []).filter((a: any) => a.location);
-export const places: { lat: number; lng: number; agents: { name: string; address: string; agency: string; precision: string; place: string }[] }[] = [];
+export const places: { lat: number; lng: number; agents: { id: string; name: string; address: string; agency: string; precision: string; place: string }[] }[] = [];
 for (const a of located) {
   const lat = Number(a.location.latitude), lng = Number(a.location.longitude);
-  const agent = { name: a.name, address: [a.address, a.locality].join(', '), agency: a.agency, precision: a.location.precision, place: `${dept(a.department)}/${a.locality}` };
+  const agent = { id: a.id as string, name: a.name, address: [a.address, a.locality].join(', '), agency: a.agency, precision: a.location.precision, place: `${dept(a.department)}/${a.locality}` };
   const approx = agent.precision === 'locality';
   const near = places.find(p => (p.agents[0].precision === 'locality') === approx && Math.abs(p.lat - lat) < 0.0004 && Math.abs(p.lng - lng) < 0.0004);
   if (near) near.agents.push(agent);
@@ -121,7 +121,12 @@ export const legal: Record<string, Legal> = Object.fromEntries([...new Set(proce
   const sources = [...new Set([...l.amounts, ...l.brackets, ...l.rates].filter((p: any) => !p.to || p.to >= data.generated_at.slice(0, 10)).map(sourceId).filter(Boolean))] as string[];
   return [id, { name: l.name, agency: l.agency.name, creates: link(l.basis.norm, l.basis.article), sets: sources.map(s => link(s)) }];
 }));
-// Departments with their localities, for the fixed locality selector.
+// Departments and localities with their agent counts, for the locality picker. A department value ends in "/".
+const places_ = located.map((a: any) => [dept(a.department), a.locality as string]);
+const count = (f: (p: string[]) => boolean) => places_.filter(f).length;
 const byName = (a: string, b: string) => a.localeCompare(b, 'es');
-export const localities: [string, string[]][] = [...new Set(located.map((a: any) => dept(a.department)))].sort(byName)
-  .map(d => [d, [...new Set(located.filter((a: any) => dept(a.department) === d).map((a: any) => a.locality as string))].sort(byName)]);
+export const placeOptions = [...new Set(places_.map(([d]) => d))].sort(byName).flatMap(d => {
+  const ls = [...new Set(places_.filter(p => p[0] === d).map(p => p[1]))].sort(byName);
+  return [{ value: `${d}/`, label: `${d} (todo el departamento)`, n: count(p => p[0] === d) },
+    ...(ls.length > 1 ? ls : []).map(l => ({ value: `${d}/${l}`, label: l === d ? `${l} (ciudad)` : `${l}, ${d}`, n: count(p => p[0] === d && p[1] === l) }))];
+});

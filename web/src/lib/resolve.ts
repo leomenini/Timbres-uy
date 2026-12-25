@@ -98,12 +98,12 @@ const COURT: Record<string, string> = { 'supreme-court': 'Suprema Corte', 'appea
 const list = (xs: string[]) => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0];
 
 // What changes whether or how much is paid; shown under the amount.
-export const conditions = (l: Line) => [
-  l.courts && `En ${list(l.courts.map(c => COURT[c]))}`,
-  l.minimum && 'Es el mínimo del arancel: el profesional puede cobrar más',
-  ...(l.exemptions ?? []).map(e => `Exentos: ${e.scope}${e.pending ? ' (a confirmar)' : ''}`),
-  l.condition,
-].filter((s): s is string => !!s);
+export const conditions = (l: Line): { text: string; pending?: boolean }[] => [
+  l.courts && { text: `En ${list(l.courts.map(c => COURT[c]))}` },
+  l.minimum && { text: 'Es el mínimo del arancel: el profesional puede cobrar más' },
+  ...(l.exemptions ?? []).map(e => ({ text: `Exentos: ${e.scope}`, pending: e.pending })),
+  l.condition && { text: l.condition },
+].filter((c): c is { text: string; pending?: boolean } => !!c);
 
 export const GAP_REASON: Record<Gap['reason'], string> = { no_source: 'sin fuente oficial', not_modeled: 'todavía no cargado' };
 

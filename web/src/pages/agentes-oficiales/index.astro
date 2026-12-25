@@ -12,10 +12,10 @@ const siteData = JSON.stringify({ places, agencyNames: AGENCY });
 <Base title="Agentes oficiales">
   <section class="map-page" aria-labelledby="map-title">
     <h1 id="map-title">Agentes oficiales</h1>
-    <p class="hint">Agentes oficiales de venta de timbres. Listas de cada caja; ubicación con OpenStreetMap (Nominatim), algunas son aproximadas.</p>
+    <p class="hint">Agentes oficiales de venta de timbres. Listas de cada caja; ubicación con OpenStreetMap (Nominatim).</p>
     <fieldset class="map-checks">
       <legend class="sr">Caja</legend>
-      {mapAgencies.map(a => <label class="check"><input type="checkbox" name="caja" value={a}><span class="pin" style={`background:${pinStyle([a])}`}></span><span>{AGENCY[a]}<span class="n">{agentCounts[a]}</span></span></label>)}
+      {mapAgencies.map(a => <label class="check"><input type="checkbox" name="caja" value={a}><span class="pin" style={`background:${pinStyle([a])}`}></span><span>{AGENCY[a]}</span><span class="badge">{agentCounts[a]}</span></label>)}
     </fieldset>
     <LocalitySelect />
     <div id="map" class="map" role="region" aria-label="Mapa de agentes de venta"></div>
@@ -28,32 +28,35 @@ const siteData = JSON.stringify({ places, agencyNames: AGENCY });
     import L from 'leaflet';
     import 'leaflet/dist/leaflet.css';
     import { mountMap } from '../../scripts/map.ts';
+    import { placePicker } from '../../scripts/place-picker.ts';
     import { esc, payload } from '../../scripts/ui.ts';
 
     const { places, agencyNames } = payload<{ places: any[]; agencyNames: Record<string, string> }>('site-data');
-    const { filter } = mountMap(L, document.getElementById('map')!, places, agencyNames);
-    const input = document.getElementById('map-q') as HTMLSelectElement, list = document.getElementById('agents')!, count = document.getElementById('map-count')!, more = document.getElementById('agents-more')!;
+    const { filter, focus } = mountMap(L, document.getElementById('map')!, places, agencyNames);
+    const list = document.getElementById('agents')!, count = document.getElementById('map-count')!, more = document.getElementById('agents-more')!;
     const boxes = [...document.querySelectorAll<HTMLInputElement>('input[name=caja]')];
     const preset = new URLSearchParams(location.search).get('caja');
     for (const b of boxes) b.checked = b.value === preset;
     const PAGE = 12;
-    let hits: any[] = [], shown = 0;
-    const item = (a: any) => `<li><strong>${esc(a.name)}</strong>${esc(a.address)}<span class="muted">${esc(agencyNames[a.agency])}${a.precision === 'exact' ? '' : ' · ubicación aproximada'}</span></li>`;
+    let hits: any[] = [], shown = 0, place = '';
+    const item = (a: any) => `<li><strong>${esc(a.name)}</strong>${esc(a.address)}<span class="muted">${esc(agencyNames[a.agency])}</span></li>`;
     const show = (n: number) => {
       list.insertAdjacentHTML('beforeend', hits.slice(shown, shown + n).map(item).join(''));
       shown = Math.min(shown + n, hits.length);
       more.hidden = shown >= hits.length;
     };
     const apply = () => {
-      hits = filter(boxes.filter(b => b.checked).map(b => b.value), input.value);
+      hits = filter(boxes.filter(b => b.checked).map(b => b.value), place);
       count.textContent = `${hits.length} ${hits.length === 1 ? 'agente' : 'agentes'}`;
       list.innerHTML = '';
       shown = 0;
       show(PAGE);
     };
     more.addEventListener('click', () => show(PAGE));
-    input.addEventListener('change', apply);
+    placePicker(v => { place = v; apply(); });
     boxes.forEach(b => b.addEventListener('change', apply));
     apply();
+    const agent = new URLSearchParams(location.search).get('agente');
+    if (agent) focus(agent);
   </script>
 </Base>

@@ -3,7 +3,7 @@
 
 import { esc } from '../lib/resolve.ts';
 
-export type Agent = { name: string; address: string; agency: string; precision: string; place: string };
+export type Agent = { id: string; name: string; address: string; agency: string; precision: string; place: string };
 export type Place = { lat: number; lng: number; agents: Agent[] };
 
 const PIN: Record<string, string> = { cjppu: 'cjppu', 'caja-notarial': 'notarial', 'poder-judicial': 'judicial' };
@@ -23,8 +23,10 @@ export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record
   const layer = L.layerGroup().addTo(map);
   let view: any = URUGUAY;
   const fit = () => { map.invalidateSize(); map.fitBounds(view, { maxZoom: 14, padding: [16, 16] }); };
+  const markers = new Map<string, any>();
   const filter = (agencies: string[] = [], place = '') => {
     layer.clearLayers();
+    markers.clear();
     const hits: Agent[] = [], pts: number[][] = [];
     for (const p of places) {
       const as = p.agents.filter(a => (!agencies.length || agencies.includes(a.agency)) && (!place || (place.endsWith('/') ? a.place.startsWith(place) : a.place === place)));
@@ -32,10 +34,11 @@ export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record
       hits.push(...as);
       pts.push([p.lat, p.lng]);
       const ids = [...new Set(as.map(a => a.agency))];
-      const icon = L.divIcon({ className: 'pin-wrap', html: `<span class="pin${ids.length > 1 ? ' pin-multi' : ''}${p.agents[0].precision === 'locality' ? ' pin-approx' : ''}" style="background:${pinStyle(ids)}"></span>`, iconSize: [14, 14] });
-      L.marker([p.lat, p.lng], { icon, title: as.map(a => a.name).join(' · '), keyboard: true })
-        .bindPopup(as.map(a => `<strong>${esc(a.name)}</strong><br>${esc(a.address)}<br><span class="muted">${esc(names[a.agency])}${a.precision === 'exact' ? '' : ' · ubicación aproximada'}</span>`).join('<hr>'))
+      const icon = L.divIcon({ className: 'pin-wrap', html: `<span class="pin${ids.length > 1 ? ' pin-multi' : ''}" style="background:${pinStyle(ids)}"></span>`, iconSize: [14, 14] });
+      const m = L.marker([p.lat, p.lng], { icon, title: as.map(a => a.name).join(' · '), keyboard: true })
+        .bindPopup(as.map(a => `<strong>${esc(a.name)}</strong><br>${esc(a.address)}<br><span class="muted">${esc(names[a.agency])}</span>`).join('<hr>'))
         .addTo(layer);
+      for (const a of as) markers.set(a.id, m);
     }
     view = pts.length && (agencies.length || place) ? pts : URUGUAY;
     fit();
@@ -54,5 +57,11 @@ export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('is-big')) big(false); });
   }
   document.addEventListener('portal', fit);
-  return { map, filter };
+  const focus = (id: string) => {
+    const m = markers.get(id);
+    if (!m) return;
+    map.setView(m.getLatLng(), 16);
+    m.openPopup();
+  };
+  return { map, filter, focus };
 }

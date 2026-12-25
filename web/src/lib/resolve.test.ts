@@ -61,10 +61,10 @@ test('conditions list courts, minimum, exemptions and the condition note, in tha
   const l = { label: 'x', kind: 'amount', periods: [], courts: ['supreme-court', 'appeals-court', 'first-instance-court'], minimum: true as const,
     exemptions: [{ scope: 'Escribanos', pending: true }], condition: 'No se tributa dos veces' };
   assert.deepEqual(conditions(l), [
-    'En Suprema Corte, Tribunales de Apelaciones y Juzgados Letrados',
-    'Es el mínimo del arancel: el profesional puede cobrar más',
-    'Exentos: Escribanos (a confirmar)',
-    'No se tributa dos veces',
+    { text: 'En Suprema Corte, Tribunales de Apelaciones y Juzgados Letrados' },
+    { text: 'Es el mínimo del arancel: el profesional puede cobrar más' },
+    { text: 'Exentos: Escribanos', pending: true },
+    { text: 'No se tributa dos veces' },
   ]);
   assert.deepEqual(conditions({ label: 'x', kind: 'amount', periods: [] }), []);
 });
