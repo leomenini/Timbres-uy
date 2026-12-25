@@ -108,29 +108,170 @@ The site is static because amounts change four or five times a year. Data change
 <details>
 <summary><b>Database schema</b></summary>
 
-```
-  agency ◄── levy ──► norm_article ──► norm      (basis: the article that creates it)
-              ▲
-              │ levy_id
-   ┌──────────┬───────────┬───────────┬────────────┐
-   │          │           │           │            │
-levy_amount levy_bracket levy_rate levy_payment levy_exemption
-   └──────────┴───────────┴───────────┴────────────┘
-                          │ source_norm_id / norm_id
-                          ▼
-                         norm                  (the norm that set the value)
+```mermaid
+erDiagram
+  agency ||--o{ levy : collects
+  agency ||--o{ sales_agent : "sells through"
+  norm ||--o{ norm_article : has
+  norm_article ||--o{ levy : "creates (basis)"
+  levy ||--o{ levy_amount : "fixed amounts"
+  levy ||--o{ levy_bracket : "scale brackets"
+  levy ||--o{ levy_rate : rates
+  levy ||--o{ levy_payment : "how it is paid"
+  levy ||--o{ levy_exemption : "who is exempt"
+  norm |o--o{ levy_amount : "sets value"
+  norm |o--o{ levy_bracket : "sets value"
+  norm |o--o{ levy_rate : "sets value"
+  norm |o--o{ levy_payment : "sets value"
+  norm_article |o--o{ levy_exemption : "grants"
+  norm ||--o{ economic_index : "fixes UR, BPC"
+  procedure ||--o{ procedure_item : "one per cell"
+  sheet_heading ||--o{ procedure_item : "column"
+  levy |o--o{ procedure_item : "charged in"
+  levy_exemption |o--o{ procedure_item : "cell is exempt"
+  procedure_item ||--o{ procedure_item_exemption : shows
+  levy_exemption ||--o{ procedure_item_exemption : ""
+  procedure ||--o{ procedure_gap : "known missing levy"
+  levy |o--o{ procedure_gap : ""
 
-  economic_index ──► norm                      (UR, BPC, IPC, IMS by month)
-
-  sheet_heading ◄── procedure_item ──────────────► levy
-        ▲             │       │  └─ exemption_id ─► levy_exemption
-        │             │       ▼                        ▲
-        │             │  procedure_item_exemption ─────┘
-        │             ▼
-        └──────── procedure ◄── procedure_gap ──► levy (optional)
-                  (sheets: lawyers, notaries, public)
-
-  sales_agent ──► agency                       (official points of sale, with location)
+  agency {
+    text id PK
+    text name
+    text url
+  }
+  norm {
+    text id PK
+    text kind "law, decree, circular, court_rule, resolution, official_table"
+    text number
+    int year
+    date date
+    text url
+  }
+  norm_article {
+    text norm_id PK, FK
+    text article PK
+    text url
+    text excerpt
+  }
+  levy {
+    text id PK
+    text agency_id FK
+    text basis_norm_id FK
+    text basis_article FK
+    text legal_nature
+    text adjustment_period
+    text heading
+    text_array courts
+  }
+  levy_amount {
+    text levy_id FK
+    daterange validity "never overlaps per levy and quantity"
+    numeric amount
+    numeric quantity
+    text source_norm_id FK
+    text status "verified, unconfirmed, proposed"
+    jsonb evidence
+  }
+  levy_bracket {
+    text levy_id FK
+    daterange validity
+    numeric lower
+    numeric upper
+    numeric amount
+    numeric step
+    numeric step_amount
+    text status
+    jsonb evidence
+  }
+  levy_rate {
+    text levy_id FK
+    daterange validity
+    numeric rate
+    text base
+    numeric minimum_amount
+    numeric minimum_factor
+    text base_series
+    date base_month
+    text status
+    jsonb evidence
+  }
+  levy_payment {
+    text levy_id FK
+    daterange validity
+    text scope
+    text method
+    text status
+    jsonb evidence
+  }
+  levy_exemption {
+    text id PK
+    text levy_id FK
+    text scope
+    text norm_id FK "required if verified"
+    text article FK
+    daterange validity
+    text status
+    jsonb evidence
+  }
+  economic_index {
+    text series PK "UR, BPC, IPC, IMS"
+    date effective_month PK
+    date reference_month
+    numeric value
+    text norm_id FK
+  }
+  sheet_heading {
+    text sheet PK "lawyers, notaries, public"
+    text heading PK
+    int position
+    text label
+  }
+  procedure {
+    text id PK
+    text sheet
+    int position
+    text name
+    text_array aliases
+    text description "AI-drafted, under review"
+    text origin "printed, added"
+  }
+  procedure_item {
+    text procedure_id PK, FK
+    int position PK
+    text heading FK
+    text levy_id FK
+    numeric quantity
+    text applies "verified, unconfirmed"
+    text amount_role "minimum"
+    numeric printed_amount
+    text_array review
+    text note
+    text note_kind "condition, scope"
+    text exemption_id FK
+  }
+  procedure_item_exemption {
+    text procedure_id PK, FK
+    int position PK, FK
+    text exemption_id PK, FK
+  }
+  procedure_gap {
+    text procedure_id FK
+    text levy_id FK
+    text reason "no_source, not_modeled"
+    text description
+  }
+  sales_agent {
+    text id PK
+    text agency_id FK
+    text name
+    text address
+    text locality
+    text department
+    numeric latitude
+    numeric longitude
+    text location_precision "exact, street, locality"
+    jsonb evidence
+  }
 ```
 
 | Table | Holds |
