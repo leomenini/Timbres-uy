@@ -175,6 +175,7 @@ create table procedure (
   name text not null,
   reference text,
   origin text not null default 'printed' check (origin in ('printed','added')),
+  aliases text[] check (cardinality(aliases) > 0),
   unique (sheet, position),
   unique (id, sheet)
 );

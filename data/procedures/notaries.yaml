@@ -42,6 +42,7 @@
 
 - id: not-act-7
   name: "Título de motos"
+  aliases: [compraventa]
   section: acts
   reference: "20N"
   items:
@@ -49,6 +50,7 @@
 
 - id: not-act-8
   name: "Título automotor (valor menor a 200 UR)"
+  aliases: [compraventa]
   section: acts
   reference: "20Ñ"
   items:
@@ -56,6 +58,7 @@
 
 - id: not-act-9
   name: "Título automotor (valor entre 201 y 400 UR)"
+  aliases: [compraventa]
   section: acts
   reference: "20Ñ"
   items:
@@ -63,6 +66,7 @@
 
 - id: not-act-10
   name: "Título automotor (valor superior a 401 UR)"
+  aliases: [compraventa]
   section: acts
   reference: "20Ñ"
   items:
@@ -70,6 +74,7 @@
 
 - id: not-act-11
   name: "Título automotor"
+  aliases: [compraventa]
   section: acts
   reference: "1-II-A"
   items:
