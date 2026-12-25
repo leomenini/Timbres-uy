@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolve, courtTax, view, quantityRows, indexAt, type Bracket } from './resolve.ts';
+import { resolve, courtTax, view, quantityRows, indexAt, conditions, type Bracket } from './resolve.ts';
 
 test('indexAt marks the UR pending until the month has its value, the BPC until the year does', () => {
   const norm = { name: 'Decreto', url: null };
@@ -48,4 +48,23 @@ test('quantityRows adds the procedure quantity missing from the official table',
   const q = (quantity: string, amount: string) => ({ from: '2026-07-01', to: '2026-12-31', quantity, amount });
   const rows = quantityRows([q('3.00', '1095.00'), q('6.00', '2191.00')], '2026-12-22', { quantity: '4.00', amount: '1460.00' });
   assert.deepEqual(rows.map(r => r.quantity), ['3.00', '4.00', '6.00']);
+});
+
+test('conditions list courts, minimum, exemptions and the condition note, in that order', () => {
+  const l = { label: 'x', kind: 'amount', periods: [], courts: ['supreme-court', 'appeals-court', 'first-instance-court'], minimum: true as const,
+    exemptions: [{ scope: 'Escribanos', pending: true }], condition: 'No se tributa dos veces' };
+  assert.deepEqual(conditions(l), [
+    'En Suprema Corte, Tribunales de Apelaciones y Juzgados Letrados',
+    'Es el mínimo del arancel: el profesional puede cobrar más',
+    'Exentos: Escribanos (a confirmar)',
+    'No se tributa dos veces',
+  ]);
+  assert.deepEqual(conditions({ label: 'x', kind: 'amount', periods: [] }), []);
+});
+
+test('a levy not confirmed for the procedure is pending even when its amount is verified', () => {
+  const periods = [{ from: '2026-01-01', to: null, status: 'verified', amount: '270.00' }];
+  const s = { brackets: {}, quantities: {} };
+  assert.equal(view({ label: 'x', kind: 'amount', periods }, s, '2026-12-25').pending, false);
+  assert.equal(view({ label: 'x', kind: 'amount', periods, unconfirmed: true }, s, '2026-12-25').pending, true);
 });

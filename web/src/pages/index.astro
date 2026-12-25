@@ -59,8 +59,8 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
       </div>
       <div id="results" class="cards"></div>
       <p class="legend">
-        <span><Fragment set:html={ICON.ok} />{STATUS.ok}</span>
-        <span><Fragment set:html={ICON.pending} />{STATUS.pending}</span>
+        <span>Los montos sin marca están confirmados con norma oficial.</span>
+        <span><Fragment set:html={ICON.pending} />{STATUS.pending}: falta la norma oficial o que se publique el valor vigente.</span>
       </p>
     </section>
 

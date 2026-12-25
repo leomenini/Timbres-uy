@@ -273,3 +273,10 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
   .card { padding: 16px; }
   .fee-amount.muted { max-width: 24ch; }
 }
+
+.fee-cond { grid-column: 1 / -1; font-size: 12.5px; color: var(--text-2); }
+.st-wrap { align-items: center; gap: 4px; color: var(--warn); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.gaps { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.fee { grid-template-columns: 1fr auto auto; }
+.fee-status { border-left: 0; }
+.fee-status:empty { display: none; }

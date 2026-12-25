@@ -2,7 +2,7 @@
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
 import raw from '../../../out/data.json';
-import { fold, type Legal, type Line, type Scales, type Series } from './resolve.ts';
+import { fold, type Gap, type Legal, type Line, type Scales, type Series } from './resolve.ts';
 
 const data = raw as any;
 const levies = new Map<string, any>(data.levies.map((l: any) => [l.id, l]));
@@ -21,7 +21,6 @@ const LABEL: Record<string, string> = {
   vicesima: 'Vicésima', 'notarial-montepio': 'Montepío notarial', 'enforcement-tax': 'Impuesto a las ejecuciones',
 };
 const label = (c: any, h: string) => !c.levy ? h : c.levy.startsWith('cjppu-') ? 'Timbre profesional' : LABEL[c.levy] ?? levies.get(c.levy).name;
-const clean = (s: string | null) => s?.replace(/\.?\s*Revisión: R\d+\.?/g, '').trim();
 const byFrom = (a: any, b: any) => a.from.localeCompare(b.from);
 const CERT = /medical-certificate|prescription|lab-|diagnostic|surgery|childbirth|psycholog|agronomy/;
 
@@ -34,7 +33,11 @@ function category(sheet: string, section: string | null, levyIds: string[]): key
 const rows = data.sheets.flatMap((s: any) => s.rows.map((r: any) => {
   const lines: Line[] = s.headings.flatMap((h: any) => r.cells.filter((c: any) => c.heading === h.heading).map((c: any) => ({
     label: label(c, h.label), kind: c.kind, levy: c.levy ?? undefined, quantity: c.quantity ?? undefined,
-    note: clean(c.note) || undefined, exempt: c.exemption ? exemptions.get(c.exemption)?.scope : undefined,
+    exempt: c.exemption ? exemptions.get(c.exemption)?.scope : undefined,
+    condition: c.note_kind === 'condition' ? c.note : undefined, scope: c.note_kind === 'scope' ? c.note : undefined,
+    unconfirmed: c.applies === 'unconfirmed' || undefined, minimum: c.amount_role === 'minimum' || undefined, printed: c.printed_amount ?? undefined,
+    exemptions: c.exemptions.map((id: string) => ({ scope: exemptions.get(id).scope, pending: exemptions.get(id).status !== 'verified' })),
+    courts: c.levy ? levies.get(c.levy).courts ?? undefined : undefined,
     periods: [...c.periods].sort(byFrom),
   })));
   const levyIds = lines.flatMap(l => l.levy ? [l.levy] : []);
@@ -42,6 +45,7 @@ const rows = data.sheets.flatMap((s: any) => s.rows.map((r: any) => {
   const agencies = [...new Set(levyIds.map(id => levies.get(id).agency.id as string))];
   const stamps = [...new Set(lines.flatMap(l => l.levy ? [l.label] : []))];
   return { id: r.id as string, name: r.name as string, sheet: s.sheet as keyof typeof PROFILE, cat, agencies, stamps, lines,
+    gaps: r.gaps.map((g: any) => ({ description: g.description as string, reason: g.reason as Gap['reason'] })),
     key: fold([r.name, CATEGORY[cat], ...agencies.map(a => AGENCY[a]), ...stamps].join(' ')), variants: undefined as Variant[] | undefined };
 }));
 type Variant = { label: string; lines: Line[] };

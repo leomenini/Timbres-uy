@@ -4,7 +4,9 @@
 export type Period = { from: string; to: string | null; status?: string; amount?: string | null; rate?: string; minimum?: string | null; maximum?: string | null; base?: string };
 export type Bracket = Period & { lower: string; upper: string | null; amount: string; step: string | null; step_amount: string | null };
 export type QtyAmount = Period & { quantity: string; amount: string };
-export type Line = { label: string; kind: string; levy?: string; quantity?: string; note?: string; exempt?: string; periods: Period[] };
+export type Line = { label: string; kind: string; levy?: string; quantity?: string; exempt?: string; periods: Period[];
+  condition?: string; scope?: string; unconfirmed?: true; minimum?: true; printed?: string; exemptions?: { scope: string; pending: boolean }[]; courts?: string[] };
+export type Gap = { description: string; reason: 'no_source' | 'not_modeled' };
 export type NormLink = { name: string; url: string | null };
 export type Legal = { name: string; agency: string; creates: NormLink; sets: NormLink[] };
 export type IndexValue = { month: string; value: string; norm: NormLink };
@@ -65,9 +67,8 @@ export function quantityRows(qs: QtyAmount[] = [], d: string, own?: View['qty'])
 }
 
 export function view(l: Line, s: Scales, d: string, asunto = 0): View {
-  if (l.kind === 'note') return { main: l.note ?? '', muted: true };
   if (l.kind === 'exemption') return { main: 'Exento', sub: l.exempt, muted: true };
-  const { cur, pending } = resolve(l.periods, d);
+  const r = resolve(l.periods, d), cur = r.cur, pending = r.pending || !!l.unconfirmed;
   if (!cur) return { main: '—', muted: true };
   if (l.kind === 'scale') {
     const bs = bracketsAt(s.brackets[l.levy!], d);
@@ -76,9 +77,22 @@ export function view(l: Line, s: Scales, d: string, asunto = 0): View {
       : { main: 'Según escala', pending, scale: l.levy };
   }
   if (l.kind === 'rate') {
-    const sub = [cur.minimum && `mín. ${money(cur.minimum)}`, cur.maximum && `máx. ${money(cur.maximum)}`].filter(Boolean).join(' · ');
+    const sub = [typeof cur.base === 'string' && `base: ${cur.base}`, cur.minimum && `mín. ${money(cur.minimum)}`, cur.maximum && `máx. ${money(cur.maximum)}`].filter(Boolean).join(' · ');
     return { main: pct(cur.rate!), sub: sub || undefined, pending };
   }
   if (l.kind === 'quantity') return { main: money(cur.amount!), sub: ur(l.quantity!), pending, scale: l.levy, qty: { quantity: l.quantity!, amount: cur.amount! } };
   return { main: money(cur.amount!), pending };
 }
+
+const COURT: Record<string, string> = { 'supreme-court': 'Suprema Corte', 'appeals-court': 'Tribunales de Apelaciones', 'first-instance-court': 'Juzgados Letrados', 'peace-court': 'Juzgados de Paz' };
+const list = (xs: string[]) => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0];
+
+// What changes whether or how much is paid; shown under the amount.
+export const conditions = (l: Line) => [
+  l.courts && `En ${list(l.courts.map(c => COURT[c]))}`,
+  l.minimum && 'Es el mínimo del arancel: el profesional puede cobrar más',
+  ...(l.exemptions ?? []).map(e => `Exentos: ${e.scope}${e.pending ? ' (a confirmar)' : ''}`),
+  l.condition,
+].filter((s): s is string => !!s);
+
+export const GAP_REASON: Record<Gap['reason'], string> = { no_source: 'sin fuente oficial', not_modeled: 'todavía no cargado' };

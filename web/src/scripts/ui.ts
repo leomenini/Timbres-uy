@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
-import { esc, view, resolve, bracketsAt, quantityRows, indexAt, monthName, money, ur, date, type IndexValue, type Legal, type Line, type NormLink, type Scales, type Series, type View } from '../lib/resolve.ts';
+import { esc, view, resolve, conditions, GAP_REASON, type Gap, bracketsAt, quantityRows, indexAt, monthName, money, ur, date, type IndexValue, type Legal, type Line, type NormLink, type Scales, type Series, type View } from '../lib/resolve.ts';
 import { ICON, STATUS } from '../lib/status.ts';
 
 export { esc };
 export const payload = <T>(id: string): T => JSON.parse(document.getElementById(id)!.textContent!);
 
-export type Proc = { id: string; name: string; sheet: string; cat: string; agencies: string[]; stamps: string[]; key: string; lines: Line[]; variants?: { label: string; lines: Line[] }[] };
+export type Proc = { id: string; name: string; sheet: string; cat: string; agencies: string[]; stamps: string[]; key: string; lines: Line[]; gaps: Gap[]; variants?: { label: string; lines: Line[] }[] };
 export type Ctx = { scales: Scales; titles: Record<string, string>; legal: Record<string, Legal>; profiles: Record<string, string>; cats: Record<string, string>; indices: Series[]; d: string };
 
-const icon = (pending?: boolean) => `<span class="st-wrap" title="${pending ? STATUS.pending : STATUS.ok}"><span class="sr">${pending ? STATUS.pending : STATUS.ok}</span>${pending ? ICON.pending : ICON.ok}</span>`;
+const icon = (pending?: boolean, text = STATUS.pending) => pending ? `<span class="st-wrap">${ICON.pending}<span class="st-text">${text}</span></span>` : '';
 const chevron = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
 
 function scaleTable(levy: string, c: Ctx, v: View) {
@@ -30,8 +30,9 @@ function fee(l: Line, v: View, c: Ctx) {
   return `<li class="fee">
     <span class="fee-name">${esc(l.label)}</span>
     <span class="fee-right">${amount}</span>
-    <span class="fee-status">${v.muted ? '' : icon(v.pending)}</span>
+    <span class="fee-status">${v.muted ? '' : icon(v.pending, l.unconfirmed ? STATUS.applies : STATUS.pending)}</span>
     ${v.sub ? `<span class="fee-sub">${esc(v.sub)}</span>` : ''}
+    ${conditions(l).map(t => `<span class="fee-cond">${esc(t)}</span>`).join('')}
     ${v.scale ? `<div class="scale-panel" hidden><p class="scale-title">${esc(c.titles[v.scale])}</p>${scaleTable(v.scale, c, v)}</div>` : ''}
   </li>`;
 }
@@ -42,12 +43,14 @@ function legalRow(l: Line, c: Ctx) {
   const g = c.legal[l.levy!], { cur, pending } = resolve(l.periods, c.d);
   const validity = cur ? `Vigente desde el ${date(cur.from)}${cur.to ? ` hasta el ${date(cur.to)}` : ', sin fecha de vencimiento'}.` : 'Sin valor vigente.';
   return `<div class="legal-row">
-    <div class="legal-head"><strong>${esc(g.name)}</strong><span class="pill ${pending ? 'pill-pending' : 'pill-ok'}">${pending ? ICON.pending : ICON.ok}${pending ? STATUS.pending : STATUS.ok}</span></div>
+    <div class="legal-head"><strong>${esc(g.name)}</strong>${pending ? `<span class="pill pill-pending">${ICON.pending}${STATUS.pending}</span>` : ''}</div>
     <dl>
       <dt>Organismo</dt><dd>${esc(g.agency)}</dd>
       <dt>Vigencia</dt><dd>${validity}</dd>
       <dt>Lo crea</dt><dd>${norm(g.creates)}</dd>
       ${g.sets.length ? `<dt>Fija el monto</dt><dd>${g.sets.map(norm).join(', ')}</dd>` : ''}
+      ${l.scope ? `<dt>Aclaración</dt><dd>${esc(l.scope)}</dd>` : ''}
+      ${l.printed ? `<dt>Corrección</dt><dd>La planilla impresa decía ${money(l.printed)}.</dd>` : ''}
     </dl>
   </div>`;
 }
@@ -116,6 +119,7 @@ export function card(p: Proc, c: Ctx, asunto = 0, open = false) {
     </button>
     ${p.variants ? `<label class="variant">Fojas <select class="variant-select" data-id="${p.id}">${p.variants.map((v, i) => `<option value="${i}">${esc(v.label)}</option>`).join('')}</select></label>` : ''}
     <ul class="fees">${feeItems(p.lines, c, asunto)}</ul>
+    ${p.gaps.length ? `<p class="gaps">No incluye: ${p.gaps.map(g => `${esc(g.description)} (${GAP_REASON[g.reason]})`).join(' · ')}</p>` : ''}
     ${levyLines.length ? `<div class="card-legal"${open ? '' : ' hidden'}>${levyLines.map(l => legalRow(l, c)).join('')}</div>` : ''}
   </article>`;
 }
