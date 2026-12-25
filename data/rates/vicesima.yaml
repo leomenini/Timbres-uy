@@ -6,7 +6,7 @@ rates:
     minimum_factor: 0.15
     minimum_series: BPC
     source_norm: law-17738
-    status: verified
+    status: sourced
     evidence:
       url: https://www.impo.com.uy/bases/leyes/17738-2004/71
       sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0

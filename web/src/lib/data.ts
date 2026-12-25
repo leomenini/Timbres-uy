@@ -37,7 +37,7 @@ const rows = data.sheets.flatMap((s: any) => s.rows.map((r: any) => {
     exempt: c.exemption ? exemptions.get(c.exemption)?.scope : undefined,
     condition: c.note_kind === 'condition' ? c.note : undefined, scope: c.note_kind === 'scope' ? c.note : undefined,
     unconfirmed: c.applies === 'unconfirmed' || undefined, minimum: c.amount_role === 'minimum' || undefined,
-    exemptions: c.exemptions.map((id: string) => { const e = exemptions.get(id); return { scope: e.scope, pending: e.status !== 'verified', from: e.from, to: e.to }; }),
+    exemptions: c.exemptions.map((id: string) => { const e = exemptions.get(id); return { scope: e.scope, pending: e.status !== 'sourced', from: e.from, to: e.to }; }),
     courts: c.levy ? levies.get(c.levy).courts ?? undefined : undefined,
     periods: [...c.periods].sort(byFrom),
   })));

@@ -4,7 +4,7 @@ amounts:
     to: 2025-06-30
     amount: 250
     source_norm: cjppu-table-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.cjppu.org.uy/download.php?m=timgrs&i=98
       sha256: d00905536c9f7786439bbb81eb451034b9affd51ca4eb5be7dc537b2728a6d1b
@@ -15,7 +15,7 @@ amounts:
     to: 2025-12-31
     amount: 260
     source_norm: cjppu-table-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.cjppu.org.uy/download.php?m=timgrs&i=98
       sha256: d00905536c9f7786439bbb81eb451034b9affd51ca4eb5be7dc537b2728a6d1b
@@ -26,7 +26,7 @@ amounts:
     to: 2026-12-31
     amount: 270
     source_norm: diario-oficial-31802
-    status: verified
+    status: sourced
     evidence:
       url: https://www.cjppu.org.uy/download.php?m=timgrs&i=98
       sha256: d00905536c9f7786439bbb81eb451034b9affd51ca4eb5be7dc537b2728a6d1b
@@ -41,7 +41,7 @@ amounts:
     to: 2027-12-31
     amount: 290
     source_norm: diario-oficial-32045
-    status: verified
+    status: sourced
     evidence:
       url: https://www.cjppu.org.uy/download.php?m=timgrs&i=102
       sha256: 5d077e9a36491402d06f18407d54b0b8c4f4ceed9504623730d863bb0ab9161e

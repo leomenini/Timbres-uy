@@ -6,7 +6,7 @@ payments:
     method: mixed
     note: "Híbrido (timbre físico o digital) hasta el 31/12/2026. Desde el 1/1/2027, solo digital"
     source_norm: dgsa-resolution-1379-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-09/96-2026.pdf
       sha256: 419ed8f88081e4492b589d7c006f6d9f51cde88e2c1d8d9e411cec57a492e9d1
@@ -20,7 +20,7 @@ payments:
     method: mixed
     note: "Híbrido (timbre físico o digital) hasta el 31/12/2026. Desde el 1/1/2027, solo digital"
     source_norm: dgsa-resolution-1379-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-09/96-2026.pdf
       sha256: 419ed8f88081e4492b589d7c006f6d9f51cde88e2c1d8d9e411cec57a492e9d1
@@ -34,7 +34,7 @@ payments:
     method: mixed
     note: "Híbrido (timbre físico o digital) hasta el 31/12/2026. Desde el 1/1/2027, solo digital"
     source_norm: dgsa-resolution-1379-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-09/96-2026.pdf
       sha256: 419ed8f88081e4492b589d7c006f6d9f51cde88e2c1d8d9e411cec57a492e9d1
@@ -48,7 +48,7 @@ payments:
     method: mixed
     note: "Híbrido (timbre físico o digital) hasta el 31/12/2026. Desde el 1/1/2027, solo digital"
     source_norm: dgsa-resolution-1379-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-09/96-2026.pdf
       sha256: 419ed8f88081e4492b589d7c006f6d9f51cde88e2c1d8d9e411cec57a492e9d1
@@ -61,7 +61,7 @@ payments:
     method: electronic
     note: "Solo vía digital, en todos los juzgados"
     source_norm: scj-acordada-8276
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-09/94-2026.pdf
       sha256: 1411d205aa738022254cc2ff93d303e6272dc400ab3945b8bac8c377962b1bef
@@ -74,7 +74,7 @@ payments:
     method: electronic
     note: "Solo pago digital, con el expediente asociado a una IUE. Excepción: los escritos de inicio que no se presentan por SIDEJU (por ejemplo, acción de inconstitucionalidad o demanda de anulación de actos de organismos paraestatales) admiten timbre físico"
     source_norm: dgsa-resolution-227-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-02/7-2026_1.pdf
       sha256: b7f5743af4d48b6d85402c41c6c50259483b37eece95c648b2592aa605fd077c
@@ -87,7 +87,7 @@ payments:
     method: electronic
     note: "Solo pago digital, con el expediente asociado a una IUE. Excepción: los escritos de inicio que no se presentan por SIDEJU (por ejemplo, acción de inconstitucionalidad o demanda de anulación de actos de organismos paraestatales) admiten timbre físico"
     source_norm: dgsa-resolution-227-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-02/7-2026_1.pdf
       sha256: b7f5743af4d48b6d85402c41c6c50259483b37eece95c648b2592aa605fd077c
@@ -100,7 +100,7 @@ payments:
     method: electronic
     note: "Solo pago digital, con el expediente asociado a una IUE. Excepción: los escritos de inicio que no se presentan por SIDEJU (por ejemplo, acción de inconstitucionalidad o demanda de anulación de actos de organismos paraestatales) admiten timbre físico"
     source_norm: dgsa-resolution-227-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-02/7-2026_1.pdf
       sha256: b7f5743af4d48b6d85402c41c6c50259483b37eece95c648b2592aa605fd077c
@@ -113,7 +113,7 @@ payments:
     method: electronic
     note: "Solo pago digital, con el expediente asociado a una IUE. Excepción: los escritos de inicio que no se presentan por SIDEJU (por ejemplo, acción de inconstitucionalidad o demanda de anulación de actos de organismos paraestatales) admiten timbre físico"
     source_norm: dgsa-resolution-227-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-02/7-2026_1.pdf
       sha256: b7f5743af4d48b6d85402c41c6c50259483b37eece95c648b2592aa605fd077c
@@ -126,7 +126,7 @@ payments:
     method: electronic
     note: "Solo pago digital, con el expediente asociado a una IUE. Excepción: los escritos de inicio que no se presentan por SIDEJU (por ejemplo, acción de inconstitucionalidad o demanda de anulación de actos de organismos paraestatales) admiten timbre físico"
     source_norm: dgsa-resolution-640-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-04/46-2026.pdf
       sha256: afa0a07d99a17730e6c2de4943a18d1024ea638e4727e0ce2284d263dbe6590d

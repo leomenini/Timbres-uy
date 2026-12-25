@@ -6,7 +6,7 @@ payments:
     method: mixed
     note: "Preingreso obligatorio por la Ventanilla Única Judicial. El Poder Judicial no imprime planchas de timbre físico con valores exactos: se usan timbres remanentes. Circulares 84/2025 y 187/2025 fijaban plazos anteriores para el pago solo electrónico (1/1/2026 y 1/4/2026), modificados por la circular 31/2026"
     source_norm: pj-circular-31-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-03/31-2026.pdf
       sha256: a3840402eea884d2218171782a68f87c79fad99e3601d839f3cff13f4f1d23e4
@@ -19,7 +19,7 @@ payments:
     method: electronic
     note: Pago electrónico como único medio habilitado
     source_norm: pj-circular-31-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-03/31-2026.pdf
       sha256: a3840402eea884d2218171782a68f87c79fad99e3601d839f3cff13f4f1d23e4
@@ -32,7 +32,7 @@ payments:
     method: electronic
     note: Pago electrónico por la pasarela de pagos de la Ventanilla Única Judicial
     source_norm: pj-circular-96-2023
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2025-08/96-2023.pdf
       sha256: 095eb3b8a27b4bfb1fd93590247f90a9dbd2d44bfc03c7ac37729308328c59c2

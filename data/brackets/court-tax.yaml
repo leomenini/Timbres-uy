@@ -3,7 +3,7 @@ periods:
   - from: 2026-01-01
     to: 2026-12-31
     source_norm: decree-3-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.impo.com.uy/bases/decretos/3-2026?json=true
       sha256: 1bd93995c001b8f4fc23eaad5127edf4bea4098040e7211f1a7e225e5554eae6

@@ -5,7 +5,7 @@ amounts:
     to: 2026-12-31
     amount: 183
     source_norm: caja-notarial-contribution-table-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.cajanotarial.org.uy/innovaportal/v/5179/1/caja2026/datos-para-la-aportacion.html
       sha256: dda1c854bb5dd9f90f66bb3ce7e4afa523c689557ce2284cd3ef51cf827efcfc
@@ -23,7 +23,7 @@ amounts:
     to: 2026-12-31
     amount: 365
     source_norm: caja-notarial-contribution-table-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.cajanotarial.org.uy/innovaportal/v/5179/1/caja2026/datos-para-la-aportacion.html
       sha256: dda1c854bb5dd9f90f66bb3ce7e4afa523c689557ce2284cd3ef51cf827efcfc
@@ -41,7 +41,7 @@ amounts:
     to: 2026-12-31
     amount: 730
     source_norm: caja-notarial-contribution-table-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.cajanotarial.org.uy/innovaportal/v/5179/1/caja2026/datos-para-la-aportacion.html
       sha256: dda1c854bb5dd9f90f66bb3ce7e4afa523c689557ce2284cd3ef51cf827efcfc
@@ -71,7 +71,7 @@ amounts:
     to: 2026-12-31
     amount: 2191
     source_norm: caja-notarial-contribution-table-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.cajanotarial.org.uy/innovaportal/v/5179/1/caja2026/datos-para-la-aportacion.html
       sha256: dda1c854bb5dd9f90f66bb3ce7e4afa523c689557ce2284cd3ef51cf827efcfc
@@ -89,7 +89,7 @@ amounts:
     to: 2026-12-31
     amount: 4381
     source_norm: caja-notarial-contribution-table-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.cajanotarial.org.uy/innovaportal/v/5179/1/caja2026/datos-para-la-aportacion.html
       sha256: dda1c854bb5dd9f90f66bb3ce7e4afa523c689557ce2284cd3ef51cf827efcfc

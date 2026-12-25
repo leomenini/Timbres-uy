@@ -4,7 +4,7 @@ amounts:
     to: 2026-08-31
     amount: 730
     source_norm: pj-circular-47-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-04/47-2026.pdf
       sha256: cfc5ee0f3a20688e8adc81963d266714137cb328e718fe49d72385d98e04a024
@@ -16,7 +16,7 @@ amounts:
     to: 2026-12-31
     amount: 742
     source_norm: pj-circular-88-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-08/88-2026.pdf
       sha256: d89f8b92c738be681c7c8982c2e64702bc0c19ed692160188ffc8edafe0f80c8
@@ -28,7 +28,7 @@ amounts:
     to: 2027-04-30
     amount: 754
     source_norm: pj-circular-146-2026
-    status: verified
+    status: sourced
     evidence:
       url: https://www.poderjudicial.gub.uy/sites/default/files/2026-12/146-2026.pdf
       sha256: 6142566809f931bf68ee434131653bcb8f8b9bd4ff1cfca762532bf69d58a506

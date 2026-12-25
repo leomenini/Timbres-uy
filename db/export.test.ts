@@ -24,9 +24,9 @@ test('court fee exports its full history with inclusive dates and exact amounts'
   assert.deepEqual(
     courtFee.amounts.map((a: any) => [a.from, a.to, a.amount, a.status, a.source.id]),
     [
-      ['2026-05-01', '2026-08-31', '730.00', 'verified', 'pj-circular-47-2026'],
-      ['2026-09-01', '2026-12-31', '742.00', 'verified', 'pj-circular-88-2026'],
-      ['2027-01-01', '2027-04-30', '754.00', 'verified', 'pj-circular-146-2026'],
+      ['2026-05-01', '2026-08-31', '730.00', 'sourced', 'pj-circular-47-2026'],
+      ['2026-09-01', '2026-12-31', '742.00', 'sourced', 'pj-circular-88-2026'],
+      ['2027-01-01', '2027-04-30', '754.00', 'sourced', 'pj-circular-146-2026'],
     ],
   )
 })
@@ -75,7 +75,7 @@ test('cells carry their typed fields and rows their gaps (D-020)', async () => {
   const { sheets, levies } = await exportData(db)
   const row = (sheet: string, id: string) => sheets.find((s: any) => s.sheet === sheet).rows.find((r: any) => r.id === id)
   const stamp = row('lawyers', 'ld-main-lawsuit').cells.find((c: any) => c.heading === 'professional-stamp')
-  assert.deepEqual([stamp.applies, stamp.exemptions], ['verified', ['exemption-notaries-cjppu-general-filing']])
+  assert.deepEqual([stamp.applies, stamp.exemptions], ['sourced', ['exemption-notaries-cjppu-general-filing']])
   assert.equal(row('lawyers', 'add-ld-criminal-proceedings').cells.find((c: any) => c.heading === 'professional-stamp').applies, 'unconfirmed')
   assert.equal(row('public', 'pub-medical-prescriptions').cells[0].printed_amount, '170.00')
   assert.deepEqual(row('notaries', 'not-registry-urgent').gaps, [{ levy: null, reason: 'no_source', description: 'Tasa registral', review: ['R12'] }])

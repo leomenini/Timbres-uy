@@ -30,7 +30,7 @@ test('data/ loads', () => loadAndRollback(data))
 test('overlapping validity periods are rejected', () =>
   assert.rejects(loadAndRollback(withAmount({ from: '2026-08-01', to: '2026-09-15' })), /exclusion constraint/))
 
-test('verified without a source norm is rejected', () =>
+test('sourced without a source norm is rejected', () =>
   assert.rejects(loadAndRollback(withAmount({ from: '2030-01-01', to: '2030-04-30', source_norm: undefined })), /check constraint/))
 
 test('unconfirmed without a source norm loads', () =>
@@ -231,7 +231,7 @@ test('a gap needs a known reason', async () => {
 })
 
 test('an exemption without an article loads only unconfirmed', async () => {
-  const exemption = data.exemptions.find((e) => e.status === 'verified')!
+  const exemption = data.exemptions.find((e) => e.status === 'sourced')!
   const withExemption = (extra: Doc): Data => ({ ...data, exemptions: [...data.exemptions, { ...exemption, id: 'test', norm: undefined, article: undefined, ...extra }] })
   await assert.rejects(loadAndRollback(withExemption({})), /check constraint/)
   await loadAndRollback(withExemption({ status: 'unconfirmed' }))

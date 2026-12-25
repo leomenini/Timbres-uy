@@ -4,7 +4,7 @@
   norm: law-18083
   article: "106"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/18083-2006/106?json=true
     sha256: ac496d763e82873c296d8a86aecc223e6fc35204be594fa3b58fb1e3356675a1
@@ -17,7 +17,7 @@
   norm: law-18930
   article: "14"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/18930-2012/14?json=true
     sha256: 48cae2746419f332c27e813fb7342b3d5efe18c7896cc47f4c8f0c635e18be8e
@@ -30,7 +30,7 @@
   norm: law-19535
   article: "93"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/19535-2017/93?json=true
     sha256: 91855f99e2ff6119090d4c7dac80a88f6b1ac67884091ac28553fa502930b6b0
@@ -43,7 +43,7 @@
   norm: law-17738
   article: "71"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
     sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
@@ -56,7 +56,7 @@
   norm: law-17738
   article: "71"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
     sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
@@ -69,7 +69,7 @@
   norm: law-17738
   article: "71"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
     sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
@@ -82,7 +82,7 @@
   norm: law-16134
   article: "93"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/16134-1990/93?json=true
     sha256: 97e8a3083021752ad6b5a8edddccb8588e8468490a62b7f1b281ce11af492a71
@@ -95,7 +95,7 @@
   norm: law-16134
   article: "93"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/16134-1990/93?json=true
     sha256: 97e8a3083021752ad6b5a8edddccb8588e8468490a62b7f1b281ce11af492a71
@@ -108,7 +108,7 @@
   norm: law-16134
   article: "93"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/16134-1990/93?json=true
     sha256: 97e8a3083021752ad6b5a8edddccb8588e8468490a62b7f1b281ce11af492a71
@@ -121,7 +121,7 @@
   norm: law-16134
   article: "93"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/16134-1990/93?json=true
     sha256: 97e8a3083021752ad6b5a8edddccb8588e8468490a62b7f1b281ce11af492a71
@@ -134,7 +134,7 @@
   norm: law-16134
   article: "93"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/16134-1990/93?json=true
     sha256: 97e8a3083021752ad6b5a8edddccb8588e8468490a62b7f1b281ce11af492a71
@@ -147,7 +147,7 @@
   norm: law-16462
   article: "149"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/16462-1994/149?json=true
     sha256: 6dc06d96654d4afa656ee8f041d6b3ed7b2ed2e3ac6579caf5fc2c2516564a5f
@@ -160,7 +160,7 @@
   norm: law-19580
   article: "97"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/19580-2017/97?json=true
     sha256: 76341e64bc82e3392d8bf56986c80525b9aee4dd47955e1be77a914815d3c833
@@ -173,7 +173,7 @@
   norm: law-19580
   article: "97"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/19580-2017/97?json=true
     sha256: 76341e64bc82e3392d8bf56986c80525b9aee4dd47955e1be77a914815d3c833
@@ -186,7 +186,7 @@
   norm: law-18078
   article: "1"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
     sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
@@ -199,7 +199,7 @@
   norm: law-18078
   article: "1"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
     sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
@@ -212,7 +212,7 @@
   norm: law-18078
   article: "1"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
     sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
@@ -225,7 +225,7 @@
   norm: law-18078
   article: "1"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
     sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
@@ -238,7 +238,7 @@
   norm: law-18078
   article: "1"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
     sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
@@ -251,7 +251,7 @@
   norm: law-18078
   article: "1"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
     sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
@@ -264,7 +264,7 @@
   norm: law-18078
   article: "1"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
     sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
@@ -277,7 +277,7 @@
   norm: law-18078
   article: "1"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/18078-2006?json=true
     sha256: f2444d47af892c4c93b0dee5da12c051b24aadc86ee42b4d2a1cd411f82bf7ed
@@ -290,7 +290,7 @@
   norm: decree-553-1986
   article: "8"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/decretos/553-1986?json=true
     sha256: 2bff734e846a9e8623b20b33d8bb3e344bd10104aba04fe4e6b417fd126e3030
@@ -303,7 +303,7 @@
   norm: decree-553-1986
   article: "8"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/decretos/553-1986?json=true
     sha256: 2bff734e846a9e8623b20b33d8bb3e344bd10104aba04fe4e6b417fd126e3030
@@ -316,7 +316,7 @@
   norm: decree-553-1986
   article: "8"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/decretos/553-1986?json=true
     sha256: 2bff734e846a9e8623b20b33d8bb3e344bd10104aba04fe4e6b417fd126e3030
@@ -329,7 +329,7 @@
   norm: decree-553-1986
   article: "8"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/decretos/553-1986?json=true
     sha256: 2bff734e846a9e8623b20b33d8bb3e344bd10104aba04fe4e6b417fd126e3030
@@ -342,7 +342,7 @@
   norm: law-17296
   article: "316"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17296-2001/316?json=true
     sha256: b94f59bad6cb926b17fc086d6c88a6f4e1fc3a25838ef39746e8ed04dc7f227c
@@ -355,7 +355,7 @@
   norm: law-17296
   article: "316"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17296-2001/316?json=true
     sha256: b94f59bad6cb926b17fc086d6c88a6f4e1fc3a25838ef39746e8ed04dc7f227c
@@ -368,7 +368,7 @@
   norm: law-17296
   article: "316"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17296-2001/316?json=true
     sha256: b94f59bad6cb926b17fc086d6c88a6f4e1fc3a25838ef39746e8ed04dc7f227c
@@ -381,7 +381,7 @@
   norm: law-17296
   article: "316"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17296-2001/316?json=true
     sha256: b94f59bad6cb926b17fc086d6c88a6f4e1fc3a25838ef39746e8ed04dc7f227c
@@ -394,7 +394,7 @@
   norm: law-17296
   article: "316"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17296-2001/316?json=true
     sha256: b94f59bad6cb926b17fc086d6c88a6f4e1fc3a25838ef39746e8ed04dc7f227c
@@ -407,7 +407,7 @@
   norm: law-17296
   article: "316"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17296-2001/316?json=true
     sha256: b94f59bad6cb926b17fc086d6c88a6f4e1fc3a25838ef39746e8ed04dc7f227c
@@ -420,7 +420,7 @@
   norm: law-16736
   article: "368"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/16736-1996/368?json=true
     sha256: a68b77859dbdc0b075e928f49f627f8cef3359960d5c22bfba88b3d295c98182
@@ -433,7 +433,7 @@
   norm: law-16134
   article: "92"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/16134-1990/92?json=true
     sha256: deff65038cc544a2b32a0f97ec415c017ce355c5db29c98683dd0ac814a61d5f
@@ -446,7 +446,7 @@
   norm: law-16134
   article: "92"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/16134-1990/92?json=true
     sha256: deff65038cc544a2b32a0f97ec415c017ce355c5db29c98683dd0ac814a61d5f
@@ -459,7 +459,7 @@
   norm: law-16134
   article: "92"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/16134-1990/92?json=true
     sha256: deff65038cc544a2b32a0f97ec415c017ce355c5db29c98683dd0ac814a61d5f
@@ -472,7 +472,7 @@
   norm: law-16134
   article: "92"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/16134-1990/92?json=true
     sha256: deff65038cc544a2b32a0f97ec415c017ce355c5db29c98683dd0ac814a61d5f
@@ -485,7 +485,7 @@
   norm: law-16134
   article: "92"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/16134-1990/92?json=true
     sha256: deff65038cc544a2b32a0f97ec415c017ce355c5db29c98683dd0ac814a61d5f
@@ -498,7 +498,7 @@
   norm: law-17738
   article: "71"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
     sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
@@ -511,7 +511,7 @@
   norm: law-17738
   article: "71"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
     sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
@@ -524,7 +524,7 @@
   norm: law-17738
   article: "71"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
     sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
@@ -537,7 +537,7 @@
   norm: law-17738
   article: "71"
   from: 2026-01-01
-  status: verified
+  status: sourced
   evidence:
     url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
     sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0

@@ -47,7 +47,7 @@ create table levy (
   foreign key (basis_norm_id, basis_article) references norm_article
 );
 
--- Q1: a secondary source (AEU) has no norm, but nothing is verified without one.
+-- Q1: a secondary source (AEU) has no norm, but nothing is sourced without one (D-022).
 -- quantity: the amount published for N units (e.g. montepío for 2 UR); it wins over a computed rate.
 create table levy_amount (
   levy_id text not null references levy,
@@ -55,9 +55,9 @@ create table levy_amount (
   amount numeric(12,2) not null check (amount >= 0),
   quantity numeric(10,2) check (quantity > 0),
   source_norm_id text references norm,
-  status text not null check (status in ('verified','unconfirmed','proposed')),
+  status text not null check (status in ('sourced','unconfirmed','proposed')),
   evidence evidence not null,
-  check (status <> 'verified' or source_norm_id is not null),
+  check (status <> 'sourced' or source_norm_id is not null),
   exclude using gist (levy_id with =, coalesce(quantity, 0) with =, validity with &&)
 );
 
@@ -74,9 +74,9 @@ create table levy_bracket (
   check ((step is null) = (step_amount is null)),
   check (step is null or upper is null),
   source_norm_id text references norm,
-  status text not null check (status in ('verified','unconfirmed','proposed')),
+  status text not null check (status in ('sourced','unconfirmed','proposed')),
   evidence evidence not null,
-  check (status <> 'verified' or source_norm_id is not null),
+  check (status <> 'sourced' or source_norm_id is not null),
   exclude using gist (levy_id with =, validity with &&, numrange(lower, upper, '(]') with &&)
 );
 
@@ -98,9 +98,9 @@ create table levy_payment (
   method text not null check (method in ('physical_stamp','electronic','mixed','deposit')),
   note text,
   source_norm_id text references norm,
-  status text not null check (status in ('verified','unconfirmed','proposed')),
+  status text not null check (status in ('sourced','unconfirmed','proposed')),
   evidence evidence not null,
-  check (status <> 'verified' or source_norm_id is not null),
+  check (status <> 'sourced' or source_norm_id is not null),
   exclude using gist (levy_id with =, scope with =, validity with &&)
 );
 
@@ -113,10 +113,10 @@ create table levy_exemption (
   norm_id text,
   article text,
   validity daterange not null check (not isempty(validity) and lower_inf(validity) is false),
-  status text not null check (status in ('verified','unconfirmed','proposed')),
+  status text not null check (status in ('sourced','unconfirmed','proposed')),
   evidence evidence not null,
   check ((norm_id is null) = (article is null)),
-  check (status <> 'verified' or norm_id is not null),
+  check (status <> 'sourced' or norm_id is not null),
   foreign key (norm_id, article) references norm_article
 );
 
@@ -141,9 +141,9 @@ create table levy_rate (
   check ((minimum_factor is null) = (minimum_series is null)),
   check (minimum_amount is null or minimum_factor is null),
   source_norm_id text references norm,
-  status text not null check (status in ('verified','unconfirmed','proposed')),
+  status text not null check (status in ('sourced','unconfirmed','proposed')),
   evidence evidence not null,
-  check (status <> 'verified' or source_norm_id is not null),
+  check (status <> 'sourced' or source_norm_id is not null),
   exclude using gist (levy_id with =, validity with &&)
 );
 
@@ -192,7 +192,7 @@ create table procedure_item (
   heading text not null,
   levy_id text references levy,
   quantity numeric(10,2) check (quantity > 0),
-  applies text not null default 'verified' check (applies in ('verified','unconfirmed')),
+  applies text not null default 'sourced' check (applies in ('sourced','unconfirmed')),
   amount_role text check (amount_role in ('minimum')),
   printed_amount numeric(12,2) check (printed_amount >= 0),
   review text[] check (array_to_string(review, ',') ~ '^R\d+(,R\d+)*$'),
@@ -201,7 +201,7 @@ create table procedure_item (
   exemption_id text references levy_exemption,
   check ((note is null) = (note_kind is null)),
   check (levy_id is not null or exemption_id is not null),
-  check (levy_id is not null or (applies = 'verified' and amount_role is null and printed_amount is null)),
+  check (levy_id is not null or (applies = 'sourced' and amount_role is null and printed_amount is null)),
   primary key (procedure_id, position),
   foreign key (procedure_id, sheet) references procedure (id, sheet),
   foreign key (sheet, heading) references sheet_heading

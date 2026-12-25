@@ -4,7 +4,7 @@ rates:
     rate: 0.0015
     base: valor real del inmueble considerado como un bien único (incorporación de un edificio al régimen de propiedad por pisos o departamentos)
     source_norm: law-17738
-    status: verified
+    status: sourced
     evidence:
       url: https://www.impo.com.uy/bases/leyes/17738-2004/71
       sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0

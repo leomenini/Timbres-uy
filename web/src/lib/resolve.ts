@@ -27,7 +27,7 @@ const inForce = (p: Period, d: string) => p.from <= d && (!p.to || p.to >= d);
 // D-019: the period in force today; if none, the last known one, marked pending.
 export function resolve<T extends Period>(ps: T[], d: string) {
   const cur = ps.find(p => inForce(p, d));
-  if (cur) return { cur, pending: cur.status !== 'verified' };
+  if (cur) return { cur, pending: cur.status !== 'sourced' };
   return { cur: ps.filter(p => p.from <= d).at(-1), pending: true };
 }
 

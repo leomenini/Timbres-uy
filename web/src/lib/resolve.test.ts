@@ -16,11 +16,11 @@ test('indexAt marks the UR pending until the month has its value, the BPC until 
 });
 
 const b = (lower: number, upper: number | null, amount: number, step?: number, stepAmount?: number): Bracket =>
-  ({ from: '2026-01-01', to: '2026-12-31', status: 'verified', lower: String(lower), upper: upper === null ? null : String(upper), amount: String(amount), step: step ? String(step) : null, step_amount: stepAmount ? String(stepAmount) : null });
+  ({ from: '2026-01-01', to: '2026-12-31', status: 'sourced', lower: String(lower), upper: upper === null ? null : String(upper), amount: String(amount), step: step ? String(step) : null, step_amount: stepAmount ? String(stepAmount) : null });
 const scale = [b(0, 115969, 130), b(115969, 227802, 388), b(227802, 574899, 575), b(5798630, null, 1190, 2312769, 309)];
 
 test('resolve picks the period in force, else the last one as pending', () => {
-  const ps = [{ from: '2026-09-01', to: '2026-12-31', status: 'verified', amount: '742.00' }];
+  const ps = [{ from: '2026-09-01', to: '2026-12-31', status: 'sourced', amount: '742.00' }];
   assert.deepEqual(resolve(ps, '2026-12-22'), { cur: ps[0], pending: false });
   assert.deepEqual(resolve(ps, '2027-01-05'), { cur: ps[0], pending: true });
   assert.equal(resolve(ps, '2026-01-01').cur, undefined);
@@ -38,7 +38,7 @@ test('courtTax adds each started step above the top bracket', () => {
 });
 
 test('view computes the court tax only when the amount is given', () => {
-  const line = { label: 'Impuesto judicial', kind: 'scale', levy: 'court-tax', periods: [{ from: '2026-01-01', to: '2026-12-31', status: 'verified' }] };
+  const line = { label: 'Impuesto judicial', kind: 'scale', levy: 'court-tax', periods: [{ from: '2026-01-01', to: '2026-12-31', status: 'sourced' }] };
   const s = { brackets: { 'court-tax': scale }, quantities: {} };
   assert.equal(view(line, s, '2026-12-22').main, 'Según el monto');
   assert.equal(view(line, s, '2026-12-22', 300000).row, 2);
@@ -69,8 +69,8 @@ test('conditions list courts, minimum, exemptions and the condition note, in tha
   assert.deepEqual(conditions({ label: 'x', kind: 'amount', periods: [] }, '2026-12-25'), []);
 });
 
-test('a levy not confirmed for the procedure is pending even when its amount is verified', () => {
-  const periods = [{ from: '2026-01-01', to: null, status: 'verified', amount: '270.00' }];
+test('a levy not confirmed for the procedure is pending even when its amount is sourced', () => {
+  const periods = [{ from: '2026-01-01', to: null, status: 'sourced', amount: '270.00' }];
   const s = { brackets: {}, quantities: {} };
   assert.equal(view({ label: 'x', kind: 'amount', periods }, s, '2026-12-25').pending, false);
   assert.equal(view({ label: 'x', kind: 'amount', periods, unconfirmed: true }, s, '2026-12-25').pending, true);

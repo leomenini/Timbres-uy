@@ -4,7 +4,7 @@ rates:
     rate: 0.01
     base: capital e intereses
     source_norm: law-16170
-    status: verified
+    status: sourced
     evidence:
       url: https://www.impo.com.uy/bases/leyes/16170-1990/480
       sha256: ec2cf773d6c1217b306e03c791dda9e224235c87adbb141f1d3c19759ada46ba

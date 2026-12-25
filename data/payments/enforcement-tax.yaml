@@ -5,7 +5,7 @@ payments:
     method: physical_stamp
     note: "Timbre de Ejecución Judicial emitido por el Poder Judicial (art. 482), en valores fijos que se combinan hasta llegar al 1 %"
     source_norm: law-16170
-    status: verified
+    status: sourced
     evidence:
       url: https://www.impo.com.uy/bases/leyes/16170-1990/482?json=true
       sha256: 29cb0d2f4950353aa53e60543a61ebba6315b6303279bff57e94a06b66bd2f1a
