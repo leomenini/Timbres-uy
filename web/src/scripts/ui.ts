@@ -27,7 +27,7 @@ function agencyTag(l: Line, c: Ctx) {
   if (!l.agency) return '';
   const name = esc(c.agencyNames[l.agency] ?? l.agency);
   return c.mapAgencies.includes(l.agency)
-    ? `<a class="fee-agency" href="${c.base}donde-comprar/?caja=${l.agency}" data-agency="${l.agency}">${name}</a>`
+    ? `<a class="fee-agency" href="${c.base}agentes-oficiales/?caja=${l.agency}" data-agency="${l.agency}">${name}</a>`
     : `<span class="fee-agency">${name}</span>`;
 }
 

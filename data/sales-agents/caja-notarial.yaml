@@ -569,11 +569,6 @@ agents:
       longitude: "-56.191310"
       source: nominatim
       precision: locality
-  - id: caja-notarial-nombre-ciudad
-    name: "Nombre"
-    address: "Dirección"
-    locality: "Ciudad"
-    department: null
   - id: caja-notarial-parard-monica-canelones
     name: "Parard, Mónica"
     address: "Batlle y Ordóñez 674"

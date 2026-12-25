@@ -1,0 +1,14 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
+import { localities } from '../lib/data.ts';
+---
+<select id="map-q" class="map-q" aria-label="Localidad">
+  <option value="">Todo el país</option>
+  {localities.map(([d, ls]) => (
+    <optgroup label={d}>
+      <option value={`${d}/`}>Todo {d}</option>
+      {ls.length > 1 && ls.map(l => <option value={`${d}/${l}`}>{l}</option>)}
+    </optgroup>
+  ))}
+</select>

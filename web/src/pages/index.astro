@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 import Base from '../layouts/Base.astro';
+import LocalitySelect from '../components/LocalitySelect.astro';
 import { procedures, scales, legal, indices, places, agentCounts, SCALE_TITLE, AGENCY, CATEGORY, PROFILE, EXAMPLES } from '../lib/data.ts';
 import { ICON, STATUS } from '../lib/status.ts';
 import { pinStyle } from '../scripts/map.ts';
@@ -74,11 +75,11 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
       </aside>
       <section class="map-panel" aria-labelledby="map-title">
         <div class="map-head">
-          <h2 id="map-title" class="filter-title">Agentes de venta</h2>
+          <h2 id="map-title" class="filter-title">Agentes oficiales</h2>
           <button type="button" class="link-btn map-toggle" aria-expanded="false">Ampliar</button>
         </div>
         <div class="map-filter" hidden><span>Mostrando <strong></strong></span><button type="button" class="link-btn">Ver todas</button></div>
-        <input type="search" id="map-q" class="map-q" autocomplete="off" placeholder="Buscar por localidad o dirección" aria-label="Buscar agentes por localidad o dirección">
+        <LocalitySelect />
         <div id="map" class="map" role="region" aria-label="Mapa de agentes de venta"></div>
         <ul class="map-legend">
           <li><span class="pin" style={`background:${pinStyle(['cjppu'])}`}></span>Caja de Profesionales<span class="n">{agentCounts.cjppu}</span></li>
@@ -102,14 +103,14 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
 
     const { places, agencyNames } = payload<{ places: any[]; agencyNames: Record<string, string> }>('site-data');
     const { filter } = mountMap(L, document.getElementById('map')!, places, agencyNames);
-    const panel = document.querySelector<HTMLElement>('.map-panel')!, bar = panel.querySelector<HTMLElement>('.map-filter')!, input = document.getElementById('map-q') as HTMLInputElement;
+    const panel = document.querySelector<HTMLElement>('.map-panel')!, bar = panel.querySelector<HTMLElement>('.map-filter')!, input = document.getElementById('map-q') as HTMLSelectElement;
     let agency = '';
     const apply = () => {
       bar.hidden = !agency;
       bar.querySelector('strong')!.textContent = agencyNames[agency] ?? '';
       filter(agency ? [agency] : [], input.value);
     };
-    input.addEventListener('input', apply);
+    input.addEventListener('change', apply);
     bar.querySelector('button')!.addEventListener('click', () => { agency = ''; apply(); });
     document.addEventListener('click', e => {
       const a = (e.target as Element).closest<HTMLElement>('a.fee-agency');

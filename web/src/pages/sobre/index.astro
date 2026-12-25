@@ -9,10 +9,14 @@ const repo = 'https://github.com/leomenini/Timbres-uy';
 <Base title="Sobre nosotros">
   <article class="about">
     <h1>Sobre nosotros</h1>
-    <p>Timbres UY muestra qué timbres lleva cada trámite en Uruguay (profesionales, notariales, judiciales y registrales) y cuánto cuestan hoy.</p>
+    <p>Timbres UY reúne en un solo lugar qué timbres lleva cada trámite en Uruguay (profesionales, notariales, judiciales y registrales), cuánto cuestan hoy y qué norma los fija.</p>
 
     <h2>Por qué existe</h2>
-    <p>Los valores se consultaban en una hoja impresa y una planilla que se actualizaban a mano cada semestre, sin citar fuentes. Una revisión encontró montos vencidos y datos que se contradecían. Este sitio las reemplaza con montos que siempre se pueden rastrear hasta la norma. El relevamiento lo inició Kiosco Orión.</p>
+    <p>La información es pública, pero está repartida entre leyes, decretos, circulares del Poder Judicial y tablas de cada caja. Encontrar el monto vigente obliga a buscarlo de nuevo cada vez, y las respuestas rápidas de buscadores o asistentes de inteligencia artificial pueden mezclar valores viejos o directamente inventarlos. Este sitio junta esa información, la cita y la mantiene al día, para que cualquiera pueda consultarla y confiar en ella.</p>
+    <p>Es un sitio informativo pensado para gestores profesionales, agentes oficiales de venta de timbres, abogados, escribanos y cualquier persona que tenga que hacer un trámite. También sirve para responder rápido detrás de un mostrador, pero ese no es su fin principal.</p>
+
+    <h2>Créditos</h2>
+    <p>El proyecto nació en Kiosco Orión, que inició el relevamiento a partir de su hoja impresa de timbres y lo comparte como código abierto.</p>
 
     <h2>De dónde salen los montos</h2>
     <p>Cada monto se respalda en la norma que crea el tributo y en la que fija su valor, con su fecha de vigencia. Usamos solo fuentes oficiales:</p>
@@ -23,8 +27,8 @@ const repo = 'https://github.com/leomenini/Timbres-uy';
       <li>DGI, Caja Notarial y BPS</li>
     </ul>
     <p class="legend">
-      <span><Fragment set:html={ICON.ok} />{STATUS.ok}</span>
-      <span><Fragment set:html={ICON.pending} />{STATUS.pending}</span>
+      <span>Los montos sin marca están confirmados con norma oficial.</span>
+      <span><Fragment set:html={ICON.pending} />{STATUS.pending}: falta la norma oficial o que se publique el valor vigente.</span>
     </p>
     <p>Cuando un valor cambia, la actualización se revisa en público, con el documento oficial como evidencia.</p>
 

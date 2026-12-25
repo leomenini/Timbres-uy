@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
-import { esc, fold } from '../lib/resolve.ts';
+import { esc } from '../lib/resolve.ts';
 
-export type Agent = { name: string; address: string; agency: string; precision: string };
+export type Agent = { name: string; address: string; agency: string; precision: string; place: string };
 export type Place = { lat: number; lng: number; agents: Agent[] };
 
 const PIN: Record<string, string> = { cjppu: 'cjppu', 'caja-notarial': 'notarial', 'poder-judicial': 'judicial' };
@@ -23,11 +23,11 @@ export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record
   const layer = L.layerGroup().addTo(map);
   let view: any = URUGUAY;
   const fit = () => { map.invalidateSize(); map.fitBounds(view, { maxZoom: 14, padding: [16, 16] }); };
-  const filter = (agencies: string[] = [], q = '') => {
+  const filter = (agencies: string[] = [], place = '') => {
     layer.clearLayers();
-    const f = fold(q.trim()), hits: Agent[] = [], pts: number[][] = [];
+    const hits: Agent[] = [], pts: number[][] = [];
     for (const p of places) {
-      const as = p.agents.filter(a => (!agencies.length || agencies.includes(a.agency)) && (!f || fold(a.address).includes(f)));
+      const as = p.agents.filter(a => (!agencies.length || agencies.includes(a.agency)) && (!place || (place.endsWith('/') ? a.place.startsWith(place) : a.place === place)));
       if (!as.length) continue;
       hits.push(...as);
       pts.push([p.lat, p.lng]);
@@ -37,7 +37,7 @@ export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record
         .bindPopup(as.map(a => `<strong>${esc(a.name)}</strong><br>${esc(a.address)}<br><span class="muted">${esc(names[a.agency])}${a.precision === 'exact' ? '' : ' · ubicación aproximada'}</span>`).join('<hr>'))
         .addTo(layer);
     }
-    view = pts.length && (agencies.length || f) ? pts : URUGUAY;
+    view = pts.length && (agencies.length || place) ? pts : URUGUAY;
     fit();
     return hits;
   };
