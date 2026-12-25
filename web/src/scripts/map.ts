@@ -16,6 +16,10 @@ export const pinStyle = (agencies: string[]) => {
     : `conic-gradient(${agencies.map((a, i) => `var(--pin-${PIN[a]}) ${i * step}% ${(i + 1) * step}%`).join(', ')})`;
 };
 
+const INITIALS: Record<string, string> = { cjppu: 'CJPPU', 'caja-notarial': 'CN', 'poder-judicial': 'PJ' };
+
+export const agencyBadge = (agency: string) => PIN[agency] ? `<span class="agency-badge" style="background:var(--pin-${PIN[agency]})" aria-hidden="true">${INITIALS[agency]}</span>` : '';
+
 export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record<string, string>, outline?: object) {
   const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.5 });
   if (outline) L.geoJSON(outline, { style: { className: 'uy-outline' }, interactive: false }).addTo(map);

@@ -2,6 +2,7 @@
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
 import { esc, view, resolve, conditions, GAP_REASON, type Gap, bracketsAt, quantityRows, indexAt, monthName, money, ur, date, type IndexValue, type Legal, type Line, type NormLink, type Scales, type Series, type View } from '../lib/resolve.ts';
+import { agencyBadge } from './map.ts';
 import { ICON, STATUS } from '../lib/status.ts';
 
 export { esc };
@@ -32,8 +33,8 @@ function agencyTag(l: Line, c: Ctx) {
   if (!l.agency) return '';
   const name = esc(c.agencyNames[l.agency] ?? l.agency);
   return c.mapAgencies.includes(l.agency)
-    ? `<a class="fee-agency" href="${c.base}agentes-oficiales/?caja=${l.agency}" data-agency="${l.agency}">${name}</a>`
-    : `<span class="fee-agency">${name}</span>`;
+    ? `<a class="fee-agency" href="${c.base}agentes-oficiales/?caja=${l.agency}" data-agency="${l.agency}">${agencyBadge(l.agency)}${name}</a>`
+    : `<span class="fee-agency">${agencyBadge(l.agency)}${name}</span>`;
 }
 
 function fee(l: Line, v: View, c: Ctx) {

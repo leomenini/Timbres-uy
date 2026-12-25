@@ -3,9 +3,9 @@
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 import Base from '../layouts/Base.astro';
 import LocalitySelect from '../components/LocalitySelect.astro';
-import { procedures, scales, legal, indices, places, agentCounts, SCALE_TITLE, AGENCY, CATEGORY, PROFILE, EXAMPLES } from '../lib/data.ts';
+import { procedures, generated, scales, legal, indices, places, agentCounts, SCALE_TITLE, AGENCY, CATEGORY, PROFILE, EXAMPLES } from '../lib/data.ts';
 import { ICON, STATUS } from '../lib/status.ts';
-import { pinStyle } from '../scripts/map.ts';
+import { pinStyle, agencyBadge } from '../scripts/map.ts';
 
 const agencies = [...new Set(procedures.flatMap(p => p.agencies))];
 const stamps = [...new Set(procedures.flatMap(p => p.stamps))];
@@ -24,6 +24,7 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
       </button>
       <ul id="q-menu" class="menu" role="listbox" aria-label="Trámites" hidden></ul>
     </div>
+    <p class="trust">Valores al {generated} · <a href={`${import.meta.env.BASE_URL}sobre/#fuentes`}>Fuentes oficiales</a>: IMPO, Poder Judicial, Caja de Profesionales, Caja Notarial</p>
     <div class="examples">
       <span class="examples-label">Ejemplos:</span>
       {EXAMPLES.map(q => <button type="button" class="example" data-q={q}>{q}</button>)}
@@ -83,9 +84,9 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
         <LocalitySelect />
         <div id="map" class="map" role="region" aria-label="Mapa de agentes de venta"></div>
         <ul class="map-legend">
-          <li><span class="pin" style={`background:${pinStyle(['cjppu'])}`}></span>Caja de Profesionales<span class="n">{agentCounts.cjppu}</span></li>
-          <li><span class="pin" style={`background:${pinStyle(['caja-notarial'])}`}></span>Caja Notarial<span class="n">{agentCounts['caja-notarial']}</span></li>
-          <li><span class="pin" style={`background:${pinStyle(['poder-judicial'])}`}></span>Poder Judicial<span class="n">sin fuente oficial</span></li>
+          <li><Fragment set:html={agencyBadge('cjppu')} />Caja de Profesionales<span class="n">{agentCounts.cjppu}</span></li>
+          <li><Fragment set:html={agencyBadge('caja-notarial')} />Caja Notarial<span class="n">{agentCounts['caja-notarial']}</span></li>
+          <li><Fragment set:html={agencyBadge('poder-judicial')} />Poder Judicial<span class="n">sin fuente oficial</span></li>
           <li><span class="pin pin-multi" style={`background:${pinStyle(['cjppu', 'caja-notarial', 'poder-judicial'])}`}></span>Varias cajas en la misma dirección</li>
         </ul>
         <p class="hint">Listas oficiales de cada caja. Ubicación con OpenStreetMap (Nominatim).</p>

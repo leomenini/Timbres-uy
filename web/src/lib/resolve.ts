@@ -84,7 +84,7 @@ export function view(l: Line, s: Scales, d: string, asunto = 0): View {
     const bs = bracketsAt(s.brackets[l.levy!], d);
     const hit = asunto ? courtTax(bs, asunto) : null;
     return hit ? { main: money(hit.amount), sub: 'según el monto del asunto', pending, scale: l.levy, row: hit.index }
-      : { main: 'Según escala', pending, scale: l.levy };
+      : { main: 'Según el monto', pending, scale: l.levy };
   }
   if (l.kind === 'rate') {
     const sub = [typeof cur.base === 'string' && `base: ${cur.base}`, cur.minimum && `mín. ${money(cur.minimum)}`, cur.maximum && `máx. ${money(cur.maximum)}`].filter(Boolean).join(' · ');

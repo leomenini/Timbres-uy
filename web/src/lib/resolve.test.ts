@@ -40,7 +40,7 @@ test('courtTax adds each started step above the top bracket', () => {
 test('view computes the court tax only when the amount is given', () => {
   const line = { label: 'Impuesto judicial', kind: 'scale', levy: 'court-tax', periods: [{ from: '2026-01-01', to: '2026-12-31', status: 'verified' }] };
   const s = { brackets: { 'court-tax': scale }, quantities: {} };
-  assert.equal(view(line, s, '2026-12-22').main, 'Según escala');
+  assert.equal(view(line, s, '2026-12-22').main, 'Según el monto');
   assert.equal(view(line, s, '2026-12-22', 300000).row, 2);
 });
 

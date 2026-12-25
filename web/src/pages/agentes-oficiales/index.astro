@@ -4,7 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import LocalitySelect from '../../components/LocalitySelect.astro';
 import { places, agentCounts, AGENCY } from '../../lib/data.ts';
-import { pinStyle } from '../../scripts/map.ts';
+import { agencyBadge } from '../../scripts/map.ts';
 
 const mapAgencies = Object.keys(agentCounts).filter(a => agentCounts[a]);
 const siteData = JSON.stringify({ places, agencyNames: AGENCY });
@@ -15,7 +15,7 @@ const siteData = JSON.stringify({ places, agencyNames: AGENCY });
     <p class="hint">Agentes oficiales de venta de timbres. Listas de cada caja; ubicación con OpenStreetMap (Nominatim).</p>
     <fieldset class="map-checks">
       <legend class="sr">Caja</legend>
-      {mapAgencies.map(a => <label class="check"><input type="checkbox" name="caja" value={a}><span class="pin" style={`background:${pinStyle([a])}`}></span><span>{AGENCY[a]}</span><span class="badge">{agentCounts[a]}</span></label>)}
+      {mapAgencies.map(a => <label class="check"><input type="checkbox" name="caja" value={a}><Fragment set:html={agencyBadge(a)} /><span>{AGENCY[a]}</span><span class="badge">{agentCounts[a]}</span></label>)}
     </fieldset>
     <LocalitySelect />
     <div id="map" class="map" role="region" aria-label="Mapa de agentes de venta"></div>
