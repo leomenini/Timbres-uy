@@ -290,3 +290,5 @@ svg:not(.leaflet-container svg) { width: 1em; height: 1em; fill: none; stroke: c
 .fee { grid-template-columns: 1fr auto auto; }
 .fee-status { border-left: 0; }
 .fee-status:empty { display: none; }
+.value-amount { flex-wrap: wrap; gap: 2px 8px; }
+.value-btn { white-space: nowrap; }
