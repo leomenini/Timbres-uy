@@ -365,11 +365,3 @@ a.fee-agency:hover { color: var(--accent); text-decoration: underline; }
 .results-legend > span { display: inline-flex; align-items: center; gap: 6px; }
 .results-legend .pending-note { margin: 0; }
 .card-desc { max-width: 70ch; margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: var(--text-2); }
-.doc-index { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 24px; font-size: 14px; }
-.doc-index a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-weight: 600; }
-.doc-list { margin: 0; }
-.doc-list > div { padding: 10px 0; border-top: 1px solid var(--border); }
-.doc-list dt a { color: var(--text); font-weight: 600; text-decoration: none; }
-.doc-list dt a:hover { color: var(--accent); }
-.doc-list dt .card-meta { display: inline; margin-left: 8px; }
-.doc-list dd { margin: 4px 0 0; color: var(--text-2); }

@@ -9,7 +9,7 @@ import { PROFILE } from '../lib/data.ts';
 const { title, home = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const tabs = [['', 'Todos'], ...Object.entries(PROFILE)];
-const pages = [['tramites/', 'Trámites'], ['agentes-oficiales/', 'Agentes oficiales'], ['sobre/', 'Sobre nosotros']];
+const pages = [['agentes-oficiales/', 'Agentes oficiales'], ['sobre/', 'Sobre nosotros']];
 ---
 <!doctype html>
 <html lang="es-UY">
