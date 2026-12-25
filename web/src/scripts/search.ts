@@ -54,7 +54,7 @@ function render() {
   const x = parseAmount(asunto.value);
   const portal = document.documentElement.dataset.view === 'portal';
   for (const t of tabs) t.toggleAttribute('aria-current', portal && t.dataset.profile === profile);
-  for (const e of document.querySelectorAll<HTMLElement>('.example')) e.classList.toggle('is-active', fold(e.dataset.q!) === fold(q.value.trim()));
+  for (const e of document.querySelectorAll<HTMLElement>('.example[data-q]')) e.classList.toggle('is-active', fold(e.dataset.q!) === fold(q.value.trim()));
   const n = document.querySelectorAll('.sidebar input:checked').length;
   $('filters-toggle').textContent = n ? `Filtros (${n})` : 'Filtros';
   clear.hidden = !profile && !document.querySelector('.sidebar input:checked');
@@ -128,7 +128,7 @@ document.addEventListener('change', e => {
   }
 });
 for (const t of tabs) t.addEventListener('click', e => { e.preventDefault(); profile = t.dataset.profile!; picked = ''; enter(); });
-for (const e of document.querySelectorAll<HTMLElement>('.example')) e.addEventListener('click', () => { q.value = e.dataset.q!; picked = ''; enter(); });
+for (const e of document.querySelectorAll<HTMLElement>('.example[data-q]')) e.addEventListener('click', () => { q.value = e.dataset.q!; picked = ''; enter(); });
 $('filters-toggle').addEventListener('click', e => {
   const b = e.currentTarget as HTMLElement, open = b.getAttribute('aria-expanded') !== 'true';
   b.setAttribute('aria-expanded', String(open));
