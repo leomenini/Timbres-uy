@@ -22,13 +22,13 @@ Relevamiento del 23/12/2026. Cada organismo publica quién vende sus valores (ti
 
 | Precisión | CJPPU | Caja Notarial |
 |---|---|---|
-| `exact` (12 de la CJPPU con coordenadas propias, el resto por Nominatim) | 131 | 49 |
+| `exact` (12 de la CJPPU con coordenadas propias, el resto por Nominatim) | 131 | 48 |
 | `street` | 0 | 0 |
 | `locality` | 80 | 21 |
-| Sin ubicación | 1 | 0 |
+| Sin ubicación | 1 | 1 |
 | **Total** | **212** | **70** |
 
-El sitio muestra 281 agentes ubicados: 211 de la CJPPU y 70 de la Caja Notarial. La tabla de la Caja Notarial traía una fila de encabezado ("Nombre", "Dirección") que se había cargado como agente; no es un agente y se sacó.
+El sitio muestra 280 agentes ubicados: 211 de la CJPPU y 69 de la Caja Notarial. Las dos tablas de la Caja Notarial (Montevideo e Interior) traían su fila de encabezado ("Nombre", "Dirección"), que se había cargado como agente; se sacaron las dos.
 
 La AEU figura en la lista de la CJPPU con un mismo número de agente (50062) para todas sus filiales. Cada filial queda como un agente distinto: `cjppu-50062`, `cjppu-50062-2`, etc.
 
