@@ -1,92 +1,109 @@
 - id: pub-tax-returns
   name: Declaraciones juradas (ante cualquier organismo)
+  description: "Declaraciones juradas firmadas por un profesional ante cualquier organismo, por ejemplo la DGI o el BPS."
   items:
     - { heading: stamp, levy: cjppu-tax-return-filing }
 
 - id: pub-medical-certificates
   name: Certificados médicos
+  description: "Certificado que firma un médico sobre el estado de salud de una persona, por ejemplo para el trabajo o el estudio."
   items:
     - { heading: stamp, levy: cjppu-medical-certificate }
 
 - id: pub-medical-certificates-public-employees
   name: Certificados médicos (empleados públicos)
+  description: "Certificado médico que presentan los funcionarios públicos, por ejemplo para justificar una licencia."
   items:
     - { heading: stamp, levy: cjppu-certifier-medical-certificate, review: [R10] }
 
 - id: pub-medical-leaves
   name: Licencias médicas
+  description: "Certificado médico que justifica días de licencia por enfermedad."
   items:
     - { heading: stamp, levy: cjppu-medical-certificate }
 
 - id: pub-optical-prescriptions
   name: Certificaciones de receta ópticas
+  description: "Receta del oftalmólogo para lentes, certificada por el profesional."
   items:
     - { heading: stamp, levy: cjppu-prescription }
 
 - id: pub-medical-prescriptions
   name: Certificaciones de receta médicas
+  description: "Receta médica certificada por el profesional que la emite."
   items:
     - { heading: stamp, levy: cjppu-prescription, printed_amount: "170", review: [R10] }
 
 - id: pub-infant-registration
   name: Inscripción de infantes en el Registro Civil
+  description: "Inscripción del nacimiento de un bebé en el Registro Civil."
   gaps:
     - { reason: no_source, description: Sin fila equivalente en la tabla oficial de la CJPPU, review: [R10] }
 
 - id: pub-company-opening-closing
   name: Apertura o cierre de empresas
+  description: "Trámites para abrir o cerrar una empresa ante los organismos que corresponden."
   gaps:
     - { reason: no_source, description: Sin fila equivalente en la tabla oficial de la CJPPU }
 
 - id: pub-filings
   name: Escritos
+  description: "Escritos que presenta una persona ante un juzgado o una oficina pública."
   gaps:
     - { reason: not_modeled, description: "Depende del caso: escrito judicial sin impuesto judicial o escrito ante oficina pública", review: [R10] }
 
 - id: add-dental-certificates
   name: Certificados odontológicos
+  description: "Certificado que firma un odontólogo sobre el estado de salud bucal de una persona."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-medical-certificate, note: "Mismo gravamen que \"Certificados médicos\". El odontólogo que certifica por función ya está en \"Certificados médicos (empleados públicos)\"", note_kind: scope }
 
 - id: add-psychological-certificates
   name: Certificados psicológicos y de otros profesionales de la salud
+  description: "Certificados que firman psicólogos y otros profesionales de la salud."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-psychological-certificate }
 
 - id: add-lab-tests
   name: Análisis de laboratorio
+  description: "Resultados de análisis clínicos firmados por el profesional del laboratorio."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-lab-results, exemptions: [exemption-inpatient-clinical-tests-lab-results] }
 
 - id: add-diagnostic-studies
   name: Estudios de diagnóstico (radiografías, ECG, tomografías, resonancias)
+  description: "Informes de estudios como radiografías, electrocardiogramas, tomografías o resonancias, firmados por el profesional."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-diagnostic-results, exemptions: [exemption-inpatient-clinical-tests-diagnostic-results] }
 
 - id: add-major-surgery
   name: Cirugía mayor
+  description: "Intervenciones quirúrgicas de mayor complejidad realizadas en una institución de salud."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-major-surgery, exemptions: [exemption-public-free-care-major-surgery] }
 
 - id: add-minor-surgery
   name: Cirugía menor
+  description: "Intervenciones quirúrgicas sencillas, en general ambulatorias."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-minor-surgery, exemptions: [exemption-public-free-care-minor-surgery] }
 
 - id: add-childbirth
   name: Partos en sanatorio, clínica o IAMC
+  description: "Atención del parto en un sanatorio, una clínica o una mutualista."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-childbirth, exemptions: [exemption-bps-childbirth] }
 
 - id: add-pharmacy-prescription-book
   name: Libro recetario de farmacia (mensual)
+  description: "Libro donde la farmacia registra las recetas que despacha, que se habilita cada mes."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-pharmacy-prescription-book }
@@ -95,30 +112,35 @@
 
 - id: add-livestock-declarations
   name: Guías de propiedad y tránsito de semovientes
+  description: "Documentos que acreditan la propiedad del ganado y autorizan su traslado."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-livestock-declaration }
 
 - id: add-agronomy-veterinary-documents
   name: Certificados veterinarios y documentos de agrónomo o químico
+  description: "Certificados y documentos firmados por veterinarios, agrónomos, químicos o ingenieros industriales."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-agronomy-document, note: "El gravamen cubre agrónomos, veterinarios, químicos e ingenieros industriales", note_kind: scope }
 
 - id: add-accountant-income-certificate
   name: Certificado de ingresos de contador
+  description: "Certificado de un contador sobre los ingresos de una persona, por ejemplo para alquilar o pedir un crédito."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-general-filing, note: "Encaja en el art. 71 A (documento no previsto), no en el G, salvo que sea declaración jurada o estado contable. Si es declaración jurada ante un banco, va en «Declaraciones juradas»", note_kind: condition }
 
 - id: add-accounting-statements
   name: Estados contables e inspecciones contables
+  description: "Estados contables de una empresa e informes de inspecciones contables firmados por un contador."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-accounting-filing }
 
 - id: add-investment-audit-actuarial
   name: Proyectos de inversión, informes de auditoría y estudios actuariales
+  description: "Proyectos de inversión, informes de auditoría y estudios actuariales firmados por profesionales."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-investment-audit-actuarial }
@@ -127,78 +149,91 @@
 
 - id: add-compilation-limited-review
   name: Informe de compilación y revisión limitada
+  description: "Informes de un contador que ordenan o revisan los estados contables de una empresa sin llegar a una auditoría."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-general-filing }
 
 - id: add-administrative-petitions
   name: Recursos administrativos y peticiones ante organismos
+  description: "Recursos y peticiones que se presentan ante organismos públicos contra una decisión o para pedir algo."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-general-filing }
 
 - id: add-public-translation
   name: Traducción pública
+  description: "Traducción de un documento firmada por un traductor público, que vale ante organismos oficiales."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-general-filing, note: "Si se legaliza ante el Poder Judicial se suma la fila \"Legalizaciones\" de notarías", note_kind: condition }
 
 - id: add-net-worth-return
   name: Impuesto al Patrimonio (declaración jurada de empresas)
+  description: "Declaración jurada del Impuesto al Patrimonio que presentan las empresas."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-net-worth-return, note: "Excluye personas físicas, núcleos familiares, sucesiones indivisas y cuentas impersonales", note_kind: condition }
 
 - id: add-construction-plans-architecture
   name: Planos de obra (arquitectura)
+  description: "Planos de una obra de arquitectura que se presentan ante organismos del Estado."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-construction-plans-architecture, note: Se recauda con el Aporte Unificado de la Construcción, note_kind: scope }
 
 - id: add-construction-plans-other
   name: Planos de obra (ingeniería y otras obras)
+  description: "Planos de obras de ingeniería u otras obras que se presentan ante organismos del Estado."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-construction-plans-other, note: Se recauda con el Aporte Unificado de la Construcción, note_kind: scope }
 
 - id: add-survey-plans
   name: Plano de mensura y fraccionamiento
+  description: "Plano de un agrimensor que mide un terreno o lo divide en lotes."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-survey-plans-real-value, note: En fraccionamiento hay recargo por parcela resultante. Lo exige Catastro, note_kind: condition }
 
 - id: add-survey-plans-horizontal-property
   name: Plano de incorporación a propiedad horizontal
+  description: "Plano para incorporar un edificio al régimen de propiedad horizontal, con unidades independientes."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-survey-plans-horizontal-property }
 
 - id: add-survey-plans-other-buildings
   name: Otros planos de edificios
+  description: "Otros planos de edificios en propiedad horizontal."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-survey-plans-other-buildings }
 
 - id: add-transfer-with-survey-plan
   name: Traslación de dominio con plano de mensura
+  description: "Transferencia de un inmueble que se inscribe con referencia a un plano de mensura."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-survey-plans-transfer, note: Solo si la traslación se hace con referencia a un plano de mensura. Lo controla el Registro de la Propiedad, note_kind: condition }
 
 - id: add-human-use-medicines
   name: Específicos de uso humano
+  description: "Venta de medicamentos de uso humano por el fabricante o importador a los distribuidores."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-human-use-medicines, note: Se liquida mensualmente ante la CJPPU, note_kind: scope }
 
 - id: add-medical-instruments-import
   name: Importación de instrumental médico
+  description: "Importación de instrumental y equipos médicos."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-medical-instruments, note: Lo controla Aduanas. La venta por el fabricante tiene una tasa menor, note_kind: scope }
 
 - id: add-dental-instruments-import
   name: Importación de instrumental y material odontológico
+  description: "Importación de instrumental, equipos y materiales odontológicos."
   origin: added
   items:
     - { heading: stamp, levy: cjppu-dental-instruments, note: Lo controla Aduanas. La venta por el fabricante tiene una tasa menor, note_kind: scope }

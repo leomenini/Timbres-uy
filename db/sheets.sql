@@ -82,7 +82,7 @@ select json_agg(json_build_object(
   'headings', (select json_agg(json_build_object('heading', h.heading, 'label', h.label) order by h.position)
                from sheet_heading h where h.sheet = s.sheet),
   'rows', (select json_agg(json_build_object(
-             'id', p.id, 'name', p.name, 'aliases', p.aliases, 'section', p.section, 'reference', p.reference, 'origin', p.origin,
+             'id', p.id, 'name', p.name, 'description', p.description, 'aliases', p.aliases, 'section', p.section, 'reference', p.reference, 'origin', p.origin,
              'cells', coalesce((select json_agg(c.j order by c.position) from cell c where c.procedure_id = p.id), '[]'),
              'gaps', coalesce((select json_agg(json_build_object('levy', g.levy_id, 'reason', g.reason, 'description', g.description, 'review', g.review)
                                order by g.description) from procedure_gap g where g.procedure_id = p.id), '[]')

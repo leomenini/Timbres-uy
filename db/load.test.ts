@@ -239,3 +239,6 @@ test('an exemption without an article loads only unconfirmed', async () => {
 
 test('an unknown court is rejected', () =>
   assert.rejects(loadAndRollback({ ...data, levies: data.levies.map((l, i) => i ? l : { ...l, courts: ['family-court'] }) }), /check constraint/))
+
+test('a procedure description must be 20 to 400 characters', () =>
+  assert.rejects(loadAndRollback({ ...data, procedures: data.procedures.map((p, i) => i ? p : { ...p, description: 'corta' }) }), /check constraint/))

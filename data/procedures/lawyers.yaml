@@ -1,6 +1,7 @@
 - id: ls-lawsuits-civil-family
   section: summary
   name: Demandas letradas, civil, familia
+  description: "Escrito con el que un abogado inicia un juicio civil o de familia, por ejemplo un divorcio, una tenencia o un reclamo de dinero."
   aliases: [divorcio, juicio, tenencia]
   items:
     - { heading: court-fee, levy: court-fee }
@@ -11,6 +12,7 @@
 - id: ls-lawsuit-answer
   section: summary
   name: Contestación de demanda
+  description: "Escrito con el que la parte demandada responde la demanda y presenta su versión de los hechos."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -20,6 +22,7 @@
 - id: ls-successions
   section: summary
   name: Sucesiones
+  description: "Juicio para repartir los bienes de una persona fallecida entre sus herederos."
   aliases: [herencia]
   items:
     - { heading: court-fee, levy: court-fee }
@@ -30,6 +33,7 @@
 - id: ls-appeals
   section: summary
   name: Apelaciones
+  description: "Escrito con el que una parte pide que un tribunal superior revise la sentencia de primera instancia."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -39,6 +43,7 @@
 - id: ls-departmental-peace-courts
   section: summary
   name: Juzgados de paz departamental
+  description: "Escritos presentados ante un Juzgado de Paz departamental, que atiende asuntos de menor monto."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -48,6 +53,7 @@
 - id: ls-precarious-evictions
   section: summary
   name: Desalojo precarios
+  description: "Juicio para que desocupe un inmueble quien lo usa sin contrato ni pago, de forma precaria."
   aliases: [alquiler, arrendamiento, inquilino]
   items:
     - { heading: court-fee, levy: court-fee }
@@ -58,6 +64,7 @@
 - id: ls-evictions
   section: summary
   name: Desalojos
+  description: "Juicio para recuperar un inmueble alquilado, por ejemplo por falta de pago o por vencimiento del contrato."
   aliases: [alquiler, arrendamiento, inquilino]
   items:
     - { heading: court-fee, levy: court-fee }
@@ -68,6 +75,7 @@
 - id: ls-conciliations
   section: summary
   name: Conciliaciones
+  description: "Instancia previa a muchos juicios en la que las partes intentan llegar a un acuerdo ante un juez."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: professional-stamp, levy: cjppu-court-filing }
@@ -75,6 +83,7 @@
 - id: ls-bailiff-proceedings
   section: summary
   name: Alguacilatos
+  description: "Diligencias que realiza el alguacil del juzgado, como notificar en persona, intimar o hacer un embargo."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: professional-stamp, levy: cjppu-general-filing }
@@ -82,6 +91,7 @@
 - id: ls-executions
   section: summary
   name: Ejecuciones
+  description: "Juicio para cobrar una deuda que ya consta en un documento o en una sentencia."
   items:
     - { heading: court-fee, levy: court-fee, review: [R6] }
     - { heading: professional-stamp, levy: cjppu-court-filing }
@@ -90,12 +100,14 @@
 - id: ls-lawsuits-by-notary
   section: summary
   name: Demandas firmadas por escribano
+  description: "Escritos judiciales firmados por un escribano en lugar de un abogado, en los casos en que la ley lo permite."
   items:
     - { heading: court-fee, levy: court-fee }
 
 - id: ls-hearing-appearances
   section: summary
   name: Comparecencias de audiencias
+  description: "Presentación de las partes y sus abogados en una audiencia del juicio."
   items:
     - { heading: court-tax, levy: court-tax }
     - { heading: professional-stamp, levy: cjppu-general-filing }
@@ -103,6 +115,7 @@
 - id: ls-complete-no-vicesima
   section: summary
   name: Completos sin vicésimas
+  description: "Escritos judiciales que llevan todos los timbres salvo la vicésima."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -111,18 +124,21 @@
 - id: ls-tca-filings
   section: summary
   name: Escritos del TCA
+  description: "Escritos ante el Tribunal de lo Contencioso Administrativo, que juzga reclamos contra actos del Estado."
   items:
     - { heading: professional-stamp, levy: cjppu-general-filing }
 
 - id: ls-scj-filings
   section: summary
   name: Escritos en Suprema Corte
+  description: "Escritos presentados ante la Suprema Corte de Justicia."
   items:
     - { heading: professional-stamp, levy: cjppu-general-filing }
 
 - id: ls-labor
   section: summary
   name: Laborales (exentos; solo timbre profesional chico)
+  description: "Juicios laborales entre trabajadores y empleadores, por ejemplo por despido o salarios impagos."
   aliases: [despido, juicio laboral, trabajo]
   items:
     - { heading: court-fee, exemption: exemption-court-fee-art364 }
@@ -132,6 +148,7 @@
 - id: ls-payment-demands
   section: summary
   name: Intimaciones de pago comunes
+  description: "Reclamo formal de pago que se hace a un deudor a través del juzgado antes de iniciar un juicio."
   items:
     - { heading: court-fee, levy: court-fee, review: [R8] }
     - { heading: professional-stamp, levy: cjppu-court-filing }
@@ -139,6 +156,7 @@
 - id: ls-ocular-inspections
   section: summary
   name: Inspecciones oculares
+  description: "Visita del juez o de un perito a un lugar para comprobar hechos del juicio."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: professional-stamp, levy: cjppu-court-filing }
@@ -146,6 +164,7 @@
 - id: ls-cassations
   section: summary
   name: Casaciones
+  description: "Recurso ante la Suprema Corte contra una sentencia de segunda instancia, por errores de derecho."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -155,6 +174,7 @@
 - id: ls-unconstitutionality
   section: summary
   name: Inconstitucionalidad
+  description: "Pedido a la Suprema Corte para que declare que una ley no se aplica a un caso por ser contraria a la Constitución."
   items:
     - { heading: court-fee, levy: court-fee, review: [R7] }
     - { heading: court-tax, levy: court-tax }
@@ -164,6 +184,7 @@
 - id: ls-exceptions-extraordinary
   section: summary
   name: Excepciones o procesos extraordinarios
+  description: "Defensas que la parte demandada opone al inicio del juicio, y escritos en procesos extraordinarios."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -173,6 +194,7 @@
 - id: ls-property-separations
   section: summary
   name: Separaciones de bienes
+  description: "Juicio para separar los bienes de un matrimonio o concubinato sin divorciarse."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -182,6 +204,7 @@
 - id: ls-alimony
   section: summary
   name: Pensiones alimenticias
+  description: "Juicio para fijar o cobrar la pensión alimenticia de hijos u otros familiares."
   aliases: [alimentos, pensión]
   items:
     - { heading: court-fee, exemption: exemption-court-fee-art364 }
@@ -192,6 +215,7 @@
 - id: ld-prior-conciliation-petition
   section: detail
   name: "Conciliaciones previas: petición de citación"
+  description: "Escrito con el que se pide al juzgado que cite a la otra parte a la conciliación previa."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: professional-stamp, levy: cjppu-court-filing }
@@ -199,12 +223,14 @@
 - id: ld-conciliation-hearing
   section: detail
   name: Audiencia de conciliación
+  description: "Audiencia en la que las partes intentan un acuerdo antes del juicio."
   items:
     - { heading: professional-stamp, levy: cjppu-court-filing }
 
 - id: ld-payment-demand-court
   section: detail
   name: Intimación de pago (solicitud al juzgado)
+  description: "Escrito con el que se pide al juzgado que intime el pago a un deudor."
   items:
     - { heading: court-fee, levy: court-fee, review: [R8] }
     - { heading: court-tax, levy: court-tax }
@@ -214,6 +240,7 @@
 - id: ld-payment-demand-bailiff
   section: detail
   name: Intimación de pago (petición de alguacilato)
+  description: "Escrito con el que se pide que el alguacil del juzgado realice la intimación de pago."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: professional-stamp, levy: cjppu-general-filing }
@@ -221,6 +248,7 @@
 - id: ld-preparatory-proceedings
   section: detail
   name: Diligencias preparatorias
+  description: "Pedidos previos al juicio para conseguir pruebas o información necesaria para demandar."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: professional-stamp, levy: cjppu-court-filing }
@@ -228,6 +256,7 @@
 - id: ld-jactancia-lawsuits
   section: detail
   name: Jactancias (demandas)
+  description: "Juicio contra quien afirma públicamente tener un derecho sobre otro, para que lo pruebe o deje de afirmarlo."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax-no-estimate }
@@ -237,6 +266,7 @@
 - id: ld-precautionary-measures
   section: detail
   name: Medidas cautelares
+  description: "Pedido al juez para proteger un derecho mientras dura el juicio, por ejemplo un embargo preventivo."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: professional-stamp, levy: cjppu-court-filing }
@@ -245,6 +275,7 @@
 - id: ld-voluntary-proceedings
   section: detail
   name: Escrito de iniciación de procesos voluntarios
+  description: "Escrito que inicia un proceso sin contraparte, por ejemplo una venia judicial o una declaratoria de herederos."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax-no-estimate }
@@ -254,6 +285,7 @@
 - id: ld-main-lawsuit
   section: detail
   name: Demanda principal y contestación
+  description: "Escrito que inicia el juicio principal, y su respuesta por la parte demandada."
   aliases: [juicio]
   items:
     - { heading: court-fee, levy: court-fee }
@@ -265,6 +297,7 @@
 - id: ld-incidental-lawsuit
   section: detail
   name: Demanda incidental y contestación
+  description: "Demanda sobre una cuestión secundaria que surge durante un juicio en trámite, y su respuesta."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -275,6 +308,7 @@
 - id: ld-eviction-lawsuit
   section: detail
   name: Demanda de desalojo y oposición de excepciones
+  description: "Demanda para recuperar un inmueble, y la defensa que presenta quien lo ocupa."
   aliases: [alquiler, arrendamiento, inquilino]
   items:
     - { heading: court-fee, levy: court-fee }
@@ -285,6 +319,7 @@
 - id: ld-executive-lawsuit-credits
   section: detail
   name: Demanda ejecutiva por créditos
+  description: "Juicio rápido para cobrar una deuda que consta en un documento con fuerza ejecutiva."
   items:
     - { heading: court-fee, levy: court-fee, review: [R6] }
     - { heading: court-tax, levy: enforcement-tax }
@@ -294,6 +329,7 @@
 - id: ld-other-executive-lawsuits
   section: detail
   name: Otras demandas ejecutivas y monitorias
+  description: "Otros juicios rápidos de cobro, incluido el proceso monitorio, en el que el juez ordena pagar antes de oír al deudor."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -304,6 +340,7 @@
 - id: ld-credit-enforcement-lawsuit
   section: detail
   name: Demanda de ejecución de crédito
+  description: "Juicio para cobrar un crédito con garantía, rematando el bien si no se paga."
   items:
     - { heading: court-fee, levy: court-fee, review: [R6] }
     - { heading: court-tax, levy: enforcement-tax }
@@ -313,6 +350,7 @@
 - id: ld-award-enforcement-lawsuit
   section: detail
   name: Demanda de ejecución de laudo
+  description: "Juicio para hacer cumplir la decisión de un tribunal arbitral (laudo)."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -323,6 +361,7 @@
 - id: ld-unconstitutionality-lawsuit
   section: detail
   name: Demanda de inconstitucionalidad
+  description: "Demanda ante la Suprema Corte para que una ley no se aplique a un caso por ser contraria a la Constitución."
   items:
     - { heading: court-fee, levy: court-fee, review: [R7] }
     - { heading: court-tax, levy: court-tax-no-estimate }
@@ -331,6 +370,7 @@
 - id: ld-unconstitutionality-exception
   section: detail
   name: Excepción de inconstitucionalidad
+  description: "Pedido de inconstitucionalidad que se presenta dentro de un juicio ya iniciado, como defensa."
   items:
     - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: court-tax, levy: court-tax-no-estimate-peace-court, exemptions: [exemption-notaries-court-tax-no-estimate-peace-court] }
@@ -339,6 +379,7 @@
 - id: ld-counterclaim
   section: detail
   name: Reconvención
+  description: "Demanda que la parte demandada presenta contra quien la demandó, dentro del mismo juicio."
   items:
     - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: court-tax, levy: court-tax-no-estimate-peace-court, exemptions: [exemption-notaries-court-tax-no-estimate-peace-court] }
@@ -347,6 +388,7 @@
 - id: ld-counterclaim-answer
   section: detail
   name: Contestación de la reconvención
+  description: "Respuesta de quien demandó a la reconvención de la otra parte."
   items:
     - { heading: court-tax, levy: court-tax }
     - { heading: court-tax, levy: court-tax-no-estimate }
@@ -355,6 +397,7 @@
 - id: ld-preliminary-hearing
   section: detail
   name: Audiencia preliminar y complementaria
+  description: "Audiencias del juicio en las que se intenta conciliar, se fija el objeto del proceso y se ordenan las pruebas."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -365,6 +408,7 @@
 - id: ld-appeal
   section: detail
   name: Recurso de apelación y contestación
+  description: "Recurso con el que se pide a un tribunal superior que revise la sentencia, y la respuesta de la otra parte."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -374,6 +418,7 @@
 - id: ld-second-instance-first-appearance
   section: detail
   name: "Segunda instancia: primera comparecencia"
+  description: "Primer escrito de una parte ante el tribunal que revisa la sentencia en segunda instancia."
   items:
     - { heading: court-tax, levy: court-tax }
     - { heading: court-tax, levy: court-tax-no-estimate }
@@ -383,6 +428,7 @@
 - id: ld-cassation
   section: detail
   name: Recurso de casación y contestación
+  description: "Recurso ante la Suprema Corte contra una sentencia de segunda instancia, y la respuesta de la otra parte."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -393,6 +439,7 @@
 - id: ld-third-party-intervention
   section: detail
   name: Intervención de un tercero (tercerías)
+  description: "Ingreso a un juicio de una persona que no era parte, porque el resultado la afecta."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax }
@@ -403,6 +450,7 @@
 - id: ld-filings-general
   section: detail
   name: Escritos en general
+  description: "Escritos judiciales que no tienen una categoría propia."
   items:
     - { heading: court-tax, levy: court-tax, review: [R9] }
     - { heading: court-tax, levy: court-tax-no-estimate }
@@ -411,6 +459,7 @@
 - id: ld-bankruptcy
   section: detail
   name: Concurso de acreedores (quiebra de empresas)
+  description: "Proceso judicial para una empresa o persona que no puede pagar sus deudas: se ordena el pago a los acreedores."
   items:
     - { heading: court-fee, levy: court-fee }
     - { heading: court-tax, levy: court-tax, note: "Según el art. 89", note_kind: scope }
@@ -420,6 +469,7 @@
 - id: add-ld-enforcement-lawsuit
   section: detail
   name: Ejecución hipotecaria, prendaria o cambiaria (cheque, vale, pagaré)
+  description: "Juicio para cobrar con una garantía (hipoteca o prenda) o con un título de crédito como un cheque, un vale o un pagaré."
   origin: added
   items:
     - { heading: court-fee, levy: court-fee }
@@ -430,6 +480,7 @@
 - id: add-ld-arbitral-tribunal-filings
   section: detail
   name: Escritos ante tribunal arbitral
+  description: "Escritos presentados ante un tribunal arbitral, que resuelve un conflicto fuera del Poder Judicial."
   origin: added
   items:
     - { heading: professional-stamp, levy: cjppu-general-filing }
@@ -438,6 +489,7 @@
 - id: add-ld-criminal-proceedings
   section: detail
   name: Proceso penal (defensa particular)
+  description: "Escritos del abogado defensor contratado por la persona imputada en un proceso penal."
   origin: added
   items:
     - { heading: professional-stamp, levy: cjppu-court-filing, applies: unconfirmed }
@@ -446,6 +498,7 @@
 - id: add-ld-company-liquidation
   section: detail
   name: Liquidación de sociedades y concordatos
+  description: "Procesos judiciales para cerrar una sociedad y repartir sus bienes, o para acordar con los acreedores."
   origin: added
   items:
     - { heading: court-fee, levy: court-fee }

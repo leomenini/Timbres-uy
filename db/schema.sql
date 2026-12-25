@@ -176,6 +176,7 @@ create table procedure (
   reference text,
   origin text not null default 'printed' check (origin in ('printed','added')),
   aliases text[] check (cardinality(aliases) > 0),
+  description text check (char_length(description) between 20 and 400),
   unique (sheet, position),
   unique (id, sheet)
 );
