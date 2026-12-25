@@ -275,9 +275,9 @@ a.fee-agency:hover { color: var(--accent); text-decoration: underline; }
 .footer p { margin: 4px 0; }
 
 @media (max-width: 1180px) {
-  .workspace { grid-template-columns: 260px minmax(0, 1fr); }
+  .workspace { grid-template-columns: 260px minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .sidebar { position: static; }
-  .right-col { position: static; grid-column: 1; grid-row: 2; }
+  .right-col { position: static; grid-column: 1; grid-row: 2; align-self: start; }
   .results { grid-column: 2; grid-row: 1 / span 2; }
 }
 @media (max-width: 860px) {
@@ -306,3 +306,6 @@ a.fee-agency:hover { color: var(--accent); text-decoration: underline; }
 .fee-status:empty { display: none; }
 .value-amount { flex-wrap: wrap; gap: 2px 8px; }
 .value-btn { white-space: nowrap; }
+@media (min-width: 1181px) { .sidebar, .right-col { max-height: calc(100vh - 40px); overflow-y: auto; overscroll-behavior: contain; } }
+@media (min-width: 861px) and (max-width: 1180px) { .sidebar { max-height: none; } }
+.more { display: block; margin: 4px auto 0; }

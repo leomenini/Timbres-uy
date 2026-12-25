@@ -9,6 +9,7 @@ const c: Ctx = { ...rest, d: today() };
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const q = $<HTMLInputElement>('q'), menu = $('q-menu'), asunto = $<HTMLInputElement>('asunto'), asuntoBox = $('asunto-box');
+const more = $('more');
 const list = $('results'), count = $('count'), clear = $('clear-filters');
 const checked = (name: string) => [...document.querySelectorAll<HTMLInputElement>(`input[name=${name}]:checked`)].map(i => i.value);
 const tabs = document.querySelectorAll<HTMLElement>('.nav-tab[data-profile]');
@@ -46,8 +47,10 @@ const suggest = () => {
   return ps.length ? `<p>¿Buscabas…? ${ps.map(p => `<button type="button" class="example" data-pick="${p.id}">${esc(p.name)}</button>`).join('')}</p>` : '';
 };
 
+const PAGE = 12;
+let hits: Proc[] = [], shown = 0;
 function render() {
-  const hits = picked ? procs.filter(p => p.id === picked) : matching();
+  hits = picked ? procs.filter(p => p.id === picked) : matching();
   const x = parseAmount(asunto.value);
   const portal = document.documentElement.dataset.view === 'portal';
   for (const t of tabs) t.toggleAttribute('aria-current', portal && t.dataset.profile === profile);
@@ -58,8 +61,10 @@ function render() {
   asuntoBox.hidden = !hits.some(p => p.lines.some(l => l.kind === 'scale'));
   const text = q.value.trim();
   count.textContent = `${hits.length} trámite${hits.length === 1 ? '' : 's'}${text ? ` para «${text}»` : ''}${profile ? ` · ${c.profiles[profile]}` : ''}`;
+  shown = Math.min(PAGE, hits.length);
+  more.hidden = shown >= hits.length;
   list.innerHTML = hits.length
-    ? hits.map(p => card(p, c, x, !!picked)).join('')
+    ? hits.slice(0, shown).map(p => card(p, c, x, !!picked)).join('')
     : `<div class="empty">No encontramos trámites con esa búsqueda. Probá con otra palabra o quitá filtros.${suggest()}</div>`;
 }
 
@@ -146,4 +151,10 @@ restore();
 list.addEventListener('click', e => {
   const id = (e.target as Element).closest<HTMLElement>('[data-pick]')?.dataset.pick;
   if (id) pick(procs.find(p => p.id === id)!);
+});
+more.addEventListener('click', () => {
+  const next = hits.slice(shown, shown + PAGE);
+  list.insertAdjacentHTML('beforeend', next.map(p => card(p, c, parseAmount(asunto.value))).join(''));
+  shown += next.length;
+  more.hidden = shown >= hits.length;
 });

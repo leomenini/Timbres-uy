@@ -60,6 +60,7 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
         <p class="hint">Opcional. Con el monto calculamos el escalón del impuesto judicial.</p>
       </div>
       <div id="results" class="cards"></div>
+      <button type="button" id="more" class="link-btn more" hidden>Mostrar más</button>
       <p class="legend">
         <span>Los montos sin marca están confirmados con norma oficial.</span>
         <span><Fragment set:html={ICON.pending} />{STATUS.pending}: falta la norma oficial o que se publique el valor vigente.</span>
