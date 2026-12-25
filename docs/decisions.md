@@ -221,3 +221,29 @@ Descartados dentro de A:
 - **Una sede por celda:** la sede es un dato del gravamen.
 
 La carga falla si el mismo texto de `note` aparece tres veces o más en una hoja: es la señal de que falta un campo.
+
+## D-021 Dos tiempos y qué significa `verified` (Propuesta, 25/12/2026)
+
+Surgió de una revisión externa del proyecto, que plantea dos preguntas: cuándo vale un monto frente a cuándo lo supimos, y qué afirma exactamente `verified`.
+
+**Dos tiempos distintos:**
+- **Vigencia legal (cuándo vale en Uruguay):** `validity` en cada tabla de valores. Lo decide la norma, nunca la fecha en que se cargó.
+- **Conocimiento (cuándo lo incorporamos o lo corregimos):** hoy vive en git (fecha y autor de cada commit) y en `evidence.captured_at` (cuándo se bajó el documento).
+- Corregir un valor histórico mal cargado no es lo mismo que un valor nuevo. La corrección edita la fila y su PR lo dice ("corrección"). Un valor nuevo agrega un período con su norma.
+
+**Qué afirma `verified` hoy:** que existe una norma o una tabla oficial (`source_norm`), y que la evidencia trae URL, sha256 y el extracto que contiene el valor. No afirma quién lo interpretó ni cuándo se revisó.
+
+| Opción | A favor | En contra |
+|---|---|---|
+| A. Dejarlo en git | Sin cambios; `git blame` dice quién y cuándo | Hay que leer la historia para saberlo; el sitio no lo puede mostrar |
+| **B. Sumar `verified_at` y `verified_by` (rol o usuario de GitHub) dentro de `evidence`**, obligatorios para `verified` mediante un `CHECK` | Recuperable y auditable sin tablas nuevas; el export lo puede mostrar | Una migración de los valores actuales |
+| C. Tablas bitemporales (vigencia y conocimiento como rangos) | Responde "qué decía el sitio el día X" | Mucha complejidad para un dato que cambia pocas veces al año |
+
+Recomendada: B, empezando por los valores que cambian el 1/1/2027. C queda descartada mientras git alcance para reconstruir el pasado.
+
+**Estrategia para los casos difíciles** (lo que ya hace el modelo, y lo que falta):
+- **Una norma modifica parcialmente otra:** el valor nuevo es otro período, con su `source_norm`. La norma anterior sigue citada en su período.
+- **Una exoneración deja de aplicarse:** se cierra `validity` de la exención. El sitio ya la oculta fuera de su vigencia.
+- **Dos fuentes oficiales se contradicen:** gana la norma sobre el documento que la comunica (§6.9). Si no se resuelve, queda `unconfirmed` y se abre un issue.
+- **Excepción territorial:** `levy_payment.scope` modela dónde y cómo se paga. Los montos distintos por territorio no están modelados; hasta que haga falta, van como hueco (`procedure_gap`) o nota de condición.
+- **El monto publicado no coincide con la fórmula:** gana el publicado. La diferencia queda en `evidence.computed_check` y en `docs/verificaciones-pendientes.md`.
