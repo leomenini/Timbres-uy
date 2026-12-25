@@ -12,7 +12,7 @@ const exemptions = new Map<string, any>(data.levies.flatMap((l: any) => l.exempt
 export const AGENCY: Record<string, string> = { 'poder-judicial': 'Poder Judicial', cjppu: 'Caja de Profesionales', 'caja-notarial': 'Caja Notarial', dgr: 'Registros' };
 export const PROFILE = { lawyers: 'Abogados', notaries: 'Escribanos', public: 'Público' };
 export const CATEGORY = { judicial: 'Judiciales', notarial: 'Notariales', certificates: 'Certificados y recetas', filings: 'Declaraciones y registros' };
-export const EXAMPLES = ['demanda civil', 'carta poder', 'declaración jurada', 'certificado médico', 'sucesión'];
+export const EXAMPLES = ['certificado médico', 'receta', 'declaración jurada', 'carta poder', 'desalojo'];
 export const generated = data.generated_at.slice(0, 10).split('-').reverse().join('/');
 
 const LABEL: Record<string, string> = {
@@ -43,11 +43,12 @@ const rows = data.sheets.flatMap((s: any) => s.rows.map((r: any) => {
   const levyIds = lines.flatMap(l => l.levy ? [l.levy] : []);
   const cat = category(s.sheet, r.section, levyIds);
   const agencies = [...new Set(levyIds.map(id => levies.get(id).agency.id as string))];
-  const stamps = [...new Set(lines.flatMap(l => l.levy ? [l.label] : []))];
+  const labels = [...new Set(lines.flatMap(l => l.levy ? [l.label] : []))];
+  const stamps = [...new Set(lines.flatMap(l => l.levy ? [l.levy.startsWith('court-tax') ? 'Impuesto judicial' : l.label] : []))];
   return { id: r.id as string, name: r.name as string, sheet: s.sheet as keyof typeof PROFILE, cat, agencies, stamps, lines,
     gaps: r.gaps.map((g: any) => ({ description: g.description as string, reason: g.reason as Gap['reason'] })),
     title: fold([r.name, ...(r.aliases ?? [])].join(' ')),
-    key: fold([r.name, ...(r.aliases ?? []), CATEGORY[cat], ...agencies.map(a => AGENCY[a]), ...stamps].join(' ')), variants: undefined as Variant[] | undefined };
+    key: fold([r.name, ...(r.aliases ?? []), CATEGORY[cat], ...agencies.map(a => AGENCY[a]), ...labels].join(' ')), variants: undefined as Variant[] | undefined };
 }));
 type Variant = { label: string; lines: Line[] };
 

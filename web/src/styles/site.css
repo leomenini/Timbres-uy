@@ -185,22 +185,22 @@ svg:not(.leaflet-container svg) { width: 1em; height: 1em; fill: none; stroke: c
 .check input:checked { border-color: var(--accent-fill); background: var(--accent-fill); }
 .check input:checked::after { content: ""; width: 9px; height: 9px; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.2 6.2L4.8 8.8L9.8 3.4' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 
-.results { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.results { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .results-head { display: flex; align-items: center; justify-content: space-between; min-height: 24px; }
 .count { margin: 0; font-size: 13.5px; font-weight: 500; color: var(--muted); }
 .link-btn { padding: 2px 6px; border: 0; border-radius: 6px; background: none; color: var(--accent); font-size: 13px; font-weight: 600; cursor: pointer; }
 .link-btn:hover { background: var(--accent-soft); }
-.cards { display: flex; flex-direction: column; gap: 16px; }
+.cards { display: flex; flex-direction: column; gap: 10px; }
 .empty { padding: 40px 24px; border: 1px dashed var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--muted); text-align: center; }
 
-.card { padding: 20px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-sm); }
-.card-title { margin: 0 0 14px; font-size: 17px; font-weight: 700; letter-spacing: -.015em; }
+.card { padding: 12px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-sm); }
+.card-title { margin: 0 0 6px; font-size: 17px; font-weight: 700; letter-spacing: -.015em; }
 .card-title a { color: var(--text); text-decoration: none; }
 .card-title a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .fees { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-.fee { display: grid; grid-template-columns: 1fr auto 28px; align-items: center; column-gap: 16px; padding: 11px 0; border-top: 1px solid var(--subtle); }
-.fee:first-child { border-top: 0; padding-top: 2px; }
-.fee:last-child { padding-bottom: 2px; }
+.fee { display: grid; grid-template-columns: 1fr auto 28px; align-items: center; column-gap: 16px; padding: 6px 0; border-top: 1px solid var(--subtle); }
+.fee:first-child { border-top: 0; padding-top: 0; }
+.fee:last-child { padding-bottom: 0; }
 .fee-name { font-weight: 500; color: var(--text-2); }
 .fee-right { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .fee-amount { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
@@ -238,7 +238,7 @@ svg:not(.leaflet-container svg) { width: 1em; height: 1em; fill: none; stroke: c
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .asunto { display: flex; flex-direction: column; gap: 8px; max-width: 360px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--accent-border); border-radius: 12px; }
 
-.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; width: 100%; margin: -4px 0 10px; padding: 4px 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; width: 100%; margin: -2px 0 4px; padding: 2px 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
 .card-head .card-title { display: block; margin: 0; }
 .card-head:hover .card-title { color: var(--accent); }
 .card-meta { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); }

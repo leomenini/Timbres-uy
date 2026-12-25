@@ -116,7 +116,7 @@ export function card(p: Proc, c: Ctx, asunto = 0, open = false) {
   return `<article class="card${open ? ' is-open' : ''}" id="p-${p.id}">
     <button type="button" class="card-head" aria-expanded="${open}">
       <span><span class="card-title">${esc(p.name)}</span><span class="card-meta">${esc(c.profiles[p.sheet])} · ${esc(c.cats[p.cat])}</span></span>
-      <span class="card-toggle">${open ? 'Ocultar' : 'Ver'} fundamento${chevron}</span>
+      <span class="card-toggle">${open ? 'Ocultar' : 'Qué ley lo fija'}${chevron}</span>
     </button>
     ${p.variants ? `<label class="variant">Fojas <select class="variant-select" data-id="${p.id}">${p.variants.map((v, i) => `<option value="${i}">${esc(v.label)}</option>`).join('')}</select></label>` : ''}
     <ul class="fees">${feeItems(p.lines, c, asunto)}</ul>
@@ -146,7 +146,7 @@ document.addEventListener('click', e => {
   const art = head.closest('.card')!, open = !art.classList.contains('is-open');
   art.classList.toggle('is-open', open);
   head.setAttribute('aria-expanded', String(open));
-  head.querySelector('.card-toggle')!.innerHTML = `${open ? 'Ocultar' : 'Ver'} fundamento${chevron}`;
+  head.querySelector('.card-toggle')!.innerHTML = `${open ? 'Ocultar' : 'Qué ley lo fija'}${chevron}`;
   const legal = art.querySelector<HTMLElement>('.card-legal');
   if (legal) legal.hidden = !open;
 });
