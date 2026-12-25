@@ -33,8 +33,8 @@ function agencyTag(l: Line, c: Ctx) {
   if (!l.agency) return '';
   const name = esc(c.agencyNames[l.agency] ?? l.agency);
   return c.mapAgencies.includes(l.agency)
-    ? `<a class="fee-agency" href="${c.base}agentes-oficiales/?caja=${l.agency}" data-agency="${l.agency}">${agencyBadge(l.agency)}${name}</a>`
-    : `<span class="fee-agency">${agencyBadge(l.agency)}${name}</span>`;
+    ? `<a class="fee-agency" href="${c.base}agentes-oficiales/?caja=${l.agency}" data-agency="${l.agency}" title="${name}">${agencyBadge(l.agency)}<span class="sr">${name}</span></a>`
+    : `<span class="fee-agency" title="${name}">${agencyBadge(l.agency)}<span class="sr">${name}</span></span>`;
 }
 
 function fee(l: Line, v: View, c: Ctx) {
@@ -62,6 +62,7 @@ function legalRow(l: Line, c: Ctx) {
     <dl>
       <dt>Organismo</dt><dd>${esc(g.agency)}</dd>
       <dt>Vigencia</dt><dd>${validity}</dd>
+      ${typeof cur?.base === 'string' ? `<dt>Base</dt><dd>${esc(cur.base)}</dd>` : ''}
       <dt>Lo crea</dt><dd>${norm(g.creates)}</dd>
       ${setsAt(g.sets, c.d).length ? `<dt>Fija el monto</dt><dd>${setsAt(g.sets, c.d).map(norm).join(', ')}</dd>` : ''}
       ${l.scope ? `<dt>Aclaración</dt><dd>${why(l.scope, 'legal-text')}</dd>` : ''}
@@ -72,24 +73,26 @@ function legalRow(l: Line, c: Ctx) {
 export const feeItem = (l: Line, c: Ctx, asunto = 0) => fee(l, view(l, c.scales, c.d, asunto), c);
 export const feeItems = (lines: Line[], c: Ctx, asunto = 0) => lines.map(l => feeItem(l, c, asunto)).join('');
 
-// Line chart of past values: 2px line, light area, end point marked, crosshair on hover.
+// Line chart of past values with a labelled value axis. The axis spans at least 15 % of the top value,
+// so small changes don't fill the whole height.
 function trend(vs: IndexValue[], s: Series) {
-  const W = 200, H = 84, P = { l: 4, r: 4, t: 8, b: 4 };
-  const ys = vs.map(v => Number(v.value)), lo = Math.min(...ys), hi = Math.max(...ys);
+  const W = 200, H = 84, P = { l: 34, r: 4, t: 6, b: 4 };
+  const ys = vs.map(v => Number(v.value)), hi = Math.max(...ys), lo = Math.min(Math.min(...ys), hi * 0.85);
   const x = (i: number) => P.l + (i / (vs.length - 1)) * (W - P.l - P.r);
   const y = (v: number) => P.t + (1 - (v - lo) / (hi - lo || 1)) * (H - P.t - P.b);
   const pts = vs.map((v, i) => `${x(i).toFixed(1)},${y(Number(v.value)).toFixed(1)}`);
   const last = pts.at(-1)!.split(',');
+  const ticks = [hi, (hi + lo) / 2, lo].map(v => `<line class="trend-grid" x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/><text class="trend-axis" x="${P.l - 4}" y="${y(v) + 2.5}">${Math.round(v).toLocaleString('es-UY')}</text>`).join('');
   return `<div class="trend" data-points='${esc(JSON.stringify(vs.map((v, i) => [x(i), y(Number(v.value)), monthName(v.month), money(v.value)])))}'>
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="UR de ${monthName(vs[0].month)} a ${monthName(vs.at(-1)!.month)}: de ${money(vs[0].value)} a ${money(vs.at(-1)!.value)}">
-      <line class="trend-grid" x1="${P.l}" x2="${W - P.r}" y1="${y(hi)}" y2="${y(hi)}"/><line class="trend-grid" x1="${P.l}" x2="${W - P.r}" y1="${y(lo)}" y2="${y(lo)}"/>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(s.name)} de ${monthName(vs[0].month)} a ${monthName(vs.at(-1)!.month)}: de ${money(vs[0].value)} a ${money(vs.at(-1)!.value)}">
+      ${ticks}
       <polygon class="trend-area" points="${P.l},${H - P.b} ${pts.join(' ')} ${W - P.r},${H - P.b}"/>
       <polyline class="trend-line" points="${pts.join(' ')}"/>
       <circle class="trend-end" cx="${last[0]}" cy="${last[1]}" r="3.5"/>
       <line class="trend-cross" y1="${P.t}" y2="${H - P.b}" hidden/><circle class="trend-dot" r="4" hidden/>
     </svg>
     <p class="trend-tip">${monthName(vs.at(-1)!.month)} · ${money(vs.at(-1)!.value)}</p>
-    <div class="trend-scale"><span>${monthName(vs[0].month)}</span><span>máx. ${money(hi)} · mín. ${money(lo)}</span></div>
+    <div class="trend-scale"><span>Desde ${monthName(vs[0].month)}</span><span>${ys.at(-1)! >= ys[0] ? '+' : ''}${((ys.at(-1)! / ys[0] - 1) * 100).toLocaleString('es-UY', { maximumFractionDigits: 1 })} %</span></div>
     <div class="sr"><table><caption>${esc(s.name)} por ${s.yearly ? 'año' : 'mes'}</caption><tbody>${vs.map(v => `<tr><td>${monthName(v.month)}</td><td>${money(v.value)}</td></tr>`).join('')}</tbody></table></div>
   </div>`;
 }

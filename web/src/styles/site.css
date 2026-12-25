@@ -366,3 +366,9 @@ a.fee-agency:hover { color: var(--accent); text-decoration: underline; }
 .results-legend .pending-note { margin: 0; }
 .card-desc { max-width: 70ch; margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: var(--text-2); }
 .place-sub { display: block; font-size: 12px; color: var(--muted); }
+.agency-dot { display: inline-block; flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; vertical-align: 1px; }
+.fee-text { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+.fee-text > .fee-sub, .fee-text > .fee-cond, .fee-text > .why { flex-basis: 100%; }
+.fee-agency { display: inline-flex; margin: 0; padding: 4px; }
+.results-legend .agency-dot, .map-checks .agency-dot, .map-legend .agency-dot { margin-right: 2px; }
+.trend-axis { fill: var(--muted); stroke: none; font-size: 7px; text-anchor: end; font-variant-numeric: tabular-nums; }

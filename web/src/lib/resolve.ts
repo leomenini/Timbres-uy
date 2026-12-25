@@ -87,7 +87,7 @@ export function view(l: Line, s: Scales, d: string, asunto = 0): View {
       : { main: 'Según el monto', pending, scale: l.levy };
   }
   if (l.kind === 'rate') {
-    const sub = [typeof cur.base === 'string' && `base: ${cur.base}`, cur.minimum && `mín.\u00a0${money(cur.minimum)}`, cur.maximum && `máx.\u00a0${money(cur.maximum)}`].filter(Boolean).join(' · ');
+    const sub = [cur.minimum && `mín.\u00a0${money(cur.minimum)}`, cur.maximum && `máx.\u00a0${money(cur.maximum)}`].filter(Boolean).join(' · ');
     return { main: pct(cur.rate!), sub: sub || undefined, pending };
   }
   if (l.kind === 'quantity') return { main: money(cur.amount!), sub: ur(l.quantity!), pending, scale: l.levy, qty: { quantity: l.quantity!, amount: cur.amount! } };
