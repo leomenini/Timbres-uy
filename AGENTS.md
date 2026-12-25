@@ -81,6 +81,7 @@ Docs (in Spanish), and when to read them:
 | 2026-12-20 | One brief, identical in CLAUDE.md and AGENTS.md, in English (D-010) | Every agent reads exactly the same rules | Separate briefs per agent |
 | 2026-12-22 | Astro 7 for the site (D-005) | Static by default, ships no JS except interactive islands, reads the JSON at build time | Next.js static export, Vite + React SPA, Eleventy |
 | 2026-12-22 | The site, not the export, picks the value in force for today (D-019) | It uses the viewer's date, so it also covers stale copies (D-015); one piece of logic | The export computing it at build time; a fake `to` on unconfirmed values; CI failing by age |
+| 2026-12-25 | Status `sourced` instead of `verified`; the site is not legal advice (D-022) | Nobody on the project can confirm how the law applies; what CI can check is that each value comes from an identified official document | A human verification signature; bitemporal tables |
 | 2026-12-25 | Sheet notes become typed fields: applies, amount role, printed amount, review, exemptions, gaps, courts (D-020) | Free text can't be queried or tested, and the site couldn't tell a payment condition from an aside; a note repeated 3 times fails the load | A generic condition table; only a note kind |
 
 ## 6. Rules for the AI
@@ -128,7 +129,7 @@ Mannered prose substitutes metaphor and flourish for direct statement. Instead o
 - Prefer the editor tools over scripts for editing files.
 
 ### 6.9 Project rules
-- **No amount without a source.** Every amount carries a norm, a validity period (from–to) and a status: `verified`, `unconfirmed` or `proposed`. Without an official source it stays `unconfirmed` and an issue is opened. Never invent law numbers, articles or amounts.
+- **No amount without a source.** Every amount carries a norm, a validity period (from–to) and a status: `sourced`, `unconfirmed` or `proposed`. `sourced` means it comes from an identified official document; it is not a legal confirmation, and nobody here can give one (D-022). There is no `verified`. Without an official source it stays `unconfirmed` and an issue is opened. Never invent law numbers, articles or amounts.
 - **Source hierarchy.** Official sources first, then trade bodies (AEU), then private ones. A secondary source alone leaves the amount `unconfirmed`. A project that redistributes sources, such as Uruleyes, is not an official source.
 - **Validity comes from the law or the decree,** never from the text of the circular that announces it.
 - **Validity periods and amounts.** Periods of the same levy never overlap (Postgres enforces it). Amounts are stored as `numeric`, and rounding is documented per levy.
