@@ -18,7 +18,7 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
     <div class="search-box">
       <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       <input id="q" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="q-menu" aria-autocomplete="list"
-        placeholder="Buscá un trámite, ej. certificado médico" aria-label="Buscar trámite">
+        placeholder="Buscá un trámite (ej. receta)" aria-label="Buscar trámite">
       <button type="button" id="q-clear" class="search-clear" aria-label="Limpiar búsqueda">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
@@ -54,6 +54,7 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
         <p id="count" class="count" aria-live="polite"></p>
         <button type="button" id="clear-filters" class="link-btn" hidden>Limpiar filtros</button>
       </div>
+      <p id="pending-note" class="pending-note" hidden><Fragment set:html={ICON.pending} />{STATUS.pending}: falta la norma oficial o que se publique el valor vigente.</p>
       <div id="asunto-box" class="asunto" hidden>
         <label class="filter-title" for="asunto">Monto del asunto (aproximado)</label>
         <div class="amount-field">
@@ -64,10 +65,6 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
       </div>
       <div id="results" class="cards"></div>
       <button type="button" id="more" class="link-btn more" hidden>Mostrar más</button>
-      <p class="legend">
-        <span>Los montos sin marca están confirmados con norma oficial.</span>
-        <span><Fragment set:html={ICON.pending} />{STATUS.pending}: falta la norma oficial o que se publique el valor vigente.</span>
-      </p>
     </section>
 
     <div class="right-col">

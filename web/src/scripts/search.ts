@@ -159,3 +159,6 @@ more.addEventListener('click', () => {
   more.hidden = shown >= hits.length;
 });
 for (const b of $('values-home').querySelectorAll<HTMLButtonElement>('.value-btn')) b.click();
+const notePending = () => { $('pending-note').hidden = !list.querySelector('.st-pending'); };
+new MutationObserver(notePending).observe(list, { childList: true });
+notePending();
