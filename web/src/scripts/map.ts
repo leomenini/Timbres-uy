@@ -20,6 +20,7 @@ export const pinStyle = (agencies: string[]) => {
 export const agencyBadge = (agency: string) => PIN[agency] ? `<span class="agency-dot" style="background:var(--pin-${PIN[agency]})" aria-hidden="true"></span>` : '';
 
 export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record<string, string>, outline?: object) {
+  outline ??= (globalThis as any).TIMBRES_OUTLINE;
   const map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.5 });
   if (outline) L.geoJSON(outline, { style: { className: 'uy-outline' }, interactive: false }).addTo(map);
   else L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
