@@ -19,6 +19,7 @@ const LABEL: Record<string, string> = {
   'court-fee': 'Tasa judicial', 'court-tax': 'Impuesto judicial', 'court-tax-eviction': 'Impuesto judicial (desalojo)',
   'court-tax-no-estimate': 'Impuesto judicial (sin estimación)', 'court-tax-no-estimate-peace-court': 'Impuesto judicial (Juzgado de Paz)',
   vicesima: 'Vicésima', 'notarial-montepio': 'Montepío notarial', 'enforcement-tax': 'Impuesto a las ejecuciones',
+  'wills-and-legalizations-stamp': 'Timbre de Testamentos y Legalizaciones',
 };
 const label = (c: any, h: string) => !c.levy ? h : c.levy.startsWith('cjppu-') ? 'Timbre profesional' : LABEL[c.levy] ?? levies.get(c.levy).name;
 const byFrom = (a: any, b: any) => a.from.localeCompare(b.from);

@@ -10,14 +10,47 @@ Fuera de esta lista: lo que vence el 31/12/2026 y espera los decretos de enero (
 
 | Clase | Qué es | Ítems |
 |---|---|---|
+| Sin gravamen cargado | Trámites que el sitio muestra sin ningún monto, o con un gravamen que se sabe que falta (16 trámites) | 12 |
 | Sin fuente oficial | Sin norma ni documento oficial: `unconfirmed`, solo AEU, sin norma, huecos `no_source` | 8 |
 | Posible error | Algo no cierra: monto, regla, norma, fecha o fila contradictoria | 19 |
 | Relleno a revisar | Texto redactado, no copiado de una fuente: descripciones, alias, notas, alcances | 5 |
 | No trazable | Sin hash, sin fixture en `harness/fixtures/manifest.tsv` o con evidencia propia | 6 |
 | Ubicación | Agentes ubicados en el centro de la localidad o sin ubicación | 4 |
-| **Total** | | **42** |
+| **Total** | | **54** |
 
 Al cerrar un ítem, si cambia un monto o un estado: PR con URL, hash, extracto y tabla antes/después (§6.9 del brief).
+
+## 0. Trámites sin gravamen cargado
+
+La tarjeta de estos trámites no muestra ningún monto: solo "No incluye: …". Para quien busca, parece que el trámite no lleva timbres. Revisar primero.
+
+Cómo cerrar cada uno:
+1. Identificar qué gravamen corresponde y con qué norma (IMPO, la tabla de la CJPPU, la Caja Notarial, el Poder Judicial, la DGR).
+2. Si el gravamen ya existe en `data/levies.yaml`, agregar el ítem en `data/procedures/<hoja>.yaml` (`heading` y `levy`) y borrar el hueco (`gaps`). Si no existe, crearlo con su base legal y sus montos.
+3. Si corresponde solo en algunos casos, usar `note` con `note_kind: condition`. Si no está confirmado que corresponda, usar `applies: unconfirmed`.
+
+### Sin ningún gravamen
+
+- [ ] **Apertura o cierre de empresas** (`pub-company-opening-closing`, hoja Público). Hoy: hueco "Sin fila equivalente en la tabla oficial de la CJPPU" (`no_source`). Pista de Leo (25/12/2026): cuenta como declaración jurada. Verificar que el trámite encaje en el art. 71 G de la Ley 17.738 (declaraciones juradas) y, si encaja, cargar `levy: cjppu-tax-return-filing` y revisar sus exenciones (IRPF, pasivos, Ley 18.930, Ley 19.535).
+- [ ] **Inscripción de infantes en el Registro Civil** (`pub-infant-registration`, Público, hallazgo R10). Hoy: hueco `no_source`. Buscar si la inscripción lleva algún timbre profesional (por ejemplo, el certificado médico de nacido vivo) o si es gratuita. Si es gratuita, decidir si la fila sigue en la hoja.
+- [ ] **Escritos** (`pub-filings`, Público, R10). Hoy: hueco `not_modeled`, "depende del caso". Separar en dos casos con `note_kind: condition`: escrito judicial sin impuesto judicial (`cjppu-court-filing` y `court-fee`) y escrito ante una oficina pública (`cjppu-general-filing`). Confirmar con la tabla de la CJPPU.
+- [ ] **Audiencia** (`not-judicial-hearing`, Escribanos). Hoy: hueco "Impuesto judicial" `not_modeled`. Falta saber qué impuesto judicial: con estimación (escala `court-tax`), sin estimación (`court-tax-no-estimate`) o Juzgado de Paz. Revisar la Ley 16.134 (arts. 87 a 95) y el decreto anual del impuesto judicial.
+- [ ] **Tasas registrales** (`not-registry-single-fee`, `not-registry-document`, `not-registry-extension`, `not-registry-urgent`, Escribanos, R12). Hoy: hueco "Tasa registral" `no_source`. Los gravámenes `registry-*` existen pero sin fuente oficial (issue #4). Buscar la norma de las tasas de la DGR (Ley 16.871 o el decreto que fija los montos) y, con ella, cargar los ítems y pasar los montos a `verified`.
+
+### Con gravamen, pero falta otro que se sabe que corresponde
+
+Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjeta lo avisa con "No incluye".
+
+- [ ] **Poder general o especial**, **Capitulaciones matrimoniales**, **Constitución de bien de familia** (`add-not-power-of-attorney`, `add-not-marriage-agreements`, `add-not-family-home`): faltan la inscripción en la DGR y el Fondo Gremial. Fuente a buscar: la Caja Notarial (Fondo Gremial, arancel art. 27) y la DGR.
+- [ ] **Carta de pago de hipoteca** (`add-not-mortgage-release`): falta la inscripción de la cancelación en la DGR.
+- [ ] **Certificado del Registro de Testamentos** (`add-not-will-registry-certificate`): faltan las inscripciones.
+- [ ] **Fideicomiso, solo certificación de firmas** (`add-not-trust-signature-certification`): falta el arancel por escritura.
+- [ ] **Libro recetario de farmacia** (`add-pharmacy-prescription-book`): faltan las habilitaciones ante el MSP.
+- [ ] **Proyectos de inversión, auditoría y estudios actuariales** (`add-investment-audit-actuarial`): falta modelar la reducción para PYME (la tarjeta muestra el monto pleno).
+
+### Valor vigente sin fuente oficial
+
+- [ ] **Montepío notarial en 20 trámites de Escribanos** (por ejemplo, Carta poder motos y Título automotor de 201 a 400 UR): son cantidades que la tabla de la Caja no publica, así que se calculan con la tasa del 19 %, que no tiene norma cargada. Ver el ítem de la tasa en la sección 1.
 
 ## 1. Montos que el sitio muestra hoy
 
