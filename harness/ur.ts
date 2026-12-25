@@ -5,7 +5,7 @@
 // and writes the new rows into data/ with the decree as a fixture. It never publishes: CI opens a PR.
 
 import { createHash } from 'node:crypto'
-import { appendFile, readFile, writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { parse } from 'yaml'
 
 export const VALORES = 'https://www.impo.com.uy/valores'
@@ -47,6 +47,28 @@ export function referenceMonth(title: string) {
   return `${m[2]}-${pad(monthIndex(m[1]))}`
 }
 
+// Checks a decree against its table row: a UR decree, its title's month the one before the month in force,
+// and the table's value written in its text. Returns what data/ needs.
+export function checkDecree(r: UrRow, doc: any) {
+  const id = `decree-${r.decree.number}-${r.decree.year}`, url = `https://www.impo.com.uy/bases/decretos/${r.decree.number}-${r.decree.year}`
+  const title = String(doc?.nombreNorma ?? '').trim()
+  if (!/\bUR\b/.test(title)) throw new Error(`${id}: "${title}" is not a UR decree (IMPO may have returned its login page)`)
+  if (!/^\d+\.\d{2}$/.test(r.value)) throw new Error(`${r.month}: unexpected UR value "${r.value}"`)
+  const ref = referenceMonth(title)
+  if (ref !== prevMonth(r.month)) throw new Error(`${id}: reference month ${ref} is not the month before ${r.month}`)
+  const text = (doc.articulos ?? []).map((a: any) => a.textoArticulo ?? '').join(' ')
+  const written = Number(r.value).toLocaleString('es-UY', { minimumFractionDigits: 2 })
+  if (!text.includes(written)) throw new Error(`${id}: its text doesn't contain $ ${written}`)
+  const [d, mo, y] = String(doc.fechaPromulgacion).split('/')
+  return { id, url, title, ref, date: `${y}-${mo}-${d}` }
+}
+
+// The manifest keeps one line per fixture: a rerun replaces it instead of adding another.
+export const upsertManifest = (tsv: string, line: string) => {
+  const path = line.split('\t')[0], rows = tsv.split('\n').filter(l => l && l.split('\t')[0] !== path)
+  return [...rows, line].join('\n') + '\n'
+}
+
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 async function get(url: string) {
   const res = await fetch(url, { headers: { 'User-Agent': UA } })
@@ -66,25 +88,24 @@ if (import.meta.main) {
     process.exit(0)
   }
   const report = ['| Mes de vigencia | UR | Decreto | sha256 |', '|---|---|---|---|']
-  let indexYaml = '', normYaml = ''
+  const fixtures: [string, Buffer][] = []
+  let manifest = await readFile('harness/fixtures/manifest.tsv', 'utf8'), indexYaml = '', normYaml = ''
   for (const r of fresh) {
     await sleep(1000)
-    const id = `decree-${r.decree.number}-${r.decree.year}`, url = `https://www.impo.com.uy/bases/decretos/${r.decree.number}-${r.decree.year}`
-    const raw = await get(`${url}?json=true`), doc = JSON.parse(latin1(raw))
-    const title = String(doc.nombreNorma ?? '').trim()
-    if (!/\bUR\b/.test(title)) throw new Error(`${id}: "${title}" is not a UR decree (IMPO may have returned its login page)`)
-    if (!/^\d+\.\d{2}$/.test(r.value)) throw new Error(`${r.month}: unexpected UR value "${r.value}"`)
-    const ref = referenceMonth(title)
-    if (ref !== prevMonth(r.month)) throw new Error(`${id}: reference month ${ref} is not the month before ${r.month}`)
-    const [d, mo, y] = String(doc.fechaPromulgacion).split('/')
+    const raw = await get(`https://www.impo.com.uy/bases/decretos/${r.decree.number}-${r.decree.year}?json=true`)
+    const { id, url, title, ref, date } = checkDecree(r, JSON.parse(latin1(raw)))
     const sha = createHash('sha256').update(raw).digest('hex'), fixture = `impo/decreto-${r.decree.number}-${r.decree.year}.json`
-    await writeFile(`harness/fixtures/${fixture}`, raw)
-    await appendFile('harness/fixtures/manifest.tsv', `${fixture}\t${url}?json=true\t${new Date().toISOString().slice(0, 19)}Z\t${sha}\tapplication/json; charset=ISO-8859-1\n`)
-    if (!norms.has(id)) normYaml += `\n- id: ${id}\n  kind: decree\n  number: "${r.decree.number}"\n  year: ${r.decree.year}\n  date: ${y}-${mo}-${d}\n  title: ${JSON.stringify(title)}\n  url: ${url}\n`
+    fixtures.push([`harness/fixtures/${fixture}`, raw])
+    manifest = upsertManifest(manifest, `${fixture}\t${url}?json=true\t${new Date().toISOString().slice(0, 19)}Z\t${sha}\tapplication/json; charset=ISO-8859-1`)
+    if (!norms.has(id)) normYaml += `\n- id: ${id}\n  kind: decree\n  number: "${r.decree.number}"\n  year: ${r.decree.year}\n  date: ${date}\n  title: ${JSON.stringify(title)}\n  url: ${url}\n`
+    norms.add(id)
     indexYaml += `\n- series: UR\n  effective_month: ${r.month}\n  reference_month: ${ref}\n  value: ${r.value}\n  norm: ${id}\n`
     report.push(`| ${r.month} | ${r.value} | [${r.decree.number}/${r.decree.year.slice(1)}](${url}) | \`${sha.slice(0, 12)}…\` |`)
   }
-  await appendFile('data/indices.yaml', indexYaml)
-  await appendFile('data/norms.yaml', normYaml)
+  // Everything is fetched and checked before anything is written; a rerun replaces, never duplicates.
+  for (const [p, raw] of fixtures) await writeFile(p, raw)
+  await writeFile('harness/fixtures/manifest.tsv', manifest)
+  await writeFile('data/norms.yaml', (await readFile('data/norms.yaml', 'utf8')) + normYaml)
+  await writeFile('data/indices.yaml', (await readFile('data/indices.yaml', 'utf8')) + indexYaml)
   console.log([`UR nueva desde [IMPO](${VALORES}), mes de vigencia (no el "correspondiente").`, '', ...report].join('\n'))
 }

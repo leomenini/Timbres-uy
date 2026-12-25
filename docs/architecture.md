@@ -83,7 +83,9 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 - **validate:**
   - El título del decreto tiene que ser de UR. Si IMPO devuelve su página de login, falla.
   - El mes que nombra el título (el "correspondiente") tiene que ser el anterior al mes de vigencia: es la trampa de la UR.
-  - El valor tiene que tener formato de monto.
+  - El valor tiene que tener formato de monto y aparecer escrito en el texto del decreto ("$ 1.948,97").
+- **Reintentos:** primero baja y valida todo, y recién después escribe. El manifest tiene una línea por fixture: una nueva corrida la reemplaza. Si una corrida se corta entre escribir el decreto y escribir la UR, la siguiente no duplica la norma ni el manifest.
+- **Tests (`harness/ur.test.ts`):** la tabla real contra cada UR cargada; un decreto real (299/026); la página de login, otra norma, el mes equivocado, un valor que no está en el texto y un formato raro; una página vacía o cambiada, que no devuelve filas; y el manifest en reintentos.
   - Después, el workflow corre `npm test` y `npm run export`.
 - **PR:** el workflow abre la rama `harness/ur-AAAA-MM` y un PR con la tabla de evidencia (mes, valor, decreto, hash). Nunca mergea.
 - **Todavía no:** la banda de variación respecto del mes anterior, el issue cuando una vigencia vence sin valor nuevo, y los otros adaptadores. Los PR que abre `GITHUB_TOKEN` no disparan `ci.yml`; por eso el workflow valida antes de abrirlo. Hace falta habilitar "Allow GitHub Actions to create and approve pull requests" en el repo.
