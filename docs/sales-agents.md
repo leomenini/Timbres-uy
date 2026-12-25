@@ -7,7 +7,7 @@ Relevamiento del 23/12/2026. Cada organismo publica quién vende sus valores (ti
 | Organismo | Fuente | Formato | Agentes | Coordenadas | Fixture |
 |---|---|---|---|---|---|
 | CJPPU | Mapa "Agentes oficiales de venta de valores" en `cjppu.org.uy/timbres.php`, hecho con Google My Maps (`mid=1LqoecJ1m4MvnYRt-9gktMfypbGgOPyw`) | KML por `https://www.google.com/maps/d/kml?mid=…&forcekml=1`, sin clave. Cada `Placemark` trae `Ag. <número>-<nombre>` y `DIRECCIÓN`, `LOCALIDAD`, `DEPARTAMENTO` | 212 | Solo 12 traen `<coordinates>`; al resto lo ubica Google al mostrar el mapa | `cjppu/agentes-oficiales.kml` |
-| Caja Notarial | "Agencias de ventas de valores notariales", páginas Montevideo (`/innovaportal/v/5044/…`) e Interior (`/innovaportal/v/5045/…`) | Tabla HTML. Montevideo: nombre, dirección, esquina, teléfono, agrupado por barrio. Interior: nombre, dirección, ciudad, teléfono, agrupado por departamento | 72 | Ninguna | `caja-notarial/agencias-montevideo.html`, `caja-notarial/agencias-interior.html` |
+| Caja Notarial | "Agencias de ventas de valores notariales", páginas Montevideo (`/innovaportal/v/5044/…`) e Interior (`/innovaportal/v/5045/…`) | Tabla HTML. Montevideo: nombre, dirección, esquina, teléfono, agrupado por barrio. Interior: nombre, dirección, ciudad, teléfono, agrupado por departamento | 70 | Ninguna | `caja-notarial/agencias-montevideo.html`, `caja-notarial/agencias-interior.html` |
 | Caja Notarial | Tercera sección: "AEU y sus filiales", que enlaza a la página de contactos de la AEU | Página de la AEU, fuente gremial | Sin cargar | — | — |
 | Poder Judicial | No se encontró una lista oficial de puntos de venta. La tasa judicial pasa a ser solo electrónica (Ventanilla Única); el impuesto judicial y el de ejecuciones siguen en timbre físico, sin lista publicada de vendedores | — | 0 | — | — |
 
@@ -25,17 +25,19 @@ Relevamiento del 23/12/2026. Cada organismo publica quién vende sus valores (ti
 | `exact` (12 de la CJPPU con coordenadas propias, el resto por Nominatim) | 131 | 49 |
 | `street` | 0 | 0 |
 | `locality` | 80 | 21 |
-| Sin ubicación | 1 | 2 |
-| **Total** | **212** | **72** |
+| Sin ubicación | 1 | 0 |
+| **Total** | **212** | **70** |
+
+El sitio muestra 281 agentes ubicados: 211 de la CJPPU y 70 de la Caja Notarial. La tabla de la Caja Notarial traía una fila de encabezado ("Nombre", "Dirección") que se había cargado como agente; no es un agente y se sacó.
 
 La AEU figura en la lista de la CJPPU con un mismo número de agente (50062) para todas sus filiales. Cada filial queda como un agente distinto: `cjppu-50062`, `cjppu-50062-2`, etc.
 
 ## En el mapa
 
 - Rojo: CJPPU. Púrpura: Caja Notarial. Verde: Poder Judicial (sin datos por ahora).
-- Los agentes a menos de unos 40 m entre sí, con la misma precisión, se juntan en un solo punto con los colores de cada organismo.
-- Ubicaciones `street` o `locality` se marcan "ubicación aproximada" en la ficha.
-- En el sitio el mapa usa Leaflet con mosaicos de OpenStreetMap. En el artefacto de prueba no se pueden cargar mosaicos, así que va sobre el contorno de Uruguay de Natural Earth (dominio público).
+- Los agentes cercanos se juntan en un solo punto con los colores de cada organismo.
+- Se ve en `/agentes-oficiales/` y, más chico, en la columna derecha de la búsqueda. Usa Leaflet con mosaicos de OpenStreetMap, un selector de localidad con la cantidad de agentes y filtros por organismo (`web/src/scripts/map.ts`, `place-picker.ts`).
+- La ficha del agente puede abrirse con `?agente=<id>`; el crédito a Kiosco Orión en "Sobre nosotros" enlaza a su punto.
 
 ## Qué no se guarda
 
