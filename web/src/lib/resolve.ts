@@ -32,7 +32,7 @@ export function resolve<T extends Period>(ps: T[], d: string) {
 }
 
 const num = (s: string | number, max = 2) => Number(s).toLocaleString('es-UY', { maximumFractionDigits: max });
-export const money = (s: string | number) => '$ ' + num(s);
+export const money = (s: string | number) => '$\u00a0' + num(s);
 export const pct = (s: string) => num(Number(s) * 100, 3) + ' %';
 export const ur = (q: string) => num(q) + ' UR';
 export const date = (iso: string | null) => iso ? iso.split('-').reverse().join('/') : '';

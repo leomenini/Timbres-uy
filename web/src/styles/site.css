@@ -345,3 +345,4 @@ a.fee-agency:hover { color: var(--accent); text-decoration: underline; }
 .home-values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .home-values-grid .value { padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .home-values { text-align: left; }
+.sidebar, .right-col { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
