@@ -28,7 +28,7 @@ const tabs = [['', 'Todos'], ...Object.entries(PROFILE)];
       const set = t => (document.documentElement.dataset.theme = t);
       set(saved ?? (dark.matches ? 'dark' : 'light'));
       dark.addEventListener('change', e => { try { if (localStorage.getItem('theme')) return; } catch {} set(e.matches ? 'dark' : 'light'); });
-      document.documentElement.dataset.view = /[?&](q|perfil)=|#p-/.test(location.search + location.hash) ? 'portal' : 'landing';
+      document.documentElement.dataset.view = /[?&](q|perfil|cat|agency|stamp)=|#p-/.test(location.search + location.hash) ? 'portal' : 'landing';
       window.toggleTheme = () => {
         const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         set(t);

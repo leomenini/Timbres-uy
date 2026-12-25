@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolve, courtTax, view, quantityRows, indexAt, conditions, type Bracket } from './resolve.ts';
+import { resolve, courtTax, encodeState, decodeFilters, view, quantityRows, indexAt, conditions, type Bracket } from './resolve.ts';
 
 test('indexAt marks the UR pending until the month has its value, the BPC until the year does', () => {
   const norm = { name: 'Decreto', url: null };
@@ -42,6 +42,13 @@ test('view computes the court tax only when the amount is given', () => {
   const s = { brackets: { 'court-tax': scale }, quantities: {} };
   assert.equal(view(line, s, '2026-12-22').main, 'Según escala');
   assert.equal(view(line, s, '2026-12-22', 300000).row, 2);
+});
+
+test('encodeState and decodeFilters round-trip the view through the URL', () => {
+  const s = encodeState({ profile: 'lawyers', q: 'poder', filters: { cat: ['judicial', 'notarial'], agency: [], stamp: ['a b'] } });
+  assert.equal(s, 'perfil=lawyers&q=poder&cat=judicial,notarial&stamp=a+b');
+  assert.deepEqual(decodeFilters(new URLSearchParams(s)), { cat: ['judicial', 'notarial'], agency: [], stamp: ['a b'] });
+  assert.equal(encodeState({ profile: '', q: '', filters: {} }), 'perfil=');
 });
 
 test('quantityRows adds the procedure quantity missing from the official table', () => {

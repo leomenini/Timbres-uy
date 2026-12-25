@@ -55,7 +55,8 @@ function legalRow(l: Line, c: Ctx) {
   </div>`;
 }
 
-export const feeItems = (lines: Line[], c: Ctx, asunto = 0) => lines.map(l => fee(l, view(l, c.scales, c.d, asunto), c)).join('');
+export const feeItem = (l: Line, c: Ctx, asunto = 0) => fee(l, view(l, c.scales, c.d, asunto), c);
+export const feeItems = (lines: Line[], c: Ctx, asunto = 0) => lines.map(l => feeItem(l, c, asunto)).join('');
 
 // Line chart of past values: 2px line, light area, end point marked, crosshair on hover.
 function trend(vs: IndexValue[]) {

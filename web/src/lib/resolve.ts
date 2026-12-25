@@ -40,6 +40,16 @@ export const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<'
 export const fold =(s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/(\d)\.(?=\d)/g, '$1');
 export const parseAmount = (s: string) => Number(s.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
 
+export const FILTERS = ['cat', 'agency', 'stamp'];
+export type ViewState = { profile: string; q: string; filters: Record<string, string[]> };
+export const encodeState = (s: ViewState) => {
+  const u = new URLSearchParams({ perfil: s.profile });
+  if (s.q) u.set('q', s.q);
+  for (const [k, v] of Object.entries(s.filters)) if (v.length) u.set(k, v.join(','));
+  return u.toString().replace(/%2C/g, ',');
+};
+export const decodeFilters = (u: URLSearchParams) => Object.fromEntries(FILTERS.map(k => [k, u.get(k)?.split(',').filter(Boolean) ?? []]));
+
 export const bracketsAt = (bs: Bracket[] = [], d: string) => {
   const from = resolve(bs, d).cur?.from;
   return bs.filter(b => b.from === from).sort((a, b) => Number(a.lower) - Number(b.lower));

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
-import { fold, parseAmount, today } from '../lib/resolve.ts';
-import { card, esc, feeItems, payload, values, type Ctx, type Proc } from './ui.ts';
+import { FILTERS, decodeFilters, encodeState, fold, parseAmount, today } from '../lib/resolve.ts';
+import { card, esc, feeItem, feeItems, payload, values, type Ctx, type Proc } from './ui.ts';
 
 const { procs, ...rest } = payload<Omit<Ctx, 'd'> & { procs: Proc[] }>('site-data');
 const c: Ctx = { ...rest, d: today() };
@@ -15,20 +15,21 @@ const tabs = document.querySelectorAll<HTMLElement>('.nav-tab[data-profile]');
 let profile = '', picked = '', active = -1, options: Proc[] = [];
 
 // Landing shows only the search box; any search opens the portal and is kept in the URL so Back returns.
+const url = () => `?${encodeState({ profile, q: q.value.trim(), filters: Object.fromEntries(FILTERS.map(k => [k, checked(k)])) })}${picked ? `#p-${picked}` : ''}`;
+const sync = () => { if (document.documentElement.dataset.view === 'portal') history.replaceState(null, '', url()); };
 function enter() {
-  const u = new URLSearchParams({ perfil: profile });
-  if (q.value.trim()) u.set('q', q.value.trim());
-  history.pushState(null, '', `?${u}${picked ? `#p-${picked}` : ''}`);
+  history.pushState(null, '', url());
   document.documentElement.dataset.view = 'portal';
   document.dispatchEvent(new Event('portal'));
   render();
 }
 function restore() {
-  const u = new URLSearchParams(location.search), linked = procs.find(p => `#p-${p.id}` === location.hash);
+  const u = new URLSearchParams(location.search), linked = procs.find(p => `#p-${p.id}` === location.hash), f = decodeFilters(u);
   profile = u.get('perfil') ?? '';
   picked = linked?.id ?? '';
   q.value = linked?.name ?? u.get('q') ?? '';
-  document.documentElement.dataset.view = u.has('perfil') || u.has('q') || linked ? 'portal' : 'landing';
+  for (const i of document.querySelectorAll<HTMLInputElement>('.sidebar input')) i.checked = f[i.name]?.includes(i.value) ?? false;
+  document.documentElement.dataset.view = ['perfil', 'q', ...FILTERS].some(k => u.has(k)) || linked ? 'portal' : 'landing';
   document.dispatchEvent(new Event('portal'));
   render();
 }
@@ -83,7 +84,7 @@ function move(step: number) {
 function pick(p: Proc) { q.value = p.name; picked = p.id; closeMenu(); enter(); }
 
 q.addEventListener('focus', openMenu);
-q.addEventListener('input', () => { picked = ''; openMenu(); render(); });
+q.addEventListener('input', () => { picked = ''; openMenu(); render(); sync(); });
 q.addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (menu.hidden) openMenu(); move(e.key === 'ArrowDown' ? 1 : -1); }
   else if (e.key === 'Enter') { if (active >= 0) pick(options[active]); else { closeMenu(); enter(); } }
@@ -95,11 +96,26 @@ menu.addEventListener('mousedown', e => {
 });
 document.addEventListener('click', e => { if (!(e.target as Element).closest('.search-box')) closeMenu(); });
 
-asunto.addEventListener('input', render);
+asunto.addEventListener('input', () => {
+  const x = parseAmount(asunto.value);
+  for (const art of list.querySelectorAll<HTMLElement>('.card')) {
+    const p = procs.find(p => `p-${p.id}` === art.id)!, sel = art.querySelector<HTMLSelectElement>('.variant-select');
+    const lines = sel ? p.variants![Number(sel.value)].lines : p.lines;
+    art.querySelectorAll<HTMLElement>('.fee').forEach((li, i) => {
+      if (lines[i].kind !== 'scale') return;
+      const open = li.querySelector('.scale-trigger')?.getAttribute('aria-expanded') === 'true';
+      li.outerHTML = feeItem(lines[i], c, x);
+      if (!open) return;
+      const n = art.querySelectorAll<HTMLElement>('.fee')[i];
+      n.querySelector('.scale-trigger')!.setAttribute('aria-expanded', 'true');
+      n.querySelector<HTMLElement>('.scale-panel')!.hidden = false;
+    });
+  }
+});
 asunto.addEventListener('blur', () => { const x = parseAmount(asunto.value); asunto.value = x ? x.toLocaleString('es-UY') : ''; });
 document.addEventListener('change', e => {
   const t = e.target as HTMLSelectElement;
-  if (t.matches('.sidebar input')) { picked = ''; render(); }
+  if (t.matches('.sidebar input')) { picked = ''; render(); sync(); }
   if (t.matches('.variant-select')) {
     const p = procs.find(p => p.id === t.dataset.id)!;
     t.closest('.card')!.querySelector('.fees')!.innerHTML = feeItems(p.variants![Number(t.value)].lines, c, parseAmount(asunto.value));
@@ -112,10 +128,15 @@ $('filters-toggle').addEventListener('click', e => {
   b.setAttribute('aria-expanded', String(open));
   $('filters').classList.toggle('is-open', open);
 });
-$('q-clear').addEventListener('click', () => { q.value = ''; picked = ''; render(); q.focus(); });
+$('q-clear').addEventListener('click', () => { q.value = ''; picked = ''; render(); sync(); q.focus(); });
 clear.addEventListener('click', () => {
   document.querySelectorAll<HTMLInputElement>('.sidebar input').forEach(i => (i.checked = false));
-  profile = ''; picked = ''; render();
+  profile = ''; picked = ''; render(); sync();
+});
+document.querySelector('.brand')!.addEventListener('click', e => {
+  e.preventDefault();
+  history.pushState(null, '', location.pathname);
+  restore();
 });
 
 $('values').innerHTML = values(c);
