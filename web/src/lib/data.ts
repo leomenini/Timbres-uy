@@ -36,7 +36,7 @@ const rows = data.sheets.flatMap((s: any) => s.rows.map((r: any) => {
     exempt: c.exemption ? exemptions.get(c.exemption)?.scope : undefined,
     condition: c.note_kind === 'condition' ? c.note : undefined, scope: c.note_kind === 'scope' ? c.note : undefined,
     unconfirmed: c.applies === 'unconfirmed' || undefined, minimum: c.amount_role === 'minimum' || undefined,
-    exemptions: c.exemptions.map((id: string) => ({ scope: exemptions.get(id).scope, pending: exemptions.get(id).status !== 'verified' })),
+    exemptions: c.exemptions.map((id: string) => { const e = exemptions.get(id); return { scope: e.scope, pending: e.status !== 'verified', from: e.from, to: e.to }; }),
     courts: c.levy ? levies.get(c.levy).courts ?? undefined : undefined,
     periods: [...c.periods].sort(byFrom),
   })));
@@ -92,6 +92,7 @@ export function normName(id: string) {
     case 'circular': return `Circular ${n.number}/${y}`;
     case 'court_rule': return `Acordada ${n.number}/${y}`;
     case 'resolution': return `Resolución ${n.number}/${y}`;
+    case 'official_table': return n.title?.split(' - ')[0] ?? id;
     default: return n.title ?? id;
   }
 }
@@ -119,8 +120,9 @@ export const agentCounts: Record<string, number> = Object.fromEntries(Object.key
 // Legal detail shown when a card is expanded.
 export const legal: Record<string, Legal> = Object.fromEntries([...new Set(procedures.flatMap(p => p.lines.flatMap(l => l.levy ? [l.levy] : [])))].map(id => {
   const l = levies.get(id);
-  const sources = [...new Set([...l.amounts, ...l.brackets, ...l.rates].filter((p: any) => !p.to || p.to >= data.generated_at.slice(0, 10)).map(sourceId).filter(Boolean))] as string[];
-  return [id, { name: l.name, agency: l.agency.name, creates: link(l.basis.norm, l.basis.article), sets: sources.map(s => link(s)) }];
+  const periods = [...l.amounts, ...l.brackets, ...l.rates].filter((p: any) => sourceId(p));
+  const sets = [...new Map(periods.map((p: any) => [`${p.from}|${sourceId(p)}`, { from: p.from as string, to: p.to as string | null, norm: link(sourceId(p)) }])).values()];
+  return [id, { name: l.name, agency: l.agency.name, creates: link(l.basis.norm, l.basis.article), sets }];
 }));
 // Departments and localities with their agent counts, for the locality picker. A department value ends in "/".
 const places_ = located.map((a: any) => [dept(a.department), a.locality as string]);

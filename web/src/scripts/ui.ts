@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
-import { esc, view, resolve, conditions, GAP_REASON, type Gap, bracketsAt, quantityRows, indexAt, monthName, money, ur, date, type IndexValue, type Legal, type Line, type NormLink, type Scales, type Series, type View } from '../lib/resolve.ts';
+import { esc, view, resolve, conditions, setsAt, GAP_REASON, type Gap, bracketsAt, quantityRows, indexAt, monthName, money, ur, date, type IndexValue, type Legal, type Line, type NormLink, type Scales, type Series, type View } from '../lib/resolve.ts';
 import { agencyBadge } from './map.ts';
 import { ICON, STATUS } from '../lib/status.ts';
 
@@ -45,7 +45,7 @@ function fee(l: Line, v: View, c: Ctx) {
     <div class="fee-text">
       <span class="fee-name">${esc(l.label)}</span>${agencyTag(l, c)}
       ${v.sub ? `<span class="fee-sub">${esc(v.sub)}</span>` : ''}
-      ${conditions(l).map(k => why(k.text, 'fee-cond', mark(k.pending))).join('')}
+      ${conditions(l, c.d).map(k => why(k.text, 'fee-cond', mark(k.pending))).join('')}
     </div>
     <div class="fee-right">${amount}${v.muted ? '' : mark(v.pending, l.unconfirmed ? STATUS.applies : STATUS.pending)}</div>
     ${v.scale ? `<div class="scale-panel" hidden><p class="scale-title">${esc(c.titles[v.scale])}</p>${scaleTable(v.scale, c, v)}</div>` : ''}
@@ -63,7 +63,7 @@ function legalRow(l: Line, c: Ctx) {
       <dt>Organismo</dt><dd>${esc(g.agency)}</dd>
       <dt>Vigencia</dt><dd>${validity}</dd>
       <dt>Lo crea</dt><dd>${norm(g.creates)}</dd>
-      ${g.sets.length ? `<dt>Fija el monto</dt><dd>${g.sets.map(norm).join(', ')}</dd>` : ''}
+      ${setsAt(g.sets, c.d).length ? `<dt>Fija el monto</dt><dd>${setsAt(g.sets, c.d).map(norm).join(', ')}</dd>` : ''}
       ${l.scope ? `<dt>Aclaración</dt><dd>${why(l.scope, 'legal-text')}</dd>` : ''}
     </dl>
   </div>`;

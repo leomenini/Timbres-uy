@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolve, courtTax, encodeState, decodeFilters, view, quantityRows, indexAt, conditions, search, nearby, words, type Bracket } from './resolve.ts';
+import { resolve, courtTax, encodeState, decodeFilters, view, quantityRows, indexAt, conditions, search, nearby, words, setsAt, type Bracket } from './resolve.ts';
 
 test('indexAt marks the UR pending until the month has its value, the BPC until the year does', () => {
   const norm = { name: 'Decreto', url: null };
@@ -59,14 +59,14 @@ test('quantityRows adds the procedure quantity missing from the official table',
 
 test('conditions list courts, minimum, exemptions and the condition note, in that order', () => {
   const l = { label: 'x', kind: 'amount', periods: [], courts: ['supreme-court', 'appeals-court', 'first-instance-court'], minimum: true as const,
-    exemptions: [{ scope: 'Escribanos', pending: true }], condition: 'No se tributa dos veces' };
-  assert.deepEqual(conditions(l), [
+    exemptions: [{ scope: 'Escribanos', pending: true, from: '2026-01-01', to: null }, { scope: 'Vencida', pending: false, from: '2020-01-01', to: '2020-12-31' }], condition: 'No se tributa dos veces' };
+  assert.deepEqual(conditions(l, '2026-12-25'), [
     { text: 'En Suprema Corte, Tribunales de Apelaciones y Juzgados Letrados' },
     { text: 'Es el mínimo del arancel: el profesional puede cobrar más' },
     { text: 'Exentos: Escribanos', pending: true },
     { text: 'No se tributa dos veces' },
   ]);
-  assert.deepEqual(conditions({ label: 'x', kind: 'amount', periods: [] }), []);
+  assert.deepEqual(conditions({ label: 'x', kind: 'amount', periods: [] }, '2026-12-25'), []);
 });
 
 test('a levy not confirmed for the procedure is pending even when its amount is verified', () => {
@@ -84,4 +84,12 @@ test('search ranks name and alias hits before matches elsewhere, and suggests by
   assert.deepEqual(search(ps, words('judicial')).map(p => p.id), ['b', 'c']);
   assert.deepEqual(search(ps, words('divorcio')).map(p => p.id), ['c']);
   assert.deepEqual(nearby(ps, words('divorcio express')).map(p => p.id), ['c']);
+});
+
+test('the norms that set the amount are the ones in force on the date, else the last known', () => {
+  const n = (name: string) => ({ name, url: null });
+  const sets = [{ from: '2026-01-01', to: '2026-12-31', norm: n('DO 2026') }, { from: '2027-01-01', to: '2027-12-31', norm: n('DO 2027') }];
+  assert.deepEqual(setsAt(sets, '2026-12-25').map(s => s.name), ['DO 2026']);
+  assert.deepEqual(setsAt(sets, '2027-03-01').map(s => s.name), ['DO 2027']);
+  assert.deepEqual(setsAt(sets.slice(0, 1), '2027-01-05').map(s => s.name), ['DO 2026']);
 });

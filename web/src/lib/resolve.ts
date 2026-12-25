@@ -5,10 +5,10 @@ export type Period = { from: string; to: string | null; status?: string; amount?
 export type Bracket = Period & { lower: string; upper: string | null; amount: string; step: string | null; step_amount: string | null };
 export type QtyAmount = Period & { quantity: string; amount: string };
 export type Line = { label: string; kind: string; levy?: string; agency?: string; quantity?: string; exempt?: string; periods: Period[];
-  condition?: string; scope?: string; unconfirmed?: true; minimum?: true; exemptions?: { scope: string; pending: boolean }[]; courts?: string[] };
+  condition?: string; scope?: string; unconfirmed?: true; minimum?: true; exemptions?: { scope: string; pending: boolean; from: string; to: string | null }[]; courts?: string[] };
 export type Gap = { description: string; reason: 'no_source' | 'not_modeled' };
 export type NormLink = { name: string; url: string | null };
-export type Legal = { name: string; agency: string; creates: NormLink; sets: NormLink[] };
+export type Legal = { name: string; agency: string; creates: NormLink; sets: { from: string; to: string | null; norm: NormLink }[] };
 export type IndexValue = { month: string; value: string; norm: NormLink };
 export type Series = { id: string; name: string; yearly: boolean; values: IndexValue[] };
 
@@ -98,10 +98,10 @@ const COURT: Record<string, string> = { 'supreme-court': 'Suprema Corte', 'appea
 const list = (xs: string[]) => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0];
 
 // What changes whether or how much is paid; shown under the amount.
-export const conditions = (l: Line): { text: string; pending?: boolean }[] => [
+export const conditions = (l: Line, d: string): { text: string; pending?: boolean }[] => [
   l.courts && { text: `En ${list(l.courts.map(c => COURT[c]))}` },
   l.minimum && { text: 'Es el mínimo del arancel: el profesional puede cobrar más' },
-  ...(l.exemptions ?? []).map(e => ({ text: `Exentos: ${e.scope}`, pending: e.pending })),
+  ...(l.exemptions ?? []).filter(e => inForce(e, d)).map(e => ({ text: `Exentos: ${e.scope}`, pending: e.pending })),
   l.condition && { text: l.condition },
 ].filter((c): c is { text: string; pending?: boolean } => !!c);
 
@@ -116,3 +116,10 @@ export function search<T extends { title: string; key: string }>(ps: T[], ws: st
 // With no hits: procedures whose name shares any word, for "¿Quisiste decir…?".
 export const nearby = <T extends { title: string }>(ps: T[], ws: string[], n = 5) =>
   ps.filter(p => ws.some(w => w.length > 3 && p.title.includes(w))).slice(0, n);
+
+// The norms that set the value in force on d; before the new ones arrive, the last ones known.
+export function setsAt(sets: Legal['sets'], d: string) {
+  const now = sets.filter(s => inForce(s, d));
+  const last = sets.filter(s => s.from <= d).map(s => s.from).sort().at(-1);
+  return [...new Map((now.length ? now : sets.filter(s => s.from === last)).map(s => [s.norm.name, s.norm])).values()];
+}
