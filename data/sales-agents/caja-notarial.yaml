@@ -9,17 +9,6 @@ evidence:
       sha256: 958493c1bc0265c51360e1fcfe9278062e26f762edc4de375ad64aaeb2f9f42e
       captured_at: 2026-12-23T02:02:33Z
 agents:
-  - id: caja-notarial-nombre-montevideo
-    name: "Nombre"
-    address: "Dirección"
-    cross_streets: "Esquina o entre calles"
-    locality: "Montevideo"
-    department: "Montevideo"
-    location:
-      latitude: "-34.900661"
-      longitude: "-56.175214"
-      source: nominatim
-      precision: exact
   - id: caja-notarial-redpagos-jimbo-montevideo
     name: "Redpagos Jimbo"
     address: "Av. San Martín 2366"
