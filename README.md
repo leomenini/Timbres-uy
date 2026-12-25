@@ -78,23 +78,32 @@ levy_amount levy_bracket levy_rate levy_payment levy_exemption
 
   economic_index ──► norm                      (UR, BPC, IPC, IMS by month)
 
-  sheet_heading ◄── procedure_item ──► levy
-        ▲                 │  └───────► levy_exemption
-        │                 ▼
-        └─────────── procedure        (sheets: lawyers, notaries, public)
+  sheet_heading ◄── procedure_item ──────────────► levy
+        ▲             │       │  └─ exemption_id ─► levy_exemption
+        │             │       ▼                        ▲
+        │             │  procedure_item_exemption ─────┘
+        │             ▼
+        └──────── procedure ◄── procedure_gap ──► levy (optional)
+                  (sheets: lawyers, notaries, public)
+
+  sales_agent ──► agency                       (official points of sale)
 ```
 
 | Table | Holds |
 |---|---|
 | `norm`, `norm_article` | Laws, decrees, circulars, court rules, resolutions and official tables, with the cited articles and excerpts |
-| `levy` | Each stamp duty or levy, the agency that collects it and the norm article that creates it |
+| `levy` | Each stamp duty or levy, the agency that collects it, the norm article that creates it and, when the law splits it by court, its `courts` |
 | `levy_amount` | Fixed amounts, optionally per quantity (montepío per UR) |
 | `levy_bracket`, `levy_rate` | Scales by amount brackets, and rates |
-| `levy_payment`, `levy_exemption` | How and where it is paid, and who is exempt |
+| `levy_payment`, `levy_exemption` | How and where it is paid, and who is exempt. An exemption without a known article can only be `unconfirmed` |
 | `economic_index` | Index values by month, such as the UR |
-| `procedure`, `procedure_item`, `sheet_heading` | The printed sheet's procedures and the levy in each column |
+| `procedure`, `sheet_heading` | The printed sheet's procedures and each sheet's columns |
+| `procedure_item` | The levy in each column, with typed fields instead of free notes (D-020): `applies`, `amount_role`, `printed_amount`, `review`, and `note` + `note_kind` only when no field fits |
+| `procedure_item_exemption` | The exemptions a cell shows next to its amount |
+| `procedure_gap` | Levies a procedure carries but the site doesn't show: `no_source` or `not_modeled` |
+| `sales_agent` | Official sales agents of each agency, with an optional location and where it came from |
 
-Every value table has a validity period. The `EXCLUDE` constraints stop two periods of the same levy from overlapping.
+Every value table has a validity period. The `EXCLUDE` constraints stop two periods of the same levy from overlapping. The load fails if the same note text repeats three times in a sheet.
 
 </details>
 

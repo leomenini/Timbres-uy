@@ -491,3 +491,75 @@
     sha256: deff65038cc544a2b32a0f97ec415c017ce355c5db29c98683dd0ac814a61d5f
     excerpt: "La parte del trabajador estará exonerada del pago de tributos judiciales pero el patrono deberá satisfacerlos en caso de ser condenado al pago de la demanda con costos"
     captured_at: 2026-12-21T00:14:02Z
+
+- id: exemption-notaries-cjppu-general-filing
+  levy: cjppu-general-filing
+  scope: "Documentos de escribanos en ejercicio amparados por la Caja Notarial, y profesionales amparados por el BPS (Régimen Civil), salvo los que trabajan en relación de dependencia en organismos del art. 185 de la Constitución"
+  norm: law-17738
+  article: "71"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
+    sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+    excerpt: "Exceptúanse los documentos expedidos por escribanos en ejercicio amparado por la Caja Notarial de Seguridad Social, así como los profesionales que en su actuación se encuentren amparados por el Banco de Previsión Social - Régimen Civil, salvo aquellos que actúen en relación de dependencia en organismos del artículo 185 de la Constitución"
+    captured_at: 2026-12-20T21:42:30Z
+
+- id: exemption-public-free-care-major-surgery
+  levy: cjppu-major-surgery
+  scope: "Beneficiarios de la asistencia gratuita de salud pública del Estado, y afiliados de instituciones de asistencia médica colectiva cuando la intervención cumple obligaciones legales, reglamentarias, estatutarias o pactadas en afiliaciones colectivas"
+  norm: law-17738
+  article: "71"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
+    sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+    excerpt: "Se exceptúan las intervenciones o tratamientos de beneficiarios de asistencia gratuita de servicios de salud pública del Estado, y a los afiliados o socios permanentes de instituciones de asistencia médica colectiva, efectuados en cumplimiento de obligaciones legales, reglamentarias o estatutarias o pactadas en afiliaciones colectivas"
+    captured_at: 2026-12-20T21:42:30Z
+
+- id: exemption-public-free-care-minor-surgery
+  levy: cjppu-minor-surgery
+  scope: "Beneficiarios de la asistencia gratuita de salud pública del Estado, y afiliados de instituciones de asistencia médica colectiva cuando la intervención cumple obligaciones legales, reglamentarias, estatutarias o pactadas en afiliaciones colectivas"
+  norm: law-17738
+  article: "71"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
+    sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+    excerpt: "Se exceptúan las intervenciones o tratamientos de beneficiarios de asistencia gratuita de servicios de salud pública del Estado, y a los afiliados o socios permanentes de instituciones de asistencia médica colectiva, efectuados en cumplimiento de obligaciones legales, reglamentarias o estatutarias o pactadas en afiliaciones colectivas"
+    captured_at: 2026-12-20T21:42:30Z
+
+- id: exemption-bps-childbirth
+  levy: cjppu-childbirth
+  scope: "Partos asistidos por disposición del BPS"
+  norm: law-17738
+  article: "71"
+  from: 2026-01-01
+  status: verified
+  evidence:
+    url: https://www.impo.com.uy/bases/leyes/17738-2004/71?json=true
+    sha256: c08b4f66a3630aff42cde22b303771bdee6ad57d6b64ed99fc0c3e544625e0d0
+    excerpt: "Se exceptúan los partos cuya asistencia se preste por disposición del Banco de Previsión Social"
+    captured_at: 2026-12-20T21:42:30Z
+
+- id: exemption-notaries-vicesima
+  levy: vicesima
+  scope: "Escribanos"
+  from: 2026-01-01
+  status: unconfirmed
+  evidence:
+    url: https://github.com/leomenini/Timbres-uy/blob/main/docs/printed-sheet/printed-sheet-2026-h2.md
+    sha256: 26f5375cd9765d99e056090879773899690902c01e4b2e31cda151a3a4258ec7
+    excerpt: "** Escribanos están exentos."
+
+- id: exemption-notaries-court-tax-no-estimate-peace-court
+  levy: court-tax-no-estimate-peace-court
+  scope: "Escribanos"
+  from: 2026-01-01
+  status: unconfirmed
+  evidence:
+    url: https://github.com/leomenini/Timbres-uy/blob/main/docs/printed-sheet/printed-sheet-2026-h2.md
+    sha256: 26f5375cd9765d99e056090879773899690902c01e4b2e31cda151a3a4258ec7
+    excerpt: "** Escribanos están exentos."

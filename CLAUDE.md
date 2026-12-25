@@ -87,6 +87,7 @@ Docs that already exist (in Spanish), and when to read them:
 | 2026-12-11 | Identifiers in English (D-016) | Changing it later means renaming everything | Domain entities in Spanish |
 | 2026-12-20 | One merged brief, identical in CLAUDE.md and AGENTS.md, in English (D-010) | Every agent reads exactly the same rules; it follows my merged template | CLAUDE.md importing a 250-line AGENTS.md |
 | 2026-12-22 | The site, not the export, picks the value in force for today (D-019) | It uses the viewer's date, so it also covers stale copies (D-015); one piece of logic | The export computing it at build time; a fake `to` on unconfirmed values; CI failing by age |
+| 2026-12-25 | Sheet notes become typed fields: applies, amount role, printed amount, review, exemptions, gaps, courts (D-020) | Free text can't be queried or tested, and the site couldn't tell a payment condition from an aside; a note repeated 3 times fails the load | A generic condition table; only a note kind |
 
 ## 6. Rules for the AI
 - Don't delete code without telling me what you deleted and why.

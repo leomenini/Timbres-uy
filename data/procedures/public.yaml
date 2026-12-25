@@ -11,7 +11,7 @@
 - id: pub-medical-certificates-public-employees
   name: Certificados médicos (empleados públicos)
   items:
-    - { heading: stamp, levy: cjppu-certifier-medical-certificate, note: "Revisión: R10" }
+    - { heading: stamp, levy: cjppu-certifier-medical-certificate, review: [R10] }
 
 - id: pub-medical-leaves
   name: Licencias médicas
@@ -26,28 +26,28 @@
 - id: pub-medical-prescriptions
   name: Certificaciones de receta médicas
   items:
-    - { heading: stamp, levy: cjppu-prescription, note: "Corrección: la planilla decía $ 170. Revisión: R10" }
+    - { heading: stamp, levy: cjppu-prescription, printed_amount: "170", review: [R10] }
 
 - id: pub-infant-registration
   name: Inscripción de infantes en el Registro Civil
-  items:
-    - { heading: stamp, note: "Sin fila equivalente en la tabla oficial de la CJPPU. Revisión: R10" }
+  gaps:
+    - { reason: no_source, description: Sin fila equivalente en la tabla oficial de la CJPPU, review: [R10] }
 
 - id: pub-company-opening-closing
   name: Apertura o cierre de empresas
-  items:
-    - { heading: stamp, note: Sin fila equivalente única en la tabla oficial de la CJPPU }
+  gaps:
+    - { reason: no_source, description: Sin fila equivalente en la tabla oficial de la CJPPU }
 
 - id: pub-filings
   name: Escritos
-  items:
-    - { heading: stamp, note: "Depende del caso: escrito judicial sin IJ o escrito ante oficina pública. Revisión: R10" }
+  gaps:
+    - { reason: not_modeled, description: "Depende del caso: escrito judicial sin impuesto judicial o escrito ante oficina pública", review: [R10] }
 
 - id: add-dental-certificates
   name: Certificados odontológicos
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-medical-certificate, note: "Mismo gravamen que \"Certificados médicos\". El odontólogo que certifica por función ya está en \"Certificados médicos (empleados públicos)\"" }
+    - { heading: stamp, levy: cjppu-medical-certificate, note: "Mismo gravamen que \"Certificados médicos\". El odontólogo que certifica por función ya está en \"Certificados médicos (empleados públicos)\"", note_kind: scope }
 
 - id: add-psychological-certificates
   name: Certificados psicológicos y de otros profesionales de la salud
@@ -59,37 +59,39 @@
   name: Análisis de laboratorio
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-lab-results, note: Exentos los pacientes internados }
+    - { heading: stamp, levy: cjppu-lab-results, exemptions: [exemption-inpatient-clinical-tests-lab-results] }
 
 - id: add-diagnostic-studies
   name: Estudios de diagnóstico (radiografías, ECG, tomografías, resonancias)
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-diagnostic-results, note: Exentos los pacientes internados }
+    - { heading: stamp, levy: cjppu-diagnostic-results, exemptions: [exemption-inpatient-clinical-tests-diagnostic-results] }
 
 - id: add-major-surgery
   name: Cirugía mayor
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-major-surgery, note: Exceptúa la asistencia gratuita estatal }
+    - { heading: stamp, levy: cjppu-major-surgery, exemptions: [exemption-public-free-care-major-surgery] }
 
 - id: add-minor-surgery
   name: Cirugía menor
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-minor-surgery, note: Exceptúa la asistencia gratuita estatal }
+    - { heading: stamp, levy: cjppu-minor-surgery, exemptions: [exemption-public-free-care-minor-surgery] }
 
 - id: add-childbirth
   name: Partos en sanatorio, clínica o IAMC
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-childbirth, note: Exceptúa los partos dispuestos por BPS }
+    - { heading: stamp, levy: cjppu-childbirth, exemptions: [exemption-bps-childbirth] }
 
 - id: add-pharmacy-prescription-book
   name: Libro recetario de farmacia (mensual)
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-pharmacy-prescription-book, note: Solo el libro. Las habilitaciones ante MSP no están cargadas }
+    - { heading: stamp, levy: cjppu-pharmacy-prescription-book }
+  gaps:
+    - { reason: not_modeled, description: Habilitaciones ante el MSP }
 
 - id: add-livestock-declarations
   name: Guías de propiedad y tránsito de semovientes
@@ -101,13 +103,13 @@
   name: Certificados veterinarios y documentos de agrónomo o químico
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-agronomy-document, note: "El gravamen cubre agrónomos, veterinarios, químicos e ingenieros industriales" }
+    - { heading: stamp, levy: cjppu-agronomy-document, note: "El gravamen cubre agrónomos, veterinarios, químicos e ingenieros industriales", note_kind: scope }
 
 - id: add-accountant-income-certificate
   name: Certificado de ingresos de contador
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-general-filing, note: "Encaja en el art. 71 A (documento no previsto), no en el G, salvo que sea declaración jurada o estado contable. Si es declaración jurada ante un banco, va en «Declaraciones juradas»" }
+    - { heading: stamp, levy: cjppu-general-filing, note: "Encaja en el art. 71 A (documento no previsto), no en el G, salvo que sea declaración jurada o estado contable. Si es declaración jurada ante un banco, va en «Declaraciones juradas»", note_kind: condition }
 
 - id: add-accounting-statements
   name: Estados contables e inspecciones contables
@@ -119,13 +121,15 @@
   name: Proyectos de inversión, informes de auditoría y estudios actuariales
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-investment-audit-actuarial, note: "La reducción para PYME es regla confirmada pero todavía no está modelada, así que la fila muestra el monto pleno" }
+    - { heading: stamp, levy: cjppu-investment-audit-actuarial }
+  gaps:
+    - { reason: not_modeled, description: Reducción para PYME }
 
 - id: add-compilation-limited-review
   name: Informe de compilación y revisión limitada
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-general-filing, note: Aclarar en el mostrador que no es auditoría }
+    - { heading: stamp, levy: cjppu-general-filing }
 
 - id: add-administrative-petitions
   name: Recursos administrativos y peticiones ante organismos
@@ -137,31 +141,31 @@
   name: Traducción pública
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-general-filing, note: "Si se legaliza ante el Poder Judicial se suma la fila \"Legalizaciones\" de notarías" }
+    - { heading: stamp, levy: cjppu-general-filing, note: "Si se legaliza ante el Poder Judicial se suma la fila \"Legalizaciones\" de notarías", note_kind: condition }
 
 - id: add-net-worth-return
   name: Impuesto al Patrimonio (declaración jurada de empresas)
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-net-worth-return, note: "Porcentaje con tope. Excluye personas físicas, núcleos familiares, sucesiones indivisas y cuentas impersonales" }
+    - { heading: stamp, levy: cjppu-net-worth-return, note: "Excluye personas físicas, núcleos familiares, sucesiones indivisas y cuentas impersonales", note_kind: condition }
 
 - id: add-construction-plans-architecture
   name: Planos de obra (arquitectura)
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-construction-plans-architecture, note: Porcentaje sobre la mano de obra imponible. Se recauda con el Aporte Unificado de la Construcción }
+    - { heading: stamp, levy: cjppu-construction-plans-architecture, note: Se recauda con el Aporte Unificado de la Construcción, note_kind: scope }
 
 - id: add-construction-plans-other
   name: Planos de obra (ingeniería y otras obras)
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-construction-plans-other, note: Porcentaje sobre la mano de obra imponible. Se recauda con el Aporte Unificado de la Construcción }
+    - { heading: stamp, levy: cjppu-construction-plans-other, note: Se recauda con el Aporte Unificado de la Construcción, note_kind: scope }
 
 - id: add-survey-plans
   name: Plano de mensura y fraccionamiento
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-survey-plans-real-value, note: Por mil del valor real. En fraccionamiento hay recargo por parcela resultante. Lo exige Catastro }
+    - { heading: stamp, levy: cjppu-survey-plans-real-value, note: En fraccionamiento hay recargo por parcela resultante. Lo exige Catastro, note_kind: condition }
 
 - id: add-survey-plans-horizontal-property
   name: Plano de incorporación a propiedad horizontal
@@ -179,22 +183,22 @@
   name: Traslación de dominio con plano de mensura
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-survey-plans-transfer, note: Solo si la traslación se hace con referencia a un plano de mensura. Lo controla el Registro de la Propiedad }
+    - { heading: stamp, levy: cjppu-survey-plans-transfer, note: Solo si la traslación se hace con referencia a un plano de mensura. Lo controla el Registro de la Propiedad, note_kind: condition }
 
 - id: add-human-use-medicines
   name: Específicos de uso humano
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-human-use-medicines, note: "Fuera del mostrador: liquidación mensual ante la CJPPU" }
+    - { heading: stamp, levy: cjppu-human-use-medicines, note: Se liquida mensualmente ante la CJPPU, note_kind: scope }
 
 - id: add-medical-instruments-import
   name: Importación de instrumental médico
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-medical-instruments, note: Lo controla Aduanas. La venta por el fabricante tiene una tasa menor }
+    - { heading: stamp, levy: cjppu-medical-instruments, note: Lo controla Aduanas. La venta por el fabricante tiene una tasa menor, note_kind: scope }
 
 - id: add-dental-instruments-import
   name: Importación de instrumental y material odontológico
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-dental-instruments, note: Lo controla Aduanas. La venta por el fabricante tiene una tasa menor }
+    - { heading: stamp, levy: cjppu-dental-instruments, note: Lo controla Aduanas. La venta por el fabricante tiene una tasa menor, note_kind: scope }

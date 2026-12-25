@@ -79,7 +79,7 @@
   section: summary
   name: Ejecuciones
   items:
-    - { heading: court-fee, levy: court-fee, note: "Revisión: R6" }
+    - { heading: court-fee, levy: court-fee, review: [R6] }
     - { heading: professional-stamp, levy: cjppu-court-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -134,7 +134,7 @@
   section: summary
   name: Intimaciones de pago comunes
   items:
-    - { heading: court-fee, levy: court-fee, note: "Revisión: R8" }
+    - { heading: court-fee, levy: court-fee, review: [R8] }
     - { heading: professional-stamp, levy: cjppu-court-filing }
 
 - id: ls-preparatory-proceedings
@@ -164,7 +164,7 @@
   section: summary
   name: Inconstitucionalidad
   items:
-    - { heading: court-fee, levy: court-fee, note: "Revisión: R7" }
+    - { heading: court-fee, levy: court-fee, review: [R7] }
     - { heading: court-tax, levy: court-tax }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }
@@ -213,8 +213,8 @@
   section: detail
   name: Intimación de pago (solicitud al juzgado)
   items:
-    - { heading: court-fee, levy: court-fee, note: "Revisión: R8" }
-    - { heading: court-tax, levy: court-tax, note: Según monto (escala) }
+    - { heading: court-fee, levy: court-fee, review: [R8] }
+    - { heading: court-tax, levy: court-tax }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -237,7 +237,7 @@
   name: Jactancias (demandas)
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, levy: court-tax-no-estimate, note: "SCJ, Trib. de Apelaciones y J. Letrados" }
+    - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -254,18 +254,18 @@
   name: Escrito de iniciación de procesos voluntarios
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, levy: court-tax-no-estimate, note: "SCJ, Trib. de Apelaciones y J. Letrados" }
-    - { heading: professional-stamp, levy: cjppu-general-filing, note: Escribanos están exentos }
-    - { heading: vicesima, levy: vicesima, note: Escribanos están exentos }
+    - { heading: court-tax, levy: court-tax-no-estimate }
+    - { heading: professional-stamp, levy: cjppu-general-filing, exemptions: [exemption-notaries-cjppu-general-filing] }
+    - { heading: vicesima, levy: vicesima, exemptions: [exemption-notaries-vicesima] }
 
 - id: ld-main-lawsuit
   section: detail
   name: Demanda principal y contestación
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, levy: court-tax, note: Según monto (escala) }
-    - { heading: court-tax, levy: court-tax-no-estimate, note: "Sin monto: SCJ, Trib. de Apelaciones y J. Letrados" }
-    - { heading: professional-stamp, levy: cjppu-general-filing, note: Escribanos están exentos }
+    - { heading: court-tax, levy: court-tax }
+    - { heading: court-tax, levy: court-tax-no-estimate }
+    - { heading: professional-stamp, levy: cjppu-general-filing, exemptions: [exemption-notaries-cjppu-general-filing] }
     - { heading: vicesima, levy: vicesima }
 
 - id: ld-incidental-lawsuit
@@ -273,7 +273,8 @@
   name: Demanda incidental y contestación
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, note: "Sin monto: ídem demanda principal" }
+    - { heading: court-tax, levy: court-tax }
+    - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -282,7 +283,7 @@
   name: Demanda de desalojo y oposición de excepciones
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, levy: court-tax-eviction, note: "Comodatorio, precario, pensiones y huéspedes. Demás desalojos: escala sobre 1 año de arriendo" }
+    - { heading: court-tax, levy: court-tax-eviction, note: "Comodatorio, precario, pensiones y huéspedes. Demás desalojos: escala sobre 1 año de arriendo", note_kind: condition }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -290,8 +291,8 @@
   section: detail
   name: Demanda ejecutiva por créditos
   items:
-    - { heading: court-fee, levy: court-fee, note: "Revisión: R6" }
-    - { heading: court-tax, note: "No paga IJ: paga el 1 % del impuesto a las ejecuciones" }
+    - { heading: court-fee, levy: court-fee, review: [R6] }
+    - { heading: court-tax, levy: enforcement-tax }
     - { heading: professional-stamp, levy: cjppu-court-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -300,7 +301,8 @@
   name: Otras demandas ejecutivas y monitorias
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, note: Ídem demanda principal }
+    - { heading: court-tax, levy: court-tax }
+    - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -308,8 +310,8 @@
   section: detail
   name: Demanda de ejecución de crédito
   items:
-    - { heading: court-fee, levy: court-fee, note: "Revisión: R6" }
-    - { heading: court-tax, note: "No paga IJ: paga el 1 % del impuesto a las ejecuciones" }
+    - { heading: court-fee, levy: court-fee, review: [R6] }
+    - { heading: court-tax, levy: enforcement-tax }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -318,7 +320,8 @@
   name: Demanda de ejecución de laudo
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, note: Ídem demanda principal }
+    - { heading: court-tax, levy: court-tax }
+    - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -326,31 +329,32 @@
   section: detail
   name: Demanda de inconstitucionalidad
   items:
-    - { heading: court-fee, levy: court-fee, note: "Revisión: R7" }
-    - { heading: court-tax, levy: court-tax-no-estimate, note: Suprema Corte }
+    - { heading: court-fee, levy: court-fee, review: [R7] }
+    - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: professional-stamp, levy: cjppu-general-filing }
 
 - id: ld-unconstitutionality-exception
   section: detail
   name: Excepción de inconstitucionalidad
   items:
-    - { heading: court-tax, levy: court-tax-no-estimate, note: "SCJ, Trib. de Apelaciones y J. Letrados" }
-    - { heading: court-tax, levy: court-tax-no-estimate-peace-court, note: Juzgado de Paz. Escribanos están exentos }
-    - { heading: professional-stamp, levy: cjppu-general-filing, note: "Si la excepción va en el mismo escrito que la contestación de la demanda, no se tributa dos veces" }
+    - { heading: court-tax, levy: court-tax-no-estimate }
+    - { heading: court-tax, levy: court-tax-no-estimate-peace-court, exemptions: [exemption-notaries-court-tax-no-estimate-peace-court] }
+    - { heading: professional-stamp, levy: cjppu-general-filing, note: "Si la excepción va en el mismo escrito que la contestación de la demanda, no se tributa dos veces", note_kind: condition }
 
 - id: ld-counterclaim
   section: detail
   name: Reconvención
   items:
-    - { heading: court-tax, levy: court-tax-no-estimate, note: "SCJ, Trib. de Apelaciones y J. Letrados" }
-    - { heading: court-tax, levy: court-tax-no-estimate-peace-court, note: Juzgado de Paz. Escribanos están exentos }
-    - { heading: professional-stamp, levy: cjppu-general-filing, note: "Si la excepción va en el mismo escrito que la contestación de la demanda, no se tributa dos veces" }
+    - { heading: court-tax, levy: court-tax-no-estimate }
+    - { heading: court-tax, levy: court-tax-no-estimate-peace-court, exemptions: [exemption-notaries-court-tax-no-estimate-peace-court] }
+    - { heading: professional-stamp, levy: cjppu-general-filing, note: "Si la excepción va en el mismo escrito que la contestación de la demanda, no se tributa dos veces", note_kind: condition }
 
 - id: ld-counterclaim-answer
   section: detail
   name: Contestación de la reconvención
   items:
-    - { heading: court-tax, note: Ídem demanda principal }
+    - { heading: court-tax, levy: court-tax }
+    - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: professional-stamp, levy: cjppu-general-filing }
 
 - id: ld-preliminary-hearing
@@ -358,32 +362,36 @@
   name: Audiencia preliminar y complementaria
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, note: Ídem demanda principal }
+    - { heading: court-tax, levy: court-tax }
+    - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: professional-stamp, levy: cjppu-general-filing }
-    - { heading: vicesima, levy: vicesima, note: "La vicésima grava todas las instancias de cada procedimiento contencioso (Ley 17.738, art. 71, B)" }
+    - { heading: vicesima, levy: vicesima }
 
 - id: ld-appeal
   section: detail
   name: Recurso de apelación y contestación
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, note: Ídem demanda principal }
+    - { heading: court-tax, levy: court-tax }
+    - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: professional-stamp, levy: cjppu-general-filing }
 
 - id: ld-second-instance-first-appearance
   section: detail
   name: "Segunda instancia: primera comparecencia"
   items:
-    - { heading: court-tax, note: Ídem demanda principal }
+    - { heading: court-tax, levy: court-tax }
+    - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: professional-stamp, levy: cjppu-general-filing }
-    - { heading: vicesima, levy: vicesima, note: "La vicésima grava todas las instancias de cada procedimiento contencioso (Ley 17.738, art. 71, B)" }
+    - { heading: vicesima, levy: vicesima }
 
 - id: ld-cassation
   section: detail
   name: Recurso de casación y contestación
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, note: Ídem demanda principal }
+    - { heading: court-tax, levy: court-tax }
+    - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -392,7 +400,8 @@
   name: Intervención de un tercero (tercerías)
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, note: Ídem demanda principal }
+    - { heading: court-tax, levy: court-tax }
+    - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -400,7 +409,8 @@
   section: detail
   name: Escritos en general
   items:
-    - { heading: court-tax, note: "Ídem demanda principal. Revisión: R9" }
+    - { heading: court-tax, levy: court-tax, review: [R9] }
+    - { heading: court-tax, levy: court-tax-no-estimate }
     - { heading: professional-stamp, levy: cjppu-court-filing }
 
 - id: ld-bankruptcy
@@ -408,7 +418,7 @@
   name: Concurso de acreedores (quiebra de empresas)
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, levy: court-tax, note: "Según monto (escala), art. 89" }
+    - { heading: court-tax, levy: court-tax, note: "Según el art. 89", note_kind: scope }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -418,7 +428,7 @@
   origin: added
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, levy: enforcement-tax, note: "Va en esta columna porque el impuesto a las ejecuciones no tiene columna propia (Ley 16.170 arts. 480 a 482)" }
+    - { heading: court-tax, levy: enforcement-tax }
     - { heading: professional-stamp, levy: cjppu-court-filing }
     - { heading: vicesima, levy: vicesima }
 
@@ -435,9 +445,8 @@
   name: Proceso penal (defensa particular)
   origin: added
   items:
-    - { heading: court-tax, note: "Sin impuesto judicial en este acto. La defensa de oficio queda exenta (Ley 16.134 art. 93)" }
-    - { heading: professional-stamp, levy: cjppu-court-filing, note: Pendiente de confirmar que corresponde el timbre profesional chico }
-    - { heading: vicesima, levy: vicesima, note: La exención de la defensa de oficio no está verificada para la vicésima }
+    - { heading: professional-stamp, levy: cjppu-court-filing, applies: unconfirmed }
+    - { heading: vicesima, levy: vicesima }
 
 - id: add-ld-company-liquidation
   section: detail
@@ -445,6 +454,6 @@
   origin: added
   items:
     - { heading: court-fee, levy: court-fee }
-    - { heading: court-tax, levy: court-tax, note: "Según la sede o el monto que fije el juez, art. 89" }
+    - { heading: court-tax, levy: court-tax, note: "Según la sede o el monto que fije el juez, art. 89", note_kind: condition }
     - { heading: professional-stamp, levy: cjppu-general-filing }
     - { heading: vicesima, levy: vicesima }

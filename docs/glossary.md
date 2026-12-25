@@ -36,6 +36,14 @@ Es la única fuente de traducciones. Si aparece un concepto nuevo, se agrega ac�
 | Forma de pago: timbre físico / electrónico / mixto / depósito | `method` (en `levy_payment`, por vigencia y alcance): `physical_stamp` / `electronic` / `mixed` / `deposit` |
 | Alcance de una forma de pago (todo el país, Interior, Montevideo, una sede) | `scope` |
 | Exención (quién o qué no paga un gravamen, y por qué artículo) | `levy_exemption` (`scope`, `norm_id`, `article`) |
+| Exención que se muestra junto al monto de una celda | `procedure_item_exemption` |
+| Sede: Suprema Corte / Tribunales de Apelaciones / Juzgados Letrados / Juzgados de Paz | `courts`: `supreme-court` / `appeals-court` / `first-instance-court` / `peace-court` |
+| Si el gravamen corresponde al trámite: confirmado / a confirmar | `applies`: `verified` / `unconfirmed` |
+| Monto mínimo del arancel (el profesional puede cobrar más) | `amount_role`: `minimum` |
+| Monto que decía la planilla impresa antes de corregirlo | `printed_amount` |
+| Hallazgo de revisión (R1, R2…) | `review` |
+| Tipo de nota: condición (cambia qué se paga) / alcance (aclara) | `note_kind`: `condition` / `scope` |
+| Gravamen que corresponde pero no se muestra: sin fuente oficial / sin modelar | `procedure_gap` (`reason`: `no_source` / `not_modeled`) |
 | Tipo de norma: constitución / ley / decreto / circular / acordada / resolución / tabla oficial | `kind`: `constitution` / `law` / `decree` / `circular` / `court_rule` / `resolution` / `official_table` |
 | Base legal (norma y artículo que crean el gravamen) | `basis_norm_id`, `basis_article` |
 | Norma que fija el monto | `source_norm_id` |

@@ -187,3 +187,33 @@ El 1 de enero, siete gravámenes se quedan sin período vigente hasta que llegan
 | **B. El export queda como historial y una función pura `resolve(períodos, hoy)` en el sitio elige el valor** | Una sola lógica, con la fecha de quien mira; sirve también para copias viejas (D-015) | Se testea en JS, no en SQL |
 
 Elegida: B. Si ningún período cubre hoy, el sitio muestra "pendiente" con el último valor conocido y su fecha de fin. Los valores `unconfirmed` sin fecha de fin se muestran "a confirmar · consultado el X", y "sin revisar desde X" cuando `captured_at` tiene más de N días. Descartado: exigir un `to` como fecha de revisión (inventa un vencimiento que ninguna norma fija) y hacer fallar el CI por antigüedad (rompe PR ajenos según la fecha).
+
+## D-020 Las notas de la planilla pasan a campos tipados (Aceptada, 25/12/2026)
+
+`procedure_item.note` era texto libre. Ningún script podía consultarlo sin saber de antemano qué buscar, el sitio no podía distinguir una nota que cambia el pago de una aclaración, y las notas internas ("Revisión: R10", "Va en esta columna porque…") llegaban al HTML. De las 85 notas, casi todas repetían alguno de diez motivos.
+
+| Opción | A favor | En contra |
+|---|---|---|
+| **A. Un campo o una tabla por motivo** | Cada motivo tiene su `CHECK` o FK; el sitio arma el texto desde los datos; CI puede afirmar reglas sobre ellos | Más columnas; un motivo nuevo pide un cambio de esquema |
+| B. Una tabla genérica `procedure_item_condition (kind, value, norm, status)` | Un motivo nuevo es un valor más del enum | `value` cambia de significado según `kind`: se pierden las restricciones por tipo y vuelve a ser texto libre |
+| C. Solo `note_kind` y `applies` | Barato | El texto sigue sin poder consultarse |
+
+Elegida: A.
+- **En `procedure_item`:**
+  - `applies` (si el gravamen corresponde al trámite, aparte del estado del monto).
+  - `amount_role` (`minimum`).
+  - `printed_amount` (lo que decía la planilla cuando se corrigió).
+  - `review` (los hallazgos de revisión que respaldan la celda).
+  - `note` + `note_kind` (`condition` o `scope`), solo cuando ningún campo sirve.
+- **En `levy`:** `courts`.
+- **Tablas nuevas:**
+  - `procedure_item_exemption`, que enlaza una celda con las exenciones que muestra.
+  - `procedure_gap`, para los gravámenes que corresponden pero no se muestran (`no_source` o `not_modeled`).
+- **Cambio en `levy_exemption`:** acepta una exención sin artículo, pero solo `unconfirmed`.
+
+Descartados dentro de A:
+- **`same_as` para "Ídem demanda principal":** alcanza con repetir los dos ítems de gravamen, porque lo que se comparte ya es el gravamen.
+- **`replaced_by` para "paga el 1 % del impuesto a las ejecuciones":** es el gravamen `enforcement-tax`.
+- **Una sede por celda:** la sede es un dato del gravamen.
+
+La carga falla si el mismo texto de `note` aparece tres veces o más en una hoja: es la señal de que falta un campo.
