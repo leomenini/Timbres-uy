@@ -24,6 +24,7 @@ export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record
   let view: any = URUGUAY;
   const fit = () => { map.invalidateSize(); map.fitBounds(view, { maxZoom: 14, padding: [16, 16] }); };
   const markers = new Map<string, any>();
+  const card = (a: Agent) => `<strong>${esc(a.name)}</strong><br>${esc(a.address)}<br><span class="muted">${esc(names[a.agency])}</span>`;
   const filter = (agencies: string[] = [], place = '') => {
     layer.clearLayers();
     markers.clear();
@@ -36,9 +37,9 @@ export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record
       const ids = [...new Set(as.map(a => a.agency))];
       const icon = L.divIcon({ className: 'pin-wrap', html: `<span class="pin${ids.length > 1 ? ' pin-multi' : ''}" style="background:${pinStyle(ids)}"></span>`, iconSize: [14, 14] });
       const m = L.marker([p.lat, p.lng], { icon, title: as.map(a => a.name).join(' · '), keyboard: true })
-        .bindPopup(as.map(a => `<strong>${esc(a.name)}</strong><br>${esc(a.address)}<br><span class="muted">${esc(names[a.agency])}</span>`).join('<hr>'))
+        .bindPopup(as.map(card).join('<hr>'))
         .addTo(layer);
-      for (const a of as) markers.set(a.id, m);
+      for (const a of as) markers.set(a.id, [m, a]);
     }
     view = pts.length && (agencies.length || place) ? pts : URUGUAY;
     fit();
@@ -58,10 +59,10 @@ export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record
   }
   document.addEventListener('portal', fit);
   const focus = (id: string) => {
-    const m = markers.get(id);
+    const [m, a] = markers.get(id) ?? [];
     if (!m) return;
-    map.setView(m.getLatLng(), 16);
-    m.openPopup();
+    map.setView(m.getLatLng(), 17);
+    L.popup().setLatLng(m.getLatLng()).setContent(card(a)).openOn(map);
   };
   return { map, filter, focus };
 }

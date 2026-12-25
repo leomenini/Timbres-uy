@@ -12,9 +12,9 @@ export type Ctx = { scales: Scales; titles: Record<string, string>; legal: Recor
 
 const icon = (pending?: boolean, text = STATUS.pending) => pending ? `<span class="st-wrap">${ICON.pending}<span class="st-text">${text}</span></span>` : '';
 const mark = (pending?: boolean, text = STATUS.pending) => pending ? `<span class="st-wrap" title="${text}">${ICON.pending}<span class="sr">${text}</span></span>` : '';
-// Long text shows one line with "Ver por qué"; short text shows whole.
+// Long text shows one line with "Ver más"; short text shows whole.
 const why = (text: string, cls: string, extra = '') => text.length > 70
-  ? `<details class="${cls} why"><summary><span class="why-lead">${esc(text)}${extra}</span><span class="why-btn">Ver por qué</span></summary></details>`
+  ? `<details class="${cls} why"><summary><span class="why-lead">${esc(text)}${extra}</span><span class="why-btn">Ver más</span></summary></details>`
   : `<span class="${cls}">${esc(text)}${extra}</span>`;
 const chevron = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
 
@@ -73,7 +73,7 @@ export const feeItem = (l: Line, c: Ctx, asunto = 0) => fee(l, view(l, c.scales,
 export const feeItems = (lines: Line[], c: Ctx, asunto = 0) => lines.map(l => feeItem(l, c, asunto)).join('');
 
 // Line chart of past values: 2px line, light area, end point marked, crosshair on hover.
-function trend(vs: IndexValue[]) {
+function trend(vs: IndexValue[], s: Series) {
   const W = 200, H = 84, P = { l: 4, r: 4, t: 8, b: 4 };
   const ys = vs.map(v => Number(v.value)), lo = Math.min(...ys), hi = Math.max(...ys);
   const x = (i: number) => P.l + (i / (vs.length - 1)) * (W - P.l - P.r);
@@ -90,7 +90,7 @@ function trend(vs: IndexValue[]) {
     </svg>
     <p class="trend-tip">${monthName(vs.at(-1)!.month)} · ${money(vs.at(-1)!.value)}</p>
     <div class="trend-scale"><span>${monthName(vs[0].month)}</span><span>máx. ${money(hi)} · mín. ${money(lo)}</span></div>
-    <table class="sr"><caption>UR por mes</caption><tbody>${vs.map(v => `<tr><td>${monthName(v.month)}</td><td>${money(v.value)}</td></tr>`).join('')}</tbody></table>
+    <div class="sr"><table><caption>${esc(s.name)} por ${s.yearly ? 'año' : 'mes'}</caption><tbody>${vs.map(v => `<tr><td>${monthName(v.month)}</td><td>${money(v.value)}</td></tr>`).join('')}</tbody></table></div>
   </div>`;
 }
 
@@ -102,7 +102,7 @@ export const values = (c: Ctx) => c.indices.map(s => {
     <p class="value-name">${esc(s.name)}</p>
     <p class="value-amount">${chart ? `<button type="button" class="value-btn" aria-expanded="false">${cur ? money(cur.value) : '—'}${chevron}</button>` : cur ? money(cur.value) : '—'}<span class="fee-status">${icon(pending)}</span></p>
     ${cur ? `<p class="value-meta">${s.yearly ? `Año ${cur.month.slice(0, 4)}` : `Vigente en ${monthName(cur.month)}`} · ${norm(cur.norm)}</p>` : ''}
-    ${chart ? `<div class="value-chart" hidden>${trend(past)}</div>` : ''}
+    ${chart ? `<div class="value-chart" hidden>${trend(past, s)}</div>` : ''}
   </div>`;
 }).join('');
 
@@ -126,10 +126,11 @@ document.addEventListener('pointerout', e => {
 });
 
 export function card(p: Proc, c: Ctx, asunto = 0, open = false) {
+  const pending = p.lines.some(l => { const v = view(l, c.scales, c.d); return !v.muted && v.pending; });
   const levyLines = p.lines.filter((l, i, a) => l.levy && a.findIndex(x => x.levy === l.levy) === i);
   return `<article class="card${open ? ' is-open' : ''}" id="p-${p.id}">
     <button type="button" class="card-head" aria-expanded="${open}">
-      <span><span class="card-title">${esc(p.name)}</span><span class="card-meta">${esc(c.profiles[p.sheet])} · ${esc(c.cats[p.cat])}</span></span>
+      <span><span class="card-title">${esc(p.name)}${mark(pending)}</span><span class="card-meta">${esc(c.profiles[p.sheet])} · ${esc(c.cats[p.cat])}</span></span>
       <span class="card-toggle">${open ? 'Ocultar' : 'Qué ley lo fija'}${chevron}</span>
     </button>
     ${p.variants ? `<label class="variant">Fojas <select class="variant-select" data-id="${p.id}">${p.variants.map((v, i) => `<option value="${i}">${esc(v.label)}</option>`).join('')}</select></label>` : ''}

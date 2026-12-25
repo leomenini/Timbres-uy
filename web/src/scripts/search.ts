@@ -145,7 +145,7 @@ document.querySelector('.brand')!.addEventListener('click', e => {
   restore();
 });
 
-$('values').innerHTML = values(c);
+$('values').innerHTML = $('values-home').innerHTML = values(c);
 addEventListener('popstate', restore);
 restore();
 list.addEventListener('click', e => {
@@ -158,3 +158,4 @@ more.addEventListener('click', () => {
   shown += next.length;
   more.hidden = shown >= hits.length;
 });
+for (const b of $('values-home').querySelectorAll<HTMLButtonElement>('.value-btn')) b.click();
