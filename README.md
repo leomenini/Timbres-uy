@@ -21,6 +21,8 @@ An open public reference of Uruguayan stamp duties and levies (professional, not
 
 This is not an official source. Check the official source linked to each amount before you rely on it.
 
+**AI-generated descriptions:** the short description of each procedure (`description` in `data/procedures/`, shown on the "Trámites" page and when you tap a procedure's name) was drafted with AI. It is subject to mistakes and corrections, and is being reviewed. Amounts, norms and dates are not AI-generated: they come from official sources with evidence.
+
 ## Quick start
 
 Needs Node 24 (through `nvm`) and the PostgreSQL 17 binaries. No Docker and no running database service.

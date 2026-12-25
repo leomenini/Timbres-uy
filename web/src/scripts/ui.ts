@@ -8,7 +8,7 @@ import { ICON, STATUS } from '../lib/status.ts';
 export { esc };
 export const payload = <T>(id: string): T => JSON.parse(document.getElementById(id)!.textContent!);
 
-export type Proc = { id: string; name: string; title: string; sheet: string; cat: string; agencies: string[]; stamps: string[]; key: string; lines: Line[]; gaps: Gap[]; variants?: { label: string; lines: Line[] }[] };
+export type Proc = { id: string; name: string; title: string; description?: string; sheet: string; cat: string; agencies: string[]; stamps: string[]; key: string; lines: Line[]; gaps: Gap[]; variants?: { label: string; lines: Line[] }[] };
 export type Ctx = { scales: Scales; titles: Record<string, string>; legal: Record<string, Legal>; profiles: Record<string, string>; cats: Record<string, string>; indices: Series[]; agencyNames: Record<string, string>; mapAgencies: string[]; base: string; d: string };
 
 const icon = (pending?: boolean, text = STATUS.pending) => pending ? `<span class="st-wrap">${ICON.pending}<span class="st-text">${text}</span></span>` : '';
@@ -130,10 +130,13 @@ export function card(p: Proc, c: Ctx, asunto = 0, open = false) {
   const pending = p.lines.some(l => { const v = view(l, c.scales, c.d); return !v.muted && v.pending; });
   const levyLines = p.lines.filter((l, i, a) => l.levy && a.findIndex(x => x.levy === l.levy) === i);
   return `<article class="card${open ? ' is-open' : ''}" id="p-${p.id}">
-    <button type="button" class="card-head" aria-expanded="${open}">
-      <span><span class="card-title">${esc(p.name)}${mark(pending)}</span><span class="card-meta">${esc(c.profiles[p.sheet])} · ${esc(c.cats[p.cat])}</span></span>
-      <span class="card-toggle">${open ? 'Ocultar' : 'Qué ley lo fija'}${chevron}</span>
-    </button>
+    <div class="card-head">
+      <span>${p.description
+        ? `<button type="button" class="card-title card-title-btn" aria-expanded="false" aria-controls="d-${p.id}">${esc(p.name)}${mark(pending)}</button>`
+        : `<span class="card-title">${esc(p.name)}${mark(pending)}</span>`}<span class="card-meta">${esc(c.profiles[p.sheet])} · ${esc(c.cats[p.cat])}</span></span>
+      <button type="button" class="card-toggle" aria-expanded="${open}">${open ? 'Ocultar' : 'Qué ley lo fija'}${chevron}</button>
+    </div>
+    ${p.description ? `<p class="card-desc" id="d-${p.id}" hidden>${esc(p.description)}</p>` : ''}
     ${p.variants ? `<label class="variant">Fojas <select class="variant-select" data-id="${p.id}">${p.variants.map((v, i) => `<option value="${i}">${esc(v.label)}</option>`).join('')}</select></label>` : ''}
     <ul class="fees">${feeItems(p.lines, c, asunto)}</ul>
     ${p.gaps.length ? `<p class="gaps">No incluye: ${p.gaps.map(g => `${esc(g.description)} (${GAP_REASON[g.reason]})`).join(' · ')}</p>` : ''}
@@ -157,12 +160,19 @@ document.addEventListener('click', e => {
     vb.closest('.value')!.querySelector<HTMLElement>('.value-chart')!.hidden = !open;
     return;
   }
-  const head = t.closest<HTMLButtonElement>('.card-head');
+  const title = t.closest<HTMLButtonElement>('.card-title-btn');
+  if (title) {
+    const d = document.getElementById(title.getAttribute('aria-controls')!)!;
+    d.hidden = !d.hidden;
+    title.setAttribute('aria-expanded', String(!d.hidden));
+    return;
+  }
+  const head = t.closest<HTMLButtonElement>('.card-toggle');
   if (!head) return;
   const art = head.closest('.card')!, open = !art.classList.contains('is-open');
   art.classList.toggle('is-open', open);
   head.setAttribute('aria-expanded', String(open));
-  head.querySelector('.card-toggle')!.innerHTML = `${open ? 'Ocultar' : 'Qué ley lo fija'}${chevron}`;
+  head.innerHTML = `${open ? 'Ocultar' : 'Qué ley lo fija'}${chevron}`;
   const legal = art.querySelector<HTMLElement>('.card-legal');
   if (legal) legal.hidden = !open;
 });

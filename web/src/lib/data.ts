@@ -47,8 +47,9 @@ const rows = data.sheets.flatMap((s: any) => s.rows.map((r: any) => {
   const stamps = [...new Set(lines.flatMap(l => l.levy ? [l.levy.startsWith('court-tax') ? 'Impuesto judicial' : l.label] : []))];
   return { id: r.id as string, name: r.name as string, sheet: s.sheet as keyof typeof PROFILE, cat, agencies, stamps, lines,
     gaps: r.gaps.map((g: any) => ({ description: g.description as string, reason: g.reason as Gap['reason'] })),
+    description: (r.description ?? undefined) as string | undefined,
     title: fold([r.name, ...(r.aliases ?? [])].join(' ')),
-    key: fold([r.name, ...(r.aliases ?? []), CATEGORY[cat], ...agencies.map(a => AGENCY[a]), ...labels].join(' ')), variants: undefined as Variant[] | undefined };
+    key: fold([r.name, ...(r.aliases ?? []), r.description ?? '', CATEGORY[cat], ...agencies.map(a => AGENCY[a]), ...labels].join(' ')), variants: undefined as Variant[] | undefined };
 }));
 type Variant = { label: string; lines: Line[] };
 

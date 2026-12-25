@@ -54,6 +54,7 @@ Es la única fuente de traducciones. Si aparece un concepto nuevo, se agrega ac�
 | Columna de una hoja de la planilla | `heading` (`court-fee`, `court-tax`, `professional-stamp`, `vicesima`, `montepio`, `stamp`) |
 | Origen de una fila: impresa en la planilla / agregada | `origin`: `printed` / `added` |
 | Sinónimos de un trámite para la búsqueda | `aliases` |
+| Descripción corta de un trámite | `description` |
 | Gravamen porcentual (tasa, base, mínimo, máximo) | `levy_rate` (`rate`, `base`, `minimum_amount`, `minimum_factor`, `minimum_series`, `maximum_amount`) |
 | Cantidad (por ejemplo, UR de un acto notarial) | `quantity` |
 | Hojas de la planilla: Abogados, Escribanos, Público | `lawyers` / `notaries` / `public` |
