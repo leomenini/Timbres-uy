@@ -12,7 +12,7 @@ const siteData = JSON.stringify({ places, agencyNames: AGENCY });
 <Base title="Agentes oficiales">
   <section class="map-page" aria-labelledby="map-title">
     <h1 id="map-title">Agentes oficiales</h1>
-    <p class="hint">Agentes oficiales de venta de timbres. Listas de cada caja; ubicación con OpenStreetMap (Nominatim).</p>
+    <p class="hint">Dónde comprar los timbres de cada caja.</p>
     <fieldset class="map-checks">
       <legend class="sr">Caja</legend>
       {mapAgencies.map(a => <label class="check"><input type="checkbox" name="caja" value={a}><Fragment set:html={agencyBadge(a)} /><span>{AGENCY[a]}</span><span class="badge">{agentCounts[a]}</span></label>)}

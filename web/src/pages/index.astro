@@ -54,7 +54,10 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
         <p id="count" class="count" aria-live="polite"></p>
         <button type="button" id="clear-filters" class="link-btn" hidden>Limpiar filtros</button>
       </div>
-      <p id="pending-note" class="pending-note" hidden><Fragment set:html={ICON.pending} />{STATUS.pending}: falta la norma oficial o que se publique el valor vigente.</p>
+      <div class="results-legend">
+        {['cjppu', 'caja-notarial', 'poder-judicial'].map(a => <span><Fragment set:html={agencyBadge(a)} />{AGENCY[a]}</span>)}
+        <span id="pending-note" class="pending-note" hidden><Fragment set:html={ICON.pending} />{STATUS.pending}: falta la norma oficial o que se publique el valor vigente</span>
+      </div>
       <div id="asunto-box" class="asunto" hidden>
         <label class="filter-title" for="asunto">Monto del asunto (aproximado)</label>
         <div class="amount-field">
@@ -86,7 +89,6 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
           <li><Fragment set:html={agencyBadge('poder-judicial')} />Poder Judicial<span class="n">sin fuente oficial</span></li>
           <li><span class="pin pin-multi" style={`background:${pinStyle(['cjppu', 'caja-notarial', 'poder-judicial'])}`}></span>Varias cajas en la misma dirección</li>
         </ul>
-        <p class="hint">Listas oficiales de cada caja. Ubicación con OpenStreetMap (Nominatim).</p>
       </section>
     </div>
   </div>
