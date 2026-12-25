@@ -29,7 +29,8 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
   </section>
 
   <div class="workspace">
-    <aside class="sidebar" aria-label="Filtros">
+    <button type="button" id="filters-toggle" class="filters-toggle" aria-expanded="false" aria-controls="filters">Filtros</button>
+    <aside id="filters" class="sidebar" aria-label="Filtros">
       <fieldset class="filter">
         <legend class="filter-title">Tipo de trámite</legend>
         {Object.entries(CATEGORY).map(([v, t]) => <label class="check"><input type="checkbox" name="cat" value={v}><span>{t}</span></label>)}

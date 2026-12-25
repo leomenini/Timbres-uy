@@ -120,6 +120,12 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .about li + li { margin-top: 4px; }
 .about .legend { justify-content: flex-start; }
 
+.filters-toggle { display: none; padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--text); font: 600 14px Inter, sans-serif; cursor: pointer; text-align: left; }
+.filters-toggle::after { content: "▾"; float: right; color: var(--muted); }
+.filters-toggle[aria-expanded="true"]::after { content: "▴"; }
+[data-view="portal"] .examples { display: none; }
+[data-view="portal"] .hero { gap: 10px; }
+[data-view="portal"] .hero h1 { font-size: 20px; }
 .workspace { display: grid; grid-template-columns: 260px minmax(0, 1fr) 240px; gap: 28px; align-items: start; }
 .right-col { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 16px; }
 .values-panel, .map-panel { display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-sm); }
@@ -269,6 +275,10 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
   .nav { order: 1; width: 100%; min-height: 44px; }
   .nav-tab:last-child { margin-left: 0; }
   .workspace { grid-template-columns: 1fr; gap: 20px; }
+  [data-view="portal"] .main { padding-top: 16px; gap: 16px; }
+  [data-view="portal"] .hero h1 { font-size: 17px; }
+  .filters-toggle { display: block; }
+  .sidebar:not(.is-open), .map-panel { display: none; }
   .sidebar { position: static; }
   .card { padding: 16px; }
   .fee-amount.muted { max-width: 24ch; }
