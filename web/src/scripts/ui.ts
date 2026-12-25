@@ -65,7 +65,6 @@ function legalRow(l: Line, c: Ctx) {
       <dt>Lo crea</dt><dd>${norm(g.creates)}</dd>
       ${g.sets.length ? `<dt>Fija el monto</dt><dd>${g.sets.map(norm).join(', ')}</dd>` : ''}
       ${l.scope ? `<dt>Aclaración</dt><dd>${why(l.scope, 'legal-text')}</dd>` : ''}
-      ${l.printed ? `<dt>Corrección</dt><dd>La planilla impresa decía ${money(l.printed)}.</dd>` : ''}
     </dl>
   </div>`;
 }
