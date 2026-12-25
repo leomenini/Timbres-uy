@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import pg from 'pg'
-import { type Data, load, readData } from './load.ts'
+import { type Data, type Doc, LoadError, load, readData } from './load.ts'
 
 const data = await readData('data')
 const db = new pg.Client()
@@ -23,7 +23,7 @@ async function loadAndRollback(d: Data) {
   }
 }
 
-const withAmount = (extra: object): Data => ({ ...data, amounts: [...data.amounts, { ...data.amounts[0], where: 'test', ...extra }] })
+const withAmount = (extra: Doc): Data => ({ ...data, amounts: [...data.amounts, { ...data.amounts[0], where: 'test', ...extra }] })
 
 test('data/ loads', () => loadAndRollback(data))
 
@@ -39,7 +39,7 @@ test('unconfirmed without a source norm loads', () =>
 test('unknown keys in data/ are rejected', () =>
   assert.rejects(loadAndRollback(withAmount({ from: '2030-01-01', to: '2030-04-30', amout: '1' })), /column "amout"/))
 
-const withBrackets = (rows: object[]): Data => ({
+const withBrackets = (rows: Doc[]): Data => ({
   ...data,
   brackets: [
     { levy: 'court-fee', from: '2026-01-01', to: '2026-12-31', status: 'unconfirmed', evidence: { url: 'https://example.org' }, rows, where: 'test' },
@@ -63,7 +63,7 @@ test('overlapping brackets in the same period are rejected', () =>
     /exclusion constraint/,
   ))
 
-const withIndices = (...indices: object[]): Data => ({ ...data, indices })
+const withIndices = (...indices: Doc[]): Data => ({ ...data, indices })
 const ur = { series: 'UR', effective_month: '2026-06', value: '1921.36', norm: 'law-16462' }
 
 test('an index loads with its norm', () => loadAndRollback(withIndices(ur)))
@@ -166,7 +166,7 @@ test('an exemption cites a loaded article, and a sheet cell can point to it', ()
 test('an exemption citing an article that is not loaded is rejected', () =>
   assert.rejects(loadAndRollback({ ...data, exemptions: [{ ...exemption, article: '999' }] }), /foreign key/))
 
-const withRate = (extra: object): Data => ({
+const withRate = (extra: Doc): Data => ({
   ...data,
   rates: [{ levy: 'court-fee', from: '2026-01-01', rate: '0.05', base: 'honorario', status: 'unconfirmed', evidence: { url: 'https://example.org' }, where: 'test', ...extra }],
 })
@@ -188,7 +188,7 @@ test('evidence without an http(s) url is rejected', () =>
 test('a norm without an http(s) url is rejected', () =>
   assert.rejects(loadAndRollback({ ...data, norms: [...data.norms, { ...data.norms[0], id: 'test', url: 'data:text/html,x' }] }), /domain web_url/))
 
-const withAgent = (extra: object): Data => ({
+const withAgent = (extra: Doc): Data => ({
   ...data,
   salesAgents: [...data.salesAgents, { id: 'test-agent', agency: 'cjppu', name: 'Test', address: 'Calle 1', locality: 'Montevideo', department: 'Montevideo', evidence: { url: 'https://example.org' }, where: 'test', ...extra }],
 })
@@ -199,9 +199,9 @@ test('a sales agent located outside Uruguay is rejected', () =>
 test('a sales agent location without its source is rejected', () =>
   assert.rejects(loadAndRollback(withAgent({ location: { latitude: '-34.9', longitude: '-56.2' } })), /check constraint/))
 
-const withItem = (extra: object, at = 0, d = data): Data => ({
+const withItem = (extra: Doc, at = 0, d = data): Data => ({
   ...d,
-  procedures: d.procedures.map((p, i) => i === at ? { ...p, items: [{ ...p.items[0], ...extra }, ...p.items.slice(1)] } : p),
+  procedures: d.procedures.map((p, i) => i === at ? { ...p, items: [{ ...(p.items as Doc[])[0], ...extra }, ...(p.items as Doc[]).slice(1)] } : p),
 })
 
 test('typed cell fields load', () =>
@@ -225,14 +225,14 @@ test('a note repeated in three cells is rejected', () =>
   assert.rejects(loadAndRollback([0, 1, 2].reduce((d, at) => withItem({ note: 'same', note_kind: 'scope' }, at, d), data)), /repeats 3 times/))
 
 test('a gap needs a known reason', async () => {
-  const withGap = (gap: object): Data => ({ ...data, procedures: data.procedures.map((p, i) => i ? p : { ...p, gaps: [gap] }) })
+  const withGap = (gap: Doc): Data => ({ ...data, procedures: data.procedures.map((p, i) => i ? p : { ...p, gaps: [gap] }) })
   await loadAndRollback(withGap({ reason: 'not_modeled', description: 'x' }))
   await assert.rejects(loadAndRollback(withGap({ reason: 'later', description: 'x' })), /check constraint/)
 })
 
 test('an exemption without an article loads only unconfirmed', async () => {
   const exemption = data.exemptions.find((e) => e.status === 'verified')!
-  const withExemption = (extra: object): Data => ({ ...data, exemptions: [...data.exemptions, { ...exemption, id: 'test', norm: undefined, article: undefined, ...extra }] })
+  const withExemption = (extra: Doc): Data => ({ ...data, exemptions: [...data.exemptions, { ...exemption, id: 'test', norm: undefined, article: undefined, ...extra }] })
   await assert.rejects(loadAndRollback(withExemption({})), /check constraint/)
   await loadAndRollback(withExemption({ status: 'unconfirmed' }))
 })
@@ -242,3 +242,13 @@ test('an unknown court is rejected', () =>
 
 test('a procedure description must be 20 to 400 characters', () =>
   assert.rejects(loadAndRollback({ ...data, procedures: data.procedures.map((p, i) => i ? p : { ...p, description: 'corta' }) }), /check constraint/))
+
+test('a rejected row comes back as a LoadError with its place, constraint and column', async () => {
+  const err = await loadAndRollback(withAmount({ from: '2030-01-01', to: '2030-04-30', amount: '-1' })).catch((e) => e)
+  assert.ok(err instanceof LoadError)
+  assert.match(err.where, /^amounts\/.+\.yaml #1$|^test$/)
+  assert.match(err.constraint ?? '', /levy_amount_amount_check/)
+})
+
+test('a YAML that is not a list of mappings is rejected before Postgres', () =>
+  assert.rejects(loadAndRollback({ ...data, procedures: data.procedures.map((p, i) => i ? p : { ...p, items: 'x' }) }), /expected a list/))
