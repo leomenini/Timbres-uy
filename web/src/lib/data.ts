@@ -46,7 +46,8 @@ const rows = data.sheets.flatMap((s: any) => s.rows.map((r: any) => {
   const stamps = [...new Set(lines.flatMap(l => l.levy ? [l.label] : []))];
   return { id: r.id as string, name: r.name as string, sheet: s.sheet as keyof typeof PROFILE, cat, agencies, stamps, lines,
     gaps: r.gaps.map((g: any) => ({ description: g.description as string, reason: g.reason as Gap['reason'] })),
-    key: fold([r.name, CATEGORY[cat], ...agencies.map(a => AGENCY[a]), ...stamps].join(' ')), variants: undefined as Variant[] | undefined };
+    title: fold([r.name, ...(r.aliases ?? [])].join(' ')),
+    key: fold([r.name, ...(r.aliases ?? []), CATEGORY[cat], ...agencies.map(a => AGENCY[a]), ...stamps].join(' ')), variants: undefined as Variant[] | undefined };
 }));
 type Variant = { label: string; lines: Line[] };
 
@@ -60,7 +61,7 @@ export const procedures = rows.flatMap((p: (typeof rows)[number], _: number, all
   if (group.length < 3) return [p];
   if (group[0] !== p) return [];
   const variants = group.map(o => ({ label: SHEETS.exec(o.name)![2].replace(/^c/, 'C'), lines: o.lines })).sort((a, b) => order(a.label) - order(b.label));
-  return [{ ...p, name: m[1], key: fold(`${m[1]} fojas ${p.key}`), lines: variants[0].lines, variants }];
+  return [{ ...p, name: m[1], title: fold(`${m[1]} fojas`), key: fold(`${m[1]} fojas ${p.key}`), lines: variants[0].lines, variants }];
 });
 export type Procedure = (typeof procedures)[number];
 

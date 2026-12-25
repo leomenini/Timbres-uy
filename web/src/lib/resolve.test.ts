@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resolve, courtTax, encodeState, decodeFilters, view, quantityRows, indexAt, conditions, type Bracket } from './resolve.ts';
+import { resolve, courtTax, encodeState, decodeFilters, view, quantityRows, indexAt, conditions, search, nearby, words, type Bracket } from './resolve.ts';
 
 test('indexAt marks the UR pending until the month has its value, the BPC until the year does', () => {
   const norm = { name: 'Decreto', url: null };
@@ -74,4 +74,14 @@ test('a levy not confirmed for the procedure is pending even when its amount is 
   const s = { brackets: {}, quantities: {} };
   assert.equal(view({ label: 'x', kind: 'amount', periods }, s, '2026-12-25').pending, false);
   assert.equal(view({ label: 'x', kind: 'amount', periods, unconfirmed: true }, s, '2026-12-25').pending, true);
+});
+
+test('search ranks name and alias hits before matches elsewhere, and suggests by any word', () => {
+  const ps = [{ id: 'a', title: 'certificado carta poder', key: 'certificado carta poder caja notarial' },
+    { id: 'b', title: 'medidas cautelares', key: 'medidas cautelares poder judicial' },
+    { id: 'c', title: 'demandas letradas divorcio juicio', key: 'demandas letradas divorcio juicio poder judicial' }];
+  assert.deepEqual(search(ps, words('Poder')).map(p => p.id), ['a', 'b', 'c']);
+  assert.deepEqual(search(ps, words('judicial')).map(p => p.id), ['b', 'c']);
+  assert.deepEqual(search(ps, words('divorcio')).map(p => p.id), ['c']);
+  assert.deepEqual(nearby(ps, words('divorcio express')).map(p => p.id), ['c']);
 });

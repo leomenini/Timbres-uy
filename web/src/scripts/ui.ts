@@ -7,7 +7,7 @@ import { ICON, STATUS } from '../lib/status.ts';
 export { esc };
 export const payload = <T>(id: string): T => JSON.parse(document.getElementById(id)!.textContent!);
 
-export type Proc = { id: string; name: string; sheet: string; cat: string; agencies: string[]; stamps: string[]; key: string; lines: Line[]; gaps: Gap[]; variants?: { label: string; lines: Line[] }[] };
+export type Proc = { id: string; name: string; title: string; sheet: string; cat: string; agencies: string[]; stamps: string[]; key: string; lines: Line[]; gaps: Gap[]; variants?: { label: string; lines: Line[] }[] };
 export type Ctx = { scales: Scales; titles: Record<string, string>; legal: Record<string, Legal>; profiles: Record<string, string>; cats: Record<string, string>; indices: Series[]; d: string };
 
 const icon = (pending?: boolean, text = STATUS.pending) => pending ? `<span class="st-wrap">${ICON.pending}<span class="st-text">${text}</span></span>` : '';

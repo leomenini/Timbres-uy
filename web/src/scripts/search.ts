@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
-import { FILTERS, decodeFilters, encodeState, fold, parseAmount, today } from '../lib/resolve.ts';
+import { FILTERS, decodeFilters, encodeState, fold, nearby, parseAmount, search, today, words } from '../lib/resolve.ts';
 import { card, esc, feeItem, feeItems, payload, values, type Ctx, type Proc } from './ui.ts';
 
 const { procs, ...rest } = payload<Omit<Ctx, 'd'> & { procs: Proc[] }>('site-data');
@@ -40,9 +40,10 @@ const filtered = () => {
   return procs.filter(p => (!profile || p.sheet === profile) && (!cats.length || cats.includes(p.cat))
     && (!ags.length || p.agencies.some(a => ags.includes(a))) && (!stamps.length || p.stamps.some(s => stamps.includes(s))));
 };
-const matching = () => {
-  const words = fold(q.value).split(/\s+/).filter(Boolean);
-  return filtered().filter(p => words.every(w => p.key.includes(w)));
+const matching = () => search(filtered(), words(q.value));
+const suggest = () => {
+  const ps = nearby(procs, words(q.value));
+  return ps.length ? `<p>¿Buscabas…? ${ps.map(p => `<button type="button" class="example" data-pick="${p.id}">${esc(p.name)}</button>`).join('')}</p>` : '';
 };
 
 function render() {
@@ -59,7 +60,7 @@ function render() {
   count.textContent = `${hits.length} trámite${hits.length === 1 ? '' : 's'}${text ? ` para «${text}»` : ''}${profile ? ` · ${c.profiles[profile]}` : ''}`;
   list.innerHTML = hits.length
     ? hits.map(p => card(p, c, x, !!picked)).join('')
-    : `<div class="empty">No encontramos trámites con esa búsqueda. Probá con otra palabra o quitá filtros.</div>`;
+    : `<div class="empty">No encontramos trámites con esa búsqueda. Probá con otra palabra o quitá filtros.${suggest()}</div>`;
 }
 
 function openMenu() {
@@ -142,3 +143,7 @@ document.querySelector('.brand')!.addEventListener('click', e => {
 $('values').innerHTML = values(c);
 addEventListener('popstate', restore);
 restore();
+list.addEventListener('click', e => {
+  const id = (e.target as Element).closest<HTMLElement>('[data-pick]')?.dataset.pick;
+  if (id) pick(procs.find(p => p.id === id)!);
+});

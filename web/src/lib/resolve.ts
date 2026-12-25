@@ -106,3 +106,13 @@ export const conditions = (l: Line) => [
 ].filter((s): s is string => !!s);
 
 export const GAP_REASON: Record<Gap['reason'], string> = { no_source: 'sin fuente oficial', not_modeled: 'todavía no cargado' };
+
+// Search: every word must be somewhere; hits in the name or its aliases rank first.
+export const words = (q: string) => fold(q).split(/\s+/).filter(Boolean);
+export function search<T extends { title: string; key: string }>(ps: T[], ws: string[]) {
+  const rank = (p: T) => ws.every(w => p.title.includes(w)) ? 0 : 1;
+  return ps.filter(p => ws.every(w => p.key.includes(w))).map(p => [rank(p), p] as const).sort((a, b) => a[0] - b[0]).map(([, p]) => p);
+}
+// With no hits: procedures whose name shares any word, for "¿Quisiste decir…?".
+export const nearby = <T extends { title: string }>(ps: T[], ws: string[], n = 5) =>
+  ps.filter(p => ws.some(w => w.length > 3 && p.title.includes(w))).slice(0, n);
