@@ -136,12 +136,12 @@ export function card(p: Proc, c: Ctx, asunto = 0, open = false) {
       <span>${p.description
         ? `<button type="button" class="card-title card-title-btn" aria-expanded="false" aria-controls="d-${p.id}">${esc(p.name)}${mark(pending)}</button>`
         : `<span class="card-title">${esc(p.name)}${mark(pending)}</span>`}<span class="card-meta">${esc(c.profiles[p.sheet])} · ${esc(c.cats[p.cat])}</span></span>
-      <button type="button" class="card-toggle" aria-expanded="${open}">${open ? 'Ocultar' : 'Qué ley lo fija'}${chevron}</button>
+      ${levyLines.length ? `<button type="button" class="card-toggle" aria-expanded="${open}">${open ? 'Ocultar' : 'Qué ley lo fija'}${chevron}</button>` : ''}
     </div>
     ${p.description ? `<p class="card-desc" id="d-${p.id}" hidden>${esc(p.description)}</p>` : ''}
     ${p.variants ? `<label class="variant">Fojas <select class="variant-select" data-id="${p.id}">${p.variants.map((v, i) => `<option value="${i}">${esc(v.label)}</option>`).join('')}</select></label>` : ''}
+    ${p.gaps.length ? `<div class="coverage">${why(`${levyLines.length ? 'Incompleto' : 'Sin montos'}: ${p.gaps.map(g => `${g.description} (${GAP_REASON[g.reason]})`).join(' · ')}`, 'coverage-text')}</div>` : ''}
     <ul class="fees">${feeItems(p.lines, c, asunto)}</ul>
-    ${p.gaps.length ? `<div class="gaps">${why(`No incluye: ${p.gaps.map(g => `${g.description} (${GAP_REASON[g.reason]})`).join(' · ')}`, 'gaps-text')}</div>` : ''}
     ${levyLines.length ? `<div class="card-legal"${open ? '' : ' hidden'}>${levyLines.map(l => legalRow(l, c)).join('')}</div>` : ''}
   </article>`;
 }
