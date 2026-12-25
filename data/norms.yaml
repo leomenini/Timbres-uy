@@ -55,6 +55,12 @@
   title: CJPPU, Comparativo 2026 - valores de los gravámenes fijos del art. 71 de la Ley 17.738 (2025 semestral, 2026 anual)
   url: https://www.cjppu.org.uy/download.php?m=timgrs&i=98
 
+- id: caja-notarial-contribution-table-2026
+  kind: official_table
+  year: 2026
+  title: Caja Notarial, Datos para la aportación - actualización semestral del arancel 2026 (honorario y aporte del 19 % por UR)
+  url: https://www.cajanotarial.org.uy/innovaportal/v/5179/1/caja2026/datos-para-la-aportacion.html
+
 - id: diario-oficial-31802
   kind: official_table
   number: "31802"

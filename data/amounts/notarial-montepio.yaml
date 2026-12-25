@@ -4,37 +4,55 @@ amounts:
     from: 2026-07-01
     to: 2026-12-31
     amount: 183
-    status: unconfirmed
+    source_norm: caja-notarial-contribution-table-2026
+    status: verified
     evidence:
-      url: https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012
-      sha256: 14bb8edd7a768607df70ed6abbdfda578c456da398cf4b24060998186328a4c5
-      excerpt: "Actuaciones de 0,5 UR: $ 183."
-      computed_check: "round(0.19 * 0.5 * 1921.36) = 182.5292, match"
-      captured_at: 2026-12-20T23:16:27Z
+      url: https://www.cajanotarial.org.uy/innovaportal/v/5179/1/caja2026/datos-para-la-aportacion.html
+      sha256: dda1c854bb5dd9f90f66bb3ce7e4afa523c689557ce2284cd3ef51cf827efcfc
+      excerpt: "Vigencia: 1.º de julio al 31 de diciembre de 2026 · UR de junio de 2026: $ 1.921,36 UR Honorario Aporte (19 %) ... 0,5 $ 961 $ 183"
+      captured_at: 2026-12-21T00:18:01Z
+      also:
+        - url: https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012
+          sha256: 14bb8edd7a768607df70ed6abbdfda578c456da398cf4b24060998186328a4c5
+          excerpt: "Actuaciones de 0,5 UR: $ 183."
+          computed_check: "round(0.19 * 0.5 * 1921.36) = 182.5292, match"
+          captured_at: 2026-12-20T23:16:27Z
 
   - quantity: 1
     from: 2026-07-01
     to: 2026-12-31
     amount: 365
-    status: unconfirmed
+    source_norm: caja-notarial-contribution-table-2026
+    status: verified
     evidence:
-      url: https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012
-      sha256: 14bb8edd7a768607df70ed6abbdfda578c456da398cf4b24060998186328a4c5
-      excerpt: "Actuaciones de 1 UR: $ 365."
-      computed_check: "round(0.19 * 1 * 1921.36) = 365.0584, match"
-      captured_at: 2026-12-20T23:16:27Z
+      url: https://www.cajanotarial.org.uy/innovaportal/v/5179/1/caja2026/datos-para-la-aportacion.html
+      sha256: dda1c854bb5dd9f90f66bb3ce7e4afa523c689557ce2284cd3ef51cf827efcfc
+      excerpt: "Vigencia: 1.º de julio al 31 de diciembre de 2026 · UR de junio de 2026: $ 1.921,36 UR Honorario Aporte (19 %) ... 1 $ 1.922 $ 365"
+      captured_at: 2026-12-21T00:18:01Z
+      also:
+        - url: https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012
+          sha256: 14bb8edd7a768607df70ed6abbdfda578c456da398cf4b24060998186328a4c5
+          excerpt: "Actuaciones de 1 UR: $ 365."
+          computed_check: "round(0.19 * 1 * 1921.36) = 365.0584, match"
+          captured_at: 2026-12-20T23:16:27Z
 
   - quantity: 2
     from: 2026-07-01
     to: 2026-12-31
     amount: 730
-    status: unconfirmed
+    source_norm: caja-notarial-contribution-table-2026
+    status: verified
     evidence:
-      url: https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012
-      sha256: 14bb8edd7a768607df70ed6abbdfda578c456da398cf4b24060998186328a4c5
-      excerpt: "Actuaciones de 2 UR: $ 730."
-      computed_check: "round(0.19 * 2 * 1921.36) = 730.1168, match"
-      captured_at: 2026-12-20T23:16:27Z
+      url: https://www.cajanotarial.org.uy/innovaportal/v/5179/1/caja2026/datos-para-la-aportacion.html
+      sha256: dda1c854bb5dd9f90f66bb3ce7e4afa523c689557ce2284cd3ef51cf827efcfc
+      excerpt: "Vigencia: 1.º de julio al 31 de diciembre de 2026 · UR de junio de 2026: $ 1.921,36 UR Honorario Aporte (19 %) ... 2 $ 3.843 $ 730"
+      captured_at: 2026-12-21T00:18:01Z
+      also:
+        - url: https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012
+          sha256: 14bb8edd7a768607df70ed6abbdfda578c456da398cf4b24060998186328a4c5
+          excerpt: "Actuaciones de 2 UR: $ 730."
+          computed_check: "round(0.19 * 2 * 1921.36) = 730.1168, match"
+          captured_at: 2026-12-20T23:16:27Z
 
   - quantity: 3
     from: 2026-07-01
@@ -52,22 +70,34 @@ amounts:
     from: 2026-07-01
     to: 2026-12-31
     amount: 2191
-    status: unconfirmed
+    source_norm: caja-notarial-contribution-table-2026
+    status: verified
     evidence:
-      url: https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012
-      sha256: 14bb8edd7a768607df70ed6abbdfda578c456da398cf4b24060998186328a4c5
-      excerpt: "Actuaciones de 6 UR: $ 2.191."
-      computed_check: "round(0.19 * 6 * 1921.36) = 2190.3504, no match: computed 2190, AEU 2191"
-      captured_at: 2026-12-20T23:16:27Z
+      url: https://www.cajanotarial.org.uy/innovaportal/v/5179/1/caja2026/datos-para-la-aportacion.html
+      sha256: dda1c854bb5dd9f90f66bb3ce7e4afa523c689557ce2284cd3ef51cf827efcfc
+      excerpt: "Vigencia: 1.º de julio al 31 de diciembre de 2026 · UR de junio de 2026: $ 1.921,36 UR Honorario Aporte (19 %) ... 6 $ 11.529 $ 2.191"
+      captured_at: 2026-12-21T00:18:01Z
+      also:
+        - url: https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012
+          sha256: 14bb8edd7a768607df70ed6abbdfda578c456da398cf4b24060998186328a4c5
+          excerpt: "Actuaciones de 6 UR: $ 2.191."
+          computed_check: "round(0.19 * 6 * 1921.36) = 2190.3504, no match: computed 2190, AEU 2191"
+          captured_at: 2026-12-20T23:16:27Z
 
   - quantity: 12
     from: 2026-07-01
     to: 2026-12-31
     amount: 4381
-    status: unconfirmed
+    source_norm: caja-notarial-contribution-table-2026
+    status: verified
     evidence:
-      url: https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012
-      sha256: 14bb8edd7a768607df70ed6abbdfda578c456da398cf4b24060998186328a4c5
-      excerpt: "Actuaciones de 12 UR: $ 4.381."
-      computed_check: "round(0.19 * 12 * 1921.36) = 4380.7008, match"
-      captured_at: 2026-12-20T23:16:27Z
+      url: https://www.cajanotarial.org.uy/innovaportal/v/5179/1/caja2026/datos-para-la-aportacion.html
+      sha256: dda1c854bb5dd9f90f66bb3ce7e4afa523c689557ce2284cd3ef51cf827efcfc
+      excerpt: "Vigencia: 1.º de julio al 31 de diciembre de 2026 · UR de junio de 2026: $ 1.921,36 UR Honorario Aporte (19 %) ... 12 $ 23.057 $ 4.381"
+      captured_at: 2026-12-21T00:18:01Z
+      also:
+        - url: https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012
+          sha256: 14bb8edd7a768607df70ed6abbdfda578c456da398cf4b24060998186328a4c5
+          excerpt: "Actuaciones de 12 UR: $ 4.381."
+          computed_check: "round(0.19 * 12 * 1921.36) = 4380.7008, match"
+          captured_at: 2026-12-20T23:16:27Z
