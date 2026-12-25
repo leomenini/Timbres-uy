@@ -365,3 +365,4 @@ a.fee-agency:hover { color: var(--accent); text-decoration: underline; }
 .results-legend > span { display: inline-flex; align-items: center; gap: 6px; }
 .results-legend .pending-note { margin: 0; }
 .card-desc { max-width: 70ch; margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: var(--text-2); }
+.place-sub { display: block; font-size: 12px; color: var(--muted); }

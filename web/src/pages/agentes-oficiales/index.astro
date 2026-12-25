@@ -53,7 +53,7 @@ const siteData = JSON.stringify({ places, agencyNames: AGENCY });
       show(PAGE);
     };
     more.addEventListener('click', () => show(PAGE));
-    placePicker(v => { place = v; apply(); });
+    placePicker(v => { if (v.startsWith('@')) { place = ''; apply(); focus(v.slice(1)); } else { place = v; apply(); } });
     boxes.forEach(b => b.addEventListener('change', apply));
     apply();
     const agent = new URLSearchParams(location.search).get('agente');

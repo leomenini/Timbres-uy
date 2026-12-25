@@ -103,7 +103,7 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
     import { payload } from '../scripts/ui.ts';
 
     const { places, agencyNames } = payload<{ places: any[]; agencyNames: Record<string, string> }>('site-data');
-    const { filter } = mountMap(L, document.getElementById('map')!, places, agencyNames);
+    const { filter, focus } = mountMap(L, document.getElementById('map')!, places, agencyNames);
     const panel = document.querySelector<HTMLElement>('.map-panel')!, bar = panel.querySelector<HTMLElement>('.map-filter')!;
     let agency = '', place = '';
     const apply = () => {
@@ -111,7 +111,7 @@ const siteData = JSON.stringify({ procs: procedures, scales, legal, titles: SCAL
       bar.querySelector('strong')!.textContent = agencyNames[agency] ?? '';
       filter(agency ? [agency] : [], place);
     };
-    placePicker(v => { place = v; apply(); });
+    placePicker(v => { if (v.startsWith('@')) { place = ''; apply(); focus(v.slice(1)); } else { place = v; apply(); } });
     bar.querySelector('button')!.addEventListener('click', () => { agency = ''; apply(); });
     document.addEventListener('click', e => {
       const a = (e.target as Element).closest<HTMLElement>('a.fee-agency');

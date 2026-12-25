@@ -133,3 +133,5 @@ export const placeOptions = [...new Set(places_.map(([d]) => d))].sort(byName).f
   return [{ value: `${d}/`, label: `${d} (todo el departamento)`, n: count(p => p[0] === d) },
     ...(ls.length > 1 ? ls : []).map(l => ({ value: `${d}/${l}`, label: l === d ? `${l} (ciudad)` : `${l}, ${d}`, n: count(p => p[0] === d && p[1] === l) }))];
 });
+// Each located agent, so the picker can also find an address or an agent's name.
+export const agentOptions = located.map((a: any) => ({ value: `@${a.id}`, label: [a.address, a.locality].join(', '), sub: a.name as string }));

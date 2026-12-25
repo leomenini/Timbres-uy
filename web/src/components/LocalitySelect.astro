@@ -1,10 +1,10 @@
 ---
 // SPDX-License-Identifier: AGPL-3.0-only
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
-import { placeOptions } from '../lib/data.ts';
+import { agentOptions, placeOptions } from '../lib/data.ts';
 ---
-<div class="place-picker" data-options={JSON.stringify(placeOptions)}>
+<div class="place-picker" data-options={JSON.stringify(placeOptions)} data-agents={JSON.stringify(agentOptions)}>
   <input type="text" id="map-q" class="map-q" role="combobox" autocomplete="off" aria-expanded="false" aria-controls="place-menu" aria-autocomplete="list"
-    placeholder="Localidad o departamento" aria-label="Localidad o departamento">
+    placeholder="Localidad, departamento o dirección" aria-label="Localidad, departamento o dirección">
   <ul id="place-menu" class="menu place-menu" role="listbox" aria-label="Localidades" hidden></ul>
 </div>
