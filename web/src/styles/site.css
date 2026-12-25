@@ -372,3 +372,14 @@ a.fee-agency:hover { color: var(--accent); text-decoration: underline; }
 .fee-agency { display: inline-flex; margin: 0; padding: 4px; }
 .results-legend .agency-dot, .map-checks .agency-dot, .map-legend .agency-dot { margin-right: 2px; }
 .trend-axis { fill: var(--muted); stroke: none; font-size: 7px; text-anchor: end; font-variant-numeric: tabular-nums; }
+.fee-text { padding-right: 0; }
+.fee-text > .fee-name { display: inline-flex; align-items: center; min-height: 30px; max-width: calc(100% - 190px); }
+@media (max-width: 860px) {
+  .card-head { flex-direction: column; gap: 2px; }
+  .card-toggle { align-self: flex-start; margin-left: -8px; }
+  .fee-text > .fee-name { max-width: calc(100% - 140px); }
+}
+@media (max-width: 380px) {
+  .card-title { font-size: 15.5px; }
+  .fee-text > .fee-name { max-width: calc(100% - 118px); font-size: 14px; }
+}

@@ -44,7 +44,7 @@ function fee(l: Line, v: View, c: Ctx) {
   return `<li class="fee">
     <div class="fee-text">
       <span class="fee-name">${esc(l.label)}</span>${agencyTag(l, c)}
-      ${v.sub ? `<span class="fee-sub">${esc(v.sub)}</span>` : ''}
+      ${v.sub ? why(v.sub, 'fee-sub') : ''}
       ${conditions(l, c.d).map(k => why(k.text, 'fee-cond', mark(k.pending))).join('')}
     </div>
     <div class="fee-right">${amount}${v.muted ? '' : mark(v.pending, l.unconfirmed ? STATUS.applies : STATUS.pending)}</div>
@@ -141,7 +141,7 @@ export function card(p: Proc, c: Ctx, asunto = 0, open = false) {
     ${p.description ? `<p class="card-desc" id="d-${p.id}" hidden>${esc(p.description)}</p>` : ''}
     ${p.variants ? `<label class="variant">Fojas <select class="variant-select" data-id="${p.id}">${p.variants.map((v, i) => `<option value="${i}">${esc(v.label)}</option>`).join('')}</select></label>` : ''}
     <ul class="fees">${feeItems(p.lines, c, asunto)}</ul>
-    ${p.gaps.length ? `<p class="gaps">No incluye: ${p.gaps.map(g => `${esc(g.description)} (${GAP_REASON[g.reason]})`).join(' · ')}</p>` : ''}
+    ${p.gaps.length ? `<div class="gaps">${why(`No incluye: ${p.gaps.map(g => `${g.description} (${GAP_REASON[g.reason]})`).join(' · ')}`, 'gaps-text')}</div>` : ''}
     ${levyLines.length ? `<div class="card-legal"${open ? '' : ' hidden'}>${levyLines.map(l => legalRow(l, c)).join('')}</div>` : ''}
   </article>`;
 }
