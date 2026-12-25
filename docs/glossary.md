@@ -36,6 +36,14 @@ Es la única fuente de traducciones. Si aparece un concepto nuevo, se agrega ac�
 | Forma de pago: timbre físico / electrónico / mixto / depósito | `method` (en `levy_payment`, por vigencia y alcance): `physical_stamp` / `electronic` / `mixed` / `deposit` |
 | Alcance de una forma de pago (todo el país, Interior, Montevideo, una sede) | `scope` |
 | Exención (quién o qué no paga un gravamen, y por qué artículo) | `levy_exemption` (`scope`, `norm_id`, `article`) |
+| Exención que se muestra junto al monto de una celda | `procedure_item_exemption` |
+| Sede: Suprema Corte / Tribunales de Apelaciones / Juzgados Letrados / Juzgados de Paz | `courts`: `supreme-court` / `appeals-court` / `first-instance-court` / `peace-court` |
+| Si el gravamen corresponde al trámite: confirmado / a confirmar | `applies`: `verified` / `unconfirmed` |
+| Monto mínimo del arancel (el profesional puede cobrar más) | `amount_role`: `minimum` |
+| Monto que decía la planilla impresa antes de corregirlo | `printed_amount` |
+| Hallazgo de revisión (R1, R2…) | `review` |
+| Tipo de nota: condición (cambia qué se paga) / alcance (aclara) | `note_kind`: `condition` / `scope` |
+| Gravamen que corresponde pero no se muestra: sin fuente oficial / sin modelar | `procedure_gap` (`reason`: `no_source` / `not_modeled`) |
 | Tipo de norma: constitución / ley / decreto / circular / acordada / resolución / tabla oficial | `kind`: `constitution` / `law` / `decree` / `circular` / `court_rule` / `resolution` / `official_table` |
 | Base legal (norma y artículo que crean el gravamen) | `basis_norm_id`, `basis_article` |
 | Norma que fija el monto | `source_norm_id` |
@@ -45,9 +53,12 @@ Es la única fuente de traducciones. Si aparece un concepto nuevo, se agrega ac�
 | Instancia (local que usa el proyecto) | `instance` |
 | Columna de una hoja de la planilla | `heading` (`court-fee`, `court-tax`, `professional-stamp`, `vicesima`, `montepio`, `stamp`) |
 | Origen de una fila: impresa en la planilla / agregada | `origin`: `printed` / `added` |
+| Sinónimos de un trámite para la búsqueda | `aliases` |
+| Descripción corta de un trámite | `description` |
 | Gravamen porcentual (tasa, base, mínimo, máximo) | `levy_rate` (`rate`, `base`, `minimum_amount`, `minimum_factor`, `minimum_series`, `maximum_amount`) |
 | Cantidad (por ejemplo, UR de un acto notarial) | `quantity` |
 | Hojas de la planilla: Abogados, Escribanos, Público | `lawyers` / `notaries` / `public` |
+| Agente oficial de venta de valores (timbres) de un organismo; su ubicación, de dónde sale y qué tan precisa es | `sales_agent` (`location_source`: `agency` / `nominatim`; `location_precision`: `exact` / `street` / `locality`) |
 | Secciones de una hoja: resumen y detalle por acto (Abogados); actos, registrales, profesionales y judiciales (Escribanos) | `section`: `summary` / `detail`; `acts` / `registry` / `professional` / `judicial` |
 
 Los nombres de instituciones se usan como slug, sin traducir: `cjppu`, `caja-notarial`, `impo`, `dgi`, `aeu`, `bps`, `presidencia`. Los términos jurídicos sin equivalente exacto se transliteran dentro del id: `notarial-montepio-1ur`, `vicesima-minimum`.

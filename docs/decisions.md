@@ -48,7 +48,7 @@ Recomendación: el cluster descartable. Si se adapta el script de Uruleyes, va c
 
 Los parsers son específicos por fuente y se validan contra los documentos reales de 2024–2026. Un LLM solo puede usarse como respaldo cuando un parser falla, y siempre terminando en un PR con estado `proposed`.
 
-## D-005 Stack del frontend (Propuesta, a confirmar con Leo)
+## D-005 Stack del frontend (Aceptada, 22/12/2026)
 
 | Opción | A favor | En contra |
 |---|---|---|
@@ -57,7 +57,7 @@ Los parsers son específicos por fuente y se validan contra los documentos reale
 | Vite + React (SPA) | Lo más cercano al bootcamp | Todo se dibuja en el navegador: primera carga más lenta y peor para buscadores |
 | Eleventy | Muy simple, HTML puro | Las calculadoras se escriben en JS a mano, sin TSX |
 
-Recomendación: Astro. Antes de fijarlo hay que confirmarlo con Leo.
+Elegida: Astro (versión 7, la vigente al aceptarla). El sitio vive en `web/`, lee `out/data.json` en el build y resuelve el valor vigente en el navegador (D-019).
 
 ## D-006 Hosting estático (Abierta)
 
@@ -81,6 +81,8 @@ Se guardan `effective_month` (mes de vigencia) y `reference_month` (mes correspo
 
 Claude Code se encarga de la arquitectura y el núcleo; Codex, de los adaptadores, tests y carga de datos; agy, de revisar y auditar. Ningún agente revisa su propio PR y ninguno mergea.
 
+Desde el 25/12/2026 el brief público solo dice la regla general (nadie revisa su propio PR y mergean los mantenedores). El reparto entre los agentes de Leo vive en su `context.md`.
+
 ## D-010 Contexto compartido entre agentes (Aceptada; reestructurada el 20/12/2026)
 
 Desde el 20/12/2026, el brief sigue la plantilla fusionada de Leo, que combina sus dos plantillas y se aplica con la skill `context-dump`:
@@ -90,6 +92,8 @@ Desde el 20/12/2026, el brief sigue la plantilla fusionada de Leo, que combina s
 - **El detalle vive en `docs/`** y no se repite en el brief.
 
 Reemplaza la versión anterior, en la que `AGENTS.md` era un brief único de unas 250 líneas y `CLAUDE.md` solo lo importaba.
+
+Desde el 25/12/2026 el brief sirve a cualquier contribuidor del repo. Las reglas de trabajo personales de Leo (su plantilla textual de la 6.1 a la 6.8, la tabla de modelos, los roles entre sus agentes, su flujo de push y el estado de su sesión) pasaron a `context.md`, en la raíz y fuera de git (`.gitignore`). `CLAUDE.md` lo importa con `@context.md` si existe; los otros agentes lo leen cuando se les indica. El brief conserva las 8 secciones y la numeración 6.1 a 6.9, con reglas generales.
 
 Falta configurar agy para que lea `AGENTS.md`. Si se basa en Gemini CLI, tiene una opción para cambiar el nombre del archivo de contexto: verificar el nombre exacto.
 
@@ -187,3 +191,33 @@ El 1 de enero, siete gravámenes se quedan sin período vigente hasta que llegan
 | **B. El export queda como historial y una función pura `resolve(períodos, hoy)` en el sitio elige el valor** | Una sola lógica, con la fecha de quien mira; sirve también para copias viejas (D-015) | Se testea en JS, no en SQL |
 
 Elegida: B. Si ningún período cubre hoy, el sitio muestra "pendiente" con el último valor conocido y su fecha de fin. Los valores `unconfirmed` sin fecha de fin se muestran "a confirmar · consultado el X", y "sin revisar desde X" cuando `captured_at` tiene más de N días. Descartado: exigir un `to` como fecha de revisión (inventa un vencimiento que ninguna norma fija) y hacer fallar el CI por antigüedad (rompe PR ajenos según la fecha).
+
+## D-020 Las notas de la planilla pasan a campos tipados (Aceptada, 25/12/2026)
+
+`procedure_item.note` era texto libre. Ningún script podía consultarlo sin saber de antemano qué buscar, el sitio no podía distinguir una nota que cambia el pago de una aclaración, y las notas internas ("Revisión: R10", "Va en esta columna porque…") llegaban al HTML. De las 85 notas, casi todas repetían alguno de diez motivos.
+
+| Opción | A favor | En contra |
+|---|---|---|
+| **A. Un campo o una tabla por motivo** | Cada motivo tiene su `CHECK` o FK; el sitio arma el texto desde los datos; CI puede afirmar reglas sobre ellos | Más columnas; un motivo nuevo pide un cambio de esquema |
+| B. Una tabla genérica `procedure_item_condition (kind, value, norm, status)` | Un motivo nuevo es un valor más del enum | `value` cambia de significado según `kind`: se pierden las restricciones por tipo y vuelve a ser texto libre |
+| C. Solo `note_kind` y `applies` | Barato | El texto sigue sin poder consultarse |
+
+Elegida: A.
+- **En `procedure_item`:**
+  - `applies` (si el gravamen corresponde al trámite, aparte del estado del monto).
+  - `amount_role` (`minimum`).
+  - `printed_amount` (lo que decía la planilla cuando se corrigió).
+  - `review` (los hallazgos de revisión que respaldan la celda).
+  - `note` + `note_kind` (`condition` o `scope`), solo cuando ningún campo sirve.
+- **En `levy`:** `courts`.
+- **Tablas nuevas:**
+  - `procedure_item_exemption`, que enlaza una celda con las exenciones que muestra.
+  - `procedure_gap`, para los gravámenes que corresponden pero no se muestran (`no_source` o `not_modeled`).
+- **Cambio en `levy_exemption`:** acepta una exención sin artículo, pero solo `unconfirmed`.
+
+Descartados dentro de A:
+- **`same_as` para "Ídem demanda principal":** alcanza con repetir los dos ítems de gravamen, porque lo que se comparte ya es el gravamen.
+- **`replaced_by` para "paga el 1 % del impuesto a las ejecuciones":** es el gravamen `enforcement-tax`.
+- **Una sede por celda:** la sede es un dato del gravamen.
+
+La carga falla si el mismo texto de `note` aparece tres veces o más en una hoja: es la señal de que falta un campo.

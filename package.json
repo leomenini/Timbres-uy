@@ -8,11 +8,17 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "scripts/with-ephemeral-pg.sh node --test \"db/**/*.test.ts\"",
+    "test": "scripts/with-ephemeral-pg.sh node --test \"db/**/*.test.ts\" \"web/**/*.test.ts\" \"harness/**/*.test.ts\"",
+    "harness:ur": "node harness/ur.ts",
     "load": "scripts/with-ephemeral-pg.sh node db/load.ts",
-    "export": "scripts/with-ephemeral-pg.sh node db/export.ts"
+    "export": "scripts/with-ephemeral-pg.sh node db/export.ts",
+    "dev": "astro dev --root web",
+    "build": "astro build --root web",
+    "preview": "astro preview --root web"
   },
   "dependencies": {
+    "astro": "7.5.3",
+    "leaflet": "1.9.4",
     "pg": "8.23.1",
     "yaml": "2.9.1"
   },
@@ -20,5 +26,9 @@
     "@types/node": "24.19.5",
     "@types/pg": "8.23.1",
     "typescript": "7.1.2"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }

@@ -19,6 +19,7 @@ export type Data = {
   exemptions: Row[]
   indices: Row[]
   procedures: Row[]
+  salesAgents: Row[]
 }
 
 // failsafe: every scalar stays a string, so amounts never pass through a float.
@@ -56,6 +57,7 @@ export async function readData(dir: string): Promise<Data> {
     procedures: await readEach(dir, 'procedures', (doc, file) =>
       doc.map((row: Row, i: number) => ({ ...row, sheet: file.slice(0, -'.yaml'.length), position: String(i + 1) })),
     ),
+    salesAgents: await readEach(dir, 'sales-agents', (doc) => doc.agents.map((row: Row) => ({ ...row, agency: doc.agency, evidence: doc.evidence }))),
   }
 }
 
@@ -121,19 +123,30 @@ export async function load(db: pg.ClientBase, data: Data) {
     }
     await insert(db, 'economic_index', row, `indices.yaml ${index.series} ${effective_month}`)
   }
-  for (const { items = [], where, ...procedure } of data.procedures) {
+  for (const { items = [], gaps = [], where, ...procedure } of data.procedures) {
     await insert(db, 'procedure', procedure, where)
-    for (const [i, { levy, exemption, ...item }] of items.entries()) {
-      const row = {
-        ...item,
-        procedure_id: procedure.id,
-        sheet: procedure.sheet,
-        position: String(i + 1),
-        levy_id: levy,
-        exemption_id: exemption,
-      }
-      await insert(db, 'procedure_item', row, `${where} item ${i + 1}`)
+    for (const [i, { levy, exemption, exemptions = [], ...item }] of items.entries()) {
+      const key = { procedure_id: procedure.id, position: String(i + 1) }
+      const at = `${where} item ${i + 1}`
+      const row = { ...item, ...key, sheet: procedure.sheet, levy_id: levy, exemption_id: exemption }
+      await insert(db, 'procedure_item', row, at)
+      for (const id of exemptions) await insert(db, 'procedure_item_exemption', { ...key, exemption_id: id }, at)
     }
+    for (const [i, { levy, ...gap }] of gaps.entries()) {
+      await insert(db, 'procedure_gap', { ...gap, procedure_id: procedure.id, levy_id: levy }, `${where} gap ${i + 1}`)
+    }
+  }
+  for (const { agency, location, evidence, where, ...agent } of data.salesAgents) {
+    const row = {
+      ...agent,
+      agency_id: agency,
+      latitude: location?.latitude,
+      longitude: location?.longitude,
+      location_source: location?.source,
+      location_precision: location?.precision,
+      evidence,
+    }
+    await insert(db, 'sales_agent', row, where)
   }
   const { rows: misplaced } = await db.query(
     `select a.sheet, a.name from procedure a join procedure p on p.sheet = a.sheet
@@ -141,6 +154,13 @@ export async function load(db: pg.ClientBase, data: Data) {
   )
   if (misplaced.length) {
     throw new Error(`procedures/${misplaced[0].sheet}.yaml: added row "${misplaced[0].name}" comes before printed rows`)
+  }
+  // D-020: a note that keeps repeating is a missing field.
+  const { rows: repeated } = await db.query(
+    `select sheet, note, count(*) as n from procedure_item where note is not null group by sheet, note having count(*) >= 3 limit 1`,
+  )
+  if (repeated.length) {
+    throw new Error(`procedures/${repeated[0].sheet}.yaml: note "${repeated[0].note}" repeats ${repeated[0].n} times; model it as a field (D-020)`)
   }
 }
 

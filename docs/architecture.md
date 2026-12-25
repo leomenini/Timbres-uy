@@ -14,6 +14,20 @@ data/*.yaml → Postgres efímero → JSON → build → CDN  ←── navegado
 
 El HTML se arma una vez, al publicar. En cada visita el CDN entrega archivos ya hechos, sin servidor que piense ni base que consultar. Encaja con este proyecto porque los valores cambian 4 o 5 veces por año, el código es abierto (no hay secretos que proteger en el servidor) y cualquiera puede hacer un fork y publicar su instancia.
 
+## El sitio hoy
+
+Astro 7 (D-005), en `web/`, sin framework de componentes: páginas `.astro` y scripts TypeScript que corren en el navegador.
+
+Flujo de datos: `npm run export` escribe `out/data.json`; en el build, `web/src/lib/data.ts` lo lee y arma la lista de trámites, las escalas, las normas y los índices que usan las páginas. `web/src/lib/resolve.ts` elige el valor vigente con la fecha de quien visita (D-019).
+
+| Página | Qué hace |
+|---|---|
+| `/` | Buscador de trámites (`web/src/scripts/search.ts`) con ejemplos, filtros por tipo, organismo y timbre, y pestañas por perfil (Abogados, Escribanos, Público). Cada trámite es una ficha con sus timbres, el monto vigente, la norma, condiciones, exoneraciones y lo que el sitio todavía no muestra. Sin búsqueda, muestra los gráficos de la UR y de la BPC. A la derecha, valores de referencia y un mapa chico de agentes |
+| `/agentes-oficiales/` | Mapa (Leaflet, mosaicos de OpenStreetMap) y lista de agentes oficiales de venta, con filtro por organismo y selector de localidad. Ver `sales-agents.md` |
+| `/sobre/` | Por qué existe el proyecto, a quién sirve y créditos |
+
+El tema claro u oscuro se elige en el navegador. Los montos pendientes se marcan "A confirmar".
+
 ## Alternativas
 
 | | Dónde se arma el HTML | Cuándo se consulta Postgres | Qué queda prendido | Costo típico |
@@ -60,6 +74,19 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 - **Falla ruidosa:** si cambia el formato de una fuente, o una vigencia vence sin valor nuevo, se abre un issue y el sitio marca el valor como `unconfirmed`.
 - **Tests:** cada ciclo pasado documentado en `sources.md` se convierte en un fixture.
 - **Red:** ver "Convenciones de red" en `sources.md`.
+
+### Primer adaptador: UR (25/12/2026)
+
+`harness/ur.ts`, que corre con `npm run harness:ur` y, todos los días a las 13:00 UTC, con `.github/workflows/harness.yml`.
+- **detect:** lee la tabla de `https://www.impo.com.uy/valores` (año del último valor cargado y el siguiente) y toma los meses posteriores al último de `data/indices.yaml`. Las celdas vacías (`$` solo) se saltean.
+- **fetch:** baja el decreto de cada mes con `?json=true`, lo guarda en `harness/fixtures/impo/` y anota su sha256 en `manifest.tsv`.
+- **validate:**
+  - El título del decreto tiene que ser de UR. Si IMPO devuelve su página de login, falla.
+  - El mes que nombra el título (el "correspondiente") tiene que ser el anterior al mes de vigencia: es la trampa de la UR.
+  - El valor tiene que tener formato de monto.
+  - Después, el workflow corre `npm test` y `npm run export`.
+- **PR:** el workflow abre la rama `harness/ur-AAAA-MM` y un PR con la tabla de evidencia (mes, valor, decreto, hash). Nunca mergea.
+- **Todavía no:** la banda de variación respecto del mes anterior, el issue cuando una vigencia vence sin valor nuevo, y los otros adaptadores. Los PR que abre `GITHUB_TOKEN` no disparan `ci.yml`; por eso el workflow valida antes de abrirlo. Hace falta habilitar "Allow GitHub Actions to create and approve pull requests" en el repo.
 
 ## Por qué la base "puede ser lenta" y cómo lo evita lo estático
 

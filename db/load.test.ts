@@ -82,7 +82,7 @@ test('procedures take their sheet from the file name and their order from the fi
   try {
     await cp('data', dir, { recursive: true })
     await mkdir(join(dir, 'procedures'), { recursive: true })
-    const sheet = '- id: a\n  name: A\n  items:\n    - { heading: court-fee, levy: court-fee }\n    - { heading: court-tax, note: Ídem }\n- id: b\n  name: B\n  items:\n    - { heading: vicesima, note: x }\n'
+    const sheet = '- id: a\n  name: A\n  items:\n    - { heading: court-fee, levy: court-fee }\n    - { heading: court-tax, levy: court-tax, note: Ídem, note_kind: scope }\n- id: b\n  name: B\n  items:\n    - { heading: vicesima, levy: vicesima }\n'
     await writeFile(join(dir, 'procedures', 'lawyers.yaml'), sheet)
     await db.query('begin')
     await load(db, await readData(dir))
@@ -95,8 +95,8 @@ test('procedures take their sheet from the file name and their order from the fi
       rows.map((r) => [r.id, r.sheet, r.position, r.item, r.levy_id, r.note]),
       [
         ['a', 'lawyers', 1, 1, 'court-fee', null],
-        ['a', 'lawyers', 1, 2, null, 'Ídem'],
-        ['b', 'lawyers', 2, 1, null, 'x'],
+        ['a', 'lawyers', 1, 2, 'court-tax', 'Ídem'],
+        ['b', 'lawyers', 2, 1, 'vicesima', null],
       ],
     )
   } finally {
@@ -187,3 +187,58 @@ test('evidence without an http(s) url is rejected', () =>
 
 test('a norm without an http(s) url is rejected', () =>
   assert.rejects(loadAndRollback({ ...data, norms: [...data.norms, { ...data.norms[0], id: 'test', url: 'data:text/html,x' }] }), /domain web_url/))
+
+const withAgent = (extra: object): Data => ({
+  ...data,
+  salesAgents: [...data.salesAgents, { id: 'test-agent', agency: 'cjppu', name: 'Test', address: 'Calle 1', locality: 'Montevideo', department: 'Montevideo', evidence: { url: 'https://example.org' }, where: 'test', ...extra }],
+})
+
+test('a sales agent located outside Uruguay is rejected', () =>
+  assert.rejects(loadAndRollback(withAgent({ location: { latitude: '-12.0', longitude: '-77.0', source: 'nominatim', precision: 'exact' } })), /check constraint/))
+
+test('a sales agent location without its source is rejected', () =>
+  assert.rejects(loadAndRollback(withAgent({ location: { latitude: '-34.9', longitude: '-56.2' } })), /check constraint/))
+
+const withItem = (extra: object, at = 0, d = data): Data => ({
+  ...d,
+  procedures: d.procedures.map((p, i) => i === at ? { ...p, items: [{ ...p.items[0], ...extra }, ...p.items.slice(1)] } : p),
+})
+
+test('typed cell fields load', () =>
+  loadAndRollback(withItem({ applies: 'unconfirmed', amount_role: 'minimum', printed_amount: '170', review: ['R1', 'R12'], note: 'x', note_kind: 'condition', exemptions: ['exemption-notaries-cjppu-general-filing'] })))
+
+test('a note without its kind, or a kind without a note, is rejected', async () => {
+  await assert.rejects(loadAndRollback(withItem({ note: 'x' })), /check constraint/)
+  await assert.rejects(loadAndRollback(withItem({ note_kind: 'scope' })), /check constraint/)
+})
+
+test('a cell without a levy or an exemption is rejected', () =>
+  assert.rejects(loadAndRollback(withItem({ levy: undefined, note: 'x', note_kind: 'scope' })), /check constraint/))
+
+test('a review that is not a finding id is rejected', () =>
+  assert.rejects(loadAndRollback(withItem({ review: ['R1', 'see docs'] })), /check constraint/))
+
+test('a cell exemption must exist', () =>
+  assert.rejects(loadAndRollback(withItem({ exemptions: ['nope'] })), /foreign key/))
+
+test('a note repeated in three cells is rejected', () =>
+  assert.rejects(loadAndRollback([0, 1, 2].reduce((d, at) => withItem({ note: 'same', note_kind: 'scope' }, at, d), data)), /repeats 3 times/))
+
+test('a gap needs a known reason', async () => {
+  const withGap = (gap: object): Data => ({ ...data, procedures: data.procedures.map((p, i) => i ? p : { ...p, gaps: [gap] }) })
+  await loadAndRollback(withGap({ reason: 'not_modeled', description: 'x' }))
+  await assert.rejects(loadAndRollback(withGap({ reason: 'later', description: 'x' })), /check constraint/)
+})
+
+test('an exemption without an article loads only unconfirmed', async () => {
+  const exemption = data.exemptions.find((e) => e.status === 'verified')!
+  const withExemption = (extra: object): Data => ({ ...data, exemptions: [...data.exemptions, { ...exemption, id: 'test', norm: undefined, article: undefined, ...extra }] })
+  await assert.rejects(loadAndRollback(withExemption({})), /check constraint/)
+  await loadAndRollback(withExemption({ status: 'unconfirmed' }))
+})
+
+test('an unknown court is rejected', () =>
+  assert.rejects(loadAndRollback({ ...data, levies: data.levies.map((l, i) => i ? l : { ...l, courts: ['family-court'] }) }), /check constraint/))
+
+test('a procedure description must be 20 to 400 characters', () =>
+  assert.rejects(loadAndRollback({ ...data, procedures: data.procedures.map((p, i) => i ? p : { ...p, description: 'corta' }) }), /check constraint/))

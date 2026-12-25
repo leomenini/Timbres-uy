@@ -1,0 +1,77 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
+import '../styles/site.css';
+import { generated } from '../lib/data.ts';
+
+import { PROFILE } from '../lib/data.ts';
+
+const { title, home = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const tabs = [['', 'Todos'], ...Object.entries(PROFILE)];
+const pages = [['agentes-oficiales/', 'Agentes oficiales'], ['sobre/', 'Sobre nosotros']];
+---
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title ? `${title} · Timbres UY` : 'Timbres UY'}</title>
+  <meta name="description" content="Qué timbres lleva cada trámite en Uruguay y cuánto cuestan hoy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script is:inline>
+    (() => {
+      const dark = matchMedia('(prefers-color-scheme: dark)');
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch {}
+      const set = t => (document.documentElement.dataset.theme = t);
+      set(saved ?? (dark.matches ? 'dark' : 'light'));
+      dark.addEventListener('change', e => { try { if (localStorage.getItem('theme')) return; } catch {} set(e.matches ? 'dark' : 'light'); });
+      document.documentElement.dataset.view = /[?&](q|perfil|cat|agency|stamp)=|#p-/.test(location.search + location.hash) ? 'portal' : 'landing';
+      window.toggleTheme = () => {
+        const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        set(t);
+        try { localStorage.setItem('theme', t); } catch {}
+      };
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href={base} class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v17M8 20h8M4 7h16M4 7l-2.5 6h5zM20 7l-2.5 6h5zM1.5 13a2.5 2.5 0 0 0 5 0M17.5 13a2.5 2.5 0 0 0 5 0"/></svg>
+        </span>
+        <span class="brand-name">Timbres UY</span>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        {tabs.map(([v, t]) => <a class="nav-tab" href={`${base}?perfil=${v}`} data-profile={v}>{t}</a>)}
+        {pages.map(([href, t]) => <a class="nav-tab nav-page" href={`${base}${href}`} aria-current={title === t ? 'page' : undefined}>{t}</a>)}
+      </nav>
+      <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="page-menu" aria-label="Más secciones"
+        onclick="const m = document.getElementById('page-menu'); m.hidden = !m.hidden; this.setAttribute('aria-expanded', String(!m.hidden))">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div id="page-menu" class="page-menu" hidden>
+        {pages.map(([href, t]) => <a href={`${base}${href}`} aria-current={title === t ? 'page' : undefined}>{t}</a>)}
+      </div>
+      <button type="button" class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class:list={["wrap main", { home }]}>
+    <slot />
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>Este sitio no es una fuente oficial.</strong> Los montos son orientativos; antes de usarlos, verificá la fuente oficial vinculada a cada monto. Valores al {generated}.</p>
+      <p>Basado en Timbres UY — <a href="https://github.com/leomenini/Timbres-uy">https://github.com/leomenini/Timbres-uy</a>. Código bajo AGPL-3.0. Datos bajo la Licencia de Datos Abiertos – Uruguay. Relevamiento iniciado por Kiosco Orión.</p>
+    </div>
+  </footer>
+</body>
+</html>

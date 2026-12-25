@@ -228,7 +228,7 @@ Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8
 **Lo que se sabe por la investigación:**
 - El 2º semestre usa la UR vigente en junio ($ 1.921,36) y el 1er semestre la vigente en diciembre ($ 1.841,56 en 2026).
 - Montepío del 2º semestre 2026: 0,5 UR $ 183, 1 UR $ 365, 2 UR $ 730, 6 UR $ 2.191 y 12 UR $ 4.381.
-- **Revisar el de 6 UR:** con $ 1.921,36 da $ 2.190,35, así que hay que confirmar si la tabla dice 2.190 o 2.191 y por qué.
+- **El de 6 UR (resuelto el 25/12/2026):** la tabla pública de la Caja ("Datos para la aportación") dice $ 2.191, porque primero redondea el honorario hacia arriba ($ 11.529) y después aplica el 19 %. Los montos de 0,5, 1, 2, 6 y 12 UR del 2º semestre quedaron `verified` con esa tabla.
 
 **Plan B si la página bloquea:** cálculo propio, $M = \mathrm{round}(0{,}19 \cdot n_{UR} \cdot UR_{\text{vig}})$, con estado `unconfirmed`, más contraste con la AEU.
 

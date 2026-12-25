@@ -172,6 +172,7 @@
   basis: { norm: law-16134, article: "87" }
   adjustment_period: annual
   heading: court-tax
+  courts: [peace-court]
 
 - id: court-tax-no-estimate
   name: Impuesto judicial, asuntos sin estimación pecuniaria, Suprema Corte, Tribunales de Apelaciones y Juzgados Letrados
@@ -180,6 +181,7 @@
   basis: { norm: law-16134, article: "87" }
   adjustment_period: annual
   heading: court-tax
+  courts: [supreme-court, appeals-court, first-instance-court]
 
 - id: court-tax-rent-demand
   name: Impuesto judicial, intimación de pago de alquileres

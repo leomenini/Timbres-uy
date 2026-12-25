@@ -70,3 +70,16 @@ test('sheets keep printed rows first, then added rows', async () => {
     assert.deepEqual(origins, [...origins].sort((a: string, b: string) => (a === b ? 0 : a === 'printed' ? -1 : 1)))
   }
 })
+
+test('cells carry their typed fields and rows their gaps (D-020)', async () => {
+  const { sheets, levies } = await exportData(db)
+  const row = (sheet: string, id: string) => sheets.find((s: any) => s.sheet === sheet).rows.find((r: any) => r.id === id)
+  const stamp = row('lawyers', 'ld-main-lawsuit').cells.find((c: any) => c.heading === 'professional-stamp')
+  assert.deepEqual([stamp.applies, stamp.exemptions], ['verified', ['exemption-notaries-cjppu-general-filing']])
+  assert.equal(row('lawyers', 'add-ld-criminal-proceedings').cells.find((c: any) => c.heading === 'professional-stamp').applies, 'unconfirmed')
+  assert.equal(row('public', 'pub-medical-prescriptions').cells[0].printed_amount, '170.00')
+  assert.deepEqual(row('notaries', 'not-registry-urgent').gaps, [{ levy: null, reason: 'no_source', description: 'Tasa registral', review: ['R12'] }])
+  const vicesima = levies.find((l: any) => l.id === 'vicesima')
+  assert.equal(vicesima.exemptions.find((e: any) => e.id === 'exemption-notaries-vicesima').status, 'unconfirmed')
+  assert.deepEqual(levies.find((l: any) => l.id === 'court-tax-no-estimate-peace-court').courts, ['peace-court'])
+})

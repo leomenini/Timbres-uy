@@ -1,0 +1,41 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
+import Base from '../../layouts/Base.astro';
+import { ICON, STATUS } from '../../lib/status.ts';
+
+const repo = 'https://github.com/leomenini/Timbres-uy';
+---
+<Base title="Sobre nosotros">
+  <article class="about">
+    <h1>Sobre nosotros</h1>
+    <p>Timbres UY reúne en un solo lugar qué timbres lleva cada trámite en Uruguay (profesionales, notariales, judiciales y registrales), cuánto cuestan hoy y qué norma los fija.</p>
+
+    <h2>Por qué existe</h2>
+    <p>La información es pública, pero está repartida entre leyes, decretos, circulares del Poder Judicial y tablas de cada caja. Encontrar el monto vigente obliga a buscarlo de nuevo cada vez, y las respuestas rápidas de buscadores o asistentes de inteligencia artificial pueden mezclar valores viejos o directamente inventarlos. Este sitio junta esa información, la cita y la mantiene al día, para que cualquiera pueda consultarla y confiar en ella.</p>
+    <p>Es un sitio informativo pensado para gestores profesionales, agentes oficiales de venta de timbres, abogados, escribanos y cualquier persona que tenga que hacer un trámite. También sirve para responder rápido detrás de un mostrador, pero ese no es su fin principal.</p>
+
+    <h2>Créditos</h2>
+    <p>El proyecto nació en <a href={`${import.meta.env.BASE_URL}agentes-oficiales/?agente=caja-notarial-kiosco-orion-montevideo`}>Kiosco Orión</a>, agente oficial de venta de timbres, que inició el relevamiento a partir de su hoja impresa y lo comparte como código abierto.</p>
+
+    <h2 id="fuentes">De dónde salen los montos</h2>
+    <p>Cada monto se respalda en la norma que crea el tributo y en la que fija su valor, con su fecha de vigencia. Usamos solo fuentes oficiales:</p>
+    <ul>
+      <li>IMPO (leyes y decretos)</li>
+      <li>Circulares del Poder Judicial</li>
+      <li>Decretos publicados por Presidencia</li>
+      <li>DGI, Caja Notarial y BPS</li>
+    </ul>
+    <p class="legend">
+      <span>Los montos sin marca están confirmados con norma oficial.</span>
+      <span><Fragment set:html={ICON.pending} />{STATUS.pending}: falta la norma oficial o que se publique el valor vigente.</span>
+    </p>
+    <p>Cuando un valor cambia, la actualización se revisa en público, con el documento oficial como evidencia.</p>
+
+    <h2>No es una fuente oficial</h2>
+    <p>Los montos son orientativos. Antes de pagar o presentar un escrito, verificá la fuente oficial.</p>
+
+    <h2>Código abierto</h2>
+    <p>El código está bajo AGPL-3.0 y los datos bajo la Licencia de Datos Abiertos – Uruguay. Todo está en <a href={repo}>GitHub</a>. Si encontrás un monto desactualizado, abrí un issue con el enlace a la fuente oficial.</p>
+  </article>
+</Base>

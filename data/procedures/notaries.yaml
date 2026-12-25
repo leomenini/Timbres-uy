@@ -1,5 +1,6 @@
 - id: not-act-1
   name: "Carta poder motos"
+  description: "Documento con el que el dueño de una moto autoriza a otra persona a hacer trámites en su nombre, con la firma certificada por escribano."
   section: acts
   reference: "2F"
   items:
@@ -7,6 +8,7 @@
 
 - id: not-act-2
   name: "Carta poder automotor"
+  description: "Documento con el que el dueño de un vehículo autoriza a otra persona a hacer trámites en su nombre, con la firma certificada por escribano."
   section: acts
   reference: "2F"
   items:
@@ -14,6 +16,7 @@
 
 - id: not-act-3
   name: "Certificado carta poder BPS, máx. 30 UR"
+  description: "Certificación notarial de una carta poder para cobrar prestaciones del BPS, en los casos de menor monto."
   section: acts
   reference: "I"
   items:
@@ -21,6 +24,7 @@
 
 - id: not-act-4
   name: "Certificado carta poder BPS y entes"
+  description: "Certificación notarial de una carta poder para trámites ante el BPS y otros organismos."
   section: acts
   reference: "6B"
   items:
@@ -28,6 +32,7 @@
 
 - id: not-act-5
   name: "Certificado de firma persona física y jurídica, y bienes"
+  description: "El escribano certifica que una firma es de quien dice ser, en documentos de personas, empresas o sobre bienes."
   section: acts
   reference: "6D-6E"
   items:
@@ -35,6 +40,7 @@
 
 - id: not-act-6
   name: "Certificado de firma prenda de automotores"
+  description: "Certificación de firmas en el contrato de prenda de un vehículo, por ejemplo al comprarlo financiado."
   section: acts
   reference: "20C"
   items:
@@ -42,6 +48,8 @@
 
 - id: not-act-7
   name: "Título de motos"
+  description: "Documento notarial para transferir la propiedad de una moto, como en una compraventa."
+  aliases: [compraventa]
   section: acts
   reference: "20N"
   items:
@@ -49,6 +57,8 @@
 
 - id: not-act-8
   name: "Título automotor (valor menor a 200 UR)"
+  description: "Documento notarial para transferir la propiedad de un vehículo de menor valor, como en una compraventa."
+  aliases: [compraventa]
   section: acts
   reference: "20Ñ"
   items:
@@ -56,6 +66,8 @@
 
 - id: not-act-9
   name: "Título automotor (valor entre 201 y 400 UR)"
+  description: "Documento notarial para transferir la propiedad de un vehículo de valor intermedio, como en una compraventa."
+  aliases: [compraventa]
   section: acts
   reference: "20Ñ"
   items:
@@ -63,6 +75,8 @@
 
 - id: not-act-10
   name: "Título automotor (valor superior a 401 UR)"
+  description: "Documento notarial para transferir la propiedad de un vehículo de mayor valor, como en una compraventa."
+  aliases: [compraventa]
   section: acts
   reference: "20Ñ"
   items:
@@ -70,6 +84,8 @@
 
 - id: not-act-11
   name: "Título automotor"
+  description: "Documento notarial para transferir la propiedad de un vehículo, como en una compraventa."
+  aliases: [compraventa]
   section: acts
   reference: "1-II-A"
   items:
@@ -77,6 +93,7 @@
 
 - id: not-act-12
   name: "Testimonio por exhibición (2 fojas)"
+  description: "Copia de un documento que el escribano certifica como fiel al original que le exhiben. El costo depende de la cantidad de fojas."
   section: acts
   reference: "8"
   items:
@@ -180,163 +197,202 @@
 
 - id: not-registry-single-fee
   name: Tasa única (certificado común)
+  description: "Certificado común que emiten los registros públicos sobre la situación de un bien o una persona."
   section: registry
-  items:
-    - { heading: stamp, note: "Tasa registral (sin norma oficial identificada). Revisión: R12" }
+  gaps:
+    - { reason: no_source, description: Tasa registral, review: [R12] }
 
 - id: not-registry-document
   name: Documento (inscripción)
+  description: "Inscripción de un documento en un registro público, por ejemplo una compraventa de inmueble."
   section: registry
-  items:
-    - { heading: stamp, note: "Tasa registral (sin norma oficial identificada). Revisión: R12" }
+  gaps:
+    - { reason: no_source, description: Tasa registral, review: [R12] }
 
 - id: not-registry-extension
   name: Ampliación
+  description: "Pedido para ampliar un certificado registral ya emitido a otros datos o fechas."
   section: registry
-  items:
-    - { heading: stamp, note: "Tasa registral (sin norma oficial identificada). Revisión: R12" }
+  gaps:
+    - { reason: no_source, description: Tasa registral, review: [R12] }
 
 - id: not-registry-urgent
   name: Urgentísimo
+  description: "Certificado registral en trámite urgente, entregado en menos tiempo."
   section: registry
-  items:
-    - { heading: stamp, note: "Tasa registral (sin norma oficial identificada). Revisión: R12" }
+  gaps:
+    - { reason: no_source, description: Tasa registral, review: [R12] }
 
 - id: not-professional-itp
   name: Pago de ITP (declaración jurada)
+  description: "Declaración jurada del impuesto a las transmisiones patrimoniales, que se presenta al comprar o vender un inmueble."
   section: professional
   items:
     - { heading: stamp, levy: cjppu-tax-return-filing }
 
 - id: not-professional-lawyer-signature
   name: Firma de abogado
+  description: "Timbre que lleva un escrito cuando lo firma un abogado."
   section: professional
   items:
     - { heading: stamp, levy: cjppu-court-filing }
 
 - id: not-professional-vicesima
   name: Vicésima
+  description: "Aporte a la Caja de Profesionales que se paga en los escritos judiciales de procesos contenciosos."
   section: professional
   items:
     - { heading: stamp, levy: vicesima }
 
 - id: not-professional-books
   name: Libros
+  description: "Rúbrica de los libros de comercio de una empresa, como el diario o el de inventarios."
   section: professional
   items:
     - { heading: stamp, levy: cjppu-commerce-books }
 
 - id: not-judicial-hearing
   name: Audiencia
+  description: "Audiencia en un juicio en la que interviene un escribano."
   section: judicial
-  items:
-    - { heading: stamp, note: Impuesto judicial }
+  gaps:
+    - { reason: not_modeled, description: Impuesto judicial }
 
 - id: not-judicial-conciliation
   name: Conciliación
+  description: "Instancia en la que las partes intentan un acuerdo ante el juez, con intervención de escribano."
   section: judicial
   items:
-    - { heading: stamp, note: Tasa judicial }
+    - { heading: stamp, levy: court-fee }
 
 - id: not-judicial-court-fee
   name: Tasa judicial
+  description: "Tasa del Poder Judicial que se paga por los escritos presentados ante los juzgados."
   section: judicial
   items:
     - { heading: stamp, levy: court-fee }
 
 - id: not-judicial-family-court
   name: Letrado de Familia
+  description: "Escritos presentados ante un Juzgado Letrado de Familia."
   section: judicial
   items:
     - { heading: stamp, levy: court-tax-no-estimate }
 
 - id: not-judicial-peace-court
   name: Juzgado de Paz
+  description: "Escritos presentados ante un Juzgado de Paz."
   section: judicial
   items:
     - { heading: stamp, levy: court-tax-no-estimate-peace-court }
 
 - id: not-judicial-legalizations
   name: Legalizaciones (solo pago electrónico)
+  description: "El Poder Judicial certifica la firma de un escribano para que el documento valga en el exterior o ante otros organismos."
   section: judicial
   items:
-    - { heading: stamp, levy: wills-and-legalizations-stamp, note: "Revisión: R2" }
+    - { heading: stamp, levy: wills-and-legalizations-stamp, review: [R2] }
 
 - id: add-not-will
   name: Testamento (otorgamiento)
+  description: "El escribano redacta y autoriza el testamento en el que una persona dispone de sus bienes para después de su muerte."
   section: acts
   reference: "3"
   origin: added
   items:
-    - { heading: montepio, levy: notarial-montepio, quantity: 12, note: "Es el mínimo del arancel: el escribano fija el honorario dentro de un rango. El timbre de Testamentos va en la fila siguiente" }
+    - { heading: montepio, levy: notarial-montepio, quantity: 12, amount_role: minimum }
 
 - id: add-not-will-registry-certificate
   name: Certificado del Registro de Testamentos
+  description: "Certificado que informa si una persona fallecida dejó testamento registrado."
   section: acts
   origin: added
   items:
-    - { heading: stamp, levy: wills-and-legalizations-stamp, note: La ley grava cada información o legalización. Las inscripciones no están cargadas }
+    - { heading: stamp, levy: wills-and-legalizations-stamp, note: Se paga por cada información o legalización, note_kind: condition }
+  gaps:
+    - { reason: not_modeled, description: Inscripciones }
 
 - id: add-not-power-of-attorney
   name: Poder general o especial (escritura pública)
+  description: "Escritura con la que una persona autoriza a otra a actuar en su nombre, en general o para actos determinados."
   section: acts
   reference: "2F"
   origin: added
   items:
-    - { heading: montepio, levy: notarial-montepio, quantity: 12, note: Sin inscripción en DGR ni Fondo Gremial (no están cargados) }
+    - { heading: montepio, levy: notarial-montepio, quantity: 12 }
+  gaps:
+    - { reason: not_modeled, description: Inscripción en DGR }
+    - { reason: not_modeled, description: Fondo Gremial }
 
 - id: add-not-reciprocal-mandates
   name: Mandatos recíprocos
+  description: "Escritura en la que dos personas, en general cónyuges o concubinos, se autorizan mutuamente a actuar una por la otra."
   section: acts
   reference: "2F"
   origin: added
   items:
-    - { heading: montepio, levy: notarial-montepio, quantity: 18, note: "Honorario de poder más 50 %" }
+    - { heading: montepio, levy: notarial-montepio, quantity: 18, note: "Honorario de poder más 50 %", note_kind: scope }
 
 - id: add-not-marriage-agreements
   name: Capitulaciones matrimoniales
+  description: "Acuerdo sobre cómo se manejan los bienes del matrimonio, firmado ante escribano antes o después de casarse."
   section: acts
   reference: "2B"
   origin: added
   items:
-    - { heading: montepio, levy: notarial-montepio, quantity: 12, note: Sin DGR ni Fondo Gremial (no están cargados) }
+    - { heading: montepio, levy: notarial-montepio, quantity: 12 }
+  gaps:
+    - { reason: not_modeled, description: Inscripción en DGR }
+    - { reason: not_modeled, description: Fondo Gremial }
 
 - id: add-not-family-home
   name: Constitución de bien de familia
+  description: "Escritura que protege una vivienda familiar para que no pueda embargarse ni venderse libremente."
   section: acts
   reference: "2C"
   origin: added
   items:
-    - { heading: montepio, levy: notarial-montepio, quantity: 12, note: Sin DGR ni Fondo Gremial (no están cargados) }
+    - { heading: montepio, levy: notarial-montepio, quantity: 12 }
+  gaps:
+    - { reason: not_modeled, description: Inscripción en DGR }
+    - { reason: not_modeled, description: Fondo Gremial }
 
 - id: add-not-notarial-record
   name: Acta notarial (comprobación, protesto, intimación, inventario, sorteo)
+  description: "Documento en el que el escribano deja constancia de hechos que presencia, como un protesto, una intimación o un sorteo."
   section: acts
   reference: "11"
   origin: added
   items:
-    - { heading: montepio, levy: notarial-montepio, quantity: 6, note: "Es el mínimo del arancel: el escribano puede cobrar más" }
+    - { heading: montepio, levy: notarial-montepio, quantity: 6, amount_role: minimum }
 
 - id: add-not-private-document-protocolization
   name: Protocolización de documento privado (hasta 10 fojas)
+  description: "El escribano incorpora un documento privado a su protocolo, para que quede guardado y se puedan expedir copias."
   section: acts
   reference: "10A"
   origin: added
   items:
-    - { heading: montepio, levy: notarial-montepio, quantity: 6, note: Cada foja siguiente suma aparte. Exentas las protocolizaciones preceptivas de automotores (10 C) y la constitución de SAS por el mismo escribano que certificó las firmas (10 E) }
+    - { heading: montepio, levy: notarial-montepio, quantity: 6, note: "Cada foja siguiente suma aparte. Exentas las protocolizaciones preceptivas de automotores (10 C) y la constitución de SAS por el mismo escribano que certificó las firmas (10 E)", note_kind: condition }
 
 - id: add-not-trust-signature-certification
   name: Fideicomiso, solo certificación de firmas (mínimo)
+  description: "Certificación de las firmas de un contrato de fideicomiso, sin que el escribano lo redacte por escritura."
   section: acts
   reference: "20U, 18"
   origin: added
   items:
-    - { heading: montepio, levy: notarial-montepio, quantity: 40, note: Es el mínimo. Por encima rige un porcentaje con tope. Por escritura es otro arancel y no está cargado }
+    - { heading: montepio, levy: notarial-montepio, quantity: 40, amount_role: minimum, note: Por encima del mínimo rige un porcentaje con tope, note_kind: condition }
+  gaps:
+    - { reason: not_modeled, description: Arancel por escritura }
 
 - id: add-not-mortgage-release
   name: Carta de pago de hipoteca (monto menor a 350 UR)
+  description: "Documento con el que el acreedor declara pagada la deuda y se cancela la hipoteca sobre un inmueble."
   section: acts
   reference: "20M"
   origin: added
   items:
-    - { heading: montepio, levy: notarial-montepio, quantity: 6, note: Sin la inscripción de la cancelación en DGR (no está cargada) }
+    - { heading: montepio, levy: notarial-montepio, quantity: 6 }
+  gaps:
+    - { reason: not_modeled, description: Inscripción de la cancelación en DGR }

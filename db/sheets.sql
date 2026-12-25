@@ -14,7 +14,7 @@ with index_period as (
 ),
 cell_kind as (
   select pi.*, case
-    when pi.levy_id is null then case when pi.exemption_id is not null then 'exemption' else 'note' end
+    when pi.levy_id is null then 'exemption'
     when pi.quantity is not null and exists (select 1 from levy_rate r where r.levy_id = pi.levy_id and r.base_series is not null) then 'quantity'
     when exists (select 1 from levy_amount a where a.levy_id = pi.levy_id and a.quantity is null) then 'amount'
     when exists (select 1 from levy_bracket b where b.levy_id = pi.levy_id) then 'scale'
@@ -68,7 +68,10 @@ period as (
 cell as (
   select c.procedure_id, c.position, json_build_object(
     'heading', c.heading, 'kind', c.kind, 'levy', c.levy_id, 'quantity', c.quantity::text,
-    'note', c.note, 'exemption', c.exemption_id,
+    'note', c.note, 'note_kind', c.note_kind, 'exemption', c.exemption_id,
+    'applies', c.applies, 'amount_role', c.amount_role, 'printed_amount', c.printed_amount::text, 'review', c.review,
+    'exemptions', coalesce((select json_agg(e.exemption_id order by e.exemption_id) from procedure_item_exemption e
+                            where e.procedure_id = c.procedure_id and e.position = c.position), '[]'),
     'periods', coalesce((select json_agg(p.j order by p.start) from period p
                          where p.procedure_id = c.procedure_id and p.position = c.position), '[]')
   ) as j
@@ -79,8 +82,10 @@ select json_agg(json_build_object(
   'headings', (select json_agg(json_build_object('heading', h.heading, 'label', h.label) order by h.position)
                from sheet_heading h where h.sheet = s.sheet),
   'rows', (select json_agg(json_build_object(
-             'id', p.id, 'name', p.name, 'section', p.section, 'reference', p.reference, 'origin', p.origin,
-             'cells', coalesce((select json_agg(c.j order by c.position) from cell c where c.procedure_id = p.id), '[]')
+             'id', p.id, 'name', p.name, 'description', p.description, 'aliases', p.aliases, 'section', p.section, 'reference', p.reference, 'origin', p.origin,
+             'cells', coalesce((select json_agg(c.j order by c.position) from cell c where c.procedure_id = p.id), '[]'),
+             'gaps', coalesce((select json_agg(json_build_object('levy', g.levy_id, 'reason', g.reason, 'description', g.description, 'review', g.review)
+                               order by g.description) from procedure_gap g where g.procedure_id = p.id), '[]')
            ) order by p.position)
            from procedure p where p.sheet = s.sheet)
 ) order by s.sheet) as sheets
