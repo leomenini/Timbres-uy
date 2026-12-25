@@ -48,6 +48,7 @@ const tabs = [['', 'Todos'], ...Object.entries(PROFILE)];
       </a>
       <nav class="nav" aria-label="Secciones">
         {tabs.map(([v, t]) => <a class="nav-tab" href={`${base}?perfil=${v}`} data-profile={v}>{t}</a>)}
+        <a class="nav-tab" href={`${base}donde-comprar/`} aria-current={title === 'Dónde comprar' ? 'page' : undefined}>Dónde comprar</a>
         <a class="nav-tab" href={`${base}sobre/`} aria-current={title === 'Sobre nosotros' ? 'page' : undefined}>Sobre nosotros</a>
       </nav>
       <button type="button" class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro">

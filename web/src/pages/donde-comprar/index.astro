@@ -1,0 +1,46 @@
+---
+// SPDX-License-Identifier: AGPL-3.0-only
+// Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
+import Base from '../../layouts/Base.astro';
+import { places, agentCounts, AGENCY } from '../../lib/data.ts';
+import { pinStyle } from '../../scripts/map.ts';
+
+const mapAgencies = Object.keys(agentCounts).filter(a => agentCounts[a]);
+const siteData = JSON.stringify({ places, agencyNames: AGENCY });
+---
+<Base title="Dónde comprar">
+  <section class="map-page" aria-labelledby="map-title">
+    <h1 id="map-title">Dónde comprar</h1>
+    <p class="hint">Agentes oficiales de venta de timbres. Listas de cada caja; ubicación con OpenStreetMap (Nominatim), algunas son aproximadas.</p>
+    <fieldset class="map-checks">
+      <legend class="sr">Caja</legend>
+      {mapAgencies.map(a => <label class="check"><input type="checkbox" name="caja" value={a}><span class="pin" style={`background:${pinStyle([a])}`}></span><span>{AGENCY[a]}<span class="n">{agentCounts[a]}</span></span></label>)}
+    </fieldset>
+    <input type="search" id="map-q" class="map-q" autocomplete="off" placeholder="Buscar por localidad o dirección" aria-label="Buscar agentes por localidad o dirección">
+    <div id="map" class="map" role="region" aria-label="Mapa de agentes de venta"></div>
+    <p id="map-count" class="count" aria-live="polite"></p>
+    <ul id="agents" class="agent-list"></ul>
+  </section>
+  <script type="application/json" id="site-data" set:html={siteData} />
+  <script>
+    import L from 'leaflet';
+    import 'leaflet/dist/leaflet.css';
+    import { mountMap } from '../../scripts/map.ts';
+    import { esc, payload } from '../../scripts/ui.ts';
+
+    const { places, agencyNames } = payload<{ places: any[]; agencyNames: Record<string, string> }>('site-data');
+    const { filter } = mountMap(L, document.getElementById('map')!, places, agencyNames);
+    const input = document.getElementById('map-q') as HTMLInputElement, list = document.getElementById('agents')!, count = document.getElementById('map-count')!;
+    const boxes = [...document.querySelectorAll<HTMLInputElement>('input[name=caja]')];
+    const preset = new URLSearchParams(location.search).get('caja');
+    for (const b of boxes) b.checked = b.value === preset;
+    const apply = () => {
+      const hits = filter(boxes.filter(b => b.checked).map(b => b.value), input.value);
+      count.textContent = `${hits.length} ${hits.length === 1 ? 'agente' : 'agentes'}`;
+      list.innerHTML = hits.map(a => `<li><strong>${esc(a.name)}</strong>${esc(a.address)}<span class="muted">${esc(agencyNames[a.agency])}${a.precision === 'exact' ? '' : ' · ubicación aproximada'}</span></li>`).join('');
+    };
+    input.addEventListener('input', apply);
+    boxes.forEach(b => b.addEventListener('change', apply));
+    apply();
+  </script>
+</Base>

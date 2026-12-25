@@ -8,7 +8,7 @@ export { esc };
 export const payload = <T>(id: string): T => JSON.parse(document.getElementById(id)!.textContent!);
 
 export type Proc = { id: string; name: string; title: string; sheet: string; cat: string; agencies: string[]; stamps: string[]; key: string; lines: Line[]; gaps: Gap[]; variants?: { label: string; lines: Line[] }[] };
-export type Ctx = { scales: Scales; titles: Record<string, string>; legal: Record<string, Legal>; profiles: Record<string, string>; cats: Record<string, string>; indices: Series[]; d: string };
+export type Ctx = { scales: Scales; titles: Record<string, string>; legal: Record<string, Legal>; profiles: Record<string, string>; cats: Record<string, string>; indices: Series[]; agencyNames: Record<string, string>; mapAgencies: string[]; base: string; d: string };
 
 const icon = (pending?: boolean, text = STATUS.pending) => pending ? `<span class="st-wrap">${ICON.pending}<span class="st-text">${text}</span></span>` : '';
 const chevron = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
@@ -23,12 +23,20 @@ function scaleTable(levy: string, c: Ctx, v: View) {
   return `<table class="scale">${bs.length ? '<thead><tr><th>Monto del asunto ($)</th><th>Importe</th></tr></thead>' : ''}<tbody>${rows.join('')}</tbody></table>`;
 }
 
+function agencyTag(l: Line, c: Ctx) {
+  if (!l.agency) return '';
+  const name = esc(c.agencyNames[l.agency] ?? l.agency);
+  return c.mapAgencies.includes(l.agency)
+    ? `<a class="fee-agency" href="${c.base}donde-comprar/?caja=${l.agency}" data-agency="${l.agency}">${name}</a>`
+    : `<span class="fee-agency">${name}</span>`;
+}
+
 function fee(l: Line, v: View, c: Ctx) {
   const amount = v.scale
     ? `<button type="button" class="scale-trigger" aria-expanded="false">${esc(v.main)}${chevron}</button>`
     : `<span class="fee-amount${v.muted ? ' muted' : ''}">${esc(v.main)}</span>`;
   return `<li class="fee">
-    <span class="fee-name">${esc(l.label)}</span>
+    <span class="fee-name">${esc(l.label)}${agencyTag(l, c)}</span>
     <span class="fee-right">${amount}</span>
     <span class="fee-status">${v.muted ? '' : icon(v.pending, l.unconfirmed ? STATUS.applies : STATUS.pending)}</span>
     ${v.sub ? `<span class="fee-sub">${esc(v.sub)}</span>` : ''}

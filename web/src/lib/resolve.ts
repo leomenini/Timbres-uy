@@ -4,7 +4,7 @@
 export type Period = { from: string; to: string | null; status?: string; amount?: string | null; rate?: string; minimum?: string | null; maximum?: string | null; base?: string };
 export type Bracket = Period & { lower: string; upper: string | null; amount: string; step: string | null; step_amount: string | null };
 export type QtyAmount = Period & { quantity: string; amount: string };
-export type Line = { label: string; kind: string; levy?: string; quantity?: string; exempt?: string; periods: Period[];
+export type Line = { label: string; kind: string; levy?: string; agency?: string; quantity?: string; exempt?: string; periods: Period[];
   condition?: string; scope?: string; unconfirmed?: true; minimum?: true; printed?: string; exemptions?: { scope: string; pending: boolean }[]; courts?: string[] };
 export type Gap = { description: string; reason: 'no_source' | 'not_modeled' };
 export type NormLink = { name: string; url: string | null };

@@ -32,7 +32,7 @@ function category(sheet: string, section: string | null, levyIds: string[]): key
 
 const rows = data.sheets.flatMap((s: any) => s.rows.map((r: any) => {
   const lines: Line[] = s.headings.flatMap((h: any) => r.cells.filter((c: any) => c.heading === h.heading).map((c: any) => ({
-    label: label(c, h.label), kind: c.kind, levy: c.levy ?? undefined, quantity: c.quantity ?? undefined,
+    label: label(c, h.label), kind: c.kind, levy: c.levy ?? undefined, agency: c.levy ? levies.get(c.levy).agency.id : undefined, quantity: c.quantity ?? undefined,
     exempt: c.exemption ? exemptions.get(c.exemption)?.scope : undefined,
     condition: c.note_kind === 'condition' ? c.note : undefined, scope: c.note_kind === 'scope' ? c.note : undefined,
     unconfirmed: c.applies === 'unconfirmed' || undefined, minimum: c.amount_role === 'minimum' || undefined, printed: c.printed_amount ?? undefined,
