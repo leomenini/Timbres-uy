@@ -17,7 +17,7 @@ An open public reference of Uruguayan stamp duties and levies (professional, not
 
 **Why it exists:** the information is public, but it is spread across laws, decrees, court circulars and each fund's tables. Finding the amount in force means searching again every time, and quick answers from search engines or AI assistants can mix in outdated values or make them up. This site puts it in one place, cites it and keeps it current, so anyone can look it up and rely on it. It is an information site for professional filing agents (gestores), official stamp sales agents, lawyers, notaries and anyone with a procedure to file. It also answers questions at a counter, but that is not its main purpose. The survey was started by Kiosco Orión.
 
-**Status:** the backend is done. The data currently holds 46 levies, 65 norms, 24 economic index values, 140 procedures and 280 located official sales agents. The site is in progress (phase 2): search, filters, cards with conditions, exemptions and gaps, UR and BPC charts, a map of official sales agents and a dark mode. The deploy and the harness that watches official sources come next.
+**Status:** the backend is done. The data currently holds 46 levies, 65 norms, 24 economic index values, 140 procedures and 280 located official sales agents. The site is in progress (phase 2): search, filters, cards with conditions, exemptions and gaps, UR and BPC charts, a map of official sales agents and a dark mode. The first harness adapter (the monthly UR from IMPO) is in; the deploy and the other adapters come next. See the roadmap below.
 
 This is not an official source. Check the official source linked to each amount before you rely on it.
 
@@ -57,6 +57,19 @@ The official agents page maps the stamp sales points of the Caja de Profesionale
 </p>
 
 Try it locally: `npm run export && npm run dev`.
+
+## Roadmap
+
+Phases run in this order. The harness comes after the first real cycle because January's documents are its tests.
+
+| Phase | What | Status |
+|---|---|---|
+| 0 | Research: sources, legal framework, data model | Done |
+| 1 | Backend: schema, `data/` loaded from the printed sheet, CI with a throwaway Postgres, JSON export | Done (2026-12-22) |
+| 2 | Site: search, filters, cards, reference values, official agents map | In progress |
+| 4 | Deploy: static hosting and domain (D-006, D-007 open) | Pending |
+| 5 | First real cycle: the 2027-01-01 amounts, each as a PR with evidence | January 2027 |
+| 3 | Harness: one adapter per official source, daily, opening PRs with evidence | Started: UR adapter (2026-12-25) |
 
 ## Usage
 
