@@ -29,7 +29,7 @@ Es la única fuente de traducciones. Si aparece un concepto nuevo, se agrega ac�
 | Organismo | `agency` |
 | Trámite / componente de un trámite | `procedure` / `procedure_item` |
 | Vigencia | `validity` (`daterange`) |
-| Estado: verificado / a confirmar / propuesto | `status`: `verified` / `unconfirmed` / `proposed` |
+| Estado: con fuente oficial / a confirmar / propuesto (D-022: no hay "verificado") | `status`: `sourced` / `unconfirmed` / `proposed` |
 | Evidencia | `evidence` |
 | Naturaleza: impuesto / tasa / contribución especial de seguridad social | `legal_nature`: `tax` / `fee` / `social_security_contribution` |
 | Periodicidad de ajuste: anual / semestral / cuatrimestral / mensual / fijo / calculado | `adjustment_period`: `annual` / `semiannual` / `four_monthly` / `monthly` / `fixed` / `computed` |
@@ -38,7 +38,7 @@ Es la única fuente de traducciones. Si aparece un concepto nuevo, se agrega ac�
 | Exención (quién o qué no paga un gravamen, y por qué artículo) | `levy_exemption` (`scope`, `norm_id`, `article`) |
 | Exención que se muestra junto al monto de una celda | `procedure_item_exemption` |
 | Sede: Suprema Corte / Tribunales de Apelaciones / Juzgados Letrados / Juzgados de Paz | `courts`: `supreme-court` / `appeals-court` / `first-instance-court` / `peace-court` |
-| Si el gravamen corresponde al trámite: confirmado / a confirmar | `applies`: `verified` / `unconfirmed` |
+| Si el gravamen corresponde al trámite: con fuente / a confirmar | `applies`: `sourced` / `unconfirmed` |
 | Monto mínimo del arancel (el profesional puede cobrar más) | `amount_role`: `minimum` |
 | Monto que decía la planilla impresa antes de corregirlo | `printed_amount` |
 | Hallazgo de revisión (R1, R2…) | `review` |

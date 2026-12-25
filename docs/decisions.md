@@ -222,7 +222,7 @@ Descartados dentro de A:
 
 La carga falla si el mismo texto de `note` aparece tres veces o más en una hoja: es la señal de que falta un campo.
 
-## D-021 Dos tiempos y qué significa `verified` (Propuesta, 25/12/2026)
+## D-021 Dos tiempos y qué significa `verified` (Reemplazada por D-022, 25/12/2026)
 
 Surgió de una revisión externa del proyecto, que plantea dos preguntas: cuándo vale un monto frente a cuándo lo supimos, y qué afirma exactamente `verified`.
 
@@ -247,3 +247,23 @@ Recomendada: B, empezando por los valores que cambian el 1/1/2027. C queda desca
 - **Dos fuentes oficiales se contradicen:** gana la norma sobre el documento que la comunica (§6.9). Si no se resuelve, queda `unconfirmed` y se abre un issue.
 - **Excepción territorial:** `levy_payment.scope` modela dónde y cómo se paga. Los montos distintos por territorio no están modelados; hasta que haga falta, van como hueco (`procedure_gap`) o nota de condición.
 - **El monto publicado no coincide con la fórmula:** gana el publicado. La diferencia queda en `evidence.computed_check` y en `docs/verificaciones-pendientes.md`.
+
+## D-022 Fuente oficial, no verificación (Aceptada, 25/12/2026)
+
+Reemplaza a D-021. Quienes mantienen el sitio no son abogados, escribanos ni jueces, y la ley se interpreta. El sitio no puede afirmar que un monto se aplica bien a un caso. Lo que sí puede afirmar, y comprobar con CI, es que cada monto sale de un documento oficial identificado.
+
+- **Los estados pasan a `sourced`, `unconfirmed` y `proposed`.** No existe `verified`.
+  - `sourced`: el valor sale de una norma o una tabla oficial (`source_norm` obligatorio), con URL, sha256 y el extracto que contiene el valor. No afirma que la interpretación sea correcta.
+  - `unconfirmed`: no hay fuente oficial, o solo una secundaria (AEU).
+  - `proposed`: lo propone el harness y espera revisión.
+  - `applies` de una celda usa el mismo criterio: `sourced` o `unconfirmed`.
+- **Qué comprueba CI (`db/evidence.test.ts`)** cuando el documento está en `harness/fixtures/`:
+  - Que el sha256 de la evidencia coincida con el del manifest.
+  - Que el extracto aparezca en el texto del documento. Se puede saltear texto con `[...]`, `...`, `…` o `·`.
+  - Los PDF se comprueban solo por hash. Los valores sin fixture se informan sin fallar.
+  - Seis extractos resumen tablas en lugar de citarlas. Quedan en una lista explícita del test y en `docs/verificaciones-pendientes.md`. No se agregan nuevos.
+- **El sitio lo dice:** los montos sin marca "tienen fuente oficial", y el pie y "Sobre nosotros" aclaran que el sitio no es una fuente oficial ni asesoramiento legal.
+
+Descartados:
+- Una firma humana de verificación, con revisiones firmadas: nadie en el proyecto puede dar esa garantía legal.
+- Tablas bitemporales: git alcanza para reconstruir cuándo se cargó o corrigió cada dato.

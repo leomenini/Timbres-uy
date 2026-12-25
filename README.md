@@ -13,7 +13,7 @@
   <img src="docs/screenshots/landing.png" alt="Landing page: search box, examples, and the UR and BPC charts" width="860">
 </p>
 
-An open public reference of Uruguayan stamp duties and levies (professional, notarial, judicial and registry), for professionals and the general public. Every amount carries the norm that creates the levy, the norm that sets the amount, its validity period and a status (`verified`, `unconfirmed` or `proposed`). The data lives as YAML in git. A throwaway PostgreSQL validates it in CI and exports one JSON file for a static site. *Valores vigentes de los timbres uruguayos, cada uno con la ley que lo respalda.*
+An open public reference of Uruguayan stamp duties and levies (professional, notarial, judicial and registry), for professionals and the general public. Every amount carries the norm that creates the levy, the norm that sets the amount, its validity period and a status (`sourced`, `unconfirmed` or `proposed`). `sourced` means the value comes from an identified official document; it is not a legal confirmation, and the site is not legal advice (D-022). The data lives as YAML in git. A throwaway PostgreSQL validates it in CI and exports one JSON file for a static site. *Valores vigentes de los timbres uruguayos, cada uno con la ley que lo respalda.*
 
 **Why it exists:** the information is public, but it is spread across laws, decrees, court circulars and each fund's tables. Finding the amount in force means searching again every time, and quick answers from search engines or AI assistants can mix in outdated values or make them up. This site puts it in one place, cites it and keeps it current, so anyone can look it up and rely on it. It is an information site for professional filing agents (gestores), official stamp sales agents, lawyers, notaries and anyone with a procedure to file. It also answers questions at a counter, but that is not its main purpose. The survey was started by Kiosco Orión.
 
@@ -175,7 +175,7 @@ erDiagram
     numeric amount
     numeric quantity
     text source_norm_id FK
-    text status "verified, unconfirmed, proposed"
+    text status "sourced, unconfirmed, proposed"
     jsonb evidence
   }
   levy_bracket {
@@ -213,7 +213,7 @@ erDiagram
     text id PK
     text levy_id FK
     text scope
-    text norm_id FK "required if verified"
+    text norm_id FK "required if sourced"
     text article FK
     daterange validity
     text status
@@ -247,7 +247,7 @@ erDiagram
     text heading FK
     text levy_id FK
     numeric quantity
-    text applies "verified, unconfirmed"
+    text applies "sourced, unconfirmed"
     text amount_role "minimum"
     numeric printed_amount
     text_array review

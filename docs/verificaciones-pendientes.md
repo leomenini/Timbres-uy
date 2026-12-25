@@ -35,7 +35,7 @@ Cómo cerrar cada uno:
 - [ ] **Inscripción de infantes en el Registro Civil** (`pub-infant-registration`, Público, hallazgo R10). Hoy: hueco `no_source`. Buscar si la inscripción lleva algún timbre profesional (por ejemplo, el certificado médico de nacido vivo) o si es gratuita. Si es gratuita, decidir si la fila sigue en la hoja.
 - [ ] **Escritos** (`pub-filings`, Público, R10). Hoy: hueco `not_modeled`, "depende del caso". Separar en dos casos con `note_kind: condition`: escrito judicial sin impuesto judicial (`cjppu-court-filing` y `court-fee`) y escrito ante una oficina pública (`cjppu-general-filing`). Confirmar con la tabla de la CJPPU.
 - [ ] **Audiencia** (`not-judicial-hearing`, Escribanos). Hoy: hueco "Impuesto judicial" `not_modeled`. Falta saber qué impuesto judicial: con estimación (escala `court-tax`), sin estimación (`court-tax-no-estimate`) o Juzgado de Paz. Revisar la Ley 16.134 (arts. 87 a 95) y el decreto anual del impuesto judicial.
-- [ ] **Tasas registrales** (`not-registry-single-fee`, `not-registry-document`, `not-registry-extension`, `not-registry-urgent`, Escribanos, R12). Hoy: hueco "Tasa registral" `no_source`. Los gravámenes `registry-*` existen pero sin fuente oficial (issue #4). Buscar la norma de las tasas de la DGR (Ley 16.871 o el decreto que fija los montos) y, con ella, cargar los ítems y pasar los montos a `verified`.
+- [ ] **Tasas registrales** (`not-registry-single-fee`, `not-registry-document`, `not-registry-extension`, `not-registry-urgent`, Escribanos, R12). Hoy: hueco "Tasa registral" `no_source`. Los gravámenes `registry-*` existen pero sin fuente oficial (issue #4). Buscar la norma de las tasas de la DGR (Ley 16.871 o el decreto que fija los montos) y, con ella, cargar los ítems y pasar los montos a `sourced`.
 
 ### Con gravamen, pero falta otro que se sabe que corresponde
 
@@ -59,7 +59,7 @@ Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjet
 - [ ] **Posible error. Tasa del 19 % con una norma que dice 18 %.** `notarial-montepio` (Montepío notarial), `data/rates/notarial-montepio.yaml`, `rates[0]` y `rates[1]`, `status: unconfirmed`, `source_norm: law-10062`.
   - Por qué: la Ley 10.062, art. 18, dice 18 %. La Ley 19.826, art. 9 (texto del art. 30 de la Ley 17.437), dice 18,5 % para escribanos activos. La Caja publica 19 %. La norma que fija el 19 % no está cargada. Todos los montepíos calculados dependen de esta tasa.
   - Verificar: fuente a buscar. En IMPO, el acto de la revisión cuatrienal del art. 31 de la Ley 17.437 (texto de la Ley 19.826, art. 10). En la Caja Notarial, las resoluciones del Directorio sobre la tasa de aportación. La fixture `caja-notarial/tasas-de-aportacion-y-frl.html` no sirve: trae la de los empleados de escribanía (18,5 %).
-  - Cambiar: `source_norm` a la norma encontrada y `status: verified`. Si no aparece, queda `unconfirmed` y se abre un issue.
+  - Cambiar: `source_norm` a la norma encontrada y `status: sourced`. Si no aparece, queda `unconfirmed` y se abre un issue.
 
 - [ ] **Posible error. Regla de redondeo inferida.** `notarial-montepio`, `data/rates/notarial-montepio.yaml`, `base_rounding: up` y `evidence.rounding`.
   - Por qué: la regla (honorario = ⌈n × UR⌉, aporte = round(0,19 × honorario)) sale de los 10 valores de la tabla de la Caja, no de una norma. Hoy da 18 montos del 2º semestre que el sitio muestra como calculados: 4 UR (`not-act-2`), 8 UR (`not-act-9`), 18 UR (`add-not-reciprocal-mandates`), 40 UR (`add-not-trust-signature-certification`) y los testimonios de cada foja siguiente y de 3 a 16 fojas, salvo el de 7 (`not-act-13` a `not-act-27`, menos `not-act-18`).
@@ -69,7 +69,7 @@ Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjet
 - [ ] **Sin fuente oficial. Montepío de 3 UR, 2º semestre 2026: $ 1.095.** `data/amounts/notarial-montepio.yaml`, `quantity: 3`, `status: unconfirmed`. Lo usan `not-act-1` (Carta poder motos) y `not-act-6` (Certificado de firma prenda de automotores).
   - Por qué: solo lo publica la AEU. La tabla de la Caja no trae 3 UR.
   - Verificar: con la regla de arriba da ⌈3 × 1.921,36⌉ = 5.765 y 0,19 × 5.765 = 1.095,35, o sea $ 1.095: coincide. Pedirle a la Caja la tabla completa, o una confirmación escrita.
-  - Cambiar: si la Caja lo confirma, `source_norm: caja-notarial-contribution-table-2026` (o la que corresponda), evidencia nueva y `status: verified`. Si no, queda como está.
+  - Cambiar: si la Caja lo confirma, `source_norm: caja-notarial-contribution-table-2026` (o la que corresponda), evidencia nueva y `status: sourced`. Si no, queda como está.
 
 - [ ] **Sin fuente oficial. Cantidad de UR de cada acto notarial.** `data/procedures/notaries.yaml`, campo `quantity` de 37 filas (28 impresas y 9 agregadas).
   - Por qué: la cantidad no tiene evidencia en `data/`. Solo está la referencia al artículo del Arancel (`reference`: 2F, 6B, 20Ñ…), y las 16 filas de testimonio (`not-act-13` a `not-act-28`) ni eso. El Arancel lo sanciona la AEU, así que es fuente gremial (`docs/sources.md`, sección 5).
@@ -115,7 +115,7 @@ Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjet
 - [ ] **Sin fuente oficial. Proceso penal, defensa particular.** `add-ld-criminal-proceedings`, celda `professional-stamp` con `applies: unconfirmed`.
   - Por qué: que corresponda el timbre de $ 44 no está leído en ninguna norma.
   - Verificar: Ley 17.738, art. 71 A (escritos ante órganos jurisdiccionales no comprendidos en el art. 88) y Ley 16.134, art. 88. Consultar a la CJPPU.
-  - Cambiar: `applies: verified` con evidencia, o cambiar el gravamen.
+  - Cambiar: `applies: sourced` con evidencia, o cambiar el gravamen.
 
 ### Público: filas de la planilla con hallazgo R10
 
@@ -140,7 +140,7 @@ Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjet
 ### Vicésima y tasa judicial
 
 - [ ] **Posible error. Redondeo de la vicésima mínima no documentado.** `vicesima`, `data/rates/vicesima.yaml`, `minimum_factor: 0.15`, `minimum_series: BPC`. Aparece en 33 celdas.
-  - Por qué: 0,15 × 6.864 = 1.029,60 y el sitio muestra $ 1.030. La regla de redondeo no está escrita (§6.9: el redondeo se documenta por gravamen). Además, `docs/legal-framework.md` todavía dice "A confirmar la base BPC", y el dato está `verified`.
+  - Por qué: 0,15 × 6.864 = 1.029,60 y el sitio muestra $ 1.030. La regla de redondeo no está escrita (§6.9: el redondeo se documenta por gravamen). Además, `docs/legal-framework.md` todavía dice "A confirmar la base BPC", y el dato está `sourced`.
   - Verificar: Decreto 244/025, art. 11 (fixture `impo/decreto-244-2025.json`): si la regla del 5/4 alcanza al mínimo de la vicésima. Comparar con la tabla CJPPU 2026.
   - Cambiar: agregar `rounding` a la evidencia y actualizar la tabla de `docs/legal-framework.md`.
 
@@ -154,7 +154,7 @@ Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjet
 - [ ] **Sin fuente oficial. Seis tasas de la DGR.** `registry-certificate` ($ 1.265), `registry-filing` ($ 2.530), `registry-certificate-extension` ($ 422), `registry-certificate-urgent` ($ 3.812), `registry-commerce-books` ($ 1.265) y `registry-priority-reservation` ($ 1.265), en `data/amounts/registry-*.yaml`, `status: unconfirmed`. Issue #4.
   - Por qué: los pesos salen de la portada del portal de la DGR. La resolución del MEC que fija la equivalencia no se encontró. El sitio no las muestra: `not-registry-single-fee`, `not-registry-document`, `not-registry-extension` y `not-registry-urgent` tienen hueco `no_source` (R12).
   - Verificar: fuente a buscar. En IMPO, resoluciones del MEC sobre "Servicios Registrales" (Ley 16.736, art. 368: equivalencia cada cuatro meses). En la DGR, su normativa. Si no aparecen, pedido de acceso a la información pública a la DGR.
-  - Cambiar: `source_norm`, `from` con la fecha de la resolución, `status: verified`; después, cambiar los huecos de las cuatro filas por ítems.
+  - Cambiar: `source_norm`, `from` con la fecha de la resolución, `status: sourced`; después, cambiar los huecos de las cuatro filas por ítems.
 
 - [ ] **Posible error. La equivalencia de la DGR no cuadra con la UR.** Mismos archivos.
   - Por qué: la Ley 16.736, art. 368, fija 3 UR por acto a inscribir, 1,5 UR por certificado y 0,5 UR por ampliación. Los pesos cargados dan $ 843,33 por UR (2.530 / 3; 1.265 / 1,5; 422 / 0,5), cuando la última UR cargada (noviembre 2026) es $ 1.948,97. Además, `from: 2026-12-20` es la fecha en que se vio la página, no una vigencia legal.
@@ -172,17 +172,17 @@ Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjet
 
 - [ ] **Sin fuente oficial. Escribanos exentos de la vicésima.** `exemption-notaries-vicesima`, `data/exemptions.yaml`, sin `norm`, evidencia = planilla impresa. Lo usa `ld-voluntary-proceedings`.
   - Verificar: si la excepción a los escribanos del art. 71 (fixture `impo/ley-17738-2004-art71.json`, la misma de `exemption-notaries-cjppu-general-filing`) alcanza también al literal B. Si no queda claro, consultar a la CJPPU.
-  - Cambiar: `norm: law-17738`, `article: "71"`, evidencia de la fixture y `status: verified`. Si no alcanza, se borra la exención (avisando qué se borró).
+  - Cambiar: `norm: law-17738`, `article: "71"`, evidencia de la fixture y `status: sourced`. Si no alcanza, se borra la exención (avisando qué se borró).
 
 - [ ] **Sin fuente oficial. Escribanos exentos del impuesto judicial en Juzgado de Paz.** `exemption-notaries-court-tax-no-estimate-peace-court`, `data/exemptions.yaml`, sin `norm`, evidencia = planilla impresa. Lo usan `ld-unconstitutionality-exception` y `ld-counterclaim`.
   - Por qué: el art. 93 de la Ley 16.134 (fixture `impo/ley-16134-1990-art93.json`) no nombra a los escribanos. Además, en la planilla el `**` puede valer para toda la celda del IJ ($ 789 y $ 130), y en `data/` solo se cargó para Paz.
   - Verificar: Ley 16.134, arts. 87 a 98, en IMPO; circulares del Poder Judicial.
-  - Cambiar: norma y `status: verified`, o borrar la exención.
+  - Cambiar: norma y `status: sourced`, o borrar la exención.
 
 - [ ] **Sin fuente oficial. Cómo se paga el impuesto judicial.** `court-tax`, `court-tax-eviction`, `court-tax-no-estimate`, `court-tax-no-estimate-peace-court` y `court-tax-rent-demand`, en `data/payments/*.yaml`, `method: physical_stamp`, `status: unconfirmed`.
   - Por qué: la tasa judicial pasa a ser solo digital en 2027. Para el IJ no se encontró norma que lo lleve a la Ventanilla Única.
   - Verificar: Acordada 8276 (fixture `poder-judicial/94-2026.pdf`) y Resolución DGSA 1379/2026 (fixture `poder-judicial/96-2026.pdf`): si nombran el impuesto judicial.
-  - Cambiar: `status: verified` con la norma que lo diga. Si pasa a digital, una fila de pago nueva con su `from`.
+  - Cambiar: `status: sourced` con la norma que lo diga. Si pasa a digital, una fila de pago nueva con su `from`.
 
 - [ ] **Posible error. R2, "Legalizaciones (solo pago electrónico)".** `not-judicial-legalizations`, `data/procedures/notaries.yaml`.
   - Por qué: el nombre dice solo electrónico, pero `data/payments/wills-and-legalizations-stamp.yaml` dice pago mixto hasta el 31/12/2026 (circular 31/2026) y solo electrónico desde el 1/1/2027. Hasta fin de año el nombre está mal.
@@ -210,7 +210,7 @@ Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjet
   - [ ] `add-dental-certificates` y `add-agronomy-veterinary-documents`: aclaraciones de alcance; confirmar contra el nombre del gravamen.
   - Cambiar: corregir o sacar la nota. Si una nota cambia lo que se paga, pasa a `note_kind: condition`.
 
-- [ ] **Relleno a revisar. Alcance de las exenciones parafraseado.** `data/exemptions.yaml`, campo `scope` de 42 exenciones `verified` (16 textos distintos). El sitio muestra el `scope`, no el extracto. Comparar cada `scope` con su `evidence.excerpt` y la fixture, empezando por los más largos:
+- [ ] **Relleno a revisar. Alcance de las exenciones parafraseado.** `data/exemptions.yaml`, campo `scope` de 42 exenciones `sourced` (16 textos distintos). El sitio muestra el `scope`, no el extracto. Comparar cada `scope` con su `evidence.excerpt` y la fixture, empezando por los más largos:
   - [ ] Ley 16.134, art. 93 (`exemption-court-tax-*-art93`, 5 exenciones): lista de siete supuestos resumida.
   - [ ] Ley 16.462, art. 149, con remisión a la Ley 16.320, art. 364 (`exemption-court-fee-art364`): la lista sale del art. 364, que el extracto no muestra. Fixture `impo/ley-16320-1992-art364.json`.
   - [ ] Ley 17.738, art. 71, escribanos y BPS civil (`exemption-notaries-cjppu-general-filing`): la salvedad del art. 185 de la Constitución.
@@ -254,6 +254,13 @@ Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjet
   - Cambiar: sacar o precisar los alias que lleven a una fila equivocada.
 
 ## 4. Trazabilidad
+
+- [ ] **No trazable. Extractos que resumen una tabla en lugar de citarla** (D-022; el test `db/evidence.test.ts` los tiene en una lista y no acepta nuevos). `data/amounts/court-tax-eviction.yaml`, `court-tax-no-estimate-peace-court.yaml`, `court-tax-no-estimate.yaml` y `data/brackets/court-tax-rent-demand.yaml`, `court-tax.yaml` (Decreto 3/026), y `data/amounts/notarial-montepio.yaml` #1 (tabla de la Caja Notarial).
+  - Verificar: abrir el fixture (`harness/fixtures/impo/decreto-3-2026.json`, `caja-notarial/datos-para-la-aportacion.html`) y copiar el texto literal que contiene el valor.
+  - Cambiar: reemplazar `excerpt` por la cita literal (se puede saltear texto con `[...]`) y sacar la fila de la lista `PARAPHRASED` del test.
+- [ ] **No trazable. Valores `sourced` sin fixture.** `data/amounts/wills-and-legalizations-stamp.yaml` #1 y #2 (Decretos 144/025 y 4/026) y `data/rates/enforcement-tax.yaml` (Ley 16.170, art. 480).
+  - Verificar: bajar cada documento de IMPO con `?json=true`, guardarlo en `harness/fixtures/impo/` y anotarlo en `manifest.tsv` con su sha256.
+  - Cambiar: que el `sha256` de la evidencia coincida con el del manifest; el test lo comprueba.
 
 - [ ] **No trazable. Índices sin evidencia.** `data/indices.yaml`: 24 valores (6 BPC y 18 UR) con `norm`, sin hash ni fixture.
   - Por qué: los que pesan hoy no tienen fixture: la UR de junio 2026 (Decreto 139/026, montepío del 2º semestre), la de diciembre 2025 (Decreto 299/025, 1er semestre) y la BPC 2026 (Decreto 11/026, vicésima). En `manifest.tsv` solo están los decretos de BPC de 2021 a 2024.

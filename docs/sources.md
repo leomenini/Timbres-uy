@@ -228,7 +228,7 @@ Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8
 **Lo que se sabe por la investigación:**
 - El 2º semestre usa la UR vigente en junio ($ 1.921,36) y el 1er semestre la vigente en diciembre ($ 1.841,56 en 2026).
 - Montepío del 2º semestre 2026: 0,5 UR $ 183, 1 UR $ 365, 2 UR $ 730, 6 UR $ 2.191 y 12 UR $ 4.381.
-- **El de 6 UR (resuelto el 25/12/2026):** la tabla pública de la Caja ("Datos para la aportación") dice $ 2.191, porque primero redondea el honorario hacia arriba ($ 11.529) y después aplica el 19 %. Los montos de 0,5, 1, 2, 6 y 12 UR del 2º semestre quedaron `verified` con esa tabla.
+- **El de 6 UR (resuelto el 25/12/2026):** la tabla pública de la Caja ("Datos para la aportación") dice $ 2.191, porque primero redondea el honorario hacia arriba ($ 11.529) y después aplica el 19 %. Los montos de 0,5, 1, 2, 6 y 12 UR del 2º semestre quedaron `sourced` con esa tabla.
 
 **Plan B si la página bloquea:** cálculo propio, $M = \mathrm{round}(0{,}19 \cdot n_{UR} \cdot UR_{\text{vig}})$, con estado `unconfirmed`, más contraste con la AEU.
 
@@ -283,7 +283,7 @@ Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8
    - El decreto anterior y su monto, citados en el CONSIDERANDO, coinciden con `data/`.
 4. Estados:
    - Solo BPS, sin decreto en IMPO: PR con estado `unconfirmed`.
-   - Decreto y validaciones OK: `verified`.
+   - Decreto y validaciones OK: `sourced`.
    - La vigencia siempre sale del decreto.
 5. Detección de cambio: el par (período más reciente, monto), no el hash de la página, porque las columnas de meses corren todos los meses.
 6. Si cambia la estructura (encabezado o nombre de fila), falla fuerte, sin plan B posicional.

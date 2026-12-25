@@ -23,8 +23,8 @@ Cada valor del sitio muestra dos links:
 
 | validity | amount | source_norm_id | status |
 |---|---|---|---|
-| [2026-05-01, 2026-09-01) | 730 | `pj-circular-47-2026` | `verified` |
-| [2026-09-01, 2027-01-01) | 742 | `pj-circular-88-2026` | `verified` |
+| [2026-05-01, 2026-09-01) | 730 | `pj-circular-47-2026` | `sourced` |
+| [2026-09-01, 2027-01-01) | 742 | `pj-circular-88-2026` | `sourced` |
 
 Si alguien carga una tercera fila que se pisa en el tiempo con estas, el `EXCLUDE` la rechaza antes de publicar. Hasta el spike del 20/12/2026, la segunda fila solo tenía a la AEU como respaldo. Eso mostraba un hueco del borrador: `source_norm_id` es obligatorio, y la AEU no es una norma (pregunta 1, abajo).
 
@@ -35,7 +35,7 @@ El loader (`db/load.ts`) lee todo como texto (YAML `failsafe`) y Postgres lo con
 **Convenciones comunes**
 - Las fechas son inclusivas: `from: 2026-09-01`, `to: 2026-12-31`. Sin `to`, la vigencia queda abierta.
 - `evidence` es obligatoria y lleva al menos `url`.
-- `verified` exige `source_norm`.
+- `sourced` exige `source_norm`.
 
 | Archivo | Contenido |
 |---|---|
@@ -56,7 +56,7 @@ Cada motivo que se repetía en las notas tiene su campo. Postgres los valida, y 
 
 | Campo | Valores | Ejemplo |
 |---|---|---|
-| `applies` | `verified` (por defecto) / `unconfirmed` | Falta confirmar que el timbre profesional chico corresponde al proceso penal. El monto puede estar verificado igual |
+| `applies` | `sourced` (por defecto) / `unconfirmed` | Falta confirmar que el timbre profesional chico corresponde al proceso penal. El monto puede estar verificado igual |
 | `amount_role` | `minimum` | Testamento: el montepío es el del mínimo del arancel |
 | `printed_amount` | monto | Recetas médicas: la planilla decía $ 170 |
 | `review` | `[R10]` | Hallazgos de revisión que respaldan la celda (`docs/`) |
@@ -118,7 +118,7 @@ create table levy_amount (
   validity daterange not null,
   amount numeric(12,2),
   source_norm_id text not null references norm,
-  status text not null check (status in ('verified','unconfirmed','proposed')),
+  status text not null check (status in ('sourced','unconfirmed','proposed')),
   evidence jsonb not null,             -- {url, sha256, excerpt, captured_at, validation_code?}
   exclude using gist (levy_id with =, validity with &&)
 );
@@ -134,14 +134,14 @@ create table economic_index (
 ## Preguntas abiertas
 
 **Cerradas el 20/12/2026: se aceptaron las recomendaciones en negrita.** Así quedaron en `db/schema.sql`:
-1. `source_norm_id` es opcional y un `CHECK` exige norma para `verified`.
+1. `source_norm_id` es opcional y un `CHECK` exige norma para `sourced`.
 2. `levy_bracket`, con un `EXCLUDE` que impide tramos superpuestos en la misma vigencia.
 3. No tiene tabla propia: lo resuelve el export. Para el montepío, la fuente publicada es la AEU, que incluye 0,5, 1, 2, 3, 6 y 12 UR.
 4. `procedure` y `procedure_item`.
 
 1. **Valores sin norma**, como la tasa que solo publica la AEU.
    - (a) Una tabla `source` aparte de `norm`.
-   - **(b) `source_norm_id` opcional, con un `CHECK (status <> 'verified' OR source_norm_id IS NOT NULL)`.** Es más simple, y la base misma impide marcar algo como verificado sin norma. La URL de la fuente secundaria va en `evidence`.
+   - **(b) `source_norm_id` opcional, con un `CHECK (status <> 'sourced' OR source_norm_id IS NOT NULL)`.** Es más simple, y la base misma impide marcar algo como verificado sin norma. La URL de la fuente secundaria va en `evidence`.
 2. **Escala del impuesto judicial.**
    - **(a) Una tabla `levy_bracket` (`levy_id`, `validity`, `lower`, `upper`, `amount`) con la regla del excedente.** Se puede validar con constraints y la calculadora la consulta directo.
    - (b) Guardar la escala como JSON dentro de `levy_amount`.
