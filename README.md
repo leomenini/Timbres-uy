@@ -62,7 +62,7 @@ Try it locally: `npm run export && npm run dev`.
 
 ## Roadmap
 
-Phases run in this order. The harness comes after the first real cycle because January's documents are its tests.
+Phases are numbered by when they were planned and run in the order of the table. The full harness comes after the first real cycle, because January's documents are its tests; the UR adapter was brought forward because the UR changes every month and the site already marks it pending.
 
 | Phase | What | Status |
 |---|---|---|
@@ -72,6 +72,12 @@ Phases run in this order. The harness comes after the first real cycle because J
 | 4 | Deploy: static hosting and domain (D-006, D-007 open) | Pending |
 | 5 | First real cycle: the 2027-01-01 amounts, each as a PR with evidence | January 2027 |
 | 3 | Harness: one adapter per official source, daily, opening PRs with evidence | Started: UR adapter (2026-12-25) |
+
+| Works today | In development | Not started |
+|---|---|---|
+| Data loading and validation, JSON export, CI | Site (phase 2): beta testing, manual data audit (`docs/verificaciones-pendientes.md`) | Hosting and domain |
+| Site built locally (`npm run dev`, `npm run build`) | Harness: variation band, alert when a validity expires, other sources | Adapters other than UR |
+| UR adapter and its daily workflow (opens a PR, never merges) | | |
 
 ## Usage
 
