@@ -8,7 +8,8 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "scripts/with-ephemeral-pg.sh node --test \"db/**/*.test.ts\" \"web/**/*.test.ts\"",
+    "test": "scripts/with-ephemeral-pg.sh node --test \"db/**/*.test.ts\" \"web/**/*.test.ts\" \"harness/**/*.test.ts\"",
+    "harness:ur": "node harness/ur.ts",
     "load": "scripts/with-ephemeral-pg.sh node db/load.ts",
     "export": "scripts/with-ephemeral-pg.sh node db/export.ts",
     "dev": "astro dev --root web",

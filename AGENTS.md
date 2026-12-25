@@ -21,7 +21,7 @@
   - The site in Astro 7 (D-005), in `web/`, with Leaflet and OpenStreetMap tiles for the agents map.
 - **Database:** PostgreSQL 17, ephemeral (D-003): it only lives while CI or a local command runs, validates the data and generates the JSON. `scripts/with-ephemeral-pg.sh` runs it the same way locally and in CI, with no Docker.
 - **Where it runs (server, cloud):**
-  - GitHub Actions: CI (and later the harness cron).
+  - GitHub Actions: CI and the harness cron (`harness.yml`, daily; for now only the UR adapter).
   - The static site on a CDN: Cloudflare Pages or GitHub Pages *(open, D-006)*. Domain not defined yet *(D-007)*.
 - **External services and APIs:** official sources, no keys needed: IMPO (JSON via `?json=true`), Poder Judicial circulars, decrees on Presidencia, DGI, Caja Notarial, CJPPU and BPS; AEU as a secondary source. Formats and traps of each: `docs/sources.md`.
 
@@ -33,12 +33,12 @@ data/                → source of truth in YAML: agencies, norms, levies, amoun
                        payments, exemptions, indices, procedures, sales-agents
 db/                  → schema.sql, load.ts (data → Postgres), export.sql/sheets.sql/export.ts (Postgres → JSON), tests
 web/                 → the static site: src/pages (/, /agentes-oficiales/, /sobre/), src/lib, src/scripts, src/styles
-harness/fixtures/    → official documents used as evidence and test input, indexed in manifest.tsv
+harness/             → ur.ts (UR adapter: IMPO table → data/ + fixture); fixtures/ holds official documents used as evidence and test input, indexed in manifest.tsv
 scripts/             → with-ephemeral-pg.sh (disposable Postgres)
-.github/workflows/   → ci.yml (typecheck, tests, export)
+.github/workflows/   → ci.yml (typecheck, tests, export, build), harness.yml (daily: new UR → PR with evidence)
 docs/                → the detail (below); docs/printed-sheet/ holds the 2026 H2 printed sheet; docs/screenshots/ the README images
 ```
-Proposed, not built yet: `harness/` adapters (one per source), `instances/<name>/` (a shop's own branding and contact, never what it sells), `deploy.yml` and `harness.yml`.
+Proposed, not built yet: the other `harness/` adapters (one per source), `instances/<name>/` (a shop's own branding and contact, never what it sells) and `deploy.yml`.
 
 Docs (in Spanish), and when to read them:
 - `docs/sources.md`: real format of each source, traps, network conventions and the documents for tests. Read it whole before writing or changing the harness or an adapter.
@@ -60,7 +60,8 @@ Docs (in Spanish), and when to read them:
   - `npm run load`: throwaway Postgres, applies `db/schema.sql`, loads `data/` and prints what it loaded. If a constraint fails, it says which file and row.
   - `npm run export`: loads the same way and writes `out/data.json` (not committed). Amounts go out as exact strings (`"742.00"`); dates are inclusive; `to: null` means no expiry date yet.
   - `npm run dev` (local site) or `npm run build` (static files in `web/dist/`). Both read `out/data.json`, so run `npm run export` first.
-- **Run the tests:** `npm test` (database tests on a throwaway Postgres, plus `web/**/*.test.ts`) and `npm run typecheck`. CI runs typecheck, tests and the export on every PR.
+- **Run the tests:** `npm test` (database tests on a throwaway Postgres, plus `web/**/*.test.ts` and `harness/**/*.test.ts`) and `npm run typecheck`. CI runs typecheck, tests, the export and the build on every PR.
+- **Harness:** `npm run harness:ur` looks for a new UR on IMPO and, if there is one, writes it into `data/` with its decree as a fixture and prints the PR description. `harness.yml` runs it daily and opens the PR.
 - **Deploy:** — (pending: phase 4)
 
 ## 5. Decisions (and why)
@@ -166,7 +167,7 @@ Mannered prose substitutes metaphor and flourish for direct statement. Instead o
 - **Working on:** phase 2, the site: search with aliases, filters, cards with conditions, exemptions and gaps, UR and BPC charts, and the official sales agents map. Phase 1 (backend) closed on 2026-12-22.
 - **Next step:** the 2027-01-01 cycle. Most amounts change on that date; each new amount comes in as a PR with evidence, and until then the site marks them pending.
 - **Stuck on:** the 6 `registry-*` levies wait for an official DGR source (issue #4). Open decisions: D-006 (hosting), D-007 (domain).
-- **Phases:** 0 and 1 (done) → 2 site (now) → 4 deploy → 5 first real cycle → 3 harness (after January, whose documents are its tests).
+- **Phases:** 0 and 1 (done) → 2 site (now) → 4 deploy → 5 first real cycle → 3 harness (the UR adapter is in since 2026-12-25; the rest after January, whose documents are its tests).
 
 ## 8. Things I learned in this project
 > What was hard to understand. It keeps me from tripping over the same thing again.
