@@ -81,6 +81,8 @@ Se guardan `effective_month` (mes de vigencia) y `reference_month` (mes correspo
 
 Claude Code se encarga de la arquitectura y el núcleo; Codex, de los adaptadores, tests y carga de datos; agy, de revisar y auditar. Ningún agente revisa su propio PR y ninguno mergea.
 
+Desde el 25/12/2026 el brief público solo dice la regla general (nadie revisa su propio PR y mergean los mantenedores). El reparto entre los agentes de Leo vive en su `context.md`.
+
 ## D-010 Contexto compartido entre agentes (Aceptada; reestructurada el 20/12/2026)
 
 Desde el 20/12/2026, el brief sigue la plantilla fusionada de Leo, que combina sus dos plantillas y se aplica con la skill `context-dump`:
@@ -90,6 +92,8 @@ Desde el 20/12/2026, el brief sigue la plantilla fusionada de Leo, que combina s
 - **El detalle vive en `docs/`** y no se repite en el brief.
 
 Reemplaza la versión anterior, en la que `AGENTS.md` era un brief único de unas 250 líneas y `CLAUDE.md` solo lo importaba.
+
+Desde el 25/12/2026 el brief sirve a cualquier contribuidor del repo. Las reglas de trabajo personales de Leo (su plantilla textual de la 6.1 a la 6.8, la tabla de modelos, los roles entre sus agentes, su flujo de push y el estado de su sesión) pasaron a `context.md`, en la raíz y fuera de git (`.gitignore`). `CLAUDE.md` lo importa con `@context.md` si existe; los otros agentes lo leen cuando se les indica. El brief conserva las 8 secciones y la numeración 6.1 a 6.9, con reglas generales.
 
 Falta configurar agy para que lea `AGENTS.md`. Si se basa en Gemini CLI, tiene una opción para cambiar el nombre del archivo de contexto: verificar el nombre exacto.
 
