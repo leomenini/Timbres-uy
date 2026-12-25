@@ -107,6 +107,38 @@
   title: "ACTUALIZACION DEL TIMBRE REGISTRO DE TESTAMENTOS Y LEGALIZACIONES. JULIO - DICIEMBRE 2026"
   url: https://www.impo.com.uy/bases/decretos/157-2026
 
+- id: decree-5-2021
+  kind: decree
+  number: "5"
+  year: 2021
+  date: 2021-01-18
+  title: "FIJACION DEL VALOR DE LA BASE DE PRESTACIONES Y CONTRIBUCIONES (BPC). ENERO 2021"
+  url: https://www.impo.com.uy/bases/decretos/5-2021
+
+- id: decree-4-2022
+  kind: decree
+  number: "4"
+  year: 2022
+  date: 2022-01-05
+  title: "FIJACION DEL VALOR DE LA BASE DE PRESTACIONES Y CONTRIBUCIONES (BPC). ENERO 2022"
+  url: https://www.impo.com.uy/bases/decretos/4-2022
+
+- id: decree-3-2023
+  kind: decree
+  number: "3"
+  year: 2023
+  date: 2023-01-12
+  title: "FIJACION DEL VALOR DE LA BASE DE PRESTACIONES Y CONTRIBUCIONES (BPC). ENERO 2023"
+  url: https://www.impo.com.uy/bases/decretos/3-2023
+
+- id: decree-7-2024
+  kind: decree
+  number: "7"
+  year: 2024
+  date: 2024-01-16
+  title: "FIJACION DEL VALOR DE LA BASE DE PRESTACIONES Y CONTRIBUCIONES (BPC). ENERO 2024"
+  url: https://www.impo.com.uy/bases/decretos/7-2024
+
 - id: decree-5-2025
   kind: decree
   number: "5"
