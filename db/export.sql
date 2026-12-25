@@ -10,6 +10,7 @@ select json_build_object(
       'name', lv.name,
       'legal_nature', lv.legal_nature,
       'adjustment_period', lv.adjustment_period,
+      'courts', lv.courts,
       'payments', coalesce((
         select json_agg(json_build_object(
           'from', lower(lp.validity), 'to', upper(lp.validity) - 1, 'scope', lp.scope, 'method', lp.method,
@@ -22,7 +23,7 @@ select json_build_object(
           'id', le.id, 'scope', le.scope, 'from', lower(le.validity), 'to', upper(le.validity) - 1,
           'norm', le.norm_id, 'article', le.article, 'url', na.url, 'status', le.status, 'evidence', le.evidence
         ) order by le.id)
-        from levy_exemption le join norm_article na on na.norm_id = le.norm_id and na.article = le.article
+        from levy_exemption le left join norm_article na on na.norm_id = le.norm_id and na.article = le.article
         where le.levy_id = lv.id
       ), '[]'),
       'brackets', coalesce((

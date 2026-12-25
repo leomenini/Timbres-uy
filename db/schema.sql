@@ -42,6 +42,8 @@ create table levy (
   adjustment_period text not null check (adjustment_period in ('annual','semiannual','four_monthly','monthly','fixed','computed')),
   -- Its own sheet column; any levy may also go in the catch-all stamp column.
   heading text check (heading in ('court-fee','court-tax','professional-stamp','vicesima','montepio')),
+  -- Courts where it applies, when the law splits a levy by court.
+  courts text[] check (cardinality(courts) > 0 and courts <@ array['supreme-court','appeals-court','first-instance-court','peace-court']),
   foreign key (basis_norm_id, basis_article) references norm_article
 );
 
@@ -103,15 +105,18 @@ create table levy_payment (
 );
 
 -- Who or what is exempt from a levy, by the article that says so. Informational: amounts don't change.
+-- Without a known article it can only be unconfirmed.
 create table levy_exemption (
   id text primary key,
   levy_id text not null references levy,
   scope text not null,
-  norm_id text not null,
-  article text not null,
+  norm_id text,
+  article text,
   validity daterange not null check (not isempty(validity) and lower_inf(validity) is false),
   status text not null check (status in ('verified','unconfirmed','proposed')),
   evidence evidence not null,
+  check ((norm_id is null) = (article is null)),
+  check (status <> 'verified' or norm_id is not null),
   foreign key (norm_id, article) references norm_article
 );
 
@@ -175,6 +180,9 @@ create table procedure (
 );
 
 -- A cell: its column (heading) must exist on the procedure's sheet. quantity: e.g. 3 (UR) on a notarial act.
+-- applies: whether the levy goes on this procedure, apart from the status of its amount.
+-- amount_role 'minimum': the fee is the floor of a range. printed_amount: what the printed sheet said, when we corrected it.
+-- review: the review findings (docs) behind the cell. note: free text only when no field fits; condition changes what is paid.
 create table procedure_item (
   procedure_id text not null,
   sheet text not null,
@@ -182,12 +190,38 @@ create table procedure_item (
   heading text not null,
   levy_id text references levy,
   quantity numeric(10,2) check (quantity > 0),
+  applies text not null default 'verified' check (applies in ('verified','unconfirmed')),
+  amount_role text check (amount_role in ('minimum')),
+  printed_amount numeric(12,2) check (printed_amount >= 0),
+  review text[] check (array_to_string(review, ',') ~ '^R\d+(,R\d+)*$'),
   note text,
+  note_kind text check (note_kind in ('condition','scope')),
   exemption_id text references levy_exemption,
-  check (levy_id is not null or note is not null or exemption_id is not null),
+  check ((note is null) = (note_kind is null)),
+  check (levy_id is not null or exemption_id is not null),
+  check (levy_id is not null or (applies = 'verified' and amount_role is null and printed_amount is null)),
   primary key (procedure_id, position),
   foreign key (procedure_id, sheet) references procedure (id, sheet),
   foreign key (sheet, heading) references sheet_heading
+);
+
+-- Exemptions that a cell shows next to its amount (Escribanos, pacientes internados...).
+create table procedure_item_exemption (
+  procedure_id text not null,
+  position int not null,
+  exemption_id text not null references levy_exemption,
+  primary key (procedure_id, position, exemption_id),
+  foreign key (procedure_id, position) references procedure_item
+);
+
+-- A levy we know goes on a procedure but don't show: no official source yet, or not modeled.
+create table procedure_gap (
+  procedure_id text not null references procedure,
+  levy_id text references levy,
+  reason text not null check (reason in ('no_source','not_modeled')),
+  description text not null,
+  review text[] check (array_to_string(review, ',') ~ '^R\d+(,R\d+)*$'),
+  unique nulls not distinct (procedure_id, levy_id, description)
 );
 
 -- Keeps a levy out of another levy's column, e.g. montepío under court-fee.
