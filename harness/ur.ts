@@ -20,6 +20,28 @@ export const prevMonth = (ym: string) => {
   const [y, m] = ym.split('-').map(Number)
   return m === 1 ? `${y - 1}-12` : `${y}-${pad(m - 1)}`
 }
+export const nextMonth = (ym: string) => {
+  const [y, m] = ym.split('-').map(Number)
+  return m === 12 ? `${y + 1}-01` : `${y}-${pad(m + 1)}`
+}
+
+// Monthly change in IMPO's table, 2005 to 2026: from -0,73 % (2021-07) to +6,30 % (2012-03). The band leaves room on both
+// sides; outside it is a misread value or a decree that doesn't follow the last one.
+export const BAND = { min: -0.02, max: 0.1 }
+const pct = (x: number) => `${(x * 100).toFixed(2).replace('.', ',')} %`
+export const change = (from: string, to: string) => Number(to) / Number(from) - 1
+
+// Each new month must follow the one before, within the band. Returns what to flag in the PR.
+export function variation(prev: { month: string; value: string }, rows: { month: string; value: string }[]) {
+  const flags: string[] = []
+  for (const r of rows) {
+    if (r.month !== nextMonth(prev.month)) flags.push(`${r.month} no sigue a ${prev.month}: falta un mes`)
+    const c = change(prev.value, r.value)
+    if (c < BAND.min || c > BAND.max) flags.push(`${r.month}: ${pct(c)} respecto de ${prev.month} (${prev.value} → ${r.value}), fuera de la banda de ${pct(BAND.min)} a ${pct(BAND.max)}`)
+    prev = r
+  }
+  return flags
+}
 
 // Rows with a value, from the tables of the given years. Empty cells come as "$" alone.
 export function parseValores(html: string, years: number[]): UrRow[] {
@@ -65,7 +87,8 @@ export function checkDecree(r: UrRow, doc: any) {
 if (import.meta.main) {
   const indices: any[] = parse(await readFile('data/indices.yaml', 'utf8'), { schema: 'failsafe' })
   const norms = new Set((parse(await readFile('data/norms.yaml', 'utf8'), { schema: 'failsafe' }) as any[]).map(n => n.id))
-  const last = indices.filter(i => i.series === 'UR').map(i => i.effective_month as string).sort().at(-1)!
+  const loaded = indices.filter(i => i.series === 'UR').sort((a, b) => a.effective_month.localeCompare(b.effective_month)).at(-1)
+  const last: string = loaded.effective_month
   const year = Number(last.slice(0, 4))
   const rows = parseValores(decode(await get(VALORES)), [year, year + 1])
   // The month already loaded must still be in the table: if not, the page changed and "nothing new" would be a lie.
@@ -75,7 +98,9 @@ if (import.meta.main) {
     console.error(`UR: nothing after ${last}`)
     process.exit(0)
   }
-  const report = ['| Mes de vigencia | UR | Decreto | sha256 |', '|---|---|---|---|']
+  const flags = variation({ month: last, value: loaded.value }, fresh)
+  const report = ['| Mes de vigencia | UR | Variación | Decreto | sha256 |', '|---|---|---|---|---|']
+  let before = loaded.value as string
   const fixtures: [string, Doc][] = []
   let indexYaml = '', normYaml = ''
   for (const r of fresh) {
@@ -85,11 +110,18 @@ if (import.meta.main) {
     if (!norms.has(id)) normYaml += `\n- id: ${id}\n  kind: decree\n  number: "${r.decree.number}"\n  year: ${r.decree.year}\n  date: ${date}\n  title: ${JSON.stringify(title)}\n  url: ${url}\n`
     norms.add(id)
     indexYaml += `\n- series: UR\n  effective_month: ${r.month}\n  reference_month: ${ref}\n  value: ${r.value}\n  norm: ${id}\n`
-    report.push(`| ${r.month} | ${r.value} | [${r.decree.number}/${r.decree.year.slice(1)}](${url}) | \`${doc.sha.slice(0, 12)}…\` |`)
+    report.push(`| ${r.month} | ${r.value} | ${pct(change(before, r.value))} | [${r.decree.number}/${r.decree.year.slice(1)}](${url}) | \`${doc.sha.slice(0, 12)}…\` |`)
+    before = r.value
   }
   // Everything is fetched and checked before anything is written; a rerun replaces, never duplicates.
   await saveFixtures(fixtures)
   await writeFile('data/norms.yaml', (await readFile('data/norms.yaml', 'utf8')) + normYaml)
   await writeFile('data/indices.yaml', (await readFile('data/indices.yaml', 'utf8')) + indexYaml)
-  console.log([`UR de ${fresh.at(-1)!.month} (harness)`, '', `UR nueva desde [IMPO](${VALORES}), mes de vigencia (no el "correspondiente").`, '', ...report].join('\n'))
+  console.log([`UR de ${fresh.at(-1)!.month} (harness)`, '', `UR nueva desde [IMPO](${VALORES}), mes de vigencia (no el "correspondiente").`, '', ...report,
+    ...(flags.length ? ['', '**Revisar: fuera de lo esperado**', ...flags.map(f => `- ${f}`)] : [])].join('\n'))
+  // The decree confirms the value, so it is written; the job fails so someone looks before merging.
+  if (flags.length) {
+    console.error(`UR: ${flags.join('; ')}`)
+    process.exitCode = 1
+  }
 }

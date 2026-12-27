@@ -100,11 +100,12 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
   - El título del decreto tiene que ser de UR. Si IMPO devuelve su página de login, falla.
   - El mes que nombra el título (el "correspondiente") tiene que ser el anterior al mes de vigencia: es la trampa de la UR.
   - El valor tiene que tener formato de monto y aparecer escrito en el texto del decreto ("$ 1.948,97").
+  - **Banda de variación (27/12/2026):** cada mes nuevo tiene que seguir al anterior, sin saltear meses, y moverse entre −2 % y +10 %. En la tabla de IMPO, de 2005 a 2026, la UR se movió entre −0,73 % (julio 2021) y +6,30 % (marzo 2012); un test comprueba que la banda no marca ningún mes real. Fuera de la banda hay un valor mal leído o un decreto que no sigue al anterior. Como la UR no tiene estado (no puede quedar `proposed`) y el decreto confirma el valor, se escribe igual: el PR lo lista en "Revisar: fuera de lo esperado" y el job sale en rojo. La tabla del PR trae la variación de cada mes.
 - **Reintentos:** primero baja y valida todo, y recién después escribe. El manifest tiene una línea por fixture: una nueva corrida la reemplaza. Si una corrida se corta entre escribir el decreto y escribir la UR, la siguiente no duplica la norma ni el manifest.
 - **Tests (`harness/ur.test.ts`):** la tabla real contra cada UR cargada; un decreto real (299/026); la página de login, otra norma, el mes equivocado, un valor que no está en el texto y un formato raro; una página vacía o cambiada, que no devuelve filas; y el manifest en reintentos.
   - Después, el workflow corre `npm test` y `npm run export`.
 - **PR:** el workflow abre un PR con la tabla de evidencia (mes, valor, decreto, hash). Nunca mergea.
-- **Todavía no:** la banda de variación respecto del mes anterior y los adaptadores de circulares, CJPPU/DGI y BPS. Los PR que abre `GITHUB_TOKEN` no disparan `ci.yml`; por eso el workflow valida antes de abrirlo. Hace falta habilitar "Allow GitHub Actions to create and approve pull requests" en el repo.
+- **Todavía no:** los adaptadores de circulares, CJPPU/DGI y BPS. La lista completa de lo que falta está en el README ("What the harness doesn't do yet"). Los PR que abre `GITHUB_TOKEN` no disparan `ci.yml`; por eso el workflow valida antes de abrirlo. Hace falta habilitar "Allow GitHub Actions to create and approve pull requests" en el repo.
 
 ### Adaptador de decretos (27/12/2026)
 

@@ -76,7 +76,7 @@ Phases are numbered by when they were planned and run in the order of the table.
 | Works today | In development | Not started |
 |---|---|---|
 | Data loading and validation, JSON export, CI | Site (phase 2): beta testing, manual data audit (`docs/verificaciones-pendientes.md`) | Hosting and domain |
-| Site built locally (`npm run dev`, `npm run build`) | Harness: variation band | Adapters for court circulars, CJPPU/DGI and BPS |
+| Site built locally (`npm run dev`, `npm run build`) | Harness: first real cycle (January 2027) | Adapters for court circulars, CJPPU/DGI and BPS |
 | Harness: UR and IMPO decrees adapters, their workflow (opens a PR, never merges), the expiry watch, the fixture command | | |
 
 ## Usage
@@ -125,7 +125,7 @@ adapter: detect → fetch (bytes + sha256) → extract → validate → data/ + 
 - **Deterministic.** No LLM in the critical path (D-004). Parsers are written per source and tested against real official documents in `harness/fixtures/`.
 - **Shared core (`harness/lib.ts`).** A descriptive User-Agent, one request per second per host, a 30 s timeout and up to 3 retries on network errors, 5xx and 429. IMPO answers a missing norm with its login page and a 200, so only a JSON body that parses counts.
 - **Adapters.**
-  - `harness/ur.ts`: reads the UR table on IMPO and checks each month's decree (a UR decree, the month before the one in force, the value written in its text).
+  - `harness/ur.ts`: reads the UR table on IMPO and checks each month's decree (a UR decree, the month before the one in force, the value written in its text). Each new month must follow the last one and move between −2 % and +10 % (IMPO's table moved between −0.73 % and +6.30 % from 2005 to 2026); outside that band it is written but flagged, and the job fails.
   - `harness/decrees.ts`: walks the year's decrees around the highest known number (IMPO publishes out of order) and picks them by title. Checks: amount in figures against amount in words, the period follows the previous one, and the new value is the previous one grown by the IPC in the decree's RESULTANDO.
 - **Status.** If every check passes against the official document, the value comes in as `sourced`; if a check fails or can't be done, as `proposed`, and the PR lists what failed (D-022).
 - **Evidence.** Each value carries the URL, the sha256 of the fixture and a literal excerpt. CI (`db/evidence.test.ts`) checks the hash against `harness/fixtures/manifest.tsv` and finds the excerpt in the document.
@@ -135,6 +135,35 @@ adapter: detect → fetch (bytes + sha256) → extract → validate → data/ + 
 - **Workflow (`.github/workflows/harness.yml`).** One job per adapter: the UR daily, the decrees on the 1st and 16th. It validates with `npm test` and `npm run export`, then opens a PR on a branch named after the diff. A maintainer reviews and merges. A separate daily job, the only one allowed to write issues, runs the expiry watch.
 
 Design and the per-source details: `docs/architecture.md` ("Harness") and `docs/sources.md`.
+
+</details>
+
+<details>
+<summary><b>What the harness doesn't do yet</b></summary>
+
+As of 2026-12-27. Until each gap is closed, the values it covers are loaded by hand with evidence, and the expiry watch opens an issue when one runs out.
+
+**Sources without an adapter**
+
+| Levy | Why it's missing | Until then |
+|---|---|---|
+| Court fee (`court-fee`), every four months | Poder Judicial circulars adapter not built. Next value from 2027-05-01; its circular usually comes out in late April | By hand from the circular (PDF and CVE as fixture). January–April 2027 is already loaded |
+| CJPPU professional stamps, yearly | CJPPU/DGI adapter not built. The DGI page changes its hash every week with the same values, so it must compare extracted values | By hand. 2027 is already loaded; next change November–December 2027 |
+| Notarial montepío, every six months | The Caja Notarial page is behind an affiliate login | By hand: the UR in force times the rate, checked against the Caja's public table. The January 2027 value is pending |
+| Registry fees (`registry-*`) | No official DGR source found (issue #4) | Shown as `unconfirmed` from the AEU, a secondary source |
+| BPC cross-check with BPS | BPS adapter not built; the decree adapter already loads the BPC from IMPO | None needed for the value; only a second source is missing |
+
+**Limits of what exists**
+
+- **No real new document yet.** The adapters are tested against the 2026 documents and versions of them altered on purpose. The first real ones are December's UR and the January 2027 decrees. If their wording changes, the adapter fails loudly and the value is loaded by hand; it does not write a wrong one.
+- **Opening a PR and closing an issue have not run in GitHub Actions yet.** They will with the first new value.
+- **The decree walk runs on the 1st and 16th.** A January decree published on the 17th reaches a PR on February 1st; meanwhile the site marks the amount pending. Running `harness` by hand (workflow_dispatch) closes that gap.
+- **The court tax IPC check is unconfirmed against two real years.** The 2025 decree wasn't found among IMPO's decrees 1 to 70 of 2025, so the rounding is checked with a built example. If the real 2027 decree rounds differently, its values come in as `proposed`.
+- **The walk only looks near the newest number of the current year** (40 back, 15 ahead). A decree published far later than that is missed; the expiry watch still opens its issue.
+- **Indices have no status.** A UR outside the variation band, or a BPC that fails a check, can't be `proposed`: the UR is written and the job fails; the BPC is not written and is listed in the PR.
+- **Only amounts, brackets and rates expire.** Exemptions and payment methods with an end date are not watched.
+- **An adapter failure is a red job, not an issue.** GitHub emails the maintainer; nothing is filed.
+- **No LLM fallback**, by design (D-004): when a parser fails, a person reads the document.
 
 </details>
 

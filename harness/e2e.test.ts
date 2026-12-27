@@ -177,6 +177,15 @@ test('UR, real case variants that must still work: gzip, no thousands separator,
   }
 })
 
+test('UR, a value out of the variation band is written but flagged, and the job fails', async t => {
+  const dir = await workspace(t), r = await run(dir, december(urDecree('FIJACION DE UR, URA, IPC, CRA. NOVIEMBRE 2026', '2.500,00'), withDecember(valoresText, '2.500,00')), 'harness/ur.ts')
+  assert.equal(r.code, 1, r.err)
+  assert.match(r.out, /\| 2026-12 \| 2500\.00 \| 28,27 % \|/)
+  assert.match(r.out, /\*\*Revisar: fuera de lo esperado\*\*\n- 2026-12: 28,27 % respecto de 2026-11/)
+  assert.match((await changes(dir)).get('data/indices.yaml')!, /value: 2500\.00/)
+  await validate(dir)
+})
+
 test('UR, failures that must stop it with nothing written', async t => {
   const cells = valoresText.replace(/(<td class="centrado">[^<]*<\/td>\s*){4}/g, m => m + ' <td class="centrado"> nueva </td>\n')
   for (const [name, route, why] of [
