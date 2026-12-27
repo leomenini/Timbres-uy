@@ -23,6 +23,42 @@ This is not an official source. Check the official source linked to each amount 
 
 **AI-generated descriptions:** the short description of each procedure (`description` in `data/procedures/`, shown when you tap a procedure's name) was drafted with AI. It is subject to mistakes and corrections, and is being reviewed. Amounts, norms and dates are not AI-generated: they come from official sources with evidence.
 
+## One amount, from the law to the card
+
+Every amount on the site leads back to the official document that sets it, and CI checks that trail on every push.
+
+<table>
+  <tr>
+    <td width="52%" valign="top"><img src="docs/screenshots/card-legal.png" alt="Card for 'Desalojos' with 'Qué ley lo fija' open: each stamp with its agency, validity, the law that creates it and the circular or decree that sets the amount"></td>
+    <td valign="top"><img src="docs/screenshots/card-pending.png" alt="Card for 'Carta poder motos': the notarial montepío of 3 UR, $ 1.095, marked with a clock as 'A confirmar'"></td>
+  </tr>
+</table>
+
+**Left: the court fee of $ 742, traced.**
+
+| Step | For the $ 742 | Lives in |
+|---|---|---|
+| A law creates the levy | Ley 16.462, art. 149 | `data/norms.yaml` |
+| An official document sets the amount | Poder Judicial circular 88/2026: "asciende a $ 742 (pesos uruguayos setecientos cuarenta y dos)" | `data/amounts/court-fee.yaml` |
+| The validity comes from that document | 1 September to 31 December 2026 | the same row |
+| The evidence is kept | the circular's PDF, its sha256 and its verification code (CVE) | `harness/fixtures/` |
+| CI checks it | the hash matches the saved PDF; periods of one levy never overlap; the site shows it as in force only between those dates | `db/evidence.test.ts`, `db/schema.sql`, `web/src/lib/resolve.ts` |
+
+```yaml
+- from: 2026-09-01
+  to: 2026-12-31
+  amount: 742
+  source_norm: pj-circular-88-2026
+  status: sourced
+  evidence:
+    url: https://www.poderjudicial.gub.uy/sites/default/files/2026-08/88-2026.pdf
+    sha256: d89f8b92c738be681c7c8982c2e64702bc0c19ed692160188ffc8edafe0f80c8
+    excerpt: el valor de la "Tasa Judicial" a regir para el cuatrimestre setiembre - diciembre del año en curso asciende a $ 742 (pesos uruguayos setecientos cuarenta y dos)
+    validation_code: 0080000316685B34EE1B
+```
+
+**Right: an amount the project can't confirm says so.** The montepío for 3 UR, $ 1.095, appears only in the table of the notaries' association (AEU), a secondary source; the Caja Notarial's public table doesn't list 3 UR. The project's own calculation gives the same number ($0{,}19 \cdot 3 \cdot 1921{,}36 = 1095{,}18$), but that still isn't an official document, so it stays `unconfirmed` and the site marks it "A confirmar". The same mark appears on any amount whose status isn't `sourced`, and on any amount whose validity has ended without a new one.
+
 ## Quick start
 
 Needs Node 24 (through `nvm`) and the PostgreSQL 17 binaries. No Docker and no running database service.
@@ -391,6 +427,17 @@ The docs are in Spanish.
 ## Contributing
 
 Read `AGENTS.md` first. To report an outdated amount, open an issue that includes the official source URL. Amounts without an official source stay `unconfirmed`.
+
+Where help is most useful now:
+
+| You know | You can |
+|---|---|
+| Uruguayan procedures (gestores, lawyers, notaries) | Check the items in `docs/verificaciones-pendientes.md` against the official sources, or report a procedure the site gets wrong |
+| Where an official source lives | Find the DGR's official registry fees (issue #4), or the norm behind the 19 % montepío rate |
+| TypeScript | Write the Poder Judicial circulars adapter (court fee, next value from 2027-05-01), with its fixtures and end-to-end cases (`harness/e2e.test.ts`) |
+| Web design and accessibility | Review the site on a phone and with a screen reader |
+
+Every data change carries its evidence (URL, hash, literal excerpt), and nobody reviews their own PR.
 
 ## License
 
