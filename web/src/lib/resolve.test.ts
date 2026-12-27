@@ -69,6 +69,18 @@ test('conditions list courts, minimum, exemptions and the condition note, in tha
   assert.deepEqual(conditions({ label: 'x', kind: 'amount', periods: [] }, '2026-12-25'), []);
 });
 
+test('only a sourced amount shows as in force: unconfirmed, proposed or no status is always pending', () => {
+  const s = { brackets: {}, quantities: {} };
+  for (const status of ['unconfirmed', 'proposed', undefined, 'verified']) {
+    const ps = [{ from: '2026-01-01', to: '2026-12-31', status, amount: '270.00' }];
+    assert.equal(resolve(ps, '2026-06-01').pending, true, String(status));
+    assert.equal(view({ label: 'x', kind: 'amount', periods: ps }, s, '2026-06-01').pending, true, String(status));
+  }
+  const sourced = [{ from: '2026-01-01', to: '2026-12-31', status: 'sourced', amount: '270.00' }];
+  assert.equal(resolve(sourced, '2026-12-31').pending, false, 'the last day is still in force');
+  assert.equal(resolve(sourced, '2027-01-01').pending, true, 'the day after is pending');
+});
+
 test('a levy not confirmed for the procedure is pending even when its amount is sourced', () => {
   const periods = [{ from: '2026-01-01', to: null, status: 'sourced', amount: '270.00' }];
   const s = { brackets: {}, quantities: {} };

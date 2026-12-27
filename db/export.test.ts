@@ -6,6 +6,8 @@ import { after, before, test } from 'node:test'
 import pg from 'pg'
 import { exportData } from './export.ts'
 import { load, readData } from './load.ts'
+import { readFile } from 'node:fs/promises'
+import { parse } from 'yaml'
 
 const db = new pg.Client()
 before(async () => {
@@ -82,4 +84,20 @@ test('cells carry their typed fields and rows their gaps (D-020)', async () => {
   const vicesima = levies.find((l: any) => l.id === 'vicesima')
   assert.equal(vicesima.exemptions.find((e: any) => e.id === 'exemption-notaries-vicesima').status, 'unconfirmed')
   assert.deepEqual(levies.find((l: any) => l.id === 'court-tax-no-estimate-peace-court').courts, ['peace-court'])
+})
+
+test('every exemption exports once, under its levy, with its dates, norm article link and status', async () => {
+  const yaml: any[] = parse(await readFile('data/exemptions.yaml', 'utf8'), { schema: 'failsafe' })
+  const norms: any[] = parse(await readFile('data/norms.yaml', 'utf8'), { schema: 'failsafe' })
+  const articleUrl = (n: string, a: string) => norms.find((x) => x.id === n)?.articles?.find((x: any) => x.article === a)?.url
+  const out = (await exportData(db)).levies.flatMap((l: any) => l.exemptions.map((e: any) => ({ ...e, levy: l.id })))
+  assert.equal(out.length, yaml.length)
+  for (const y of yaml) {
+    const e = out.filter((x: any) => x.id === y.id)
+    assert.equal(e.length, 1, y.id)
+    assert.deepEqual([e[0].levy, e[0].from, e[0].to, e[0].status, e[0].norm ?? undefined, e[0].article ?? undefined],
+      [y.levy, y.from, y.to ?? null, y.status, y.norm, y.article], y.id)
+    assert.equal(e[0].url ?? undefined, y.norm ? articleUrl(y.norm, y.article) : undefined, y.id)
+  }
+  assert.ok(out.some((e: any) => e.status === 'unconfirmed'), 'an unconfirmed exemption keeps its status')
 })
