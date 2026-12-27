@@ -39,7 +39,7 @@ export const excerptFound = (excerpt: string, text: string) =>
 export type Finding = { where: string; url: string; problem: 'hash' | 'excerpt' | 'no fixture' | 'pdf' }
 
 // Every sourced value with its evidence, and what the check found.
-export function checkEvidence(data: Data, fixtures: Map<string, Fixture>) {
+export function checkEvidence(data: Data, fixtures: Map<string, Fixture>, dir = 'harness/fixtures') {
   const rows: [string, Doc][] = [
     ...[...data.amounts, ...data.brackets, ...data.rates, ...data.payments].map((r) => [String(r.where), r] as [string, Doc]),
     ...data.exemptions.map((r) => [`exemptions.yaml ${r.id}`, r] as [string, Doc]),
@@ -53,7 +53,7 @@ export function checkEvidence(data: Data, fixtures: Map<string, Fixture>) {
     if (!f) { findings.push({ where, url: e.url, problem: 'no fixture' }); continue }
     if (typeof e.sha256 === 'string' && e.sha256 !== f.sha) { findings.push({ where, url: e.url, problem: 'hash' }); continue }
     if (f.path.endsWith('.pdf')) { findings.push({ where, url: e.url, problem: 'pdf' }); continue }
-    if (typeof e.excerpt === 'string' && !excerptFound(e.excerpt, fixtureText(f))) findings.push({ where, url: e.url, problem: 'excerpt' })
+    if (typeof e.excerpt === 'string' && !excerptFound(e.excerpt, fixtureText(f, dir))) findings.push({ where, url: e.url, problem: 'excerpt' })
     else checked++
   }
   return { checked, findings }

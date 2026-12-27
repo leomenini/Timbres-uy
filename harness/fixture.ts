@@ -22,7 +22,7 @@ const IMPO_KIND: Record<string, string> = { leyes: 'ley', decretos: 'decreto', '
 
 // IMPO norms always as JSON: the HTML page is a viewer.
 export const fetchUrl = (url: string) =>
-  /impo\.com\.uy\/bases\//.test(url) && !/[?&]json=true/.test(url) ? url.replace(/\/$/, '') + '?json=true' : url
+  /impo\.com\.uy\/bases\//.test(url) ? url.replace(/[?&]json=[^&]*/i, '').replace(/\/$/, '') + '?json=true' : url
 
 // Where the fixture goes: the source's folder plus the repo's naming (ley-17738-2004-art71.json, 2026-07-mef_412.pdf).
 export function fixturePath(url: string, name?: string) {

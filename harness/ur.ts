@@ -67,7 +67,10 @@ if (import.meta.main) {
   const norms = new Set((parse(await readFile('data/norms.yaml', 'utf8'), { schema: 'failsafe' }) as any[]).map(n => n.id))
   const last = indices.filter(i => i.series === 'UR').map(i => i.effective_month as string).sort().at(-1)!
   const year = Number(last.slice(0, 4))
-  const fresh = parseValores(decode(await get(VALORES)), [year, year + 1]).filter(r => r.month > last)
+  const rows = parseValores(decode(await get(VALORES)), [year, year + 1])
+  // The month already loaded must still be in the table: if not, the page changed and "nothing new" would be a lie.
+  if (!rows.some(r => r.month === last)) throw new Error(`UR: ${last} is loaded but not in ${VALORES}; the page changed`)
+  const fresh = rows.filter(r => r.month > last)
   if (!fresh.length) {
     console.error(`UR: nothing after ${last}`)
     process.exit(0)

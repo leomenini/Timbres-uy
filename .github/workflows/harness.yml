@@ -49,13 +49,17 @@ jobs:
           cache: npm
 
       - name: Run the adapter when it is due
+        id: run
         run: |
           today=$(TZ=America/Montevideo date +%d)
           if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -n "$DAYS" ] && ! grep -qw "$today" <<< "$DAYS"; then
             echo "$ADAPTER runs on days $DAYS"; exit 0
           fi
           npm ci
-          npm run --silent "harness:$ADAPTER" > "$RUNNER_TEMP/out.md"
+          # A failed adapter may still have written values: keep its status, open the PR, fail the job at the end.
+          status=0
+          npm run --silent "harness:$ADAPTER" > "$RUNNER_TEMP/out.md" || status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
 
       - name: Stop when nothing changed
         id: diff
@@ -88,6 +92,12 @@ jobs:
           git commit -m "Data: $title"
           git push origin "$branch"
           gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+
+      - name: Fail when the adapter failed
+        if: always() && steps.run.outputs.status != '' && steps.run.outputs.status != '0'
+        run: |
+          echo "harness:$ADAPTER exited with ${{ steps.run.outputs.status }}; see the step above" >&2
+          exit 1
 
   expiry:
     runs-on: ubuntu-24.04

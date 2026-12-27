@@ -169,7 +169,7 @@ export function bpc(d: Decree, ctx: Ctx): Change[] {
 }
 
 export const EXTRACTORS: [RegExp, (d: Decree, ctx: Ctx) => Change[]][] = [
-  [/TIMBRE REGISTRO DE TESTAMENTOS/i, legalizations],
+  [/TIMBRE REGISTRO DE TESTAMENTOS?\b/i, legalizations],
   [/IMPUESTO JUDICIAL/i, courtTax],
   [/BASE DE PRESTACIONES Y CONTRIBUCIONES/i, bpc],
 ]
@@ -219,6 +219,7 @@ if (import.meta.main) {
       if (!norms.has(id)) normYaml += `\n- id: ${id}\n  kind: decree\n  number: "${d.n}"\n  year: ${d.year}\n  date: ${date}\n  title: ${JSON.stringify(title)}\n  url: ${url}\n`
     } catch (e) { errors.push(`- [${d.n}/${String(d.year).slice(1)}](${url}) "${title}": ${(e as Error).message}`) }
   }
+  if (errors.length) console.error(`decrees ${year}: ${errors.length} matching decrees not loaded:\n${errors.join('\n')}`)
   if (!changes.length && !errors.length) {
     console.error(`decrees ${year}: nothing new (window up to ${Math.max(0, ...cache.keys())})`)
     process.exit(0)
@@ -236,4 +237,6 @@ if (import.meta.main) {
     ...changes.filter(c => c.checks.length).flatMap(c => ['', `**${c.levy}: chequeos que no pasaron**`, ...c.checks.map(x => `- ${x}`)]),
     ...(errors.length ? ['', '**No se cargaron**', ...errors] : []),
   ].join('\n'))
+  // A decree we track that couldn't be read fails the job after the rest is written, so someone looks at it.
+  if (errors.length) process.exitCode = 1
 }

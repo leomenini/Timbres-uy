@@ -16,17 +16,22 @@ type Opts = { fetch?: typeof fetch; sleep?: (ms: number) => Promise<unknown>; ga
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 const lastHit = new Map<string, number>()
 
+// Tests only: HARNESS_ORIGIN sends every request to a local server as /<host><path>, without pauses.
+const LOCAL = process.env.HARNESS_ORIGIN
+if (LOCAL && !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(LOCAL)) throw new Error(`HARNESS_ORIGIN must be a local server, not ${LOCAL}`)
+
 // One request per second per host, 30 s timeout, up to 3 retries with a growing wait on network errors, 5xx and 429.
 // A 4xx is final. Node's fetch already decompresses gzip, so the hash is over the decoded bytes.
 export async function get(url: string, { fetch: f = fetch, sleep: wait = sleep, gap = 1000, tries = 3 }: Opts = {}): Promise<Doc> {
-  const host = new URL(url).host
+  const u = new URL(url), host = u.host, target = LOCAL ? `${LOCAL}/${host}${u.pathname}${u.search}` : url
+  if (LOCAL) gap = 0
   for (let attempt = 0; ; attempt++) {
     const due = (lastHit.get(host) ?? 0) + gap - Date.now()
     if (due > 0) await wait(due)
     lastHit.set(host, Date.now())
     let res: Response | undefined, err: unknown
     try {
-      res = await f(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30_000) })
+      res = await f(target, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30_000) })
     } catch (e) { err = e }
     if (res?.ok) {
       const raw = Buffer.from(await res.arrayBuffer())
@@ -34,7 +39,7 @@ export async function get(url: string, { fetch: f = fetch, sleep: wait = sleep, 
     }
     const retry = !res || res.status >= 500 || res.status === 429
     if (!retry || attempt >= tries) throw new Error(`${url}: ${res ? `HTTP ${res.status}` : String(err)}`)
-    await wait(2000 * 2 ** attempt)
+    await wait(LOCAL ? 1 : 2000 * 2 ** attempt)
   }
 }
 

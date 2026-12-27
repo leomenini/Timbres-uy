@@ -10,6 +10,7 @@ import type { Doc } from './lib.ts'
 test('IMPO norms are fetched as JSON', () => {
   assert.equal(fetchUrl('https://www.impo.com.uy/bases/leyes/17707-2003/21'), 'https://www.impo.com.uy/bases/leyes/17707-2003/21?json=true')
   assert.equal(fetchUrl('https://www.impo.com.uy/bases/decretos/3-2026?json=true'), 'https://www.impo.com.uy/bases/decretos/3-2026?json=true')
+  assert.equal(fetchUrl('https://www.impo.com.uy/bases/decretos/299-2026?json=TRUE'), 'https://www.impo.com.uy/bases/decretos/299-2026?json=true')
   assert.equal(fetchUrl('https://www.impo.com.uy/valores'), 'https://www.impo.com.uy/valores')
 })
 
