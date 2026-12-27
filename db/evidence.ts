@@ -8,12 +8,18 @@ import { readFileSync } from 'node:fs'
 import type { Data, Doc } from './load.ts'
 
 type Fixture = { path: string; sha: string; type: string }
-const clean = (u: string) => u.replace(':443', '').replace('?json=true', '').replace(/\/$/, '')
+export const clean = (u: string) => u.replace(':443', '').replace('?json=true', '').replace(/\/$/, '')
 
 export const manifest = (tsv: string) =>
   new Map(tsv.split('\n').filter(Boolean).map((l) => l.split('\t')).map(([path, url, , sha, type]) => [clean(url), { path, sha, type }]))
 
-// The fixture's readable text: strings of a JSON, or an HTML page without tags. Lowercase, spaces collapsed.
+// HTML without scripts, styles, tags or entities. IMPO's JSON strings carry HTML too (its tables).
+export const plain = (html: string) =>
+  html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+    .replace(/&middot;/g, '·').replace(/&ordm;/g, 'º').replace(/&[a-z]+;/g, ' ')
+
+// The fixture's readable text: strings of a JSON, or an HTML page, without markup. Lowercase, spaces collapsed.
 export function fixtureText(f: Fixture, dir = 'harness/fixtures') {
   const bytes = readFileSync(`${dir}/${f.path}`)
   let t = /utf-8/i.test(f.type) ? bytes.toString('utf8') : new TextDecoder('latin1').decode(bytes)
@@ -21,12 +27,8 @@ export function fixtureText(f: Fixture, dir = 'harness/fixtures') {
     const out: string[] = [], walk = (x: unknown) => { if (typeof x === 'string') out.push(x); else if (x && typeof x === 'object') Object.values(x).forEach(walk) }
     walk(JSON.parse(t))
     t = out.join(' ')
-  } else {
-    t = t.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')
-      .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&amp;/g, '&').replace(/&quot;/g, '"')
-      .replace(/&middot;/g, '·').replace(/&ordm;/g, 'º').replace(/&[a-z]+;/g, ' ')
   }
-  return normal(t)
+  return normal(plain(t))
 }
 const normal = (s: string) => s.replace(/\s+/g, ' ').replace(/[“”«»]/g, '"').trim().toLowerCase()
 

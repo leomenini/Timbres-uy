@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "scripts/with-ephemeral-pg.sh node --test \"db/**/*.test.ts\" \"web/**/*.test.ts\" \"harness/**/*.test.ts\"",
     "harness:ur": "node harness/ur.ts",
+    "harness:fixture": "node harness/fixture.ts",
+    "harness:decrees": "node harness/decrees.ts",
     "load": "scripts/with-ephemeral-pg.sh node db/load.ts",
     "export": "scripts/with-ephemeral-pg.sh node db/export.ts",
     "dev": "astro dev --root web",

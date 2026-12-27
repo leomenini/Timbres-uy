@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { parse } from 'yaml'
-import { checkDecree, parseValores, prevMonth, referenceMonth, upsertManifest } from './ur.ts'
+import { checkDecree, parseValores, prevMonth, referenceMonth } from './ur.ts'
 
 const html = new TextDecoder('latin1').decode(await readFile('harness/fixtures/impo/valores.html'))
 const indices: any[] = parse(await readFile('data/indices.yaml', 'utf8'), { schema: 'failsafe' })
@@ -57,10 +57,4 @@ test('a changed or empty page yields no rows instead of wrong ones', () => {
   assert.deepEqual(parseValores(html.replaceAll('TABLA DEL AÑO', 'TABLA'), [2026]), [])
   const noThousands = html.replace('$ 1.948,97', '$ 1948,97')
   assert.equal(parseValores(noThousands, [2026]).find(r => r.month === '2026-11')?.value, '1948.97')
-})
-
-test('the manifest keeps one line per fixture on reruns', () => {
-  const a = 'impo/x.json\tu\t2026-01-01T00:00:00Z\taaa\tjson\n'
-  const once = upsertManifest(a, 'impo/y.json\tu\t2026-02-01T00:00:00Z\tbbb\tjson')
-  assert.equal(upsertManifest(once, 'impo/y.json\tu\t2026-03-01T00:00:00Z\tbbb\tjson').split('\n').filter(Boolean).length, 2)
 })

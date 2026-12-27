@@ -9,7 +9,7 @@ import { readData } from './load.ts'
 
 // Excerpts that summarise a table instead of quoting it. Listed in docs/verificaciones-pendientes.md; don't add to it.
 const PARAPHRASED = new Set([
-  'amounts/court-tax-eviction.yaml #1', 'amounts/court-tax-no-estimate-peace-court.yaml #1', 'amounts/court-tax-no-estimate.yaml #1',
+  'amounts/court-tax-eviction.yaml #1', 'amounts/court-tax-no-estimate.yaml #1',
   'amounts/notarial-montepio.yaml #1', 'brackets/court-tax-rent-demand.yaml #1', 'brackets/court-tax.yaml #1',
 ])
 
@@ -20,6 +20,7 @@ test('every sourced value whose document is a fixture matches its hash', () => a
 
 test('every sourced excerpt is in its document, except the known paraphrases', () => {
   assert.deepEqual(by('excerpt').filter((f) => !PARAPHRASED.has(f.where)), [])
+  assert.deepEqual([...PARAPHRASED].filter((w) => !by('excerpt').some((f) => f.where === w)), [], 'now literal: take it off the list')
   assert.ok(checked > 0)
 })
 

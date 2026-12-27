@@ -4,12 +4,11 @@
 // UR adapter: reads IMPO's UR table, finds months missing from data/indices.yaml, checks each decree
 // and writes the new rows into data/ with the decree as a fixture. It never publishes: CI opens a PR.
 
-import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { parse } from 'yaml'
+import { decode, get, impoJson, saveFixtures, type Doc } from './lib.ts'
 
 export const VALORES = 'https://www.impo.com.uy/valores'
-const UA = 'TimbresUY/0.1 (+https://github.com/leomenini/Timbres-uy)'
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre']
 
 export type UrRow = { month: string; value: string; decree: { number: string; year: string } }
@@ -63,49 +62,31 @@ export function checkDecree(r: UrRow, doc: any) {
   return { id, url, title, ref, date: `${y}-${mo}-${d}` }
 }
 
-// The manifest keeps one line per fixture: a rerun replaces it instead of adding another.
-export const upsertManifest = (tsv: string, line: string) => {
-  const path = line.split('\t')[0], rows = tsv.split('\n').filter(l => l && l.split('\t')[0] !== path)
-  return [...rows, line].join('\n') + '\n'
-}
-
-const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
-async function get(url: string) {
-  const res = await fetch(url, { headers: { 'User-Agent': UA } })
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`)
-  return Buffer.from(await res.arrayBuffer())
-}
-const latin1 = (b: Buffer) => new TextDecoder('latin1').decode(b)
-
 if (import.meta.main) {
   const indices: any[] = parse(await readFile('data/indices.yaml', 'utf8'), { schema: 'failsafe' })
   const norms = new Set((parse(await readFile('data/norms.yaml', 'utf8'), { schema: 'failsafe' }) as any[]).map(n => n.id))
   const last = indices.filter(i => i.series === 'UR').map(i => i.effective_month as string).sort().at(-1)!
   const year = Number(last.slice(0, 4))
-  const fresh = parseValores(latin1(await get(VALORES)), [year, year + 1]).filter(r => r.month > last)
+  const fresh = parseValores(decode(await get(VALORES)), [year, year + 1]).filter(r => r.month > last)
   if (!fresh.length) {
     console.error(`UR: nothing after ${last}`)
     process.exit(0)
   }
   const report = ['| Mes de vigencia | UR | Decreto | sha256 |', '|---|---|---|---|']
-  const fixtures: [string, Buffer][] = []
-  let manifest = await readFile('harness/fixtures/manifest.tsv', 'utf8'), indexYaml = '', normYaml = ''
+  const fixtures: [string, Doc][] = []
+  let indexYaml = '', normYaml = ''
   for (const r of fresh) {
-    await sleep(1000)
-    const raw = await get(`https://www.impo.com.uy/bases/decretos/${r.decree.number}-${r.decree.year}?json=true`)
-    const { id, url, title, ref, date } = checkDecree(r, JSON.parse(latin1(raw)))
-    const sha = createHash('sha256').update(raw).digest('hex'), fixture = `impo/decreto-${r.decree.number}-${r.decree.year}.json`
-    fixtures.push([`harness/fixtures/${fixture}`, raw])
-    manifest = upsertManifest(manifest, `${fixture}\t${url}?json=true\t${new Date().toISOString().slice(0, 19)}Z\t${sha}\tapplication/json; charset=ISO-8859-1`)
+    const doc = await get(`https://www.impo.com.uy/bases/decretos/${r.decree.number}-${r.decree.year}?json=true`)
+    const { id, url, title, ref, date } = checkDecree(r, impoJson(doc))
+    fixtures.push([`impo/decreto-${r.decree.number}-${r.decree.year}.json`, doc])
     if (!norms.has(id)) normYaml += `\n- id: ${id}\n  kind: decree\n  number: "${r.decree.number}"\n  year: ${r.decree.year}\n  date: ${date}\n  title: ${JSON.stringify(title)}\n  url: ${url}\n`
     norms.add(id)
     indexYaml += `\n- series: UR\n  effective_month: ${r.month}\n  reference_month: ${ref}\n  value: ${r.value}\n  norm: ${id}\n`
-    report.push(`| ${r.month} | ${r.value} | [${r.decree.number}/${r.decree.year.slice(1)}](${url}) | \`${sha.slice(0, 12)}…\` |`)
+    report.push(`| ${r.month} | ${r.value} | [${r.decree.number}/${r.decree.year.slice(1)}](${url}) | \`${doc.sha.slice(0, 12)}…\` |`)
   }
   // Everything is fetched and checked before anything is written; a rerun replaces, never duplicates.
-  for (const [p, raw] of fixtures) await writeFile(p, raw)
-  await writeFile('harness/fixtures/manifest.tsv', manifest)
+  await saveFixtures(fixtures)
   await writeFile('data/norms.yaml', (await readFile('data/norms.yaml', 'utf8')) + normYaml)
   await writeFile('data/indices.yaml', (await readFile('data/indices.yaml', 'utf8')) + indexYaml)
-  console.log([`UR nueva desde [IMPO](${VALORES}), mes de vigencia (no el "correspondiente").`, '', ...report].join('\n'))
+  console.log([`UR de ${fresh.at(-1)!.month} (harness)`, '', `UR nueva desde [IMPO](${VALORES}), mes de vigencia (no el "correspondiente").`, '', ...report].join('\n'))
 }
