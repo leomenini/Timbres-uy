@@ -17,7 +17,7 @@ An open public reference of Uruguayan stamp duties and levies (professional, not
 
 **Why it exists:** the information is public, but it is spread across laws, decrees, court circulars and each fund's tables. Finding the amount in force means searching again every time, and quick answers from search engines or AI assistants can mix in outdated values or make them up. This site puts it in one place, cites it and keeps it current, so anyone can look it up and rely on it. It is an information site for professional filing agents (gestores), official stamp sales agents, lawyers, notaries and anyone with a procedure to file. It also answers questions at a counter, but that is not its main purpose. The survey was started by Kiosco Orión.
 
-**Status:** the backend is done. The data currently holds 46 levies, 65 norms, 24 economic index values, 140 procedures and 280 located official sales agents. The site is in progress (phase 2): search, filters, cards with conditions, exemptions and gaps, UR and BPC charts, a map of official sales agents and a dark mode. The harness has its first two adapters: the monthly UR and the IMPO decrees (legalizations stamp, court tax and BPC); the deploy, the alert for expired validities and the other sources come next. See the roadmap below.
+**Status:** the backend is done. The data currently holds 46 levies, 65 norms, 24 economic index values, 140 procedures and 280 located official sales agents. The site is in progress (phase 2): search, filters, cards with conditions, exemptions and gaps, UR and BPC charts, a map of official sales agents and a dark mode. The harness has its first two adapters (the monthly UR and the IMPO decrees: legalizations stamp, court tax and BPC) and an expiry watch that opens an issue for each levy about to run out of a value; the deploy and the other sources come next. See the roadmap below.
 
 This is not an official source. Check the official source linked to each amount before you rely on it.
 
@@ -76,8 +76,8 @@ Phases are numbered by when they were planned and run in the order of the table.
 | Works today | In development | Not started |
 |---|---|---|
 | Data loading and validation, JSON export, CI | Site (phase 2): beta testing, manual data audit (`docs/verificaciones-pendientes.md`) | Hosting and domain |
-| Site built locally (`npm run dev`, `npm run build`) | Harness: variation band, alert when a validity expires | Adapters for court circulars, CJPPU/DGI and BPS |
-| Harness: UR and IMPO decrees adapters, their workflow (opens a PR, never merges), the fixture command | | |
+| Site built locally (`npm run dev`, `npm run build`) | Harness: variation band | Adapters for court circulars, CJPPU/DGI and BPS |
+| Harness: UR and IMPO decrees adapters, their workflow (opens a PR, never merges), the expiry watch, the fixture command | | |
 
 ## Usage
 
@@ -91,6 +91,7 @@ Phases are numbered by when they were planned and run in the order of the table.
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run harness:ur` | Look for a new UR on IMPO; if there is one, write it into `data/` with its decree as a fixture |
 | `npm run harness:decrees [year]` | Walk IMPO's decrees of the year for the legalizations stamp, the court tax and the BPC, and write what it finds |
+| `npm run harness:expiry [date]` | List the levies whose last value ends within 7 days with nothing after it, as the issues the workflow opens |
 | `npm run harness:fixture <url>` | Save one official document as a fixture, record it in the manifest and print its `evidence` block |
 
 In `out/data.json`, amounts are exact strings (`"742.00"`), dates are inclusive, and `to: null` means the period has no end date yet. `out/` is not committed.
@@ -129,7 +130,8 @@ adapter: detect → fetch (bytes + sha256) → extract → validate → data/ + 
 - **Status.** If every check passes against the official document, the value comes in as `sourced`; if a check fails or can't be done, as `proposed`, and the PR lists what failed (D-022).
 - **Evidence.** Each value carries the URL, the sha256 of the fixture and a literal excerpt. CI (`db/evidence.test.ts`) checks the hash against `harness/fixtures/manifest.tsv` and finds the excerpt in the document.
 - **Reruns.** Everything is fetched and checked before anything is written, and a value already in `data/` is not added again.
-- **Workflow (`.github/workflows/harness.yml`).** One job per adapter: the UR daily, the decrees on the 1st and 16th. It validates with `npm test` and `npm run export`, then opens a PR on a branch named after the diff. A maintainer reviews and merges.
+- **Expiry watch (`harness/expiry.ts`).** A levy whose last period ends within 7 days, or already ended, with nothing after it gets one issue. The issue closes itself once `main` has the next value. Meanwhile the site marks the amount pending (D-019).
+- **Workflow (`.github/workflows/harness.yml`).** One job per adapter: the UR daily, the decrees on the 1st and 16th. It validates with `npm test` and `npm run export`, then opens a PR on a branch named after the diff. A maintainer reviews and merges. A separate daily job, the only one allowed to write issues, runs the expiry watch.
 
 Design and the per-source details: `docs/architecture.md` ("Harness") and `docs/sources.md`.
 

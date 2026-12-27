@@ -72,7 +72,7 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
   - La variación respecto del valor anterior queda dentro de una banda razonable para el índice de ajuste.
   - Las vigencias son contiguas.
   - Si hay dos fuentes, coinciden entre sí.
-- **Falla ruidosa:** si cambia el formato de una fuente, o una vigencia vence sin valor nuevo, se abre un issue y el sitio marca el valor como `unconfirmed`.
+- **Falla ruidosa:** si cambia el formato de una fuente, el adaptador falla o deja el valor en `proposed`. Si una vigencia vence sin valor nuevo, se abre un issue y el sitio marca el valor como pendiente (D-019).
 - **Tests:** cada ciclo pasado documentado en `sources.md` se convierte en un fixture.
 - **Red:** ver "Convenciones de red" en `sources.md`.
 
@@ -104,7 +104,7 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 - **Tests (`harness/ur.test.ts`):** la tabla real contra cada UR cargada; un decreto real (299/026); la página de login, otra norma, el mes equivocado, un valor que no está en el texto y un formato raro; una página vacía o cambiada, que no devuelve filas; y el manifest en reintentos.
   - Después, el workflow corre `npm test` y `npm run export`.
 - **PR:** el workflow abre un PR con la tabla de evidencia (mes, valor, decreto, hash). Nunca mergea.
-- **Todavía no:** la banda de variación respecto del mes anterior, el issue cuando una vigencia vence sin valor nuevo, y los adaptadores de circulares, CJPPU/DGI y BPS. Los PR que abre `GITHUB_TOKEN` no disparan `ci.yml`; por eso el workflow valida antes de abrirlo. Hace falta habilitar "Allow GitHub Actions to create and approve pull requests" en el repo.
+- **Todavía no:** la banda de variación respecto del mes anterior y los adaptadores de circulares, CJPPU/DGI y BPS. Los PR que abre `GITHUB_TOKEN` no disparan `ci.yml`; por eso el workflow valida antes de abrirlo. Hace falta habilitar "Allow GitHub Actions to create and approve pull requests" en el repo.
 
 ### Adaptador de decretos (27/12/2026)
 
@@ -124,6 +124,15 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 - **Reintentos:** baja y valida todo antes de escribir. Si el archivo ya tiene el decreto como `source_norm`, no lo vuelve a agregar.
 - **Tests (`harness/decrees.test.ts`):** los decretos reales 4/026 y 157/026 (legalizaciones, encadenados por su IPC), 3/026 (impuesto judicial, contra un 2025 armado sin el IPC) y 11/026 (BPC); un valor fuera del IPC, un hueco de período, valores que no se movieron, una BPC vieja o menor, y el recorrido con huecos y decretos tardíos.
 - **Falta:** el decreto de impuesto judicial de 2025 como fixture (no está entre los decretos 1 a 70 de 2025) para probar el IPC con dos años reales.
+
+### Aviso de vencimiento (27/12/2026)
+
+`harness/expiry.ts`, con `npm run harness:expiry [fecha]`. Corre todos los días en el job `expiry` de `harness.yml`.
+- Agrupa por gravamen los períodos de `data/amounts/`, `data/brackets/` y `data/rates/` (el montepío tiene monto y tasa) y toma el último `to`. Un gravamen con algún período abierto (sin `to`) no vence.
+- Si ese `to` cae dentro de los próximos 7 días, o ya pasó, imprime un issue: "Vence sin valor nuevo: <nombre> (`<gravamen>`), hasta <fecha>", con el último período, su norma y su estado, y dónde buscar el valor nuevo.
+- El workflow abre los que no están abiertos (compara el título exacto) y cierra los abiertos con ese prefijo que ya no aparecen, porque `main` tiene un período posterior. Es el único job con `issues: write`, y no guarda credenciales de git.
+- Al 27/12/2026 avisa 7 gravámenes que vencen el 31/12: los 5 del impuesto judicial, `notarial-montepio` y `wills-and-legalizations-stamp`.
+- Tests en `harness/expiry.test.ts`, contra `data/` real.
 
 **Workflow.** Un job por adaptador (matriz), con los mismos pasos: correr, validar con `npm test` y `npm run export`, y abrir el PR. La primera línea que imprime el adaptador es el título del PR; la rama es `harness/<adaptador>-<hash del diff>`, así una corrida repetida con los mismos valores encuentra el PR abierto.
 

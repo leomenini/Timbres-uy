@@ -33,9 +33,9 @@ data/                → source of truth in YAML: agencies, norms, levies, amoun
                        payments, exemptions, indices, procedures, sales-agents
 db/                  → schema.sql, load.ts (data → Postgres), export.sql/sheets.sql/export.ts (Postgres → JSON), tests
 web/                 → the static site: src/pages (/, /agentes-oficiales/, /sobre/), src/lib, src/scripts, src/styles
-harness/             → lib.ts (shared network, IMPO check, fixtures), fixture.ts (one document → fixture), ur.ts (UR adapter: IMPO table → data/ + fixture), decrees.ts (IMPO decrees: legalizations, court tax, BPC); fixtures/ holds official documents used as evidence and test input, indexed in manifest.tsv
+harness/             → lib.ts (shared network, IMPO check, fixtures), fixture.ts (one document → fixture), ur.ts (UR adapter: IMPO table → data/ + fixture), decrees.ts (IMPO decrees: legalizations, court tax, BPC), expiry.ts (issue per levy about to run out of a value); fixtures/ holds official documents used as evidence and test input, indexed in manifest.tsv
 scripts/             → with-ephemeral-pg.sh (disposable Postgres)
-.github/workflows/   → ci.yml (typecheck, tests, export, build), harness.yml (one job per adapter: UR daily, decrees on the 1st and 16th → PR with evidence)
+.github/workflows/   → ci.yml (typecheck, tests, export, build), harness.yml (one job per adapter: UR daily, decrees on the 1st and 16th → PR with evidence; daily expiry issues)
 docs/                → the detail (below); docs/printed-sheet/ holds the 2026 H2 printed sheet; docs/screenshots/ the README images
 ```
 Proposed, not built yet: the other `harness/` adapters (one per source), `instances/<name>/` (a shop's own branding and contact, never what it sells) and `deploy.yml`.
@@ -62,7 +62,7 @@ Docs (in Spanish), and when to read them:
   - `npm run dev` (local site) or `npm run build` (static files in `web/dist/`). Both read `out/data.json`, so run `npm run export` first.
 - **Run the tests:** `npm test` (database tests on a throwaway Postgres, plus `web/**/*.test.ts` and `harness/**/*.test.ts`) and `npm run typecheck`. CI runs typecheck, tests, the export and the build on every PR.
 - **Fixtures:** `npm run harness:fixture <url>` saves one official document into `harness/fixtures/`, records it in the manifest and prints its `evidence` block.
-- **Harness:** `npm run harness:ur` looks for a new UR on IMPO; `npm run harness:decrees [year]` walks IMPO's decrees for the legalizations stamp, the court tax and the BPC. Each writes into `data/` with the decree as a fixture and prints the PR title and description. `harness.yml` runs them and opens the PR.
+- **Harness:** `npm run harness:ur` looks for a new UR on IMPO; `npm run harness:decrees [year]` walks IMPO's decrees for the legalizations stamp, the court tax and the BPC. Each writes into `data/` with the decree as a fixture and prints the PR title and description. `npm run harness:expiry` lists the levies whose value ends within 7 days with nothing after it. `harness.yml` runs them, opens the PR and opens or closes one issue per expiring levy.
 - **Deploy:** — (pending: phase 4)
 
 ## 5. Decisions (and why)
