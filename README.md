@@ -17,7 +17,7 @@ An open public reference of Uruguayan stamp duties and levies (professional, not
 
 **Why it exists:** the information is public, but it is spread across laws, decrees, court circulars and each fund's tables. Finding the amount in force means searching again every time, and quick answers from search engines or AI assistants can mix in outdated values or make them up. This site puts it in one place, cites it and keeps it current, so anyone can look it up and rely on it. It is an information site for professional filing agents (gestores), official stamp sales agents, lawyers, notaries and anyone with a procedure to file. It also answers questions at a counter, but that is not its main purpose. The survey was started by Kiosco Orión.
 
-**Status:** the backend is done. The data currently holds 46 levies, 65 norms, 24 economic index values, 140 procedures and 280 located official sales agents. The site is in progress (phase 2): search, filters, cards with conditions, exemptions and gaps, UR and BPC charts, a map of official sales agents and a dark mode. The first harness adapter (the monthly UR from IMPO) is in; the deploy and the other adapters come next. See the roadmap below.
+**Status:** the backend is done. The data currently holds 46 levies, 65 norms, 24 economic index values, 140 procedures and 280 located official sales agents. The site is in progress (phase 2): search, filters, cards with conditions, exemptions and gaps, UR and BPC charts, a map of official sales agents and a dark mode. The harness has its first two adapters: the monthly UR and the IMPO decrees (legalizations stamp, court tax and BPC); the deploy, the alert for expired validities and the other sources come next. See the roadmap below.
 
 This is not an official source. Check the official source linked to each amount before you rely on it.
 
@@ -71,13 +71,13 @@ Phases are numbered by when they were planned and run in the order of the table.
 | 2 | Site: search, filters, cards, reference values, official agents map | In progress |
 | 4 | Deploy: static hosting and domain (D-006, D-007 open) | Pending |
 | 5 | First real cycle: the 2027-01-01 amounts, each as a PR with evidence | January 2027 |
-| 3 | Harness: one adapter per official source, daily, opening PRs with evidence | Started: UR adapter (2026-12-25) |
+| 3 | Harness: one adapter per official source, daily, opening PRs with evidence | Started: UR (2026-12-25) and IMPO decrees (2026-12-27) |
 
 | Works today | In development | Not started |
 |---|---|---|
 | Data loading and validation, JSON export, CI | Site (phase 2): beta testing, manual data audit (`docs/verificaciones-pendientes.md`) | Hosting and domain |
-| Site built locally (`npm run dev`, `npm run build`) | Harness: variation band, alert when a validity expires, other sources | Adapters other than UR |
-| UR adapter and its daily workflow (opens a PR, never merges) | | |
+| Site built locally (`npm run dev`, `npm run build`) | Harness: variation band, alert when a validity expires | Adapters for court circulars, CJPPU/DGI and BPS |
+| Harness: UR and IMPO decrees adapters, their workflow (opens a PR, never merges), the fixture command | | |
 
 ## Usage
 
@@ -87,8 +87,11 @@ Phases are numbered by when they were planned and run in the order of the table.
 | `npm run export` | Same, then write `out/data.json`: every levy's full history, the norms with the levies they back, the indices and the sheets |
 | `npm run dev` | Site dev server (reads `out/data.json`, so export first) |
 | `npm run build` | Static site in `web/dist/` |
-| `npm test` | Database tests, each on a throwaway Postgres |
+| `npm test` | Database, site and harness tests; the database ones on a throwaway Postgres |
 | `npm run typecheck` | `tsc --noEmit` |
+| `npm run harness:ur` | Look for a new UR on IMPO; if there is one, write it into `data/` with its decree as a fixture |
+| `npm run harness:decrees [year]` | Walk IMPO's decrees of the year for the legalizations stamp, the court tax and the BPC, and write what it finds |
+| `npm run harness:fixture <url>` | Save one official document as a fixture, record it in the manifest and print its `evidence` block |
 
 In `out/data.json`, amounts are exact strings (`"742.00"`), dates are inclusive, and `to: null` means the period has no end date yet. `out/` is not committed.
 
@@ -107,7 +110,28 @@ data/*.yaml → PostgreSQL in CI (validates) → out/data.json → static site
 4. `db/export.sql` resolves everything into JSON.
 5. The Astro site in `web/` reads `out/data.json` at build time (`web/src/lib/data.ts`). The value in force is picked in the browser with the viewer's date (D-019).
 
-The site is static because amounts change four or five times a year. Data changes come in as PRs with evidence, and a human merges them. A planned scheduled harness will open those PRs from official sources. It never publishes on its own.
+The site is static because amounts change four or five times a year. Data changes come in as PRs with evidence, and a human merges them. A scheduled harness opens those PRs from official sources. It never publishes on its own.
+
+</details>
+
+<details>
+<summary><b>How the harness works</b></summary>
+
+```
+adapter: detect → fetch (bytes + sha256) → extract → validate → data/ + fixture → PR with evidence
+```
+
+- **Deterministic.** No LLM in the critical path (D-004). Parsers are written per source and tested against real official documents in `harness/fixtures/`.
+- **Shared core (`harness/lib.ts`).** A descriptive User-Agent, one request per second per host, a 30 s timeout and up to 3 retries on network errors, 5xx and 429. IMPO answers a missing norm with its login page and a 200, so only a JSON body that parses counts.
+- **Adapters.**
+  - `harness/ur.ts`: reads the UR table on IMPO and checks each month's decree (a UR decree, the month before the one in force, the value written in its text).
+  - `harness/decrees.ts`: walks the year's decrees around the highest known number (IMPO publishes out of order) and picks them by title. Checks: amount in figures against amount in words, the period follows the previous one, and the new value is the previous one grown by the IPC in the decree's RESULTANDO.
+- **Status.** If every check passes against the official document, the value comes in as `sourced`; if a check fails or can't be done, as `proposed`, and the PR lists what failed (D-022).
+- **Evidence.** Each value carries the URL, the sha256 of the fixture and a literal excerpt. CI (`db/evidence.test.ts`) checks the hash against `harness/fixtures/manifest.tsv` and finds the excerpt in the document.
+- **Reruns.** Everything is fetched and checked before anything is written, and a value already in `data/` is not added again.
+- **Workflow (`.github/workflows/harness.yml`).** One job per adapter: the UR daily, the decrees on the 1st and 16th. It validates with `npm test` and `npm run export`, then opens a PR on a branch named after the diff. A maintainer reviews and merges.
+
+Design and the per-source details: `docs/architecture.md` ("Harness") and `docs/sources.md`.
 
 </details>
 

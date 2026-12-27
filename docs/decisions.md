@@ -256,6 +256,9 @@ Reemplaza a D-021. Quienes mantienen el sitio no son abogados, escribanos ni jue
   - `sourced`: el valor sale de una norma o una tabla oficial (`source_norm` obligatorio), con URL, sha256 y el extracto que contiene el valor. No afirma que la interpretación sea correcta.
   - `unconfirmed`: no hay fuente oficial, o solo una secundaria (AEU).
   - `proposed`: lo propone el harness y espera revisión.
+    - Precisión del 27/12/2026 (Leo): `proposed` queda solo para los valores que las fuentes no confirman. El harness lo usa cuando falla o no se puede hacer un chequeo (número contra letras, recálculo con el IPC, dos fuentes que no coinciden), cuando el valor sale de un documento que no es la norma (una circular o la tabla del BPS sin el decreto en IMPO) o cuando lo extrajo un LLM de respaldo (D-004).
+    - Si todos los chequeos pasan contra un documento oficial, el harness carga el valor como `sourced` y la revisión es la del PR.
+    - Diferencia con `unconfirmed`: `unconfirmed` es un valor cargado sin fuente oficial o solo con una secundaria; `proposed` es un candidato del harness al que le falta la confirmación de la fuente.
   - `applies` de una celda usa el mismo criterio: `sourced` o `unconfirmed`.
 - **Qué comprueba CI (`db/evidence.test.ts`)** cuando el documento está en `harness/fixtures/`:
   - Que el sha256 de la evidencia coincida con el del manifest.

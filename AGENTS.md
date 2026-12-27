@@ -33,9 +33,9 @@ data/                → source of truth in YAML: agencies, norms, levies, amoun
                        payments, exemptions, indices, procedures, sales-agents
 db/                  → schema.sql, load.ts (data → Postgres), export.sql/sheets.sql/export.ts (Postgres → JSON), tests
 web/                 → the static site: src/pages (/, /agentes-oficiales/, /sobre/), src/lib, src/scripts, src/styles
-harness/             → ur.ts (UR adapter: IMPO table → data/ + fixture); fixtures/ holds official documents used as evidence and test input, indexed in manifest.tsv
+harness/             → lib.ts (shared network, IMPO check, fixtures), fixture.ts (one document → fixture), ur.ts (UR adapter: IMPO table → data/ + fixture), decrees.ts (IMPO decrees: legalizations, court tax, BPC); fixtures/ holds official documents used as evidence and test input, indexed in manifest.tsv
 scripts/             → with-ephemeral-pg.sh (disposable Postgres)
-.github/workflows/   → ci.yml (typecheck, tests, export, build), harness.yml (daily: new UR → PR with evidence)
+.github/workflows/   → ci.yml (typecheck, tests, export, build), harness.yml (one job per adapter: UR daily, decrees on the 1st and 16th → PR with evidence)
 docs/                → the detail (below); docs/printed-sheet/ holds the 2026 H2 printed sheet; docs/screenshots/ the README images
 ```
 Proposed, not built yet: the other `harness/` adapters (one per source), `instances/<name>/` (a shop's own branding and contact, never what it sells) and `deploy.yml`.
@@ -61,7 +61,8 @@ Docs (in Spanish), and when to read them:
   - `npm run export`: loads the same way and writes `out/data.json` (not committed). Amounts go out as exact strings (`"742.00"`); dates are inclusive; `to: null` means no expiry date yet.
   - `npm run dev` (local site) or `npm run build` (static files in `web/dist/`). Both read `out/data.json`, so run `npm run export` first.
 - **Run the tests:** `npm test` (database tests on a throwaway Postgres, plus `web/**/*.test.ts` and `harness/**/*.test.ts`) and `npm run typecheck`. CI runs typecheck, tests, the export and the build on every PR.
-- **Harness:** `npm run harness:ur` looks for a new UR on IMPO and, if there is one, writes it into `data/` with its decree as a fixture and prints the PR description. `harness.yml` runs it daily and opens the PR.
+- **Fixtures:** `npm run harness:fixture <url>` saves one official document into `harness/fixtures/`, records it in the manifest and prints its `evidence` block.
+- **Harness:** `npm run harness:ur` looks for a new UR on IMPO; `npm run harness:decrees [year]` walks IMPO's decrees for the legalizations stamp, the court tax and the BPC. Each writes into `data/` with the decree as a fixture and prints the PR title and description. `harness.yml` runs them and opens the PR.
 - **Deploy:** — (pending: phase 4)
 
 ## 5. Decisions (and why)
@@ -168,7 +169,7 @@ Mannered prose substitutes metaphor and flourish for direct statement. Instead o
 - **Working on:** phase 2, the site: search with aliases, filters, cards with conditions, exemptions and gaps, UR and BPC charts, and the official sales agents map. Phase 1 (backend) closed on 2026-12-22.
 - **Next step:** the 2027-01-01 cycle. Most amounts change on that date; each new amount comes in as a PR with evidence, and until then the site marks them pending.
 - **Stuck on:** the 6 `registry-*` levies wait for an official DGR source (issue #4). Open decisions: D-006 (hosting), D-007 (domain).
-- **Phases:** 0 and 1 (done) → 2 site (now) → 4 deploy → 5 first real cycle → 3 harness (the UR adapter is in since 2026-12-25; the rest after January, whose documents are its tests).
+- **Phases:** 0 and 1 (done) → 2 site (now) → 4 deploy → 5 first real cycle → 3 harness (the UR adapter is in since 2026-12-25, the decrees adapter since 2026-12-27; the rest after January, whose documents are its tests).
 
 ## 8. Things I learned in this project
 > What was hard to understand. It keeps me from tripping over the same thing again.

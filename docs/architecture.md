@@ -65,6 +65,7 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 ```
 
 - **Determinista.** Sin LLM en el camino crítico (D-004). Un LLM solo puede usarse como respaldo cuando un parser falla, y únicamente para proponer un PR con estado `proposed`.
+- **Estado de lo que carga:** `sourced` si todos los chequeos pasan contra un documento oficial; `proposed` si las fuentes no lo confirman (un chequeo falla o no se puede hacer, o el valor no sale de la norma). Ver D-022.
 - **Interfaz por adaptador:** `detect()` (hay un documento nuevo), `fetch()` (bytes + sha256), `extract()` (monto, vigencia, norma y extracto) y `validate()`.
 - **Validaciones:**
   - El monto en números coincide con el monto en letras (circulares y decretos lo traen).
@@ -74,6 +75,21 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 - **Falla ruidosa:** si cambia el formato de una fuente, o una vigencia vence sin valor nuevo, se abre un issue y el sitio marca el valor como `unconfirmed`.
 - **Tests:** cada ciclo pasado documentado en `sources.md` se convierte en un fixture.
 - **Red:** ver "Convenciones de red" en `sources.md`.
+
+### Núcleo compartido (27/12/2026)
+
+`harness/lib.ts`, lo que usan todos los adaptadores:
+- `get()`: las convenciones de red de `sources.md` (User-Agent, 1 request por segundo por host, timeout de 30 s, hasta 3 reintentos con espera creciente para errores de red, 5xx y 429; un 4xx no se reintenta). Devuelve los bytes, el `Content-Type`, el sha256 y la hora de captura.
+- `decode()`: decodifica según el charset declarado.
+- `impoJson()`: solo acepta un `Content-Type` JSON con un cuerpo que parsea; la página de login con 200 da `null` ("sin acceso").
+- `saveFixtures()`: escribe las fixtures y su línea del manifest, una por fixture. Se llama una vez, después de bajar y validar todo.
+- Tests en `harness/lib.test.ts`.
+
+`npm run harness:fixture <url> [ruta] [--replace]` (`harness/fixture.ts`) guarda un documento oficial como fixture, lo anota en el manifest e imprime el bloque `evidence` para pegar en `data/` (falta el `excerpt`, que se copia del documento).
+- Las normas de IMPO se piden siempre en JSON (agrega `?json=true`) y la página de login se rechaza.
+- Solo hosts oficiales: IMPO, Poder Judicial, Presidencia, DGI, DGR, BPS, CJPPU y Caja Notarial. Rechaza la AEU y cualquier fuente privada, y los PDF del Diario Oficial (datos personales).
+- Nombre por defecto según la convención del repo (`impo/ley-17738-2004-art71.json`, `presidencia/2026-07-mef_412.pdf`). Si la URL no da uno (por ejemplo, `download.php?i=102`), se pasa la ruta: `cjppu/<nombre>.pdf`.
+- Si la URL ya es fixture, no la vuelve a bajar. Con `--replace` la baja, reemplaza su línea y avisa si cambió el hash.
 
 ### Primer adaptador: UR (25/12/2026)
 
@@ -87,8 +103,29 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 - **Reintentos:** primero baja y valida todo, y recién después escribe. El manifest tiene una línea por fixture: una nueva corrida la reemplaza. Si una corrida se corta entre escribir el decreto y escribir la UR, la siguiente no duplica la norma ni el manifest.
 - **Tests (`harness/ur.test.ts`):** la tabla real contra cada UR cargada; un decreto real (299/026); la página de login, otra norma, el mes equivocado, un valor que no está en el texto y un formato raro; una página vacía o cambiada, que no devuelve filas; y el manifest en reintentos.
   - Después, el workflow corre `npm test` y `npm run export`.
-- **PR:** el workflow abre la rama `harness/ur-AAAA-MM` y un PR con la tabla de evidencia (mes, valor, decreto, hash). Nunca mergea.
-- **Todavía no:** la banda de variación respecto del mes anterior, el issue cuando una vigencia vence sin valor nuevo, y los otros adaptadores. Los PR que abre `GITHUB_TOKEN` no disparan `ci.yml`; por eso el workflow valida antes de abrirlo. Hace falta habilitar "Allow GitHub Actions to create and approve pull requests" en el repo.
+- **PR:** el workflow abre un PR con la tabla de evidencia (mes, valor, decreto, hash). Nunca mergea.
+- **Todavía no:** la banda de variación respecto del mes anterior, el issue cuando una vigencia vence sin valor nuevo, y los adaptadores de circulares, CJPPU/DGI y BPS. Los PR que abre `GITHUB_TOKEN` no disparan `ci.yml`; por eso el workflow valida antes de abrirlo. Hace falta habilitar "Allow GitHub Actions to create and approve pull requests" en el repo.
+
+### Adaptador de decretos (27/12/2026)
+
+`harness/decrees.ts`, con `npm run harness:decrees [año]`. En `harness.yml` corre los días 1 y 16 (IMPO cada 15 días, `sources.md`) o a mano.
+- **detect:** parte del número más alto del año que ya está en `data/norms.yaml` (los decretos de UR lo mantienen al día), avanza de a 10 hasta tres páginas de login seguidas y recorre una ventana de 40 números hacia atrás y 15 hacia adelante. Hacia atrás cubre los decretos que IMPO publica tarde (la 295 después que la 300). Saltea los decretos ya cargados y filtra por título.
+- **extract**, uno por título:
+  - "Timbre Registro de Testamentos" → `wills-and-legalizations-stamp`. El período sale del art. 1.
+  - "Impuesto Judicial" → `court-tax` (escala del art. 87), `court-tax-no-estimate`, `court-tax-no-estimate-peace-court`, `court-tax-rent-demand` y `court-tax-eviction`. Del 1/1 al 31/12 del año que dice el art. 2 (art. 95 de la Ley 16.134).
+  - "Base de Prestaciones y Contribuciones" → la BPC en `data/indices.yaml`.
+- **validate:**
+  - El monto en números coincide con el monto en letras.
+  - El período sigue al anterior, sin hueco.
+  - Recálculo con el IPC del RESULTANDO II: cada valor nuevo tiene que estar a menos de $ 1 del anterior por $(1 + \Delta IPC)$. Se anota en `evidence.computed_check`.
+  - Escala: tramos contiguos, montos que no bajan y la misma cantidad de tramos que el año anterior.
+  - Si todo pasa, `sourced`; si algo falla, `proposed` y el PR lista qué falló (D-022). La BPC no tiene estado: si falla, no se carga y queda en el PR como "No se cargaron".
+- **Extractos literales:** el texto del decreto sin el HTML de sus tablas, así `db/evidence.test.ts` los encuentra. `fixtureText` ahora también saca las etiquetas de los JSON de IMPO.
+- **Reintentos:** baja y valida todo antes de escribir. Si el archivo ya tiene el decreto como `source_norm`, no lo vuelve a agregar.
+- **Tests (`harness/decrees.test.ts`):** los decretos reales 4/026 y 157/026 (legalizaciones, encadenados por su IPC), 3/026 (impuesto judicial, contra un 2025 armado sin el IPC) y 11/026 (BPC); un valor fuera del IPC, un hueco de período, valores que no se movieron, una BPC vieja o menor, y el recorrido con huecos y decretos tardíos.
+- **Falta:** el decreto de impuesto judicial de 2025 como fixture (no está entre los decretos 1 a 70 de 2025) para probar el IPC con dos años reales.
+
+**Workflow.** Un job por adaptador (matriz), con los mismos pasos: correr, validar con `npm test` y `npm run export`, y abrir el PR. La primera línea que imprime el adaptador es el título del PR; la rama es `harness/<adaptador>-<hash del diff>`, así una corrida repetida con los mismos valores encuentra el PR abierto.
 
 ## Por qué la base "puede ser lenta" y cómo lo evita lo estático
 

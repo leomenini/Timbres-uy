@@ -34,7 +34,7 @@ El loader (`db/load.ts`) lee todo como texto (YAML `failsafe`) y Postgres lo con
 
 **Convenciones comunes**
 - Las fechas son inclusivas: `from: 2026-09-01`, `to: 2026-12-31`. Sin `to`, la vigencia queda abierta.
-- `evidence` es obligatoria y lleva al menos `url`.
+- `evidence` es obligatoria y lleva al menos `url`. Además: `sha256`, `excerpt` (texto literal del documento; se puede saltear con `[...]`), `captured_at`, `validation_code` (el CVE de las circulares del PJ) y `computed_check` (el recálculo que hizo quien cargó el valor, por ejemplo el del IPC que anota el harness).
 - `sourced` exige `source_norm`.
 
 | Archivo | Contenido |

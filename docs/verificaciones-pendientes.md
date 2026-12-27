@@ -255,20 +255,22 @@ Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjet
 
 ## 4. Trazabilidad
 
-- [ ] **No trazable. Extractos que resumen una tabla en lugar de citarla** (D-022; el test `db/evidence.test.ts` los tiene en una lista y no acepta nuevos). `data/amounts/court-tax-eviction.yaml`, `court-tax-no-estimate-peace-court.yaml`, `court-tax-no-estimate.yaml` y `data/brackets/court-tax-rent-demand.yaml`, `court-tax.yaml` (Decreto 3/026), y `data/amounts/notarial-montepio.yaml` #1 (tabla de la Caja Notarial).
+Para bajar un documento oficial como fixture: `npm run harness:fixture <url>` (chequea la página de login de IMPO, anota el manifest e imprime el bloque `evidence`).
+
+- [ ] **No trazable. Extractos que resumen una tabla en lugar de citarla** (D-022; el test `db/evidence.test.ts` los tiene en una lista y no acepta nuevos). `data/amounts/court-tax-eviction.yaml`, `court-tax-no-estimate.yaml` y `data/brackets/court-tax-rent-demand.yaml`, `court-tax.yaml` (Decreto 3/026), y `data/amounts/notarial-montepio.yaml` #1 (tabla de la Caja Notarial).
   - Verificar: abrir el fixture (`harness/fixtures/impo/decreto-3-2026.json`, `caja-notarial/datos-para-la-aportacion.html`) y copiar el texto literal que contiene el valor.
   - Cambiar: reemplazar `excerpt` por la cita literal (se puede saltear texto con `[...]`) y sacar la fila de la lista `PARAPHRASED` del test.
-- [ ] **No trazable. Valores `sourced` sin fixture.** `data/amounts/wills-and-legalizations-stamp.yaml` #1 y #2 (Decretos 144/025 y 4/026) y `data/rates/enforcement-tax.yaml` (Ley 16.170, art. 480).
+- [ ] **No trazable. Valores `sourced` sin fixture.** `data/rates/enforcement-tax.yaml` (Ley 16.170, art. 480). Resuelto el 27/12/2026: `wills-and-legalizations-stamp.yaml` #1 y #2 (fixtures `impo/decreto-144-2025.json` y `decreto-4-2026.json`, con el mismo hash que la evidencia).
   - Verificar: bajar cada documento de IMPO con `?json=true`, guardarlo en `harness/fixtures/impo/` y anotarlo en `manifest.tsv` con su sha256.
   - Cambiar: que el `sha256` de la evidencia coincida con el del manifest; el test lo comprueba.
 
 - [ ] **No trazable. Índices sin evidencia.** `data/indices.yaml`: 24 valores (6 BPC y 18 UR) con `norm`, sin hash ni fixture.
-  - Por qué: los que pesan hoy no tienen fixture: la UR de junio 2026 (Decreto 139/026, montepío del 2º semestre), la de diciembre 2025 (Decreto 299/025, 1er semestre) y la BPC 2026 (Decreto 11/026, vicésima). En `manifest.tsv` solo están los decretos de BPC de 2021 a 2024.
+  - Por qué: los que pesan hoy no tienen fixture: la UR de junio 2026 (Decreto 139/026, montepío del 2º semestre) y la de diciembre 2025 (Decreto 299/025, 1er semestre). La BPC 2026 ya tiene fixture (`impo/decreto-11-2026.json`, 27/12/2026); faltan las de 2025 y anteriores a 2021.
   - Verificar: bajar el JSON de IMPO (`/bases/decretos/{n}-{año}?json=true`, chequeando que no sea la página de login), guardarlo en `harness/fixtures/impo/` y anotarlo en `manifest.tsv`.
   - Cambiar: si el esquema de índices no admite evidencia, alcanza con la fixture.
 
 - [ ] **No trazable. Normas que crean gravámenes, sin fixture.** Enlaces de `data/norms.yaml` sin copia en `harness/fixtures/`:
-  - [ ] Ley 17.707, art. 21 (crea el timbre de Testamentos y Legalizaciones).
+  - [x] Ley 17.707, art. 21 (crea el timbre de Testamentos y Legalizaciones). Fixture `impo/ley-17707-2003-art21.json` (27/12/2026).
   - [ ] Ley 16.134, arts. 87, 90 y 95 (impuesto judicial), y el 88, que se cita en filas y nombres pero no está cargado como norma.
   - [ ] Ley 10.062, art. 18 (montepío).
   - [ ] Ley 17.856, art. 1 (BPC en lugar del salario mínimo, base de la vicésima mínima).
@@ -279,7 +281,7 @@ Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjet
   - [ ] `data/rates/enforcement-tax.yaml`: Ley 16.170, art. 480, sha256 `ec2cf773…`.
   - [ ] `data/rates/notarial-montepio.yaml`, `also[0]`: Ley 10.062, art. 18, sha256 `c9455427…`, sin `captured_at`.
   - [ ] `data/rates/vicesima.yaml`, `minimum_basis`: Ley 17.856, art. 1, sha256 `077913df…`, sin `captured_at`. Además, el `excerpt` es una paráfrasis armada con dos normas, no texto literal.
-  - [ ] `data/amounts/wills-and-legalizations-stamp.yaml`: Decretos 144/025 y 4/026 en JSON de IMPO. En el manifiesto están los PDF de Presidencia `2025-07-mef_78.pdf`, `2026-01-mef_240.pdf` y `2026-01-mef_242.pdf`: confirmar que son esos decretos y apuntar la evidencia ahí, o agregar los JSON.
+  - [x] `data/amounts/wills-and-legalizations-stamp.yaml`: Decretos 144/025 y 4/026 en JSON de IMPO. Fixtures agregadas el 27/12/2026; los hashes coinciden. En el manifiesto están los PDF de Presidencia `2025-07-mef_78.pdf`, `2026-01-mef_240.pdf` y `2026-01-mef_242.pdf`: confirmar que son esos decretos y apuntar la evidencia ahí, o agregar los JSON.
   - Cambiar: agregar la fixture y la fila del manifiesto, completar `captured_at` y reemplazar el extracto parafraseado por texto literal.
 
 - [ ] **No trazable. Un hash para dos artículos.** `data/rates/notarial-montepio.yaml`, `also[1]` y `also[2]`: Ley 19.826, arts. 9 y 10, con el mismo sha256 `232f19bb…`, que es el de la ley entera (`impo/ley-19826-2019.json`). Sin `captured_at`.

@@ -146,7 +146,7 @@ Probado con `http://www.impo.com.uy/bases/constitucion/1967-1967?json=true`:
 
 **Descubrimiento.** El número `mef_N` no es predecible. Opciones:
 - (a) Disparar desde la circular del PJ que comunica el decreto.
-- **(b) Recorrer IMPO por número.** Uruleyes lo hace a diario: pide `/bases/decretos/{N}-{AÑO}` con N = 1, 2, 3… y se detiene donde empiezan las páginas de login. Para nosotros alcanza con seguir desde el último número visto del año en curso y filtrar por título ("Timbre Registro de Testamentos", "Impuesto Judicial"). Es la opción más prometedora: el decreto queda en IMPO, con texto limpio y URL estable, y el PDF de Presidencia pasa a ser la evidencia de respaldo.
+- **(b) Recorrer IMPO por número.** Uruleyes lo hace a diario: pide `/bases/decretos/{N}-{AÑO}` con N = 1, 2, 3… y se detiene donde empiezan las páginas de login. Para nosotros alcanza con seguir desde el último número visto del año en curso y filtrar por título ("Timbre Registro de Testamentos", "Impuesto Judicial"). Es la opción más prometedora: el decreto queda en IMPO, con texto limpio y URL estable, y el PDF de Presidencia pasa a ser la evidencia de respaldo. **Implementada el 27/12/2026** en `harness/decrees.ts` (ver `architecture.md`, "Adaptador de decretos"): legalizaciones, impuesto judicial y BPC.
 - (c) Revisar el listado de normativa de gub.uy/presidencia.
 
 Pendiente del spike: medir cuántos días tarda un decreto en aparecer en IMPO después de su PDF en Presidencia. Si tarda mucho, (a) sirve como disparador y (b) como extracción.
@@ -282,7 +282,7 @@ Primer dato (20/12/2026): el Decreto 157/026 de legalizaciones se promulgó el 8
    - Monto nuevo mayor que el anterior.
    - El decreto anterior y su monto, citados en el CONSIDERANDO, coinciden con `data/`.
 4. Estados:
-   - Solo BPS, sin decreto en IMPO: PR con estado `unconfirmed`.
+   - Solo BPS, sin decreto en IMPO: PR con estado `proposed` (D-022).
    - Decreto y validaciones OK: `sourced`.
    - La vigencia siempre sale del decreto.
 5. Detección de cambio: el par (período más reciente, monto), no el hash de la página, porque las columnas de meses corren todos los meses.
@@ -326,8 +326,8 @@ Adoptadas de la experiencia de Uruleyes con fuentes estatales uruguayas; se conf
 | Gravamen | Cómo detectar | De dónde extraer | Cómo validar | Revisar |
 |---|---|---|---|---|
 | Tasa judicial | Listado de circulares, título "Tasa Judicial – cuatrimestre" | Bajada del nodo o PDF | Número vs letras; variación según IPC; AEU | Semanal; diario del 25 al 10 en ene, may y set |
-| Impuesto judicial | Recorrido de decretos en IMPO o circular "Impuesto Judicial" de enero | Decreto en IMPO (JSON) o PDF de Presidencia | Tramos crecientes; variación según IPC | Diario del 1 al 31 de enero |
-| Legalizaciones | Recorrido de decretos en IMPO o circular "Timbre Registro de Testamento" de ene y jul | Decreto en IMPO o PDF de Presidencia | Número vs letras; recalcular con el IPC del RESULTANDO | Diario del 1 al 31 de ene y jul |
+| Impuesto judicial | Recorrido de decretos en IMPO (`harness/decrees.ts`) o circular "Impuesto Judicial" de enero | Decreto en IMPO (JSON) o PDF de Presidencia | Tramos crecientes; variación según IPC | Días 1 y 16 (recorrido de IMPO) |
+| Legalizaciones | Recorrido de decretos en IMPO (`harness/decrees.ts`) o circular "Timbre Registro de Testamento" de ene y jul | Decreto en IMPO o PDF de Presidencia | Número vs letras; recalcular con el IPC del RESULTANDO | Días 1 y 16 (recorrido de IMPO) |
 | Timbres CJPPU | Cambio de hash de la página de DGI | Tablas HTML | Variación según IMS; contraste con el PDF de la CJPPU | Diario del 1 al 31 de enero |
 | UR | Fila nueva en IMPO /valores | Tabla HTML | Monotonía aproximada; decreto enlazado | Mensual |
 | Montepío y Fondo Gremial | Página de la Caja Notarial (pendiente) o UR nueva de junio/diciembre | Página de la Caja o cálculo | Cálculo propio vs tabla | Diario del 1 al 31 de ene y jul |
