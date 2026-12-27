@@ -167,9 +167,9 @@ Mannered prose substitutes metaphor and flourish for direct statement. Instead o
 
 ## 7. What I'm working on now
 - **Working on:** phase 2, the site: search with aliases, filters, cards with conditions, exemptions and gaps, UR and BPC charts, and the official sales agents map. Phase 1 (backend) closed on 2026-12-22.
-- **Next step:** the 2027-01-01 cycle. Most amounts change on that date; each new amount comes in as a PR with evidence, and until then the site marks them pending.
+- **Next step:** the 2027-01-01 cycle. Most amounts change on that date; each new amount comes in as a PR with evidence, and until then the site marks them pending. Issues #6 to #12 (opened by the harness) track the 7 levies without a 2027 value; the decrees adapter covers 6 of them, and `notarial-montepio` is loaded by hand from the Caja Notarial table.
 - **Stuck on:** the 6 `registry-*` levies wait for an official DGR source (issue #4). Open decisions: D-006 (hosting), D-007 (domain).
-- **Phases:** 0 and 1 (done) → 2 site (now) → 4 deploy → 5 first real cycle → 3 harness (the UR adapter is in since 2026-12-25, the decrees adapter since 2026-12-27; the rest after January, whose documents are its tests).
+- **Phases:** 0 and 1 (done) → 2 site (now) → 4 deploy → 5 first real cycle → 3 harness (UR adapter since 2026-12-25; decrees adapter, expiry watch and end-to-end tests since 2026-12-27, first run in Actions the same day; the other sources after January, whose documents are its tests).
 
 ## 8. Things I learned in this project
 > What was hard to understand. It keeps me from tripping over the same thing again.
@@ -182,3 +182,5 @@ Mannered prose substitutes metaphor and flourish for direct statement. Instead o
 - The AGPL doesn't stop stale copies. That is solved by design: every amount carries its expiry date.
 - Free-text notes hide rules: once the 85 sheet notes were classified, almost all repeated one of ten reasons, and each became a field.
 - Official lists come with their table headers: two "Nombre / Dirección" rows had been loaded as sales agents.
+- An adapter that finds nothing has to prove it read the page: otherwise a redesign looks like "nothing new" forever. The UR adapter checks that the last loaded month is still in the table.
+- A page's hash can change while its values don't (gub.uy rewrites its CSS links): detect changes by the extracted values, never by the page hash.

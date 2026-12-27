@@ -161,6 +161,12 @@ Lo que agregaron estas pruebas al código:
 
 **Workflow.** Un job por adaptador (matriz), con los mismos pasos: correr, validar con `npm test` y `npm run export`, y abrir el PR. La primera línea que imprime el adaptador es el título del PR; la rama es `harness/<adaptador>-<hash del diff>`, así una corrida repetida con los mismos valores encuentra el PR abierto.
 
+**Primera corrida en GitHub Actions (27/12/2026, a mano).** Corridas `52138061230` y `52138518842`, las dos en verde:
+- `adapter (ur)`: "nothing after 2026-11". Diciembre sigue vacío en IMPO.
+- `adapter (decrees)`: recorrió IMPO hasta el 329 en 2 minutos y medio, sin nada nuevo.
+- `expiry`: abrió los issues #6 a #12, uno por gravamen que vence el 31/12. La segunda corrida dijo "already open" siete veces y no abrió ninguno.
+- Falta ver en Actions: abrir un PR y cerrar un issue. Pasa cuando llegue el primer valor nuevo (la UR de diciembre o los decretos de enero).
+
 ## Por qué la base "puede ser lenta" y cómo lo evita lo estático
 
 Hay tres causas típicas:
