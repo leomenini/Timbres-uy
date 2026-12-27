@@ -2,6 +2,7 @@
 # Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
 # Daily: each adapter looks for new official values and opens a PR with the evidence. It never merges or publishes.
+# The expiry job opens one issue per levy that ends within a week with no value after it, and closes it once main has one.
 # The adapter prints the PR title on its first line and the body after it.
 # PRs opened with GITHUB_TOKEN don't trigger ci.yml, so the data is validated here before the PR.
 # Needs "Allow GitHub Actions to create and approve pull requests" in the repo settings.
@@ -13,8 +14,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: harness
@@ -24,6 +24,9 @@ jobs:
   adapter:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -85,3 +88,40 @@ jobs:
           git commit -m "Data: $title"
           git push origin "$branch"
           gh pr create --base main --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+
+  expiry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Open an issue per expiring levy, close the ones resolved
+        run: |
+          npm run --silent harness:expiry > "$RUNNER_TEMP/now.json"
+          prefix=$(jq -r .prefix "$RUNNER_TEMP/now.json")
+          gh issue list --state open --limit 200 --json number,title \
+            | jq --arg p "$prefix" '[.[] | select(.title | startswith($p))]' > "$RUNNER_TEMP/open.json"
+          jq -c '.issues[]' "$RUNNER_TEMP/now.json" | while read -r e; do
+            title=$(jq -r .title <<< "$e")
+            if jq -e --arg t "$title" 'any(.[]; .title == $t)' "$RUNNER_TEMP/open.json" >/dev/null; then echo "already open: $title"; continue; fi
+            jq -r .body <<< "$e" > "$RUNNER_TEMP/body.md"
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          done
+          jq -r --slurpfile now "$RUNNER_TEMP/now.json" '.[] | select(.title as $t | ($now[0].issues | map(.title) | index($t)) == null) | .number' \
+            "$RUNNER_TEMP/open.json" | while read -r n; do
+            gh issue close "$n" --comment "Ya hay un valor posterior cargado en main. Lo cerró el harness."
+          done
