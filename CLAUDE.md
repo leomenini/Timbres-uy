@@ -60,7 +60,7 @@ Docs (in Spanish), and when to read them:
   - `npm run load`: throwaway Postgres, applies `db/schema.sql`, loads `data/` and prints what it loaded. If a constraint fails, it says which file and row.
   - `npm run export`: loads the same way and writes `out/data.json` (not committed). Amounts go out as exact strings (`"742.00"`); dates are inclusive; `to: null` means no expiry date yet.
   - `npm run dev` (local site) or `npm run build` (static files in `web/dist/`). Both read `out/data.json`, so run `npm run export` first.
-- **Run the tests:** `npm test` (database tests on a throwaway Postgres, plus `web/**/*.test.ts` and `harness/**/*.test.ts`) and `npm run typecheck`. CI runs typecheck, tests, the export and the build on every PR.
+- **Run the tests:** `npm test` (database tests on a throwaway Postgres, plus `web/**/*.test.ts` and `harness/**/*.test.ts`; `harness/e2e.test.ts` runs each adapter's CLI against a local server with real and altered documents) and `npm run typecheck`. CI runs typecheck, tests, the export and the build on every PR.
 - **Fixtures:** `npm run harness:fixture <url>` saves one official document into `harness/fixtures/`, records it in the manifest and prints its `evidence` block.
 - **Harness:** `npm run harness:ur` looks for a new UR on IMPO; `npm run harness:decrees [year]` walks IMPO's decrees for the legalizations stamp, the court tax and the BPC. Each writes into `data/` with the decree as a fixture and prints the PR title and description. `npm run harness:expiry` lists the levies whose value ends within 7 days with nothing after it. `harness.yml` runs them, opens the PR and opens or closes one issue per expiring levy.
 - **Deploy:** — (pending: phase 4)

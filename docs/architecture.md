@@ -134,6 +134,31 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 - Al 27/12/2026 avisa 7 gravámenes que vencen el 31/12: los 5 del impuesto judicial, `notarial-montepio` y `wills-and-legalizations-stamp`.
 - Tests en `harness/expiry.test.ts`, contra `data/` real.
 
+### Pruebas de punta a punta (27/12/2026)
+
+`harness/e2e.test.ts` corre en CI con `npm test`. Cada caso copia `data/` y `harness/fixtures/` a un directorio temporal, levanta un servidor local y corre el CLI real (`node harness/ur.ts`, `decrees.ts`, `fixture.ts`) como lo corre `harness.yml`. Con `HARNESS_ORIGIN` (solo un origen local; si no, falla) `lib.ts` manda cada pedido a `<servidor>/<host><ruta>` y no espera entre pedidos. El servidor sirve los documentos reales de `harness/fixtures/`, tal cual o alterados. Lo que el adaptador escribe se carga en Postgres y pasa el chequeo de evidencia.
+
+| Caso | Qué tiene que pasar |
+|---|---|
+| UR: la página real de hoy (diciembre vacío) | Nada nuevo, sin cambios |
+| UR: diciembre publicado (fila y decreto armados desde los reales) | Índice, norma, fixture y manifest; carga; una segunda corrida no agrega nada |
+| UR: gzip, monto sin separador de miles, dos 503 antes de la página | Lo mismo que el anterior |
+| UR: decreto con login, como `text/plain`, con otro mes o con otro valor; página rediseñada, declarada UTF-8 siendo latin-1, con una columna nueva; 404; IMPO caído | Falla, con el motivo, sin escribir nada |
+| Decretos: enero 2027 (legalizaciones, impuesto judicial con +3 % y BPC, armados desde 157/026, 3/026 y 11/026) | Siete valores `sourced`; carga; una segunda corrida no agrega nada |
+| Decretos: Juzgados de Paz que no sube con el IPC, letras que no coinciden | Esos valores `proposed`, los demás `sourced`; el PR dice qué falló |
+| Decretos: título con tilde y en singular, tabla sin `<pre>` | Se leen igual |
+| Decretos: tabla con otra forma, BPC menor que la anterior | Sale con código 1, los lista en "No se cargaron" y escribe el resto |
+| Decretos: uno publicado tarde | Lo encuentra en la corrida siguiente, sin duplicar los otros |
+| `harness:fixture`: artículo real; página de login; un "PDF" que es HTML | Guarda y anota; los otros dos fallan sin escribir |
+
+Para saber si las pruebas sirven, se rompió cada adaptador a propósito (sin el chequeo de página cambiada, con la tolerancia del IPC en $ 1.000, sin el código de salida) y en cada caso falló la prueba que corresponde.
+
+Lo que agregaron estas pruebas al código:
+- **UR:** si la tabla ya no trae el último mes cargado, la página cambió y el adaptador falla. Antes decía "nada nuevo" para siempre.
+- **Decretos:** un decreto que sigue nuestros títulos pero no se puede leer hace fallar el job después de escribir lo demás. El título acepta "Testamento" en singular, como lo escriben las circulares.
+- **Workflow:** si el adaptador falla, igual abre el PR con lo que escribió y después marca el job en rojo.
+- **`harness:fixture`:** `?json=TRUE` (mayúsculas) se normaliza; IMPO lo trata como el visor HTML.
+
 **Workflow.** Un job por adaptador (matriz), con los mismos pasos: correr, validar con `npm test` y `npm run export`, y abrir el PR. La primera línea que imprime el adaptador es el título del PR; la rama es `harness/<adaptador>-<hash del diff>`, así una corrida repetida con los mismos valores encuentra el PR abierto.
 
 ## Por qué la base "puede ser lenta" y cómo lo evita lo estático

@@ -306,6 +306,15 @@ Prototipo (Python, solo para el spike, fuera del repo): extrajo las 18 filas, el
 
 **Por qué no es dependencia del sitio.** Su API restringe CORS al origen de su frontend, puede exigir un secreto de cliente y limita a 30 búsquedas por minuto por IP. Además es un tercero que redistribuye fuentes oficiales: según la jerarquía de fuentes (sección 6.9 del brief), no reemplaza a IMPO. La relación propuesta está en D-017.
 
+## Prueba en vivo del 27/12/2026
+
+Pedidos reales, comparados con el sha256 de `manifest.tsv` (capturas del 20/12):
+- **IMPO devuelve los mismos bytes:** los JSON de los decretos 299/026, 3/026 y 157/026 y de la Ley 17.738, art. 71, y la página `/valores` tienen el mismo hash a los 7 días. El hash de una fixture de IMPO sirve como evidencia.
+- **Los encabezados no cambian la respuesta:** con `Accept: text/html`, `Accept-Encoding: identity`, sin User-Agent o por `http://`, IMPO devuelve el mismo JSON. `HEAD` devuelve el `Content-Type` sin cuerpo.
+- **`?json=TRUE` en mayúsculas devuelve el visor HTML**, no el JSON. `harness:fixture` lo normaliza.
+- **Los PDF del Poder Judicial y de la CJPPU** tienen el mismo hash.
+- **La página de la DGI cambió de hash sin cambiar los valores:** solo cambian los links a CSS optimizados de gub.uy. Para detectar cambios en páginas de gub.uy hay que comparar los valores extraídos, nunca el hash de la página.
+
 ## Convenciones de red
 
 Adoptadas de la experiencia de Uruleyes con fuentes estatales uruguayas; se confirman fuente por fuente en el spike.
@@ -328,7 +337,7 @@ Adoptadas de la experiencia de Uruleyes con fuentes estatales uruguayas; se conf
 | Tasa judicial | Listado de circulares, título "Tasa Judicial – cuatrimestre" | Bajada del nodo o PDF | Número vs letras; variación según IPC; AEU | Semanal; diario del 25 al 10 en ene, may y set |
 | Impuesto judicial | Recorrido de decretos en IMPO (`harness/decrees.ts`) o circular "Impuesto Judicial" de enero | Decreto en IMPO (JSON) o PDF de Presidencia | Tramos crecientes; variación según IPC | Días 1 y 16 (recorrido de IMPO) |
 | Legalizaciones | Recorrido de decretos en IMPO (`harness/decrees.ts`) o circular "Timbre Registro de Testamento" de ene y jul | Decreto en IMPO o PDF de Presidencia | Número vs letras; recalcular con el IPC del RESULTANDO | Días 1 y 16 (recorrido de IMPO) |
-| Timbres CJPPU | Cambio de hash de la página de DGI | Tablas HTML | Variación según IMS; contraste con el PDF de la CJPPU | Diario del 1 al 31 de enero |
+| Timbres CJPPU | Cambio en los valores de la página de DGI (no en su hash: cambia solo) | Tablas HTML | Variación según IMS; contraste con el PDF de la CJPPU | Diario del 1 al 31 de enero |
 | UR | Fila nueva en IMPO /valores | Tabla HTML | Monotonía aproximada; decreto enlazado | Mensual |
 | Montepío y Fondo Gremial | Página de la Caja Notarial (pendiente) o UR nueva de junio/diciembre | Página de la Caja o cálculo | Cálculo propio vs tabla | Diario del 1 al 31 de ene y jul |
 | Tasas registrales | Cambio de hash de la página de la AEU | Tabla de la AEU | Solo `unconfirmed` hasta tener fuente oficial | Mensual |
