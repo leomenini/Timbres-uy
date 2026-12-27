@@ -62,7 +62,7 @@ Try it locally: `npm run export && npm run dev`.
 
 ## Roadmap
 
-Phases are numbered by when they were planned and run in the order of the table. The full harness comes after the first real cycle, because January's documents are its tests; the UR adapter was brought forward because the UR changes every month and the site already marks it pending.
+Phases are numbered by when they were planned and run in the order of the table. The harness was brought forward: its core and the adapters for the January values were built before the first real cycle, which becomes their first real test. The adapters for the other sources come after January.
 
 | Phase | What | Status |
 |---|---|---|
@@ -71,13 +71,22 @@ Phases are numbered by when they were planned and run in the order of the table.
 | 2 | Site: search, filters, cards, reference values, official agents map | In progress |
 | 4 | Deploy: static hosting and domain (D-006, D-007 open) | Pending |
 | 5 | First real cycle: the 2027-01-01 amounts, each as a PR with evidence | January 2027 |
-| 3 | Harness: one adapter per official source, daily, opening PRs with evidence | Started: UR (2026-12-25) and IMPO decrees (2026-12-27) |
+| 3 | Harness: one adapter per official source, daily, opening PRs with evidence | Core done and running in GitHub Actions (2026-12-27): UR, IMPO decrees, expiry watch, end-to-end tests. Other sources after January |
 
 | Works today | In development | Not started |
 |---|---|---|
-| Data loading and validation, JSON export, CI | Site (phase 2): beta testing, manual data audit (`docs/verificaciones-pendientes.md`) | Hosting and domain |
+| Data loading and validation, JSON export, CI | Site (phase 2): beta testing, manual data audit (`docs/verificaciones-pendientes.md`) | Hosting, domain and `deploy.yml` |
 | Site built locally (`npm run dev`, `npm run build`) | Harness: first real cycle (January 2027) | Adapters for court circulars, CJPPU/DGI and BPS |
 | Harness: UR and IMPO decrees adapters, their workflow (opens a PR, never merges), the expiry watch, the fixture command | | |
+
+**What's next, in order** (as of 2026-12-27):
+
+1. **Manual data review and hosting.** Sections 0 and 1 of `docs/verificaciones-pendientes.md` first: procedures whose card shows no amount, and amounts the site already shows (for example, the 19 % montepío rate has no norm loaded). Decide hosting and domain (D-006, D-007).
+2. **December's UR**, late December or early January: the first harness PR opened from GitHub Actions. It checks the PR permissions and the variation band on a real value.
+3. **The 2027-01-01 cycle.** Issues #6 to #12 track the 7 levies without a 2027 value. The decrees adapter covers 6 of them (legalizations stamp and the court tax); the notarial montepío is loaded by hand. Its decree runs are on the 1st and 16th, so from mid-January `harness` is also run by hand every few days. Each real decree becomes a fixture and a test case.
+4. **Deploy (phase 4).** `deploy.yml` builds the static site, and only after `ci.yml` passes on that commit: data changes are pushed straight to `main`, so CI reports after the commit and the deploy is what it has to guard. Then the domain goes on the printed sheet's QR.
+5. **Launch**, late January or early February, once the 2027 values are in.
+6. **Before May:** the Poder Judicial circulars adapter, for the court fee from 2027-05-01. Then CJPPU/DGI before November. The full list of gaps is under "What the harness doesn't do yet" in Details.
 
 ## Usage
 
