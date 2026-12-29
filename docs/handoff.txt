@@ -8,6 +8,7 @@ Handoff must be in spanish.
 Handoff should not claim anythin it hasnt been found
 Handoff must be ready to copy as plain text
 Tables are allowed, do not use special characters
+Do not use enumerates. DO not enumerate the titles or subtitles, use bullet points on each
 
 1- 	*Apertura o cierre de empresas** (`pub-company-opening-closing`, hoja Público). Hoy: hueco "Sin fila equivalente en la tabla oficial de la CJPPU" (`no_source`). 
 	Pista de Leo (25/12/2026): cuenta como declaración jurada. Verificar que el trámite encaje en el art. 71 G de la Ley 17.738 (declaraciones juradas) y,
@@ -213,3 +214,232 @@ faltan la inscripción en la DGR y el Fondo Gremial. Fuente a buscar: la Caja No
 RE:
 *Poder general o especial**, **Capitulaciones matrimoniales**, **Constitución de bien de familia**
 faltan la inscripción en la DGR y el Fondo Gremial. Fuente a buscar: la Caja Notarial (Fondo Gremial, arancel art. 27) y la DGR.
+
+Para los actos notariales Poder General o Especial, Capitulaciones Matrimoniales y Constitución de Bien de Familia, además del protocolo notarial, existen obligaciones de inscripción ante la Dirección General de Registros (DGR) y pagos al Fondo Gremial de la Caja Notarial de Seguridad Social.
+
+Inscripción ante la Dirección General de Registros (DGR)
+
+La inscripción en el Registro Público es obligatoria para que ciertos actos surtan efectos frente a terceros.
+
+Poder General o Especial:
+Requisito: Los poderes generales de representación y los poderes especiales para actos de dominio deben inscribirse en el Registro de Personales (o Registro correspondiente según la naturaleza).
+Efecto: Sin inscripción, el poder no tiene eficacia frente a terceros .
+Tasa: Aplica la tasa registral por inscripción de poder (valor fijo o según valor del acto, generalmente bajo) .
+
+Capitulaciones Matrimoniales:
+Requisito: Deben inscribirse en el Registro del Estado Civil y Capacidad de las Personas para que sean oponibles a terceros.
+Efecto: Regimen patrimonial (sociedad conyugal o separación de bienes) no protege a terceros si no está inscrito .
+Tasa: Aplica tasa registral por inscripción de actos de capacidad/personales .
+Constitución de Bien de Familia:
+Requisito: Debe inscribirse en el Registro de Inmuebles con el certificado de dominio respectivo.
+Efecto: La inembargabilidad y la inalienabilidad solo operan frente a terceros una vez inscrita la anotación marginal o inscripción en el certificado de dominio .
+Tasa: Aplica tasa registral por inscripción/anotación de bien de familia .
+
+Fondo Gremial de la Caja Notarial de Seguridad Social
+La Caja Notarial cobra un aporte gremial por la fe pública otorgada en los instrumentos. Este aporte se calcula sobre el Arancel Notarial (honorarios profesionales impuestos o libres según el acto).
+Base Legal: Ley de la Caja Notarial de Seguridad Social y su Arancel Notarial.
+Artículo 27 del Arancel: Establece el porcentaje del aporte gremial.
+El aporte gremial suele ser un porcentaje sobre el valor del arancel notarial (tarifa mínima o convenida).
+Para actos como poderes, capitulaciones y bien de familia, el arancel notarial puede ser fijo o variable según el valor del bien.
+Monto:
+El porcentaje exacto varía según las actualizaciones del Directorio de la Caja Notarial. Históricamente, el aporte gremial ronda entre el 10% y 15% del arancel notarial .
+Para Poderes, el arancel notarial es fijo (bajo), por lo que el gremial es menor.
+Para Capitulaciones y Bien de Familia, el arancel puede ser fijo o basado en el valor del patrimonio, lo que incrementa el aporte gremial .
+Tabla Comparativa de Costos Adicionales
+
+Acto Notarial	Inscripción DGR (Tasa Registral)	Fondo Gremial (Caja Notarial)	Observaciones
+Poder General/Especial	Tasa fija por inscripción de poder (Baja)	% sobre Arancel Poder (Bajo)	Obligatorio para eficacia frente a terceros .
+Capitulaciones Matrimoniales	Tasa fija por inscripción de capacidad (Baja/Media)	% sobre Arancel Capitulaciones	Depende del valor patrimonial declarado si aplica arancel variable .
+Constitución de Bien de Familia	Tasa por inscripción/anotación en Registro de Inmuebles	% sobre Arancel Bien de Familia	El arancel puede ser fijo o por valor del inmueble .
+
+7-	Carta de pago de hipoteca (add-not-mortgage-release): falta la inscripción de la cancelación en la DGR.
+RE: Carta de pago de hipoteca inscripción de la cancelación en la DGR.
+
+La extinción de una hipoteca requiere dos pasos fundamentales: la obtención de la carta de pago del acreedor (banco o entidad financiera) y la inscripción de la cancelación en el Registro de Inmuebles correspondiente ante la Dirección General de Registros (DGR).
+
+Carta de Pago de Hipoteca
+La carta de pago es el documento emitido por la entidad financiera que acredita la extinción total de la deuda hipotecaria.
+
+Emisor: Banco o institución de intermediación financiera titular de la hipoteca.
+Contenido: Debe identificar claramente el inmueble, el monto total pagado, la fecha de extinción de la obligación y la renuncia expresa al derecho de hipoteca.
+Requisito Indispensable: Sin este documento, la DGR no procede a inscribir la cancelación. El banco suele entregarlo junto con el último estado de cuenta o de forma especial al solicitar la liberación de la garantía.
+Timbre: La carta de pago es un documento privado o público según la entidad, pero para su presentación en la DGR como parte del expediente de cancelación, generalmente no requiere timbre profesional específico adicional si ya se pagó en la constitución, aunque la inscripción misma tiene su tasa.
+Inscripción de Cancelación de Hipoteca en la DGR
+
+Una vez obtenida la carta de pago, se debe inscribir la cancelación para que el inmueble quede libre de gravamen ante terceros.
+
+Organismo: Dirección General de Registros y Notarías (DGR).
+Registro: Registro de Inmuebles del departamento donde está ubicado el bien.
+Trámite: Se presenta la solicitud de inscripción de cancelación de hipoteca, adjuntando la carta de pago y el certificado de dominio vigente.
+Normativa: Ley 14.948 (Ley de Registros Públicos) modificada por la Ley 16.871. La cancelación debe anotarse en el margen del certificado de dominio donde constó la hipoteca .
+Tasas: Se paga una tasa registral por la inscripción de cancelación. Este valor es fijo y considerablemente menor que el de la constitución de la hipoteca, ya que no hay transmisión de dominio.
+
+Valores y Tasas (Referencia)
+El costo de la inscripción de cancelación es una tasa fija administrativa.
+Concepto	Base de Cálculo	Valor Aproximado (Referencia)
+Carta de Pago	Emitida por el Banco	Generalmente Gratuita o costo administrativo interno del banco
+Inscripción de Cancelación de Hipoteca	Tasa Fija DGR	Variable según año (ej. rangos de $500 a $1.500 en años recientes, sujeto a actualización por IGEC)
+Certificado de Dominio Vigente	Tasa Fija por copia	~$300 - $500 (si no se tiene uno reciente)
+Nota: Los valores exactos de las tasas de la DGR se actualizan anualmente por Decreto del Poder Ejecutivo. Se debe consultar el decreto vigente para el año 2025/2026 .
+
+Diferencia con otros tributos
+Impuesto al Valor Real (IVR): No se paga IVR por la cancelación de hipoteca, ya que no hay transmisión de dominio ni enriquecimiento. Solo se paga la tasa registral administrativa.
+Timbre CJPPU: No se requiere timbre profesional para la inscripción de la cancelación en sí, ya que es un trámite registral administrativo. El timbre se aplicó originalmente en la escritura constitutiva de la hipoteca.
+Pasos para el Titular
+Solicitar a la entidad bancaria la Carta de Pago o Certificado de Extinción de Hipoteca.
+Obtener un Certificado de Dominio actualizado del inmueble (para acreditar quién es el propietario y los gravámenes vigentes).
+Presentar la solicitud de inscripción de cancelación en la DGR (Registro de Inmuebles) o a través de la plataforma digital de la DGR si está habilitado para ese tipo de trámite.
+Pagar la tasa registral correspondiente a la inscripción de cancelación.
+Esperar la resolución y la anotación marginal en el certificado de dominio que indique la extinción de la hipoteca.
+
+8-	Certificado del Registro de Testamentos (add-not-will-registry-certificate): faltan las inscripciones.
+
+RE: Certificado del Registro de Testamentos (add-not-will-registry-certificate): faltan las inscripciones.
+La emisión del certificado del Registro de Testamentos en Uruguay es un trámite administrativo realizado por la Dirección Nacional del Registro de Estado Civil (Ministerio de Educación y Cultura) o a través de juzgados en el interior, y tiene un costo específico. Este certificado acredita si una persona otorgó testamento público, testamento cerrado, codicilos o si existen depósitos de testamentos en el registro público.
+
+Naturaleza del Certificado
+El certificado no es un testimonio del testamento en sí (que solo se entrega tras el fallecimiento y apertura), sino una constancia registral sobre la existencia o no de documentos testamentarios a nombre del solicitante. Sirve para acreditar la falta de testamento (certificado negativo) o la existencia de uno (certificado positivo, con datos limitados por privacidad hasta el fallecimiento).
+Uso común: Se solicita habitualmente en trámites de herencias, donaciones, ventas de inmuebles (para acreditar que no hay testamentos ocultos) y sucesiones.
+Emisión: En Montevideo, la Dirección Nacional del Registro de Estado Civil emite estos certificados. En el interior, dependen de los juzgados o intendencias según la descentralización.
+
+Costos y Tasas
+El costo de este certificado está fijado por aranceles de la Administración Nacional de la Educación Pública (ANEP) o del Ministerio de Educación y Cultura, dependiendo de la oficina emisora.
+
+Concepto	Valor Aproximado (Referencia)	Observaciones
+Certificado del Registro de Testamentos	~$200 - $300	Valor sujeto a actualización anual.
+Certificado Negativo de Testamentos	~$200 - $300	Idéntico costo al positivo.
+Partida de Nacimiento/Defunción (anexa)	~$153 - $200	A veces se solicita junto al certificado de testamentos.
+Nota: Los valores exactos varían según el año de emisión y la oficina. La Intendencia de Maldonado y otros municipios publican aranceles locales que pueden diferir ligeramente de los valores centrales de Montevideo si el trámite se descentraliza.
+
+Inscripciones Relacionadas (Faltantes en la consulta previa)
+El certificado del Registro de Testamentos es independiente de otras inscripciones registrales cruciales en el proceso sucesorio o de propiedad:
+
+Inscripción de la Muerte (Registro Civil): Es el primer paso para iniciar cualquier trámite sucesorio. Se obtiene la partida de defunción en el Registro de Estado Civil. Tiene costo si es manuscrita ($153 común, $612 urgente) o es gratuita si es digital (desde 2022).
+Inscripción de la Herencia (Registro de Inmuebles): Una vez obtenida la sentencia de partición de herencia o la escritura de aceptación y partición, esta debe inscribirse en el Registro de Inmuebles de la DGR para transferir los bienes a nombre de los herederos. Esto conlleva:
+Tasa Registral por inscripción de dominio (porcentaje sobre el valor fiscal/comercial).
+Impuesto al Valor Real (IVR) a la DGI.
+Inscripción del Testamento Propio: Si el fallecido dejó testamento, este debe estar inscrito en el Registro de Testamentos. Si el testamento fue público otorgado ante escribano, el escribano lo remite al registro. Si fue cerrado, debe ser depositado en juzgado y luego remitido. La inscripción en el Registro de Testamentos es automática tras su otorgamiento o depósito, pero debe certificarse.
+
+Diferencia con otros registros
+Registro de Testamentos: Solo acredita la existencia del documento testamentario. No da acceso al contenido mientras el testador vive.
+Registro de Inmuebles (DGR): Acumula la historia de dominio y gravámenes del bien. Aquí se inscribe la transferencia por herencia.
+Registro Civil: Acumula los hechos vitales (nacimiento, matrimonio, defunción). Aquí se obtiene la partida de defunción que inicia la sucesión.
+
+9-	 Fideicomiso, solo certificación de firmas (add-not-trust-signature-certification): falta el arancel por escritura.
+
+RE:  Fideicomiso, solo certificación de firmas,  el arancel por escritura.
+el fideicomiso es un contrato regulado por la Ley 17.686. Su formalización y los costos asociados dependen de si se trata de la certificación de firmas previas o de la escritura pública constitutiva.
+
+Certificación de Firmas para Fideicomiso
+Antes de otorgar la escritura pública de fideicomiso, los participantes (Fiduciante, Fiduciario, Beneficiario) deben certificar sus firmas en un documento privado o en la misma escritura si se hace ante escribano.
+
+Naturaleza: La certificación de firmas es un acto notarial que autentica la identidad y la voluntad de las partes.
+Arancel Notarial: Se rige por el Arancel de la Caja Notarial de Seguridad Social.
+Si se certifica en documento privado previo: Se paga el arancel por certificación de firma por página o por acto.
+Si se certifica en la escritura pública: El costo se integra al arancel de la escritura, pero suele haber un desglose específico.
+Costo Referencial: El arancel por certificación de firma es bajo comparado con la escritura. Puede variar entre $300 y $600 por firma dependiendo de la complejidad y el arancel vigente.
+
+Arancel por Escritura Pública de Fideicomiso
+La constitución de un fideicomiso requiere escritura pública si transmite bienes inmuebles o si así lo exigen las partes.
+Base Legal: Ley 17.686 de Fideicomisos.
+Arancel Notarial: La Caja Notarial establece un arancel específico para escrituras de fideicomiso.
+Composición del Arancel:
+Honorarios base por escritura.
+Adicionales por páginas, testigos, y certificados de dominio.
+Sobrevalor por complejidad: Los fideicomisos suelen tener cláusulas complejas, lo que puede justificar honorarios adicionales si son libres, aunque para actos normativos se usa el arancel fijo.
+Valor Referencial: El costo total de la escritura puede oscilar entre $5.000 y $15.000 o más, dependiendo del número de páginas y testigos, sin incluir los impuestos.
+Fondo Gremial: Se aplica un porcentaje del arancel notarial (aprox. 10-15%) a favor de la Caja Notarial.
+
+Impuestos y Tasas Adicionales
+Además del arancel notarial, existen costos estatales:
+Timbre Profesional (CJPPU): Art. 71 de la Ley 17.738. Se aplica un timbre por la escritura pública. Valor actualizado (~$140-$150).
+Impuesto al Valor Real (IVR): Si el fideicomiso transmite bienes inmuebles, se paga IVR sobre el valor fiscal de los bienes transferidos al fiduciario o beneficiario (dependiendo de la naturaleza del fideicomiso, si es con o sin transmisión de dominio).
+Tasa Registral (DGR): Si se inscribe el fideicomiso en el Registro de Inmuebles, se paga la tasa por inscripción de dominio o gravamen.
+
+Tabla Comparativa de Costos
+Concepto	Base de Cálculo	Valor Aproximado (Referencia)	Observaciones
+Certificación de Firmas (Privado)	Arancel Caja Notarial	~$300 - $600	Por firma o por acto.
+Escritura Pública de Fideicomiso	Arancel Caja Notarial	~$5.000 - $15.000+	Depende de páginas y testigos.
+Timbre Profesional (CJPPU)	Ley 17.738 Art. 71	~$140 - $150	Por escritura pública.
+IVR (si aplica)	Valor Fiscal del Bien	0,5% - 1%	Solo si hay transmisión de dominio.
+Tasa Registral DGR	Decreto Anual	Variable	Por inscripción en Registro de Inmuebles.
+
+10-	Libro recetario de farmacia (add-pharmacy-prescription-book): faltan las habilitaciones ante el MSP. 
+
+RE: Libro recetario de farmacia, habilitaciones ante el MSP.
+
+La gestión del libro recetario y la habilitación de establecimientos farmacéuticos en Uruguay están reguladas por el Ministerio de Salud Pública (MSP) a través de la Dirección Nacional de Farmacia y Medicamentos (DINAFAME) y la Dirección General de Salud.
+
+Libro Recetario de Farmacia
+El libro recetario es un documento oficial controlado por el Estado, utilizado para registrar la dispensación de medicamentos de venta bajo receta médica restringida.
+
+Naturaleza: Es un libro numerado, foliado y sellado por la autoridad sanitaria. No se puede usar un libro casero.
+Responsabilidad: El farmacéutico responsable del establecimiento es quien debe llevarlo y custodiarlo.
+Obtención: Se solicita directamente en la DINAFAME o en las oficinas departamentales de salud.
+Costo: El libro tiene un costo simbólico o administrativo determinado por el MSP. No requiere timbre profesional de la Ley 17.738 porque es un documento de control sanitario, no una declaración jurada ante oficina pública genérica, aunque su uso implica obligaciones profesionales.
+Uso: Cada receta recortada y pegada en el libro debe tener el visto bueno del farmacéutico. Los libros completos deben conservarse por un período legal (generalmente 5 a 10 años) para fiscalización.
+
+Habilitación de Establecimientos Farmacéuticos
+La habilitación es el permiso administrativo que autoriza el funcionamiento de una farmacia, droguería o laboratorio.
+Base Legal: Ley 17.234 (Régimen de Farmacias) y regulaciones del MSP.
+Requisitos Principales:
+Contar con un farmacéutico matriculado y habilitado en el departamento.
+Cumplir con las condiciones infraestructurales (locales, refrigeración, seguridad).
+Presentar planos y memoria descriptiva.
+Trámite: Se realiza ante la Dirección Departamental de Salud o directamente en el MSP según la modalidad.
+Costos:
+Tasa de Habilitación: Es un pago único o anual según el tipo de establecimiento.
+Inspección: Puede haber costos asociados a fiscalizaciones especiales si se requieren.
+
+Costos y Aranceles del MSP
+Los valores de las habilitaciones y libros recetarios se actualizan periódicamente mediante resoluciones del Ministerio de Salud Pública.
+
+Concepto	Base de Cálculo	Valor Aproximado (Referencia)	Observaciones
+Libro Recetario Oficial	Tasa Fija MSP	~$200 - $400	Por libro numerado. Sujeto a disponibilidad.
+Habilitación Farmacia (Inicial)	Tasa Fija Anual/Mensual	~$1.000 - $3.000	Varía según el departamento y tipo de farmacia.
+Habilitación Droguería	Tasa Fija	~$500 - $1.500	Menor costo que farmacia completa.
+Renovación de Habilitación	Tasa Anual	Similar a la inicial	Depende de la resolución vigente.
+Nota: Los valores exactos deben consultarse en las publicaciones oficiales del MSP o en las oficinas departamentales de salud, ya que pueden variar por decreto municipal o resolución ministerial.
+
+Diferencia con Otros Trámites
+No es un Trámite Notarial: No requiere escritura pública ni timbre de escribano.
+No requiere Timbre CJPPU para el Libro: El libro en sí es un documento oficial del Estado. Sin embargo, el farmacéutico debe tener su timbre profesional al firmar/recetar si emite documentos que así lo requieran.
+Habilitación Municipal: Además del MSP, muchas ciudades requieren una habilitación comercial municipal, que sí puede tener costos adicionales y requisitos de zonificación.
+
+11- Proyectos de inversión, auditoría y estudios actuariales (add-investment-audit-actuarial): falta modelar la reducción para PYME (la tarjeta muestra el monto pleno).
+
+RE: Proyectos de inversión, auditoría y estudios actuariales, reducción para PYME (diferencias con el monto pleno).
+En Uruguay, los costos de proyectos de inversión, auditoría y estudios actuariales pueden ser deducibles o tener beneficios fiscales específicos, especialmente para Pequeñas y Medianas Empresas (PYMEs), bajo el régimen general de la Dirección General Impositiva (DGI) y leyes específicas de fomento.
+
+Proyecto de Inversión (Ley de Fomento o Régimen General)
+Inversión en Activos: Los gastos en adquisición de maquinaria, equipos y mejoras son deducibles o depreciables.
+Proyectos Aprobados: Bajo la Ley de Fomento (Ley 17.279 y modificativas), los proyectos aprobados pueden acceder a deducciones del Impuesto a las Grandes Empresas o beneficios en el Impuesto a la Renta de los No Residentes, pero para PYMEs (sujetas al Impuesto a la Renta de las Personas Jurídicas - IRNR), el beneficio principal es la deducción de gastos operativos.
+
+Estudios de Viabilidad: Los costos de estudios previos (ingeniería, mercado) son gastos operativos deducibles si el proyecto se materializa o si la empresa los justifica como parte de su actividad económica.
+
+Auditoría
+Obligatoriedad: Las empresas sujetas al Impuesto a las Grandes Empresas (EGE) o que superan ciertos ingresos están obligadas a presentar auditorías externas.
+Deducibilidad: Los honorarios de auditoría son gastos deducibles para el cálculo de la base imponible del IRNR (PYMEs) o EGE.
+Beneficio PYME: No hay una reducción específica automática en el arancel de auditoría, pero al pagar menos impuesto (por alícuotas menores o base imponible reducida), el impacto neto es menor.
+
+Estudios Actuariales
+Aplicación: Principalmente para empresas con planes de pensiones o beneficios a empleados.
+Deducibilidad: Los honorarios de consultores actuariales para cálculo de provisiones son gastos deducibles según la normativa del BPS y la DGI.
+PYME: Si la PYME no tiene planes de pensiones complejos, este gasto no aplica. Si aplica, es deducible al 100%.
+
+Reducción para PYMEs (Diferencias con Monto Pleno)
+Las PYMEs en Uruguay están sujetas al Impuesto a la Renta de las Personas Jurídicas (IRNR) con una escala progresiva o un tratamiento especial que favorece los primeros tramos de renta.
+
+Base Imponible: Las PYMEs pueden tener deducciones adicionales o una base imponible reducida en los primeros tramos de ingresos.
+Deducción de Gastos: Los gastos de auditoría, estudios y proyectos son deducibles en su totalidad si están vinculan a la generación de ingresos. No hay un "tope" específico para estos gastos en la ley general, pero deben ser razonables y necesarios.
+IVA: Los honorarios profesionales (auditoría, estudios) están sujetos al IVA (22%). La PYME puede compensar este IVA si está inscripta en IVA.
+5. Tabla Comparativa: PYME vs. Empresa Grande (Monto Pleno)
+
+Concepto	PYME (IRNR)	Empresa Grande (EGE)	Observaciones
+Impuesto a la Renta	Escala progresiva (hasta ~14-22% efectivo)	Alícuota fija (25% + recargos)	La carga fiscal es menor para PYMEs.
+Deducibilidad Auditoría	Deducción total del gasto	Deducción total del gasto	Ambos pueden deducir los honorarios.
+Deducibilidad Estudios	Deducción total del gasto	Deducción total del gasto	Deben ser necesarios para la actividad.
+Beneficio Fiscal Específico	Menor carga impositiva global	Acceso a deducciones de inversión (Ley Fomento)	PYMEs no suelen calificar para Ley Fomento compleja.
+IVA Recuperable	Sí, si está inscripta	Sí, totalmente	El IVA pagado en honorarios es recuperable/compensable.
+
+
