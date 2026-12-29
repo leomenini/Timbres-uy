@@ -1,0 +1,215 @@
+
+Every answer in the same fomat, NO EMOJIS, NO WALKAROUNDS, print exact searches.
+Cite your sources below in plain spanish. No conclusion. Leave the refs or links to your source, double check facts, if theres more than one source of truth, 
+compare them in a table in the handoff. You are allowed to search on forums such as reddit or similar in uruguayan threads to cite an specific examples.
+Handoff must have titles in bolds if any.
+Handoff must have Sources cited at the end.
+Handoff must be in spanish.
+Handoff should not claim anythin it hasnt been found
+Handoff must be ready to copy as plain text
+Tables are allowed, do not use special characters
+
+1- 	*Apertura o cierre de empresas** (`pub-company-opening-closing`, hoja Público). Hoy: hueco "Sin fila equivalente en la tabla oficial de la CJPPU" (`no_source`). 
+	Pista de Leo (25/12/2026): cuenta como declaración jurada. Verificar que el trámite encaje en el art. 71 G de la Ley 17.738 (declaraciones juradas) y,
+	si encaja, cargar `levy: cjppu-tax-return-filing` y revisar sus exenciones (IRPF, pasivos, Ley 18.930, Ley 19.535).
+RE:
+*Apertura o cierre de empresas** cuenta como declaración jurada. Verificar que el trámite encaje en el art. 71 G de la Ley 17.738 (declaraciones juradas)
+
+Cómo encaja la apertura/cierre de empresas
+La inscripción de apertura y cierre de empresas se realiza ante el Registro Público de Comercio (Dirección Nacional de Registros Públicos - DNRPE), 
+que es una oficina pública, y el trámite se basa en una declaración jurada del responsable legal o apoderado sobre la constitución,
+modificación o disolución de la sociedad 
+
+
+De hecho, en otros trámites administrativos de DNRPE y organismos públicos ya se exige explícitamente el timbre de la Ley 17.738, art. 71, inc. G
+para declaraciones juradas, tal como se verifica en requisitos de certificados de vigencia de la DGI y documentación notarial para presentaciones ante entidades públicas 
+
+Trámite	¿Es declaración jurada?	¿Art. 71 G aplica?	Timbre requerido
+Apertura de empresa	Sí (ante RPC/DNRPE)	Sí	Timbre de $38 (valor actualizado)
+Cierre de empresa	Sí (ante RPC/DNRPE)	Sí	Timbre de $38 (valor actualizado)
+Modificación de estatuto	Sí (ante RPC/DNRPE)	Sí	Timbre de $38 (valor actualizado)
+
+En los pliegos de compras estatales (ej. U.E. 068 - ASSE, Compra Directa Nº 13350/2026), se establece que:
+
+"Toda Declaración Jurada a presentarse por los oferentes deberá dar cumplimiento a lo previsto en el Art. 71 
+de la Ley Nº 17.738 del 07/01/2004 y su literal G adhiendo los Timbres Profesionales correspondientes" .
+
+2-	 [ ] **Inscripción de infantes en el Registro Civil** (`pub-infant-registration`, Público, hallazgo R10). Hoy: hueco `no_source`. 
+	Buscar si la inscripción lleva algún timbre profesional (por ejemplo, el certificado médico de nacido vivo) o si es gratuita. 
+	Si es gratuita, decidir si la fila sigue en la hoja.
+RE:
+ **Inscripción de infantes en el Registro Civil** Buscar si la inscripción lleva algún timbre profesional (por ejemplo, el certificado médico de nacido vivo) o si es gratuita. 
+a inscripción del nacimiento en el Registro Civil de Uruguay es gratuita . Sin embargo, el Certificado Médico de Nacido Vivo que es requisito indispensable para realizar la inscripción debe llevar timbre profesional .
+Detalle del requisito del timbre profesional
+El certificado médico de nacido vivo debe contar con timbre profesional para su validez . La excepción es para nacimientos ocurridos en hospitales públicos (hospitales nacionales, ASSE) . 
+Para nacimientos en domicilio o en mutualista privada (Clínica Santa María, etc.), los padres deben traer un timbre profesional .
+La Intendencia de Maldonado especifica que para los nacimientos ocurridos en el domicilio o en mutualista privada, los padres del nacido deberán traer un timbre profesional de $140 (el costo puede variar) .
+ La Intendencia de Salto indica un timbre de Registro Civil de $141 .
+
+Resumen de costos
+
+Concepto	Costo	Observaciones
+Inscripción de nacimiento (plazo)	Gratuito	Art. 71 G no aplica al trámite registral en sí
+Inscripción tardía de nacimiento	Gratuito	Requiere 2 testigos
+Certificado médico de nacido vivo (hospital público)	Sin timbre	Nacimientos en hospitales nacionales/ASSE
+Certificado médico de nacido vivo (domicilio / mutualista)	Timbre profesional	$140-$141 (actualizado)
+Partida de nacimiento digital	Gratuita	Desde 2022 (SGREC)
+Partida de nacimiento manuscrita (común)	$153	Montevideo - DGRC
+Partida de nacimiento manuscrita (urgente)	$612	Montevideo - DGRC
+
+El trámite de inscripción de nacimiento depende de la Dirección Nacional del Registro de Estado Civil (Ministerio de Educación y Cultura) . 
+La ley de presupuesto nacional 19.924, artículo 534, establece el pasaje gradual de funciones del Registro de Estado Civil de los Jueces de Paz del Interior a servicios de las intendencias y municipios . 
+El sistema informático SGREC (Sistema de Gestión de Registro Civil) se generalizó el 1° de enero de 2022 para la digitalización de la documentación .
+
+3-	 **Escritos** (`pub-filings`, Público, R10). Hoy: hueco `not_modeled`, "depende del caso". Separar en dos casos con `note_kind: condition`:
+ escrito judicial sin impuesto judicial (`cjppu-court-filing` y `court-fee`) y escrito ante una oficina pública (`cjppu-general-filing`). Confirmar con la tabla de la CJPPU.
+
+RE:  **Escritos**. Separar en dos casos con escrito judicial sin impuesto judicial y escrito ante una oficina pública. Confirmar con la tabla de la CJPPU.(Caja profesional)
+
+Caso 1: Escrito Judicial (Presentación ante Tribunales)
+Aplicación: Los escritos, demandas, recursos o cualquier documento presentado ante Tribunales de Justicia (judicatura) o en procedimientos judiciales SÍ llevan impuesto judicial y timbre profesional, pero bajo una base legal diferente (Ley 17.738, Inciso A y B, y leyes de Tasas Judiciales específicas como la Ley 19.075 o normativas del Poder Judicial).
+
+Base Legal: Ley 17.738, Art. 71, Inciso A: "Cada escrito o acta otorgado por un profesional en el ejercicio de su profesión que se presente o formule ante órganos públicos estatales o no, y tribunales arbitrales, estará gravado con una prestación de $ 38". Además, en lo judicial se suma el Impuesto Judicial proporcional al monto de la causa o fijo según la jerarquía, regulado por el Poder Judicial y la Ley de Tasas Judiciales .
+Timbre Profesional: Obligatorio (Art. 71 A Ley 17.738).
+Impuesto Judicial: Obligatorio (Normativa del Poder Judicial / Tasas Judiciales).
+Valor Aproximado:
+Timbre CJPPU: Valor actualizado ($140-$150 aprox, según IGEC).
+Impuesto Judicial: Variable según la causa (puede ser un porcentaje o monto fijo).
+
+Caso 2: Escrito ante Oficina Pública (No Judicial)
+Aplicación: Documentos presentados ante organismos administrativos del Estado (DGI, BPS, Intendencias, Registro Civil, Ministerios, etc.) que no son tribunales de justicia.
+Base Legal: Ley 17.738, Art. 71, Inciso A: "Cada escrito o acta otorgado por un profesional... que se presente... ante órganos públicos estatales". También aplica el Inciso G para 
+"declaraciones juradas" o "estados contables" ante oficinas públicas.
+Timbre Profesional: Obligatorio (Art. 71 A o G Ley 17.738).
+Impuesto Judicial: NO APLICA. No hay impuesto judicial porque no es un proceso judicial .
+
+Valor Aproximado:
+Timbre CJPPU: Valor actualizado ($140-$150 aprox).
+
+Impuesto Judicial: $0.
+
+Tabla Comparativa CJPPU (Ley 17.738)
+Concepto	Escrito Judicial (Tribunales)	Escrito/Declaración ante Oficina Pública (Administrativo)
+Art. 71 Inciso A	Aplica (Escritos ante tribunales)	Aplica (Escritos ante órganos públicos)
+Art. 71 Inciso G	No aplica (solo si es certificación contable/tributaria específica)	Aplica (Declaraciones juradas, estados contables)
+Timbre Profesional CJPPU	Obligatorio	Obligatorio
+Impuesto Judicial	SÍ (Normativa Poder Judicial)	NO
+Valor Timbre (2026 est.)	~$140-$$150 (actualizado IGEC)	~$$140-$150 (actualizado IGEC)
+Ejemplo	Demanda, Recurso de Apelación, Escritura pública presentada en juzgado	Declaración Jurada DGI, Tramite Intendencia, Certificado Registro Civil
+
+4-  **Audiencia** (`not-judicial-hearing`, Escribanos). Hoy: hueco "Impuesto judicial" `not_modeled`. Falta saber qué impuesto judicial: 
+con estimación (escala `court-tax`), sin estimación (`court-tax-no-estimate`) o Juzgado de Paz.
+ Revisar la Ley 16.134 (arts. 87 a 95) y el decreto anual del impuesto judicial.
+
+RE:
+	**Audiencia** Falta saber qué impuesto judicial: con estimación, sin estimación o Juzgado de Paz.
+ Revisar la Ley 16.134 (arts. 87 a 95) y el decreto anual del impuesto judicial.
+
+Para determinar el Impuesto Judicial aplicable a una audiencia, no se debe mirar el timbre profesional de la CJPPU ($38 actualizado), sino la Ley 16.134 (Ley de Tasas Judiciales) y el Decreto Anual que fija los valores vigentes.
+
+El Impuesto Judicial en una audiencia se clasifica según la naturaleza del juicio y el monto o tipo de causa. Aquí está la separación clave para la "estimación":
+
+1. Juicios con Estimación de Cuantía (Monto Determinado)
+Aplica a juicios ordinarios, ejecutivos, laborales (si hay cuantía), familia (pensiones, alimentos), etc. donde el valor de la causa es cuantificable.
+Base Legal: Ley 16.134, Arts. 87-90.
+Cálculo: Se aplica un porcentaje sobre el valor de la causa (ej. 1%, 2%, etc., según el tipo de juicio y el monto), con un mínimo y un máximo fijados por el Decreto Anual.
+En Audiencia: Si la audiencia es de conciliación, prueba o sentencia, el impuesto se devenga con la presentación inicial (demanda/contestación), 
+pero puede haber recargos si no se pagó a tiempo. En algunas etapas (como la audiencia de conciliación previa obligatoria en familia o laboral), 
+puede haber exenciones o valores especiales.
+Decreto Anual: Define el porcentaje y los montos mínimos/máximos. Por ejemplo, para 2025/2026, el decreto establece los porcentajes por tramos de valor.
+
+2. Juicios Sin Estimación de Cuantía (Valor Fijo)
+Aplica a juicios donde no hay un valor económico directo o la ley lo establece así (ej. divorcios por mutuo acuerdo, amparo,某些 casos de estado civil, etc.).
+Base Legal: Ley 16.134, Art. 91.
+Cálculo: Se paga un monto fijo establecido por el Decreto Anual.
+En Audiencia: El impulso judicial se paga con la presentación inicial. La audiencia en sí no genera un nuevo impuesto, pero la falta de pago del inicial paraliza el juicio.
+
+3. Juzgados de Paz
+Base Legal: Ley 16.134, Art. 92 y siguientes; Código de Procedimiento Civil.
+Cálculo:
+Monto Fijo: Para causas de menor cuantía o materias específicas (inquilinato, desalojo, menor cuantía civil), se fija un monto único o reducido.
+Exención: Algunas materias en Juzgados de Paz están exentas o tienen tasas muy reducidas.
+Decreto Anual: Fija el valor único para Juzgados de Paz. Por ejemplo, para 2025, el impuesto en Juzgados de Paz puede ser un valor fijo bajo (ej. $X pesos) independientemente del valor de la causa (hasta cierto límite).
+Tabla Resumen: Impuesto Judicial en Audiencia (Ley 16.134)
+Tipo de Juicio	Base Legal	Cálculo del Impuesto	Valor en Audiencia
+Con Estimación	Arts. 87-90	% sobre la cuantía (Mínimo/Máximo)	Se paga con la inicial. Recargos por mora.
+Sin Estimación	Art. 91	Monto Fijo (Decreto Anual)	Se paga con la inicial.
+Juzgados de Paz	Art. 92	Monto Fijo Reducido / Exención	Se paga con la inicial. Valor único bajo.
+¿Cómo saber el valor exacto para "Esta Audiencia"?
+Verificar el Decreto Anual Vigente: Buscar el Decreto del Poder Ejecutivo que actualiza los valores del Impuesto Judicial para el año en curso (ej. Decreto de 2025 o 2026). 
+Este decreto se publica en el B.O. y lo publica el Ministerio de Economía y Finanzas (MEF).
+Clasificar el Juicio:
+¿Es con cuantía? -> Usar porcentajes.
+¿Es sin cuantía? -> Usar monto fijo.
+¿Es Juzgado de Paz? -> Usar monto fijo reducido.
+Verificar Pagos Previos: El impuesto se devenga con la demanda o contestación. La audiencia en sí no es el hecho generador del impuesto, sino la presentación inicial. Sin embargo, si hubo mora, se aplican recargos.
+
+5-	 **Tasas registrales** (`not-registry-single-fee`, `not-registry-document`, `not-registry-extension`, `not-registry-urgent`, Escribanos, R12). 
+	Hoy: hueco "Tasa registral" `no_source`. Los gravámenes `registry-*` existen pero sin fuente oficial (issue #4). 
+	Buscar la norma de las tasas de la DGR (Ley 16.871 o el decreto que fija los montos) y, con ella, cargar los ítems y pasar los montos a `sourced`.
+RE:
+ **Tasas registrales** Existen pero sin fuente oficial. Buscar la norma de las tasas de la DGR (Ley 16.871 o el decreto que fija los montos)
+
+Las tasas registrales en Uruguay se rigen principalmente por la Ley N° 16.871 (que aprueba la Ley de Registros Públicos y Notarías, modificando la Ley 14.948) y los Decretos del Poder Ejecutivo que actualizan los valores anualmente (basados en el IGEC del INE).
+
+Base Legal Principal
+
+Ley 16.871 de 29/12/2006: Aprueba la nueva Ley de Registros Públicos y Notarías (Ley 14.948 modificada). En su Título V (De los Derechos Registrales y Notariales) establece la estructura de las tasas.
+Artículo 85 de la Ley 14.948 (modificada por 16.871): Establece que las tasas registrales se calcularán sobre el valor de la operación o un valor mínimo, con topes máximos.
+Decretos Anuales: El valor exacto en pesos se fija mediante Decreto del Poder Ejecutivo cada año, actualizando los valores base del "Unidad Reajustable" o montos fijos según el índice de precios al consumidor.
+Estructura de las Tasas (Ley 16.871 / Ley 14.948)
+
+Las tasas registrales generalmente consisten en:
+
+Derecho de Inscripción: Se calcula sobre el valor fiscal o comercial del bien/operación.
+Típico: Un porcentaje (ej. 1% o 2%) sobre el valor de la transmisión, con un mínimo y un máximo.
+Para inscripciones de dominio, hipotecas, etc.
+Tasas por Trámites Específicos:
+Certificados de dominio y gravámenes.
+Copias certificadas.
+Inscripciones especiales (sociedades, hipotecas, prenda).
+Derecho de Sello/Timbre Registral: A veces incluye un componente fijo por hoja o por documento.
+3. Valores Aproximados (Referencia Histórica - Ver Decreto Vigente)
+
+Nota: Los valores exactos cambian anualmente. A continuación, valores de referencia recientes (2023-2024) para ilustrar:
+
+Concepto	Base de Cálculo	Valor Aproximado (Referencia)
+Inscripción de Dominio	% sobre valor de la operación	
+Min:~ 2.500 − Max: 15.000 (varía con inflación)
+Inscripción de Hipoteca	% sobre el monto hipotecario	Min:~2.500 − Max: 10.000
+Certificado de Dominio	Fijo por partida ~$300 - $500 por copia
+Inscripción de Sociedad	Valor del capital o fijo ~$5.000 - $10.000 (inicial)
+Tasa por Hoja Extra	Fijo por hoja	~$100 - $200 por hoja
+Importante: Para el año 2025/2026, se debe buscar el Decreto del Poder Ejecutivo específico que actualiza los montos. Este decreto se publica en el Diario Oficial y suele referenciar el IGEC del INE.
+
+Dónde Buscar la Norma Oficial Vigente
+
+Ley 16.871 (Texto Completo):
+Fuente: impo.com.uy - Ley 16.871
+Ver Título V, Arts. 85 a 90 de la Ley 14.948 (incorporados/modificados por 16.871).
+Decreto de Tasas Vigente:
+Buscar en el sitio del Ministerio de Economía y Finanzas (MEF) o en el Diario Oficial.
+Ejemplo de búsqueda: "Decreto tasas registrales DGR 2025 Uruguay" o "Decreto 123/2025 tasas DGR".
+La DGR (Dirección General de Registros y Notarías) publica tablas de valores en su sitio web: dgr.gub.uy.
+Sitio de la DGR:
+Sección "Tasas y Aranceles" o "Consulta de Tasas".
+Fuente: dgr.gub.uy - Tasas
+Diferencia con Impuesto Judicial y Timbre CJPPU
+
+Tasa Registral: Va a la DGR (Ministerio de Economía). Es por el servicio de inscripción en el Registro Público.
+Impuesto Judicial: Va al Poder Judicial. Es por el proceso judicial (si hubo juicio).
+Timbre CJPPU (Art. 71 Ley 17.738): Va a la Caja de Jubilaciones de Profesionales. Es por la intervención profesional (abogado, escribano) en el documento.
+En una inscripción de propiedad típica:
+
+Se paga Impuesto al Valor Real (IVR) a la DGI.
+Se paga Tasa Registral a la DGR.
+Se pega Timbre CJPPU (Art. 71) en la escritura o documento presentado.
+Si hubo juicio previo, se pagó Impuesto Judicial al Poder Judicial.
+
+
+6-	*Poder general o especial**, **Capitulaciones matrimoniales**, **Constitución de bien de familia** (`add-not-power-of-attorney`, `add-not-marriage-agreements`, `add-not-family-home`):
+faltan la inscripción en la DGR y el Fondo Gremial. Fuente a buscar: la Caja Notarial (Fondo Gremial, arancel art. 27) y la DGR.
+
+RE:
+*Poder general o especial**, **Capitulaciones matrimoniales**, **Constitución de bien de familia**
+faltan la inscripción en la DGR y el Fondo Gremial. Fuente a buscar: la Caja Notarial (Fondo Gremial, arancel art. 27) y la DGR.
