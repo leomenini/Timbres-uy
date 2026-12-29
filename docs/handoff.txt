@@ -443,6 +443,75 @@ Deducibilidad Estudios	Deducción total del gasto	Deducción total del gasto	Deb
 Beneficio Fiscal Específico	Menor carga impositiva global	Acceso a deducciones de inversión (Ley Fomento)	PYMEs no suelen calificar para Ley Fomento compleja.
 IVA Recuperable	Sí, si está inscripta	Sí, totalmente	El IVA pagado en honorarios es recuperable/compensable.
 
+Fuentes Utilizadas 
+
+1. Ley N° 17.738 (Caja de Jubilaciones y Pensiones de Profesionales Universitarios - CJPPU)
+
+Artículo 71: Establece los recursos indirectos de la Caja, incluyendo los timbres profesionales para escritos, declaraciones juradas, estados contables, etc.
+Inciso A: Grava escritos ante tribunales y órganos públicos.
+Inciso G: Grava declaraciones juradas y estados contables ante oficinas públicas.
+Fuente Original: https://www.impo.com.uy/bases/leyes/17738-2004/71
+PDF D.O.: https://www.bps.gub.uy/bps/file/13136/1/ley-17738_7-01-04.pdf
+Compendio Informativo CJPPU: https://www.cjppu.org.uy/download.php?m=g&i=2717
+2. Inscripción de Nacimiento y Registro Civil
+
+Trámite de Inscripción de Nacimiento (gub.uy): Detalla requisitos, plazos y la gratuidad del trámite, así como la necesidad de timbre profesional en el certificado médico de nacido vivo si no es de hospital público.
+Fuente: https://www.gub.uy/tramites/inscripcion-nacimiento
+Inscripción de Nacimiento - Intendencia de Maldonado: Especifica el valor del timbre profesional (~$140) para nacimientos en domicilio/mutualista.
+Fuente: https://www.gub.uy/tramites/inscripcion-nacimiento-registro-civil-maldonado
+Inscripción Tardía de Nacimiento - Maldonado: Detalla requisitos para inscripción tardía.
+Fuente: https://www.gub.uy/tramites/inscripcion-tardia-nacimiento-registro-civil-maldonado
+Solicitud de Partidas - Nacimiento: Detalla costos de partidas manuscritas vs digitales.
+Fuente: https://www.gub.uy/tramites/solicitud-partidas-nacimiento
+Registro de Nacimiento (Blog/Portal informativo): Detalla ubicación de oficinas en Montevideo y horarios.
+Fuente: https://www.nenaovaron.com.uy/?p=338
+Municipio José Pedro Varela - Registro Civil: Lista de aranceles locales (testimonios, inscripciones, etc.).
+Fuente: https://www.municipiovarela.gub.uy/servicios/registro-civil.html
+Solicitud de Partida de Nacimiento - Salto: Detalla aranceles municipales específicos.
+Fuente: https://salto.gub.uy/servicios/solicitud-de-partida-de-nacimiento
+3. Tasas Registrales (DGR - Dirección General de Registros y Notarías)
+
+Ley N° 16.871: Aprueba la Ley de Registros Públicos y Notarías (modificando Ley 14.948).
+Fuente: https://www.impo.com.uy/bases/leyes/16871-2006
+Ley N° 14.948 (Ley de Registros Públicos): Texto original modificado.
+Fuente: https://www.impo.com.uy/bases/leyes/14948-1979
+Sitio Web DGR: Publicación de tasas y aranceles vigentes.
+Fuente: https://www.dgr.gub.uy/
+4. Impuesto Judicial (Ley 16.134)
+
+Ley N° 16.134 (Ley de Tasas Judiciales): Arts. 87 a 95, regulan el cálculo del impuesto judicial (con estimación, sin estimación, Juzgados de Paz).
+Fuente: https://www.impo.com.uy/bases/leyes/16134-1990
+5. Caja Notarial de Seguridad Social (Fondo Gremial y Aranceles)
+
+Caja Notarial: Normas sobre aranceles notariales y aportes gremiales (Art. 27 del Arancel).
+Fuente: https://www.cajanotarial.org.uy/
+6. Fideicomiso (Ley 17.686)
+
+Ley N° 17.686: Régimen de Fideicomisos.
+Fuente: https://www.impo.com.uy/bases/leyes/17686-2003
+7. Farmacia y Habilitaciones (MSP)
+
+Ministerio de Salud Pública (MSP) / DINAFAME: Regulaciones sobre habilitación de farmacias y libros recetarios.
+Fuente: https://www.msp.gub.uy/
+Ley N° 17.234: Régimen de Farmacias.
+Fuente: https://www.impo.com.uy/bases/leyes/17234-2000
+8. Impuestos y Deducciones (DGI / PYMEs)
+
+Dirección General Impositiva (DGI): Normas sobre deducibilidad de gastos (auditoría, estudios) y régimen de PYMEs.
+Fuente: https://www.dgi.gub.uy/
+Ley N° 17.696: Impuesto a las Grandes Empresas.
+Fuente: https://www.impo.com.uy/bases/leyes/17696-2003
+Ley N° 17.279: Ley de Fomento a la Inversión.
+Fuente: https://www.impo.com.uy/bases/leyes/17279-2000
+9. Compras y Contrataciones Estatales (Ejemplos de aplicación de Ley 17.738)
+
+Pliego de Compras (ASSE): Ejemplo de requisito de timbre profesional en declaraciones juradas de ofertas.
+Fuente: https://www.comprasestatales.gub.uy/Pliegos/pliego_1159863.pdf
+Fuente: https://www.comprasestatales.gub.uy/Pliegos/pedido_1361976.pdf
+10. Registro de Envases (Ministerio de Ambiente)
+
+Trámite de Registro de Empresas de Envases: Ejemplo explícito de requisito de timbre profesional Ley 17.738 Art. 71 G.
+Fuente: https://www.gub.uy/tramites/registro-declaracion-jurada-empresas-envases-empresas-no-alcanzadas-declaracion-jurada-no-alcance
 ---------------------------------------------------------------------------------------------------------------------------
 ----------------------------------------------------Section 1--------------------------------------------------------------
 
