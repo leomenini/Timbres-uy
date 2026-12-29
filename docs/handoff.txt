@@ -10,6 +10,7 @@ Handoff must be ready to copy as plain text
 Tables are allowed, do not use special characters
 Do not use enumerates. DO not enumerate the titles or subtitles, use bullet points on each
 
+------------------------------------------------Section 0------------------------------------------------------------------
 1- 	*Apertura o cierre de empresas** (`pub-company-opening-closing`, hoja Público). Hoy: hueco "Sin fila equivalente en la tabla oficial de la CJPPU" (`no_source`). 
 	Pista de Leo (25/12/2026): cuenta como declaración jurada. Verificar que el trámite encaje en el art. 71 G de la Ley 17.738 (declaraciones juradas) y,
 	si encaja, cargar `levy: cjppu-tax-return-filing` y revisar sus exenciones (IRPF, pasivos, Ley 18.930, Ley 19.535).
@@ -433,13 +434,19 @@ Las PYMEs en Uruguay están sujetas al Impuesto a la Renta de las Personas Jurí
 Base Imponible: Las PYMEs pueden tener deducciones adicionales o una base imponible reducida en los primeros tramos de ingresos.
 Deducción de Gastos: Los gastos de auditoría, estudios y proyectos son deducibles en su totalidad si están vinculan a la generación de ingresos. No hay un "tope" específico para estos gastos en la ley general, pero deben ser razonables y necesarios.
 IVA: Los honorarios profesionales (auditoría, estudios) están sujetos al IVA (22%). La PYME puede compensar este IVA si está inscripta en IVA.
-5. Tabla Comparativa: PYME vs. Empresa Grande (Monto Pleno)
 
+Tabla Comparativa: PYME vs. Empresa Grande (Monto Pleno)
 Concepto	PYME (IRNR)	Empresa Grande (EGE)	Observaciones
 Impuesto a la Renta	Escala progresiva (hasta ~14-22% efectivo)	Alícuota fija (25% + recargos)	La carga fiscal es menor para PYMEs.
 Deducibilidad Auditoría	Deducción total del gasto	Deducción total del gasto	Ambos pueden deducir los honorarios.
 Deducibilidad Estudios	Deducción total del gasto	Deducción total del gasto	Deben ser necesarios para la actividad.
 Beneficio Fiscal Específico	Menor carga impositiva global	Acceso a deducciones de inversión (Ley Fomento)	PYMEs no suelen calificar para Ley Fomento compleja.
 IVA Recuperable	Sí, si está inscripta	Sí, totalmente	El IVA pagado en honorarios es recuperable/compensable.
+
+---------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------Section 1--------------------------------------------------------------
+
+
+
 
 
