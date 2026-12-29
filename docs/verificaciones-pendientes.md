@@ -41,12 +41,12 @@ Cómo cerrar cada uno:
 
 Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjeta lo avisa con "No incluye".
 
-- [ ] **Poder general o especial**, **Capitulaciones matrimoniales**, **Constitución de bien de familia** (`add-not-power-of-attorney`, `add-not-marriage-agreements`, `add-not-family-home`): faltan la inscripción en la DGR y el Fondo Gremial. Fuente a buscar: la Caja Notarial (Fondo Gremial, arancel art. 27) y la DGR.
-- [ ] **Carta de pago de hipoteca** (`add-not-mortgage-release`): falta la inscripción de la cancelación en la DGR.
-- [ ] **Certificado del Registro de Testamentos** (`add-not-will-registry-certificate`): faltan las inscripciones.
-- [ ] **Fideicomiso, solo certificación de firmas** (`add-not-trust-signature-certification`): falta el arancel por escritura.
-- [ ] **Libro recetario de farmacia** (`add-pharmacy-prescription-book`): faltan las habilitaciones ante el MSP.
-- [ ] **Proyectos de inversión, auditoría y estudios actuariales** (`add-investment-audit-actuarial`): falta modelar la reducción para PYME (la tarjeta muestra el monto pleno).
+- [X] **Poder general o especial**, **Capitulaciones matrimoniales**, **Constitución de bien de familia** (`add-not-power-of-attorney`, `add-not-marriage-agreements`, `add-not-family-home`): faltan la inscripción en la DGR y el Fondo Gremial. Fuente a buscar: la Caja Notarial (Fondo Gremial, arancel art. 27) y la DGR.
+- [X] **Carta de pago de hipoteca** (`add-not-mortgage-release`): falta la inscripción de la cancelación en la DGR.
+- [X] **Certificado del Registro de Testamentos** (`add-not-will-registry-certificate`): faltan las inscripciones.
+- [X] **Fideicomiso, solo certificación de firmas** (`add-not-trust-signature-certification`): falta el arancel por escritura.
+- [X] **Libro recetario de farmacia** (`add-pharmacy-prescription-book`): faltan las habilitaciones ante el MSP.
+- [X] **Proyectos de inversión, auditoría y estudios actuariales** (`add-investment-audit-actuarial`): falta modelar la reducción para PYME (la tarjeta muestra el monto pleno).
 
 ### Valor vigente sin fuente oficial
 
