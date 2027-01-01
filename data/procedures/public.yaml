@@ -37,8 +37,8 @@
 - id: pub-infant-registration
   name: Inscripción de infantes en el Registro Civil
   description: "Inscripción del nacimiento de un bebé en el Registro Civil."
-  gaps:
-    - { reason: no_source, description: Sin fila equivalente en la tabla oficial de la CJPPU, review: [R10] }
+  items:
+    - { heading: stamp, levy: cjppu-medical-certificate, note: "La inscripción es gratuita. El timbre va en el Certificado de Nacido Vivo, salvo en nacimientos en hospitales públicos", note_kind: condition, review: [R10] }
 
 - id: pub-company-opening-closing
   name: Apertura o cierre de empresas
@@ -49,8 +49,10 @@
 - id: pub-filings
   name: Escritos
   description: "Escritos que presenta una persona ante un juzgado o una oficina pública."
-  gaps:
-    - { reason: not_modeled, description: "Depende del caso: escrito judicial sin impuesto judicial o escrito ante oficina pública", review: [R10] }
+  items:
+    - { heading: stamp, levy: cjppu-court-filing, note: "Escrito ante un juzgado que no paga impuesto judicial (fuera del art. 88 de la Ley 16.134). Si lo paga, ver «Demandas letradas» en Abogados", note_kind: condition, review: [R10] }
+    - { heading: stamp, levy: court-fee, note: Solo en el escrito ante un juzgado, note_kind: condition, review: [R10] }
+    - { heading: stamp, levy: cjppu-general-filing, note: "Escrito ante una oficina pública: solo este timbre, sin tasa ni impuesto judicial", note_kind: condition, review: [R10] }
 
 - id: add-dental-certificates
   name: Certificados odontológicos
