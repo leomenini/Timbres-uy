@@ -78,6 +78,7 @@ The interactive version of the diagram is [`docs/architecture.html`](docs/archit
 |---|---|
 | `npm run load` | Load `data/` into a throwaway Postgres and print what it loaded |
 | `npm run export` | Same, then write `out/data.json` |
+| `npm run pending [YYYY-MM-DD]` | Same, then list the levies without a sourced value on that day (default today), and whether the UR or BPC is missing |
 | `npm run dev` / `npm run build` | Site dev server, or static site in `web/dist/` (both read `out/data.json`) |
 | `npm test` / `npm run typecheck` | Database, site and harness tests; type check |
 | `npm run harness:ur` | Look for a new UR on IMPO |

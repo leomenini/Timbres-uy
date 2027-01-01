@@ -17,6 +17,7 @@
     "harness:expiry": "node harness/expiry.ts",
     "load": "scripts/with-ephemeral-pg.sh node db/load.ts",
     "export": "scripts/with-ephemeral-pg.sh node db/export.ts",
+    "pending": "scripts/with-ephemeral-pg.sh node db/pending.ts",
     "dev": "astro dev --root web",
     "build": "astro build --root web",
     "preview": "astro preview --root web"

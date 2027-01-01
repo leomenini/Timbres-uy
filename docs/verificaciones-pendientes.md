@@ -6,7 +6,7 @@ Orden: primero lo que cambia un monto que el sitio muestra hoy, después condici
 
 Cada ítem abierto tiene su issue en GitHub, agrupado por tema en el milestone [Phase 2: Site](https://github.com/leomenini/Timbres-uy/milestone/1). El seguimiento se hace en el issue; acá quedan el detalle y las notas de la verificación manual.
 
-Fuera de esta lista: lo que vence el 31/12/2026 y espera los decretos de enero (ciclo del 1/1/2027, ver §7 de `CLAUDE.md`).
+Fuera de esta lista: lo que vence el 31/12/2026 y espera los decretos de enero (ciclo del 1/1/2027, ver §7 de `CLAUDE.md`). Para ver eso en el momento, `npm run pending [AAAA-MM-DD]` lista los gravámenes sin valor con fuente en esa fecha (vencidos, sin fuente o sin cargar) y si falta la UR del mes o la BPC del año. Es la causa de fondo: el sitio además marca "A confirmar" las condiciones sin confirmar y lo que depende de un índice faltante, como la vicésima.
 
 ## Resumen
 
