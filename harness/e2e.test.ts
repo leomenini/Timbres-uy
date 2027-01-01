@@ -367,18 +367,25 @@ const a71 = await realImpo('ley-17738-2004-art71'), whole17738 = await realImpo(
 const a71Json = await fxJson('impo/ley-17738-2004-art71.json')
 const newLaw = asImpo({ nombreNorma: 'LEY 20000', textoArticulo: 'Texto nuevo.', notasArticulo: '' })
 const normsRoute = (over: Record<string, Reply> = {}): Route => p => ({ [A71]: a71, [A437]: a437, [N20000]: newLaw, [W17738]: whole17738, [W15809]: whole15809, ...over })[p]
+// The baseline is pinned to these fixtures, so new ones the harness adds to the repo don't change the results.
+const NORMS_BASE = ['impo/ley-17738-2004.json', 'impo/ley-17738-2004-art71.json', 'impo/ley-15809-1986-art437.json']
 const normsWorkspace = async (t: TestContext) => {
-  const dir = await workspace(t)
+  const dir = await workspace(t), tsv = join(dir, 'harness/fixtures/manifest.tsv')
   await writeFile(join(dir, 'data/norms.yaml'), NORMS)
-  return dir
+  await writeFile(tsv, (await readFile(tsv, 'utf8')).split('\n').filter(l => NORMS_BASE.includes(l.split('\t')[0])).join('\n') + '\n')
+  return { dir, start: await changes(dir) }
+}
+const since = async (dir: string, start: Map<string, string>) => {
+  const now = await changes(dir)
+  return [...now.keys()].filter(k => now.get(k) !== start.get(k)).sort()
 }
 
 test('norms: unchanged articles are left alone, a new one is saved as a fixture, a rerun adds nothing', async t => {
-  const dir = await normsWorkspace(t), r = await run(dir, normsRoute(), 'harness/norms.ts')
+  const { dir, start } = await normsWorkspace(t), r = await run(dir, normsRoute(), 'harness/norms.ts')
   assert.equal(r.code, 0, r.err)
-  assert.equal(r.out.split('\n')[0], 'Normas: 0 cambios en IMPO, 1 fixtures nuevas')
-  assert.deepEqual([...(await changes(dir)).keys()].filter(k => k !== 'data/norms.yaml').sort(), [
-    'harness/fixtures/impo/ley-20000-2027-art1.json', 'harness/fixtures/manifest.tsv'])
+  assert.equal(r.out.split('\n')[0], 'Normas: 0 cambios en IMPO, 2 fixtures nuevas')
+  assert.deepEqual(await since(dir, start), ['harness/fixtures/impo/ley-20000-2027-art1.json', 'harness/fixtures/manifest.tsv'])
+  assert.match(await readFile(join(dir, 'harness/fixtures/manifest.tsv'), 'utf8'), /^impo\/ley-15809-1986\.json\t/m)
   const again = await run(dir, normsRoute(), 'harness/norms.ts')
   assert.equal(again.code, 0, again.err)
   assert.match(again.err, /nothing new \(5 checked\)/)
@@ -386,7 +393,7 @@ test('norms: unchanged articles are left alone, a new one is saved as a fixture,
 })
 
 test('norms: a new note is a change, highlighted, and only its fixture is rewritten; the same values with other bytes are not', async t => {
-  const dir = await normsWorkspace(t)
+  const { dir } = await normsWorkspace(t)
   await run(dir, normsRoute(), 'harness/norms.ts')
   const before = await changes(dir)
   const note = a71Json.notasArticulo + '\r\nInciso A) <b>derogado por:</b> Ley Nº 20.000 de 01/01/2027 artículo 1.\r\n'
@@ -401,20 +408,19 @@ test('norms: a new note is a change, highlighted, and only its fixture is rewrit
 })
 
 test('norms: an excerpt that disappeared fails the job after the changes are written', async t => {
-  const dir = await normsWorkspace(t)
+  const { dir, start } = await normsWorkspace(t)
   const r = await run(dir, normsRoute({ [A71]: asImpo({ ...a71Json, textoArticulo: 'Artículo sustituido por completo.' }) }), 'harness/norms.ts')
   assert.equal(r.code, 1)
   assert.match(r.out, /## Extractos que ya no aparecen\n\n- `law-17738` art\. 71/)
-  assert.ok((await changes(dir)).has('harness/fixtures/impo/ley-17738-2004-art71.json'))
+  assert.ok((await since(dir, start)).includes('harness/fixtures/impo/ley-17738-2004-art71.json'))
 })
 
 test('norms: IMPO login pages are listed; more than half of them stops the run with nothing written', async t => {
-  const some = await normsWorkspace(t), s = await run(some, normsRoute({ [N20000]: LOGIN }), 'harness/norms.ts')
+  const some = (await normsWorkspace(t)).dir, s = await run(some, normsRoute({ [N20000]: LOGIN }), 'harness/norms.ts')
   assert.equal(s.code, 0, s.err)
-  assert.equal(s.out, '')
-  assert.match(s.err, /## Sin acceso\n\n- \[.*20000-2027\/1\]/)
-  const all = await normsWorkspace(t), a = await run(all, () => LOGIN, 'harness/norms.ts')
+  assert.match(s.out, /## Sin acceso\n\n- \[.*20000-2027\/1\]/)
+  const { dir: all, start } = await normsWorkspace(t), a = await run(all, () => LOGIN, 'harness/norms.ts')
   assert.equal(a.code, 1)
   assert.match(a.err, /without access/)
-  assert.equal((await changes(all)).size, 1)
+  assert.deepEqual(await since(all, start), [])
 })
