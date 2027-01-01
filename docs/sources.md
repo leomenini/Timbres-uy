@@ -15,6 +15,7 @@ Spike del 20/12/2026: `curl` directo desde la máquina de Leo, con User-Agent `T
 | DGI: timbres CJPPU | Timbres profesionales (anual) | HTML de gub.uy con tablas | Probado por extracto |
 | Caja Notarial | Montepío y Fondo Gremial (semestral) | innovaportal, HTML | **Detrás de login** (spike 20/12) |
 | AEU | Contraste: tasa, registrales, montepío | HTML | Responde; texto plano, sin tablas (spike 20/12) |
+| Bocchi (privada) | Contraste e historia: hojas de mostrador por semestre desde 2019, Fondo Gremial, qué timbres lleva cada proceso (2012) | PDF | Leído el 1/1/2027; solo valor, URL, fecha y hash (sección 9) |
 | BPS | BPC (base de la vicésima mínima) | HTML con gzip forzado + POST de histórico | Probado (spike 20/12); norma: Decreto 11/026 en IMPO |
 | CJPPU | Timbres profesionales, ya con 2027 | PDF "comparativo" anual | Probado (spike 20/12) |
 
@@ -309,6 +310,48 @@ Prototipo (Python, solo para el spike, fuera del repo): extrajo las 18 filas, el
 - **Jurisprudencia.** Su tabla `sentencias_citas` vincula cada fallo de la BJN con la ley y el artículo citados, y su API tiene un endpoint de fallos que citan una norma. Sirve para nuestro pendiente de jurisprudencia sobre el art. 71 de la Ley 17.738 y, a futuro, para un link "ver jurisprudencia" en el popover.
 
 **Por qué no es dependencia del sitio.** Su API restringe CORS al origen de su frontend, puede exigir un secreto de cliente y limita a 30 búsquedas por minuto por IP. Además es un tercero que redistribuye fuentes oficiales: según la jerarquía de fuentes (sección 6.9 del brief), no reemplaza a IMPO. La relación propuesta está en D-017.
+
+## 9. Bocchi (agencia oficial de timbres), fuente privada e histórica
+
+**Qué es.** Agencia Bocchi (https://agbocchi.com.uy), papelería y agencia oficial de timbres en Gaboto 1481, Montevideo. Abogados y escribanos usan su hoja de mostrador como estándar. El sitio tiene unos 15 años (© 2011-2027). Su página "Datos de interés" (`/Informacion/Datos`) no tiene montos, solo "No disponible" y enlaces a PDF. Revisado el 1/1/2027.
+
+**Cómo se usa.** Igual que la tabla histórica de la CJPPU (`harness/fixtures/cjppu/valores-timbres-profesionales-historicos.pdf`): para fechar un valor viejo, contrastar uno actual y ver qué actos llevan qué timbres. Nunca es fuente de un monto vigente. Es privada, así que queda por debajo de las fuentes oficiales y de la AEU (sección 6.9 del brief), y en el repo se guardan solo el valor, la URL, la fecha y el hash, nunca el PDF.
+
+**Documentos.** Bajados el 1/1/2027. "Fecha" es la de creación del PDF.
+
+| Documento | Fecha | Qué tiene | sha256 (inicio) |
+|---|---|---|---|
+| `/Content/docs/2026-Arancel.pdf` | 4/6/2026 | Hoja de mostrador del 1.er semestre 2026 | `9404f41f9466` |
+| `/Content/docs/2026-Arancel2.pdf` | 3/9/2026 | Hoja del 2.º semestre 2026 (UR $ 1.921,36): actos notariales con UR, honorarios y montepío; registrales, profesionales y judiciales | `6563bde19e51` |
+| `/Content/docs/Judiciales.pdf` | 26/1/2026 | Escala del impuesto judicial 2026 | `0dc2862610f4` |
+| `/Content/docs/Fondo Gremial.pdf` | 26/1/2026 | Escala del Fondo Gremial desde el 1/1/2026 (UR $ 1.841,56) y la misma escala judicial | `08f87871c6ae` |
+| `/Content/docs/Actos gravados en lo civil.pdf` | 7/9/2012 | Qué timbres lleva cada proceso civil | `fd92eee24e39` |
+| `/Content/docs/Actos gravados en paz.pdf` | 7/9/2012 | Ídem, Juzgados de Paz | `228d569a9c64` |
+| `/Content/docs/Actos gravados en familia.pdf` | 7/9/2012 | Ídem, familia | `a99ec29b0ce9` |
+| `/Content/docs/Conciliacion.pdf` | 7/9/2012 | Ídem, conciliación | `313459802d92` |
+| `/Content/docs/Concursos.pdf` | 7/9/2012 | Ídem, concursos | `4119b5510f77` |
+| `/Content/docs/Contencioso administrativo.pdf` | 7/9/2012 | Ídem, contencioso administrativo | `65b36807ad45` |
+| `/Content/docs/Laboral.pdf` | 7/11/2012 | Ídem, laboral (casi todo "Exonerado") | `c0bfe5b6b902` |
+| `/Content/pdf/notary.pdf` | 5/12/2013 | Arancel notarial de 2013, 11 páginas | `028f78b8f00f` |
+
+La página `/Informacion/HistoricoAranceles` enlaza las hojas de cada semestre desde 2019.
+
+**Los PDF de 2012.** Son el único lugar donde aparece, proceso por proceso, qué lleva tasa, impuesto judicial y timbre profesional. Tienen 15 años: cada trámite que sale de ahí se verifica contra la Ley 16.134 (arts. 88, 92 y 93) antes de cargarlo. Los que faltan en `data/` quedaron como issues, del [#29](https://github.com/leomenini/Timbres-uy/issues/29) al [#35](https://github.com/leomenini/Timbres-uy/issues/35). Algunos dicen "Palacio" junto a la tasa en contencioso; no sabemos qué gravamen es.
+
+**Contraste con nuestros datos, 2.º semestre 2026:**
+- Impuesto judicial 2026: idéntico al Decreto 3/026, tramo por tramo.
+- Tasa judicial $ 742, paz $ 130, letrado de familia $ 789, timbre profesional $ 270 y $ 44, vicésima $ 1.030: iguales.
+- Montepío: igual en 0,5, 2, 4 y 12 UR. Difiere en $ 1 en tres casos. Quedan los valores de la jerarquía de fuentes, con Bocchi anotado en `evidence.also` de cada fila de `data/amounts/notarial-montepio.yaml`:
+
+| UR | Nuestro valor | Fuente | Bocchi | 19 % × UR |
+|---|---|---|---|---|
+| 1 | $ 365 | Caja Notarial (`sourced`) | $ 366 | 365,06 |
+| 3 | $ 1.095 | AEU (`unconfirmed`) | $ 1.096 | 1.095,18 |
+| 6 | $ 2.191 | Caja Notarial (`sourced`) | $ 2.190 | 2.190,35 |
+
+Ni la Caja ni Bocchi redondean siempre igual: la Caja sube el de 6 UR y no el de 1 UR, y Bocchi hace lo contrario. Observación de Leo (1/1/2027): al cobrar un arancel, los escribanos redondean hacia arriba. Es una hipótesis para el issue #13, no una regla cargada.
+
+- Registrales: cada fila trae dos montos (por ejemplo "Tasa única $ 968 / $ 1.265"). Los segundos coinciden con los seis `registry-*` que tenemos como `unconfirmed`. Al extraer el texto se pierde a qué corresponde el primero, y la hoja aclara que "los valores entre paréntesis están sujetos a cambios".
 
 ## Prueba en vivo del 27/12/2026
 
