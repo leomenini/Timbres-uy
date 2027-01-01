@@ -28,6 +28,7 @@
 ## 3. Structure
 ```
 LICENSE              → AGPL-3.0 (at the root so GitHub detects it)
+README.md            → what it is, quick start, status; CONTRIBUTING.md (setup, data rules, what CI checks); ROADMAP.md (phases with checks, linked to the milestones and issues)
 timbres-uy-licenses/ → LICENSE-ADDITIONAL-TERMS.md (§7 terms), LICENSE-DATA.md (data/ and docs/)
 data/                → source of truth in YAML: agencies, norms, levies, amounts, brackets, rates,
                        payments, exemptions, indices, procedures, sales-agents
@@ -35,8 +36,8 @@ db/                  → schema.sql, load.ts (data → Postgres), export.sql/she
 web/                 → the static site: src/pages (/, /agentes-oficiales/, /sobre/), src/lib, src/scripts, src/styles
 harness/             → lib.ts (shared network, IMPO check, fixtures), fixture.ts (one document → fixture), ur.ts (UR adapter: IMPO table → data/ + fixture), decrees.ts (IMPO decrees: legalizations, court tax, BPC), norms.ts (checks the IMPO norms and articles cited in data/norms.yaml for changes), expiry.ts (issue per levy about to run out of a value); fixtures/ holds official documents used as evidence and test input, indexed in manifest.tsv
 scripts/             → with-ephemeral-pg.sh (disposable Postgres)
-.github/workflows/   → ci.yml (typecheck, tests, export, build), harness.yml (one job per adapter: UR daily, decrees on the 1st and 16th → PR with evidence; daily expiry issues)
-docs/                → the detail (below); docs/printed-sheet/ holds the 2026 H2 printed sheet; docs/screenshots/ the README images
+.github/workflows/   → ci.yml (typecheck, tests, export, build), harness.yml (one job per adapter: UR daily, decrees and norms on the 1st and 16th → PR with evidence, a draft if the checks fail; daily expiry issues)
+docs/                → the detail (below); docs/printed-sheet/ holds the 2026 H2 printed sheet; docs/screenshots/ and docs/demo.gif the README images; docs/architecture.html/.svg the diagram of what runs today, regenerated with archify from architecture.archify.json
 ```
 Proposed, not built yet: the other `harness/` adapters (one per source), `instances/<name>/` (a shop's own branding and contact, never what it sells) and `deploy.yml`.
 
