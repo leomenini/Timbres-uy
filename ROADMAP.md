@@ -55,7 +55,8 @@ Next:
 - [ ] CJPPU and DGI adapter for the professional stamps, before November 2027 (compare extracted values, not the page hash)
 - [ ] BPS cross-check of the BPC
 - [x] An adapter failure opens an issue (one per adapter, closed when it passes again), not only a red job
-- [ ] The expiry watch also covers exemptions and payment methods with an end date
+- [x] The expiry watch also covers payment methods with an end date
+- [ ] The expiry watch covers exemptions (needs a field for an exemption that ended for good, a schema change that needs a discussion issue first)
 - [x] `www.gub.uy/tramites/` accepted by `harness:fixture`, so procedure pages can be kept as evidence
 
 Not planned: the notarial montepío page is behind an affiliate login, so it stays a manual load checked against the Caja Notarial's public table.

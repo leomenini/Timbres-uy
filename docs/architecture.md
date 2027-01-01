@@ -135,6 +135,8 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 - Si ese `to` cae dentro de los próximos 7 días, o ya pasó, imprime un issue: "Vence sin valor nuevo: <nombre> (`<gravamen>`), hasta <fecha>", con el último período, su norma y su estado, y dónde buscar el valor nuevo.
 - El workflow abre los que no están abiertos (compara el título exacto) y cierra los abiertos con ese prefijo que ya no aparecen, porque `main` tiene un período posterior. Es el único job con `issues: write`, y no guarda credenciales de git.
 - Al 27/12/2026 avisa 7 gravámenes que vencen el 31/12: los 5 del impuesto judicial, `notarial-montepio` y `wills-and-legalizations-stamp`.
+- **Formas de pago (1/1/2027):** un período de `data/payments/` que vence queda cubierto si hay uno posterior para el mismo alcance o para "Todo el país". Si no, un issue por gravamen y fecha: "Vence sin valor nuevo: forma de pago de <nombre> (`<gravamen>`), hasta <fecha>", con los alcances. Los 4 períodos híbridos de la tasa judicial que vencieron el 31/12/2026 quedan cubiertos por el de todo el país desde el 1/1/2027.
+- **Las exenciones no se vigilan todavía:** una exención puede terminar sin reemplazo, y no hay un campo que diga que terminó para siempre, así que el issue se volvería a abrir cada día. Agregar ese campo es un cambio de esquema: va con discusión.
 - Tests en `harness/expiry.test.ts`, contra `data/` real.
 
 ### Adaptador de normas

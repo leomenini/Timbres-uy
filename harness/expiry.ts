@@ -8,11 +8,13 @@ import { readdir, readFile } from 'node:fs/promises'
 import { parse } from 'yaml'
 
 export const PREFIX = 'Vence sin valor nuevo: '
-type Row = { from: string; to?: string; amount?: unknown; source_norm?: string; status?: string }
+type Row = { from: string; to?: string; amount?: unknown; source_norm?: string; status?: string; scope?: string; method?: string }
 export type Periods = { levy: string; file: string; rows: Row[] }
 export type Issue = { levy: string; to: string; title: string; body: string }
 
 const addDays = (d: string, n: number) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10)
+const NATIONAL = 'Todo el país'
+const VALUES = [['amounts', 'amounts'], ['brackets', 'periods'], ['rates', 'rates']]
 
 export function expiring(files: Periods[], names: Map<string, string>, today: string, days = 7): Issue[] {
   const byLevy = Map.groupBy(files, f => f.levy), out: Issue[] = []
@@ -36,9 +38,30 @@ export function expiring(files: Periods[], names: Map<string, string>, today: st
   return out.sort((a, b) => a.to.localeCompare(b.to) || a.levy.localeCompare(b.levy))
 }
 
-export async function readPeriods(dir = 'data') {
+// A payment method ends covered when a later period exists for the same scope or for the whole country.
+export function expiringPayments(files: Periods[], names: Map<string, string>, today: string, days = 7): Issue[] {
+  const scope = (r: Row) => r.scope ?? NATIONAL, out: Issue[] = []
+  for (const f of files) {
+    const open = f.rows.filter(r => r.to && r.to <= addDays(today, days) && !f.rows.some(n => n.from > r.to! && [scope(r), NATIONAL].includes(scope(n))))
+    for (const [to, rs] of Map.groupBy(open, r => r.to!)) {
+      const next = addDays(to, 1), name = names.get(f.levy) ?? f.levy
+      out.push({
+        levy: f.levy, to, title: `${PREFIX}forma de pago de ${name} (\`${f.levy}\`), hasta ${to}`,
+        body: [
+          `La forma de pago de \`${f.levy}\` ${to < today ? 'venció' : 'vence'} el ${to} y no hay una cargada desde el ${next} para:`, '',
+          ...rs.map(r => `- ${scope(r)}: \`${r.method}\`, \`${r.source_norm ?? 'sin norma'}\` (${r.status}).`), '',
+          `Está en \`${f.file}\`. El sitio todavía no muestra la forma de pago, pero \`out/data.json\` la exporta.`, '',
+          `El harness cierra este issue cuando \`main\` tenga un período posterior al ${to} para ese alcance o para todo el país.`,
+        ].join('\n'),
+      })
+    }
+  }
+  return out.sort((a, b) => a.to.localeCompare(b.to) || a.levy.localeCompare(b.levy))
+}
+
+export async function readPeriods(dir = 'data', kinds = VALUES) {
   const out: Periods[] = []
-  for (const [sub, key] of [['amounts', 'amounts'], ['brackets', 'periods'], ['rates', 'rates']]) {
+  for (const [sub, key] of kinds) {
     for (const f of (await readdir(`${dir}/${sub}`)).filter(f => f.endsWith('.yaml')).sort()) {
       const y = parse(await readFile(`${dir}/${sub}/${f}`, 'utf8'))
       out.push({ levy: y.levy, file: `data/${sub}/${f}`, rows: y[key] ?? [] })
@@ -50,7 +73,7 @@ export async function readPeriods(dir = 'data') {
 if (import.meta.main) {
   const today = process.argv[2] ?? new Date().toLocaleString('en-CA', { timeZone: 'America/Montevideo' }).slice(0, 10)
   const names = new Map((parse(await readFile('data/levies.yaml', 'utf8')) as any[]).map(l => [l.id, l.name]))
-  const issues = expiring(await readPeriods(), names, today)
-  console.error(`expiry ${today}: ${issues.length} levies${issues.length ? `: ${issues.map(i => i.levy).join(', ')}` : ''}`)
+  const issues = [...expiring(await readPeriods(), names, today), ...expiringPayments(await readPeriods('data', [['payments', 'payments']]), names, today)]
+  console.error(`expiry ${today}: ${issues.length} issues${issues.length ? `: ${issues.map(i => i.title.slice(PREFIX.length)).join('; ')}` : ''}`)
   console.log(JSON.stringify({ prefix: PREFIX, issues }, null, 2))
 }
