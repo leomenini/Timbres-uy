@@ -50,7 +50,8 @@ Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjet
 - [ ] **Certificado del Registro de Testamentos** ([#19](https://github.com/leomenini/Timbres-uy/issues/19)) (`add-not-will-registry-certificate`): faltan las inscripciones.
 - [ ] **Fideicomiso, solo certificación de firmas** ([#19](https://github.com/leomenini/Timbres-uy/issues/19)) (`add-not-trust-signature-certification`): falta el arancel por escritura.
 - [ ] **Libro recetario de farmacia** ([#19](https://github.com/leomenini/Timbres-uy/issues/19)) (`add-pharmacy-prescription-book`): faltan las habilitaciones ante el MSP.
-- [ ] **Proyectos de inversión, auditoría y estudios actuariales** ([#18](https://github.com/leomenini/Timbres-uy/issues/18)) (`add-investment-audit-actuarial`): falta modelar la reducción para PYME (la tarjeta muestra el monto pleno).
+- [x] **Proyectos de inversión, auditoría y estudios actuariales** ([#18](https://github.com/leomenini/Timbres-uy/issues/18)) (`add-investment-audit-actuarial`): falta modelar la reducción para PYME (la tarjeta muestra el monto pleno).
+  - Cerrado el 1/1/2027: la tabla 2027 de la CJPPU dice "En caso de PYMES la prestación será del 50%" (`harness/fixtures/cjppu/valores-timbres-profesionales-2027.pdf`). Cargado como condición de la celda, sin monto fijo para que no quede viejo; no hay un campo para "la mitad del monto" y agregarlo sería un cambio de esquema.
 
 ### Valor vigente sin fuente oficial
 

@@ -145,9 +145,7 @@
   description: "Proyectos de inversión, informes de auditoría y estudios actuariales firmados por profesionales."
   origin: added
   items:
-    - { heading: stamp, levy: cjppu-investment-audit-actuarial }
-  gaps:
-    - { reason: not_modeled, description: Reducción para PYME }
+    - { heading: stamp, levy: cjppu-investment-audit-actuarial, note: "En el caso de PYMES, la prestación es del 50 % del monto", note_kind: condition }
 
 - id: add-compilation-limited-review
   name: Informe de compilación y revisión limitada
