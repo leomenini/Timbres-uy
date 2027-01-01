@@ -255,8 +255,9 @@
   name: Audiencia
   description: "Audiencia en un juicio en la que interviene un escribano."
   section: judicial
-  gaps:
-    - { reason: not_modeled, description: Impuesto judicial }
+  items:
+    - { heading: stamp, levy: court-tax, note: "Comparecencia en la audiencia preliminar o complementaria de primera instancia (Ley 16.134, art. 88 E)", note_kind: condition }
+    - { heading: stamp, levy: court-tax-no-estimate }
 
 - id: not-judicial-conciliation
   name: Conciliación
