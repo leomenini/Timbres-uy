@@ -10,7 +10,7 @@
    "url": "https://github.com/leomenini/Timbres-uy",
    "provider": "github",
    "link_mode": "web",
-   "revision": "5eb685978748476704320b9616ac086d6e3b8100"
+   "revision": "500b45b771ad83deeaf451982aa5d748ec564901"
   }
  },
  "layout": {
@@ -21,15 +21,19 @@
    "id": "impo",
    "type": "external",
    "icon": "globe",
-   "label": "IMPO",
-   "sublabel": "UR table, decrees, norms as JSON",
+   "label": "IMPO and Poder Judicial",
+   "sublabel": "UR, decrees, norms; court fee circulars",
    "row": 0,
    "col": 0,
-   "detail": "Fetched at one request per second per host, 30 s timeout (120 s for a whole law), login pages refused.",
+   "detail": "IMPO as JSON; Poder Judicial circulars as PDFs, read with pdftotext. One request per second per host, 30 s timeout (120 s for a whole law), login pages refused.",
    "sources": [
     {
      "path": "harness/lib.ts",
      "line": 25
+    },
+    {
+     "path": "harness/circulars.ts",
+     "line": 49
     }
    ]
   },
@@ -38,10 +42,10 @@
    "type": "external",
    "icon": "doc",
    "label": "Other official sources",
-   "sublabel": "PJ, CJPPU, DGI, Caja Notarial, BPS",
+   "sublabel": "CJPPU, DGI, Caja Notarial, BPS",
    "row": 1,
    "col": 0,
-   "detail": "Poder Judicial, CJPPU, DGI, Caja Notarial and BPS. No adapter reads them yet: their documents are read by hand and saved as fixtures.",
+   "detail": "CJPPU, DGI, Caja Notarial and BPS. No adapter reads them yet: their documents are read by hand and saved as fixtures.",
    "sources": [
     {
      "path": "harness/fixture.ts",
@@ -61,7 +65,7 @@
    "sources": [
     {
      "path": ".github/workflows/harness.yml",
-     "line": 105
+     "line": 111
     }
    ]
   },
@@ -70,19 +74,19 @@
    "type": "backend",
    "icon": "bot",
    "label": "Adapters",
-   "sublabel": "ur.ts, decrees.ts, norms.ts",
+   "sublabel": "ur, circulars, decrees, norms",
    "row": 0,
    "col": 1,
-   "detail": "ur.ts runs daily; decrees.ts and norms.ts on the 1st and 16th. ur.ts and decrees.ts write new values into data/ with their decree as a fixture. norms.ts rereads every cited norm and article and rewrites the fixtures whose notes or text changed.",
+   "detail": "ur.ts and circulars.ts run daily; decrees.ts and norms.ts on the 1st and 16th. ur.ts, circulars.ts and decrees.ts write new values into data/ with their document as a fixture. norms.ts rereads every cited norm and article and rewrites the fixtures whose notes or text changed.",
    "sources": [
     {
      "path": ".github/workflows/harness.yml",
-     "line": 36,
-     "end_line": 38
+     "line": 37,
+     "end_line": 41
     },
     {
-     "path": "harness/norms.ts",
-     "line": 114
+     "path": "harness/circulars.ts",
+     "line": 104
     }
    ]
   },
@@ -102,7 +106,7 @@
     },
     {
      "path": ".github/workflows/harness.yml",
-     "line": 119
+     "line": 142
     }
    ]
   },
@@ -134,11 +138,11 @@
    "sources": [
     {
      "path": ".github/workflows/harness.yml",
-     "line": 79
+     "line": 85
     },
     {
      "path": ".github/workflows/harness.yml",
-     "line": 105
+     "line": 111
     }
    ]
   },
@@ -153,7 +157,7 @@
    "sources": [
     {
      "path": ".github/workflows/harness.yml",
-     "line": 149
+     "line": 172
     }
    ]
   },
@@ -201,12 +205,12 @@
    "sources": [
     {
      "path": ".github/workflows/ci.yml",
-     "line": 42,
-     "end_line": 45
+     "line": 44,
+     "end_line": 47
     },
     {
      "path": ".github/workflows/harness.yml",
-     "line": 84
+     "line": 91
     }
    ]
   },
@@ -302,7 +306,7 @@
    "id": "fetch",
    "from": "impo",
    "to": "adapters",
-   "label": "Fetch JSON",
+   "label": "Fetch JSON and PDFs",
    "variant": "emphasis",
    "citations": [
     {
@@ -321,11 +325,11 @@
    "citations": [
     {
      "path": ".github/workflows/harness.yml",
-     "line": 62
+     "line": 67
     },
     {
      "path": ".github/workflows/harness.yml",
-     "line": 92
+     "line": 98
     }
    ]
   },
@@ -337,7 +341,7 @@
    "citations": [
     {
      "path": ".github/workflows/harness.yml",
-     "line": 105
+     "line": 111
     }
    ]
   },
@@ -424,7 +428,7 @@
    "citations": [
     {
      "path": ".github/workflows/harness.yml",
-     "line": 149
+     "line": 172
     }
    ]
   },
@@ -437,7 +441,7 @@
    "citations": [
     {
      "path": ".github/workflows/harness.yml",
-     "line": 149
+     "line": 172
     }
    ]
   },
@@ -502,7 +506,7 @@
    "citations": [
     {
      "path": ".github/workflows/ci.yml",
-     "line": 45
+     "line": 47
     }
    ]
   }
