@@ -163,7 +163,7 @@ Para saber si las pruebas sirven, se rompió cada adaptador a propósito (sin el
 Lo que agregaron estas pruebas al código:
 - **UR:** si la tabla ya no trae el último mes cargado, la página cambió y el adaptador falla. Antes decía "nada nuevo" para siempre.
 - **Decretos:** un decreto que sigue nuestros títulos pero no se puede leer hace fallar el job después de escribir lo demás. El título acepta "Testamento" en singular, como lo escriben las circulares.
-- **Workflow:** si el adaptador falla, igual abre el PR con lo que escribió y después marca el job en rojo.
+- **Workflow:** si el adaptador falla, igual abre el PR con lo que escribió y después marca el job en rojo. Además abre un issue por adaptador ("Falló el adaptador: harness:…", con las últimas líneas del log), comenta en él si vuelve a fallar y lo cierra cuando corre sin errores.
 - **`harness:fixture`:** `?json=TRUE` (mayúsculas) se normaliza; IMPO lo trata como el visor HTML.
 
 **Workflow.** Un job por adaptador (matriz), con los mismos pasos: correr, validar con `npm test` y `npm run export`, y abrir el PR. La primera línea que imprime el adaptador es el título del PR; la rama es `harness/<adaptador>-<hash del diff>`, así una corrida repetida con los mismos valores encuentra el PR abierto.

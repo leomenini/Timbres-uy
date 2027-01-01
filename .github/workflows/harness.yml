@@ -27,6 +27,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      issues: write
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -59,7 +60,8 @@ jobs:
           npm ci
           # A failed adapter may still have written values: keep its status, open the PR, fail the job at the end.
           status=0
-          npm run --silent "harness:$ADAPTER" > "$RUNNER_TEMP/out.md" || status=$?
+          npm run --silent "harness:$ADAPTER" > "$RUNNER_TEMP/out.md" 2> "$RUNNER_TEMP/err.log" || status=$?
+          cat "$RUNNER_TEMP/err.log" >&2
           echo "status=$status" >> "$GITHUB_OUTPUT"
 
       - name: Stop when nothing changed
@@ -110,10 +112,27 @@ jobs:
           echo "npm test or npm run export failed; the PR was opened as a draft" >&2
           exit 1
 
-      - name: Fail when the adapter failed
-        if: always() && steps.run.outputs.status != '' && steps.run.outputs.status != '0'
+      # One issue per failing adapter: a rerun that fails again comments on it, one that passes closes it.
+      - name: Open an issue when the adapter failed, close it when it passes
+        if: always() && steps.run.outputs.status != ''
+        env:
+          STATUS: ${{ steps.run.outputs.status }}
         run: |
-          echo "harness:$ADAPTER exited with ${{ steps.run.outputs.status }}; see the step above" >&2
+          title="Falló el adaptador: harness:$ADAPTER"
+          open=$(gh issue list --state open --limit 200 --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
+          if [ "$STATUS" = 0 ]; then
+            if [ -n "$open" ]; then gh issue close "$open" --comment "El adaptador volvió a correr sin errores. Lo cerró el harness."; fi
+            exit 0
+          fi
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "Volvió a fallar: $run"
+          else
+            { printf '`npm run harness:%s` salió con código %s. Puede haber escrito valores antes de fallar: si hay un PR, se abrió igual.\n\nCorrida: %s\n\nÚltimas líneas:\n\n```\n' "$ADAPTER" "$STATUS" "$run"
+              tail -30 "$RUNNER_TEMP/err.log"; printf '```\n\nEl harness cierra este issue cuando el adaptador vuelva a correr sin errores.\n'; } > "$RUNNER_TEMP/issue.md"
+            gh issue create --title "$title" --label harness --body-file "$RUNNER_TEMP/issue.md"
+          fi
+          echo "harness:$ADAPTER exited with $STATUS; see the step above" >&2
           exit 1
 
   expiry:

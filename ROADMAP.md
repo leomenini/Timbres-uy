@@ -54,7 +54,7 @@ Next:
 - [ ] Poder Judicial circulars adapter, for the court fee from 2027-05-01 (the circular usually comes out in late April)
 - [ ] CJPPU and DGI adapter for the professional stamps, before November 2027 (compare extracted values, not the page hash)
 - [ ] BPS cross-check of the BPC
-- [ ] An adapter failure opens an issue, not only a red job
+- [x] An adapter failure opens an issue (one per adapter, closed when it passes again), not only a red job
 - [ ] The expiry watch also covers exemptions and payment methods with an end date
 - [x] `www.gub.uy/tramites/` accepted by `harness:fixture`, so procedure pages can be kept as evidence
 
