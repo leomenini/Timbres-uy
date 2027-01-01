@@ -34,16 +34,21 @@ Cómo cerrar cada uno:
 ### Sin ningún gravamen
 
 - [ ] **Apertura o cierre de empresas** ([#19](https://github.com/leomenini/Timbres-uy/issues/19)) (`pub-company-opening-closing`, hoja Público). Hoy: hueco "Sin fila equivalente en la tabla oficial de la CJPPU" (`no_source`). Pista de Leo (25/12/2026): cuenta como declaración jurada. Verificar que el trámite encaje en el art. 71 G de la Ley 17.738 (declaraciones juradas) y, si encaja, cargar `levy: cjppu-tax-return-filing` y revisar sus exenciones (IRPF, pasivos, Ley 18.930, Ley 19.535).
+  - Revisado el 1/1/2027, sigue abierto. Confirmado: el art. 71 G grava "declaraciones juradas ante oficinas públicas" (`harness/fixtures/impo/ley-17738-2004-art71.json`), las exenciones están en el Compendio de la CJPPU (`harness/fixtures/cjppu/compendio-informativo.pdf`, sha256 `1a0d9063…`) y gub.uy lo exige en un trámite que es una declaración jurada (`harness/fixtures/gub-uy/tramite-envases-declaracion-jurada-no-alcance.html`, sha256 `406f6b68…`). El valor 2027 es $ 290 (grupo 1, ya cargado). Falta una fuente oficial que diga que abrir o cerrar una empresa es una declaración jurada, y ante qué organismo: el handoff del 29/12 lo afirma sin fuente.
 - [X] **Inscripción de infantes en el Registro Civil** (`pub-infant-registration`, Público, hallazgo R10). Hoy: hueco `no_source`. Buscar si la inscripción lleva algún timbre profesional (por ejemplo, el certificado médico de nacido vivo) o si es gratuita. Si es gratuita, decidir si la fila sigue en la hoja.
-  - Cerrado el 1/1/2027: la inscripción es gratuita y el Certificado de Nacido Vivo lleva timbre profesional "excepto en nacimientos ocurridos en hospitales públicos" (https://www.gub.uy/tramites/inscripcion-nacimiento). El gravamen es el del certificado médico (grupo 2): los $ 140 de la página de Maldonado (https://www.gub.uy/tramites/inscripcion-nacimiento-registro-civil-maldonado) son el valor del grupo 2 del 2.º semestre de 2023 o del 1.º de 2024 (`harness/fixtures/cjppu/valores-timbres-profesionales-historicos.pdf`). Cargado `cjppu-medical-certificate` con la condición. La página quedó como fixture el 1/1/2027: `harness/fixtures/gub-uy/tramite-inscripcion-nacimiento.html` (sha256 `9f272e2d…`).
+  - Cerrado el 1/1/2027: la inscripción es gratuita y el Certificado de Nacido Vivo lleva timbre profesional "excepto en nacimientos ocurridos en hospitales públicos" (https://www.gub.uy/tramites/inscripcion-nacimiento). El gravamen es el del certificado médico (grupo 2): los $ 140 de la página de Maldonado (https://www.gub.uy/tramites/inscripcion-nacimiento-registro-civil-maldonado) son el valor del grupo 2 del 2.º semestre de 2023 o del 1.º de 2024 (`harness/fixtures/cjppu/valores-timbres-profesionales-historicos.pdf`). Cargado `cjppu-medical-certificate` con la condición. La página quedó como fixture el 1/1/2027: `harness/fixtures/gub-uy/tramite-inscripcion-nacimiento.html` (sha256 `9f272e2d…`). La de Maldonado, también: `harness/fixtures/gub-uy/tramite-inscripcion-nacimiento-maldonado.html` (sha256 `17485bfd…`). Los $ 141 de Salto son el timbre para pedir una partida, no el de la inscripción.
 - [X] **Escritos** (`pub-filings`, Público, R10). Hoy: hueco `not_modeled`, "depende del caso". Separar en dos casos con `note_kind: condition`: escrito judicial sin impuesto judicial (`cjppu-court-filing` y `court-fee`) y escrito ante una oficina pública (`cjppu-general-filing`). Confirmar con la tabla de la CJPPU.
   - Cerrado el 1/1/2027 con la tabla 2027 de la CJPPU (`harness/fixtures/cjppu/valores-timbres-profesionales-2027.pdf`): los escritos ante órganos jurisdiccionales "no comprendidos en el art. 88 Ley 16.134" son grupo 3 ($ 47); el escrito ante órganos públicos es grupo 1 ($ 290). El histórico 2005–2025 confirma la misma división ("Escr.Jurisdisc. No Art.88" en el grupo 3). Cargados los tres ítems con su condición; el escrito judicial que sí paga impuesto judicial remite a Abogados. Pendiente: que la tasa judicial corresponda a todo escrito ante un juzgado sale de la fila "Tasa judicial" de Escribanos, no de una norma revisada para este caso.
-- [ ] **Audiencia** ([#19](https://github.com/leomenini/Timbres-uy/issues/19)) (`not-judicial-hearing`, Escribanos). Hoy: hueco "Impuesto judicial" `not_modeled`. Falta saber qué impuesto judicial: con estimación (escala `court-tax`), sin estimación (`court-tax-no-estimate`) o Juzgado de Paz. Revisar la Ley 16.134 (arts. 87 a 95) y el decreto anual del impuesto judicial.
+- [x] **Audiencia** ([#19](https://github.com/leomenini/Timbres-uy/issues/19)) (`not-judicial-hearing`, Escribanos). Hoy: hueco "Impuesto judicial" `not_modeled`. Falta saber qué impuesto judicial: con estimación (escala `court-tax`), sin estimación (`court-tax-no-estimate`) o Juzgado de Paz. Revisar la Ley 16.134 (arts. 87 a 95) y el decreto anual del impuesto judicial.
+  - Cerrado el 1/1/2027: el art. 88 E de la Ley 16.134 grava la "Comparecencia en la audiencia preliminar o complementaria en primera instancia" con la escala del art. 87 (`harness/fixtures/impo/ley-16134-1990-art88.json`, sha256 `3190afc3…`). Cargados `court-tax` con esa condición y `court-tax-no-estimate`, como en "Demanda principal y contestación" de Abogados, y el art. 88 en `data/norms.yaml`. El handoff decía lo contrario ("la audiencia en sí no genera un nuevo impuesto") y citaba el art. 91 (materia penal) y el 92 (exoneración del trabajador) como "sin estimación" y "Juzgado de Paz". Pendiente: el Juzgado de Paz (`court-tax-no-estimate-peace-court`) no se cargó; la audiencia preliminar de primera instancia es ante un Juzgado Letrado.
 - [ ] **Tasas registrales** ([#4](https://github.com/leomenini/Timbres-uy/issues/4)) (`not-registry-single-fee`, `not-registry-document`, `not-registry-extension`, `not-registry-urgent`, Escribanos, R12). Hoy: hueco "Tasa registral" `no_source`. Los gravámenes `registry-*` existen pero sin fuente oficial (issue #4). Buscar la norma de las tasas de la DGR (Ley 16.871 o el decreto que fija los montos) y, con ella, cargar los ítems y pasar los montos a `sourced`.
+  - Revisado el 1/1/2027, sigue abierto. El handoff no trajo la norma: solo dice "buscar el decreto". Da la Ley 16.871 como "de 29/12/2006", pero en IMPO es del 28/09/1997 ("Ley de Registros Públicos"); la URL `16871-2006` devuelve la página de login. Los seis montos que muestra el portal de la DGR (`harness/fixtures/dgr/tasas.html`) son los que ya están cargados como `unconfirmed`, sin norma ni vigencia.
 
 ### Con gravamen, pero falta otro que se sabe que corresponde
 
 Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjeta lo avisa con "No incluye".
+
+Revisados el 1/1/2027 contra el handoff del 29/12, los cinco siguen abiertos: el handoff no trae montos con fuente, solo rangos ("~$ 300-500", "10-15 %"), y para el fideicomiso y la farmacia cita leyes que son otra cosa (ver la tabla al final de esta sección).
 
 - [ ] **Poder general o especial** ([#19](https://github.com/leomenini/Timbres-uy/issues/19)), **Capitulaciones matrimoniales**, **Constitución de bien de familia** (`add-not-power-of-attorney`, `add-not-marriage-agreements`, `add-not-family-home`): faltan la inscripción en la DGR y el Fondo Gremial. Fuente a buscar: la Caja Notarial (Fondo Gremial, arancel art. 27) y la DGR.
 - [ ] **Carta de pago de hipoteca** ([#19](https://github.com/leomenini/Timbres-uy/issues/19)) (`add-not-mortgage-release`): falta la inscripción de la cancelación en la DGR.
@@ -52,6 +57,24 @@ Estos muestran montos, pero el total que paga la persona es mayor. Hoy la tarjet
 - [ ] **Libro recetario de farmacia** ([#19](https://github.com/leomenini/Timbres-uy/issues/19)) (`add-pharmacy-prescription-book`): faltan las habilitaciones ante el MSP.
 - [x] **Proyectos de inversión, auditoría y estudios actuariales** ([#18](https://github.com/leomenini/Timbres-uy/issues/18)) (`add-investment-audit-actuarial`): falta modelar la reducción para PYME (la tarjeta muestra el monto pleno).
   - Cerrado el 1/1/2027: la tabla 2027 de la CJPPU dice "En caso de PYMES la prestación será del 50%" (`harness/fixtures/cjppu/valores-timbres-profesionales-2027.pdf`). Cargado como condición de la celda, sin monto fijo para que no quede viejo; no hay un campo para "la mitad del monto" y agregarlo sería un cambio de esquema.
+
+### Leyes que cita mal el handoff del 29/12
+
+Comprobadas en IMPO el 1/1/2027 con `get()` e `impoJson()` de `harness/lib.ts`. No usarlas como fuente.
+
+| Cita del handoff | Lo que es en IMPO | La que corresponde |
+|---|---|---|
+| Ley 16.871 "de 2006", registros | `16871-2006` no existe (página de login) | Ley 16.871 de 28/09/1997, Ley de Registros Públicos |
+| Ley 14.948, registros | `14948-1979` no existe (página de login) | sin confirmar |
+| Ley 17.686, fideicomiso | salida de una delegación del Ejército | Ley 17.703 de 27/10/2003, Ley de Fideicomiso |
+| Ley 17.234, farmacias | Sistema Nacional de Áreas Naturales Protegidas | sin confirmar |
+| Ley 17.696, "Impuesto a las Grandes Empresas" | contratación de zafrales del INAME | ese impuesto no existe |
+| Ley 17.279, fomento de inversiones | aprobación del Protocolo de Kioto | Ley 16.906 de 07/01/1998, Ley de Inversiones |
+| Ley 19.075, tasas judiciales | matrimonio igualitario | Ley 16.134 |
+| Ley 16.134, art. 91, "sin estimación" | materia penal | art. 87 (la escala) |
+| Ley 16.134, art. 92, "Juzgado de Paz" | exoneración del trabajador | art. 87 (la escala) |
+
+Además, el handoff trata los $ 38 del art. 71 como un "valor actualizado": son la base de 2004. Y no pudimos leer los dos pliegos de Compras Estatales que cita (HTTP 403).
 
 ### Valor vigente sin fuente oficial
 
@@ -371,3 +394,4 @@ Cómo arreglar un punto `locality`: limpiar la dirección y volver a geocodifica
 - Las 44 exenciones tienen `from: 2026-01-01`, que es convencional y no la fecha de cada ley. El sitio no muestra ese campo, así que no entró en la lista.
 - Los huecos `not_modeled` (Fondo Gremial, inscripción en DGR, reducción PYME y otros) son cosas que no se modelaron, no datos sin verificar.
 - El "Mín. Inc. A" del aviso CJPPU ($ 43 en 2026, $ 46 en 2027) no está en `data/`. Sigue como pregunta abierta en `docs/sources.md`.
+
