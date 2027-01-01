@@ -37,7 +37,7 @@ web/                 → the static site: src/pages (/, /agentes-oficiales/, /so
 harness/             → lib.ts (shared network, IMPO check, fixtures), fixture.ts (one document → fixture), ur.ts (UR adapter: IMPO table → data/ + fixture), decrees.ts (IMPO decrees: legalizations, court tax, BPC), circulars.ts (Poder Judicial circulars: court fee, PDFs read with pdftotext), norms.ts (checks the IMPO norms and articles cited in data/norms.yaml for changes), expiry.ts (issue per levy about to run out of a value); fixtures/ holds official documents used as evidence and test input, indexed in manifest.tsv
 scripts/             → with-ephemeral-pg.sh (disposable Postgres)
 .github/workflows/   → ci.yml (typecheck, tests, export, build), harness.yml (one job per adapter: UR and circulars daily, decrees and norms on the 1st and 16th → PR with evidence, a draft if the checks fail; daily expiry issues)
-docs/                → the detail (below); docs/printed-sheet/ holds the 2026 H2 printed sheet; docs/screenshots/ and docs/demo.gif the README images; docs/architecture.html/.svg the diagram of what runs today, regenerated with archify from architecture.archify.json
+docs/                → the detail (below); docs/printed-sheet/ holds the 2026 H2 printed sheet; docs/screenshots/ and docs/demo.gif the README images; docs/architecture.html/.svg/.png the diagram of what runs today, regenerated with archify from architecture.archify.json
 ```
 Proposed, not built yet: the other `harness/` adapters (one per source), `instances/<name>/` (a shop's own branding and contact, never what it sells) and `deploy.yml`.
 

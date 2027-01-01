@@ -41,12 +41,34 @@ The backend is done and the site is in progress (phase 2). The harness checks IM
 ## How it works
 
 <p align="center">
-  <a href="docs/architecture.html"><img src="docs/architecture.svg" alt="Architecture: IMPO feeds the harness adapters, which open pull requests; the maintainer merges into data/ on main; ci.yml loads it into a throwaway PostgreSQL, exports out/data.json and builds the static site" width="900"></a>
+  <a href="docs/architecture.html"><img src="docs/architecture.png" alt="Architecture: IMPO and the Poder Judicial feed the harness adapters, which open pull requests; the maintainer merges into data/ on main; ci.yml loads it into a throwaway PostgreSQL, exports out/data.json and builds the static site" width="900"></a>
 </p>
 
-- **Sources to PRs.** Scheduled adapters read IMPO, write the new value with its document, validate it and open a PR. They never merge. Sources without an adapter are read by hand.
+<details>
+<summary><b>One true run</b></summary>
+
+- **Sources to PRs.** Scheduled adapters read IMPO and the Poder Judicial, write the new value with its document, validate it and open a PR. They never merge. Sources without an adapter are read by hand.
 - **PRs to `main`.** A person reviews each change against its evidence and merges it. An expiry watch opens an issue for each levy about to run out of a value.
 - **`main` to the site.** `ci.yml` loads `data/` into PostgreSQL, where the schema rejects overlapping periods and values without a source, checks every evidence hash, exports `out/data.json` and builds the site. The browser picks the value in force for the viewer's date.
+
+Each box:
+
+- **IMPO and Poder Judicial:** IMPO as JSON; Poder Judicial circulars as PDFs, read with `pdftotext`. One request per second per host, 30 s timeout (120 s for a whole law), login pages refused.
+- **Other official sources:** CJPPU, DGI, Caja Notarial and BPS. No adapter reads them yet: their documents are read by hand and saved as fixtures.
+- **Adapters:** `ur.ts` and `circulars.ts` run daily; `decrees.ts` and `norms.ts` on the 1st and 16th. `ur.ts`, `circulars.ts` and `decrees.ts` write new values into `data/` with their document as a fixture. `norms.ts` rereads every cited norm and article and rewrites the fixtures whose notes or text changed.
+- **Expiry watch:** a levy whose last value ends within 7 days with nothing after it gets one issue; the issue closes when `main` has the next value.
+- **harness:fixture:** downloads the document, refuses login pages and fake PDFs, records it in `manifest.tsv` and prints the evidence block for the YAML.
+- **Pull request:** opened only when `data/` or `harness/fixtures/` changed. If `npm test` or the export fail, it opens as a draft with the log and the job fails.
+- **Issues:** one per levy about to run out of a value.
+- **Maintainer:** nothing reaches `main` without a person: the harness never merges or publishes.
+- **data/ on main:** levies, amounts, brackets, rates, norms, exemptions, indices, procedures and sales agents, in YAML.
+- **harness/fixtures/ on main:** the evidence behind each sourced value, and the input of the end-to-end tests.
+- **ci.yml checks:** typecheck, `npm test` (database, evidence, export, site, harness), `npm run export`, `npm run build`. Harness PRs don't trigger it: `harness.yml` runs the same checks before opening them.
+- **PostgreSQL 17:** started and removed by `scripts/with-ephemeral-pg.sh`. Rejects overlapping validity periods, sourced values without a norm and unknown keys.
+- **out/data.json:** full histories with exact amounts.
+- **web/dist/:** the Astro site reads `out/data.json` at build time; the browser picks the value in force for today (D-019). There is no deploy yet: hosting is decision D-006, still open.
+
+</details>
 
 The interactive version of the diagram is [`docs/architecture.html`](docs/architecture.html) (open it in a browser). What CI checks, step by step, is in [`CONTRIBUTING.md`](CONTRIBUTING.md#what-ci-checks).
 
