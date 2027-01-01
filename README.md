@@ -161,6 +161,52 @@ The site is static because amounts change four or five times a year. Data change
 </details>
 
 <details>
+<summary><b>Architecture diagram</b></summary>
+
+```mermaid
+flowchart TB
+  subgraph sources["Official sources"]
+    IMPO["IMPO: UR table and decrees"]
+    OTHER["Poder Judicial, CJPPU, DGI, Caja Notarial, BPS"]
+  end
+
+  subgraph actions["harness.yml, GitHub Actions"]
+    ADAPT["ur.ts daily, decrees.ts on the 1st and 16th"]
+    EXP["expiry.ts, daily"]
+  end
+
+  PR["PR with the new value and its evidence"]
+  ISSUE["Issue per levy about to run out of a value"]
+  MAINT{"Maintainer"}
+
+  subgraph main["main branch"]
+    YAML["data/: YAML, source of truth"]
+    FIX["harness/fixtures/: official documents, manifest.tsv"]
+  end
+
+  CI["ci.yml on every push and PR: typecheck, tests, load into ephemeral PostgreSQL 17, export, Astro build"]
+  DIST["web/dist/: static site, built but not published (hosting D-006 open)"]
+
+  IMPO --> ADAPT
+  ADAPT -- "only when a value changes" --> PR
+  PR -- "reviews and merges" --> MAINT
+  PR -. "the merge adds its fixture" .-> FIX
+  OTHER -- "read by hand" --> MAINT
+  MAINT -- "edits and pushes" --> YAML
+  MAINT -- "npm run harness:fixture" --> FIX
+  YAML --> EXP
+  EXP --> ISSUE
+  ISSUE --> MAINT
+  YAML --> CI
+  FIX --> CI
+  CI --> DIST
+```
+
+The harness never publishes on its own: it opens a PR with evidence and a maintainer merges it. Sources without an adapter are loaded by hand.
+
+</details>
+
+<details>
 <summary><b>How the harness works</b></summary>
 
 ```
