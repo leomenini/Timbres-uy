@@ -24,7 +24,7 @@ Flujo de datos: `npm run export` escribe `out/data.json`; en el build, `web/src/
 
 | Página | Qué hace |
 |---|---|
-| `/` | Buscador de trámites (`web/src/scripts/search.ts`) con ejemplos, filtros por tipo, organismo y timbre, y pestañas por perfil (Abogados, Escribanos, Público). Cada trámite es una ficha con sus timbres, el monto vigente, la norma, condiciones, exoneraciones y lo que el sitio todavía no muestra. Sin búsqueda, muestra los gráficos de la UR y de la BPC. A la derecha, valores de referencia y un mapa chico de agentes |
+| `/` | Buscador de trámites (`web/src/scripts/search.ts`) con ejemplos, filtros por tipo, organismo y timbre, y selector de perfil (Abogados, Escribanos, Público). Cada trámite es una fila con sus timbres, el monto vigente, la norma, condiciones, exoneraciones y lo que el sitio todavía no muestra. Sin búsqueda, muestra cinco ejemplos con su monto. A la derecha (abajo en el teléfono), los valores y gráficos de la UR y de la BPC |
 | `/agentes-oficiales/` | Mapa (Leaflet, mosaicos de OpenStreetMap) y lista de agentes oficiales de venta, con filtro por organismo y selector de localidad. Ver `sales-agents.md` |
 | `/sobre/` | Por qué existe el proyecto, a quién sirve y créditos |
 

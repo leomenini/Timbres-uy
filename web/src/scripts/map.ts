@@ -16,7 +16,6 @@ export const pinStyle = (agencies: string[]) => {
     : `conic-gradient(${agencies.map((a, i) => `var(--pin-${PIN[a]}) ${i * step}% ${(i + 1) * step}%`).join(', ')})`;
 };
 
-
 export const agencyBadge = (agency: string) => PIN[agency] ? `<span class="agency-dot" style="background:var(--pin-${PIN[agency]})" aria-hidden="true"></span>` : '';
 
 export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record<string, string>, outline?: object) {
@@ -50,18 +49,6 @@ export function mountMap(L: any, el: HTMLElement, places: Place[], names: Record
     return hits;
   };
   filter();
-  const panel = el.closest<HTMLElement>('.map-panel'), toggle = panel?.querySelector<HTMLButtonElement>('.map-toggle');
-  if (panel && toggle) {
-    const big = (on: boolean) => {
-      panel.classList.toggle('is-big', on);
-      toggle.textContent = on ? 'Cerrar' : 'Ampliar';
-      toggle.setAttribute('aria-expanded', String(on));
-      fit();
-    };
-    toggle.addEventListener('click', () => big(!panel.classList.contains('is-big')));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('is-big')) big(false); });
-  }
-  document.addEventListener('portal', fit);
   const focus = (id: string) => {
     const [m, a] = markers.get(id) ?? [];
     if (!m) return;

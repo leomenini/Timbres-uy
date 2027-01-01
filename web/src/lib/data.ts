@@ -12,7 +12,7 @@ const exemptions = new Map<string, any>(data.levies.flatMap((l: any) => l.exempt
 export const AGENCY: Record<string, string> = { 'poder-judicial': 'Poder Judicial', cjppu: 'Caja de Profesionales', 'caja-notarial': 'Caja Notarial', dgr: 'Registros' };
 export const PROFILE = { lawyers: 'Abogados', notaries: 'Escribanos', public: 'Público' };
 export const CATEGORY = { judicial: 'Judiciales', notarial: 'Notariales', certificates: 'Certificados y recetas', filings: 'Declaraciones y registros' };
-export const EXAMPLES = ['certificado médico', 'receta', 'declaración jurada', 'carta poder', 'desalojo'];
+export const EXAMPLES = ['pub-medical-certificates', 'pub-medical-prescriptions', 'pub-tax-returns', 'not-act-2', 'ls-evictions'];
 export const generated = data.generated_at.slice(0, 10).split('-').reverse().join('/');
 
 const LABEL: Record<string, string> = {
@@ -66,6 +66,7 @@ export const procedures = rows.flatMap((p: (typeof rows)[number], _: number, all
   const variants = group.map(o => ({ label: SHEETS.exec(o.name)![2].replace(/^c/, 'C'), lines: o.lines })).sort((a, b) => order(a.label) - order(b.label));
   return [{ ...p, name: m[1], title: fold(`${m[1]} fojas`), key: fold(`${m[1]} fojas ${p.key}`), lines: variants[0].lines, variants }];
 });
+for (const id of EXAMPLES) if (!procedures.some(p => p.id === id)) throw new Error(`EXAMPLES: unknown procedure ${id}`);
 export type Procedure = (typeof procedures)[number];
 
 const SERIES: Record<string, { name: string; yearly: boolean }> = {

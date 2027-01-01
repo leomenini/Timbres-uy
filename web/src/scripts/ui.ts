@@ -2,17 +2,15 @@
 // Additional terms: timbres-uy-licenses/LICENSE-ADDITIONAL-TERMS.md
 
 import { esc, view, resolve, conditions, setsAt, GAP_REASON, type Gap, bracketsAt, quantityRows, indexAt, monthName, money, ur, date, type IndexValue, type Legal, type Line, type NormLink, type Scales, type Series, type View } from '../lib/resolve.ts';
-import { agencyBadge } from './map.ts';
 import { ICON, STATUS } from '../lib/status.ts';
 
 export { esc };
 export const payload = <T>(id: string): T => JSON.parse(document.getElementById(id)!.textContent!);
 
 export type Proc = { id: string; name: string; title: string; description?: string; sheet: string; cat: string; agencies: string[]; stamps: string[]; key: string; lines: Line[]; gaps: Gap[]; variants?: { label: string; lines: Line[] }[] };
-export type Ctx = { scales: Scales; titles: Record<string, string>; legal: Record<string, Legal>; profiles: Record<string, string>; cats: Record<string, string>; indices: Series[]; agencyNames: Record<string, string>; mapAgencies: string[]; base: string; d: string };
+export type Ctx = { scales: Scales; titles: Record<string, string>; legal: Record<string, Legal>; profiles: Record<string, string>; cats: Record<string, string>; indices: Series[]; agencyNames: Record<string, string>; mapAgencies: string[]; examples: string[]; base: string; d: string };
 
-const icon = (pending?: boolean, text = STATUS.pending) => pending ? `<span class="st-wrap">${ICON.pending}<span class="st-text">${text}</span></span>` : '';
-const mark = (pending?: boolean, text = STATUS.pending) => pending ? `<span class="st-wrap" title="${text}">${ICON.pending}<span class="sr">${text}</span></span>` : '';
+const mark = (pending?: boolean, text = STATUS.pending) => pending ? `<span class="st-wrap">${ICON.pending}${text}</span>` : '';
 // Long text shows one line with "Ver más"; short text shows whole.
 const why = (text: string, cls: string, extra = '') => text.length > 70
   ? `<details class="${cls} why"><summary><span class="why-lead">${esc(text)}${extra}</span><span class="why-btn">Ver más</span></summary></details>`
@@ -33,8 +31,8 @@ function agencyTag(l: Line, c: Ctx) {
   if (!l.agency) return '';
   const name = esc(c.agencyNames[l.agency] ?? l.agency);
   return c.mapAgencies.includes(l.agency)
-    ? `<a class="fee-agency" href="${c.base}agentes-oficiales/?caja=${l.agency}" data-agency="${l.agency}" title="${name}">${agencyBadge(l.agency)}<span class="sr">${name}</span></a>`
-    : `<span class="fee-agency" title="${name}">${agencyBadge(l.agency)}<span class="sr">${name}</span></span>`;
+    ? `<a class="fee-agency" href="${c.base}agentes-oficiales/?caja=${l.agency}" title="Dónde comprar timbres de ${name}">${name}</a>`
+    : `<span class="fee-agency">${name}</span>`;
 }
 
 function fee(l: Line, v: View, c: Ctx) {
@@ -103,7 +101,7 @@ export const values = (c: Ctx) => c.indices.map(s => {
   const chart = past.length > 2;
   return `<div class="value">
     <p class="value-name">${esc(s.name)}</p>
-    <p class="value-amount">${chart ? `<button type="button" class="value-btn" aria-expanded="false">${cur ? money(cur.value) : '—'}${chevron}</button>` : cur ? money(cur.value) : '—'}<span class="fee-status">${icon(pending)}</span></p>
+    <p class="value-amount">${chart ? `<button type="button" class="value-btn" aria-expanded="false">${cur ? money(cur.value) : '—'}${chevron}</button>` : cur ? money(cur.value) : '—'}${mark(pending)}</p>
     ${cur ? `<p class="value-meta">${s.yearly ? `Año ${cur.month.slice(0, 4)}` : `Vigente en ${monthName(cur.month)}`} · ${norm(cur.norm)}</p>` : ''}
     ${chart ? `<div class="value-chart" hidden>${trend(past, s)}</div>` : ''}
   </div>`;
@@ -128,22 +126,32 @@ document.addEventListener('pointerout', e => {
   svg.closest('.trend')!.querySelector('.trend-tip')!.textContent = `${p[2]} · ${p[3]}`;
 });
 
+const LAW = { show: 'Qué ley lo fija', hide: 'Ocultar la ley' };
 export function card(p: Proc, c: Ctx, asunto = 0, open = false) {
-  const pending = p.lines.some(l => { const v = view(l, c.scales, c.d); return !v.muted && v.pending; });
   const levyLines = p.lines.filter((l, i, a) => l.levy && a.findIndex(x => x.levy === l.levy) === i);
   return `<article class="card${open ? ' is-open' : ''}" id="p-${p.id}">
     <div class="card-head">
-      <span>${p.description
-        ? `<button type="button" class="card-title card-title-btn" aria-expanded="false" aria-controls="d-${p.id}">${esc(p.name)}${mark(pending)}</button>`
-        : `<span class="card-title">${esc(p.name)}${mark(pending)}</span>`}<span class="card-meta">${esc(c.profiles[p.sheet])} · ${esc(c.cats[p.cat])}</span></span>
-      ${levyLines.length ? `<button type="button" class="card-toggle" aria-expanded="${open}">${open ? 'Ocultar' : 'Qué ley lo fija'}${chevron}</button>` : ''}
+      <h2 class="card-title">${esc(p.name)}</h2>
+      <p class="card-meta">${esc(c.profiles[p.sheet])} · ${esc(c.cats[p.cat])}</p>
+      ${p.description ? why(p.description, 'card-desc') : ''}
+      ${p.variants ? `<label class="variant">Fojas <select class="variant-select" data-id="${p.id}">${p.variants.map((v, i) => `<option value="${i}">${esc(v.label)}</option>`).join('')}</select></label>` : ''}
     </div>
-    ${p.description ? `<p class="card-desc" id="d-${p.id}" hidden>${esc(p.description)}</p>` : ''}
-    ${p.variants ? `<label class="variant">Fojas <select class="variant-select" data-id="${p.id}">${p.variants.map((v, i) => `<option value="${i}">${esc(v.label)}</option>`).join('')}</select></label>` : ''}
-    ${p.gaps.length ? `<div class="coverage">${why(`${levyLines.length ? 'Incompleto' : 'Sin montos'}: ${p.gaps.map(g => `${g.description} (${GAP_REASON[g.reason]})`).join(' · ')}`, 'coverage-text')}</div>` : ''}
-    <ul class="fees">${feeItems(p.lines, c, asunto)}</ul>
-    ${levyLines.length ? `<div class="card-legal"${open ? '' : ' hidden'}>${levyLines.map(l => legalRow(l, c)).join('')}</div>` : ''}
+    <div class="card-body">
+      ${p.gaps.length ? `<div class="coverage">${why(`${levyLines.length ? 'Incompleto' : 'Sin montos'}: ${p.gaps.map(g => `${g.description} (${GAP_REASON[g.reason]})`).join(' · ')}`, 'coverage-text')}</div>` : ''}
+      <ul class="fees">${feeItems(p.lines, c, asunto)}</ul>
+      ${levyLines.length ? `<button type="button" class="card-toggle" aria-expanded="${open}" aria-controls="l-${p.id}"><span>${open ? LAW.hide : LAW.show}</span>${chevron}</button>
+      <div class="card-legal" id="l-${p.id}"${open ? '' : ' hidden'}>${levyLines.map(l => legalRow(l, c)).join('')}</div>` : ''}
+    </div>
   </article>`;
+}
+
+export function exampleRow(p: Proc, c: Ctx) {
+  const ls = p.lines.filter(l => l.levy), v = ls.length === 1 ? view(ls[0], c.scales, c.d) : null;
+  return `<li><button type="button" class="example-row" data-pick="${p.id}">
+    <span class="example-name">${esc(p.name)}</span>
+    <span class="example-stamp">${v ? esc(ls[0].label) : `${ls.length} timbres`}</span>
+    <span class="example-amount">${v ? `${esc(v.main)}${mark(v.pending)}` : 'Ver montos'}</span>
+  </button></li>`;
 }
 
 document.addEventListener('click', e => {
@@ -162,19 +170,12 @@ document.addEventListener('click', e => {
     vb.closest('.value')!.querySelector<HTMLElement>('.value-chart')!.hidden = !open;
     return;
   }
-  const title = t.closest<HTMLButtonElement>('.card-title-btn');
-  if (title) {
-    const d = document.getElementById(title.getAttribute('aria-controls')!)!;
-    d.hidden = !d.hidden;
-    title.setAttribute('aria-expanded', String(!d.hidden));
-    return;
-  }
   const head = t.closest<HTMLButtonElement>('.card-toggle');
   if (!head) return;
   const art = head.closest('.card')!, open = !art.classList.contains('is-open');
   art.classList.toggle('is-open', open);
   head.setAttribute('aria-expanded', String(open));
-  head.innerHTML = `${open ? 'Ocultar' : 'Qué ley lo fija'}${chevron}`;
+  head.querySelector('span')!.textContent = open ? LAW.hide : LAW.show;
   const legal = art.querySelector<HTMLElement>('.card-legal');
   if (legal) legal.hidden = !open;
 });

@@ -11,17 +11,21 @@ const siteData = JSON.stringify({ places, agencyNames: AGENCY });
 ---
 <Base title="Agentes oficiales">
   <section class="map-page" aria-labelledby="map-title">
-    <h1 id="map-title">Agentes oficiales</h1>
-    <p class="hint">Dónde comprar los timbres de cada caja.</p>
-    <fieldset class="map-checks">
-      <legend class="sr">Caja</legend>
-      {mapAgencies.map(a => <label class="check"><input type="checkbox" name="caja" value={a}><Fragment set:html={agencyBadge(a)} /><span>{AGENCY[a]}</span><span class="badge">{agentCounts[a]}</span></label>)}
-    </fieldset>
-    <LocalitySelect />
+    <div class="map-tools">
+      <h1 id="map-title">Agentes oficiales</h1>
+      <p class="lead">Dónde comprar los timbres de cada caja.</p>
+      <LocalitySelect />
+      <fieldset class="map-checks">
+        <legend class="sr">Caja</legend>
+        {mapAgencies.map(a => <label class="check"><input type="checkbox" name="caja" value={a}><Fragment set:html={agencyBadge(a)} /><span>{AGENCY[a]}</span><span class="n">{agentCounts[a]}</span></label>)}
+      </fieldset>
+    </div>
     <div id="map" class="map" role="region" aria-label="Mapa de agentes de venta"></div>
-    <p id="map-count" class="count" aria-live="polite"></p>
-    <ul id="agents" class="agent-list"></ul>
-    <button type="button" id="agents-more" class="link-btn more" hidden>Mostrar más</button>
+    <div class="agents">
+      <p id="map-count" class="count" aria-live="polite"></p>
+      <ul id="agents" class="agent-list"></ul>
+      <button type="button" id="agents-more" class="btn more" hidden>Mostrar más</button>
+    </div>
   </section>
   <script type="application/json" id="site-data" set:html={siteData} />
   <script>
@@ -39,7 +43,7 @@ const siteData = JSON.stringify({ places, agencyNames: AGENCY });
     for (const b of boxes) b.checked = b.value === preset;
     const PAGE = 12;
     let hits: any[] = [], shown = 0, place = '';
-    const item = (a: any) => `<li><strong>${esc(a.name)}</strong>${esc(a.address)}<span class="muted">${esc(agencyNames[a.agency])}</span></li>`;
+    const item = (a: any) => `<li><button type="button" class="agent" data-id="${esc(a.id)}"><strong>${esc(a.name)}</strong><span>${esc(a.address)}</span><span class="muted">${esc(agencyNames[a.agency])}</span></button></li>`;
     const show = (n: number) => {
       list.insertAdjacentHTML('beforeend', hits.slice(shown, shown + n).map(item).join(''));
       shown = Math.min(shown + n, hits.length);
@@ -53,6 +57,12 @@ const siteData = JSON.stringify({ places, agencyNames: AGENCY });
       show(PAGE);
     };
     more.addEventListener('click', () => show(PAGE));
+    list.addEventListener('click', e => {
+      const id = (e.target as Element).closest<HTMLElement>('.agent')?.dataset.id;
+      if (!id) return;
+      focus(id);
+      document.getElementById('map')!.scrollIntoView({ block: 'nearest' });
+    });
     placePicker(v => { if (v.startsWith('@')) { place = ''; apply(); focus(v.slice(1)); } else { place = v; apply(); } });
     boxes.forEach(b => b.addEventListener('change', apply));
     apply();
