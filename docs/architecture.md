@@ -107,7 +107,7 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 - **Tests (`harness/ur.test.ts`):** la tabla real contra cada UR cargada; un decreto real (299/026); la página de login, otra norma, el mes equivocado, un valor que no está en el texto y un formato raro; una página vacía o cambiada, que no devuelve filas; y el manifest en reintentos.
   - Después, el workflow corre `npm test` y `npm run export`.
 - **PR:** el workflow abre un PR con la tabla de evidencia (mes, valor, decreto, hash). Nunca mergea.
-- **Todavía no:** los adaptadores de circulares, CJPPU/DGI y BPS. La lista completa de lo que falta está en el README ("What the harness doesn't do yet"). Los PR que abre `GITHUB_TOKEN` no disparan `ci.yml`; por eso el workflow valida antes de abrirlo. Hace falta habilitar "Allow GitHub Actions to create and approve pull requests" en el repo.
+- **Todavía no:** los adaptadores de CJPPU/DGI y BPS (el de circulares existe, ver abajo). La lista completa de lo que falta está en el README ("What the harness doesn't do yet"). Los PR que abre `GITHUB_TOKEN` no disparan `ci.yml`; por eso el workflow valida antes de abrirlo. Hace falta habilitar "Allow GitHub Actions to create and approve pull requests" en el repo.
 
 ### Adaptador de decretos (27/12/2026)
 
@@ -143,6 +143,18 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 
 `harness/norms.ts`, con `npm run harness:norms`. En `harness.yml` corre los días 1 y 16. Vuelve a pedir a IMPO cada norma y artículo que cita `data/norms.yaml` (81 URL) y compara las notas (`notasArticulo`, `referenciasNorma`) y el texto con el fixture, por valores extraídos y no por hash. Si algo cambió reescribe el fixture y el PR lo describe, con las notas que dicen "Derogado", "Redacción dada" o "Reglamentado" primero. Los fixtures que faltan los guarda. Si un `excerpt` de `data/norms.yaml` ya no aparece en el texto ni en las notas, lo lista y el job falla. Las normas que IMPO responde con su login se listan como "sin acceso"; si son más de la mitad, el job falla sin escribir nada. Nunca toca `data/`: si `data/` cita el sha256 de un fixture que cambió, lo actualiza una persona.
 
+### Adaptador de circulares
+
+`harness/circulars.ts`, con `npm run harness:circulars`. Busca la circular nueva de la tasa judicial (`court-fee`), que sale cada cuatrimestre (enero-abril, mayo-agosto, setiembre-diciembre).
+
+- **Detección:** pide el listado `circulares?title=tasa+judicial&page=N` (ordenado por fecha de carga, de la más nueva a la más vieja) y toma las filas que están antes de la última circular cargada (la `source_norm` del último período de `data/amounts/court-fee.yaml`). Si esa circular no aparece en las primeras 10 páginas, o el listado no trae filas, falla: así un rediseño no se lee como "nada nuevo". El título tiene que decir "tasa judicial" y no "ventanilla" ni "acordada". Las que ya están en `data/norms.yaml` se saltean.
+- **Lectura:** el nodo de la circular da el PDF (el link bajo "Adjuntos", nunca una URL armada) y la bajada. Se baja el PDF, `checkDoc` confirma que lo es y `pdftotext` (paquete `poppler-utils`) saca el texto. De ahí salen el monto, el cuatrimestre, la fecha y el CVE.
+- **Chequeos que frenan todo sin escribir:** el PDF es la circular pedida; la línea `REF:` dice "Tasa Judicial"; el monto en números coincide con el monto en letras (`fromWords` de `decrees.ts`); el período es uno de los tres cuatrimestres; la bajada del nodo, si trae un monto, dice lo mismo que el PDF.
+- **Chequeos que dejan el valor en `proposed`:** el período no empieza el día siguiente al anterior, o el monto baja o sube más de 10 % respecto del anterior.
+- **Escribe:** un período en `data/amounts/court-fee.yaml` (con `validation_code`), la circular en `data/norms.yaml` y el PDF como fixture en `harness/fixtures/poder-judicial/`. Una segunda corrida no agrega nada.
+- **Limitación:** la vigencia sale del texto de la circular, no de la norma que fija el valor (brief 6.9, issue #21). Igual que los períodos ya cargados, `source_norm` es la circular. El PR lo dice.
+- **Tests:** `harness/circulars.test.ts` contra los PDF reales (1/2026, 47/2026, 88/2026, 146/2026, 118/2025 y 62/2025, que tiene otra línea `REF:` y una errata en "uruguayos") y contra el listado y el nodo guardados en `harness/fixtures/poder-judicial/`; y casos en `e2e.test.ts` con PDF armados que se parecen a una circular de mayo de 2027.
+
 ### Pruebas de punta a punta (27/12/2026)
 
 `harness/e2e.test.ts` corre en CI con `npm test`. Cada caso copia `data/` y `harness/fixtures/` a un directorio temporal, levanta un servidor local y corre el CLI real (`node harness/ur.ts`, `decrees.ts`, `fixture.ts`) como lo corre `harness.yml`. Con `HARNESS_ORIGIN` (solo un origen local; si no, falla) `lib.ts` manda cada pedido a `<servidor>/<host><ruta>` y no espera entre pedidos. El servidor sirve los documentos reales de `harness/fixtures/`, tal cual o alterados. Lo que el adaptador escribe se carga en Postgres y pasa el chequeo de evidencia.
@@ -158,6 +170,11 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 | Decretos: título con tilde y en singular, tabla sin `<pre>` | Se leen igual |
 | Decretos: tabla con otra forma, BPC menor que la anterior | Sale con código 1, los lista en "No se cargaron" y escribe el resto |
 | Decretos: uno publicado tarde | Lo encuentra en la corrida siguiente, sin duplicar los otros |
+| Circulares: una circular nueva (listado y nodo reales con una fila agregada, PDF armado) | Período, norma y fixture; carga; una segunda corrida no agrega nada; la circular de la Ventanilla no se pide |
+| Circulares: el listado real de hoy | Nada nuevo, sin cambios |
+| Circulares: letras que no coinciden, bajada distinta, período que no es un cuatrimestre, `REF` ajeno, HTML en vez de PDF, PDF 404, nodo de otra circular, sin PDF en "Adjuntos" | Falla, con el motivo, sin escribir nada |
+| Circulares: monto fuera de la banda, período que no sigue | `proposed`; el PR dice qué falló |
+| Circulares: listado rediseñado o sin la última circular | Falla, nunca "nada nuevo" |
 | `harness:fixture`: artículo real; página de login; un "PDF" que es HTML | Guarda y anota; los otros dos fallan sin escribir |
 
 Para saber si las pruebas sirven, se rompió cada adaptador a propósito (sin el chequeo de página cambiada, con la tolerancia del IPC en $ 1.000, sin el código de salida) y en cada caso falló la prueba que corresponde.

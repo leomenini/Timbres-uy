@@ -38,9 +38,9 @@ export function fromWords(s: string) {
 export const money = (s: string) => Number(s.replace(/[.:]/g, '').replace(',', '.'))
 
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre']
-const iso = (y: string | number, month: string, d: string | number) =>
+export const iso = (y: string | number, month: string, d: string | number) =>
   `${y}-${String(MONTHS.indexOf(month.toLowerCase()) + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
-const dayBefore = (d: string) => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10)
+export const dayBefore = (d: string) => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10)
 const flat = (s: string) => plain(s).replace(/\s+/g, ' ').trim()
 
 export type Decree = { n: number; year: number; doc: Doc; json: any }
@@ -56,7 +56,7 @@ export const ipc = (d: Decree) => {
   const m = /variaci[oó]n operada[^%]*? fue (?:de|del) ([\d,]+) ?%/i.exec(flat(String(d.json.vistos ?? '')))
   return m ? Number(m[1].replace(',', '.')) / 100 : undefined
 }
-const words = (n: number, w: string, what: string) => fromWords(w) === n ? [] : [`${what}: $ ${n} no coincide con "${w}"`]
+export const words = (n: number, w: string, what: string) => fromWords(w) === n ? [] : [`${what}: $ ${n} no coincide con "${w}"`]
 const evidence = (d: Decree, excerpt: string, extra: string[] = []) => [
   '    evidence:', `      url: ${d.doc.url}`, `      sha256: ${d.doc.sha}`, `      excerpt: ${JSON.stringify(excerpt)}`,
   `      captured_at: ${d.doc.fetchedAt}`, ...extra.map(e => `      ${e}`)].join('\n')

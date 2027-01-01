@@ -24,6 +24,7 @@ Spike del 20/12/2026: `curl` directo desde la máquina de Leo, con User-Agent `T
 - Drupal 10, tabla de dos columnas: `Año | título enlazado`. 20 filas por página y paginación con `?page=N`; al 7/10/2026 eran unas 4.238 circulares en 212 páginas.
 - Orden aproximado por número descendente, pero no estricto (108/2026 aparece debajo de 105/2026). No hay que asumir orden: hay que leer el número del título.
 - Formato del título: `NNN/YYYY - Asunto`, con el número rellenado con ceros (`088/2026`). Al 20/12/2026 la última es la 148/2026.
+- Lo que usa `harness/circulars.ts` (1/1/2027): `?title=tasa+judicial&page=0` sin filtro de año ordena por fecha de carga descendente y cruza años; la 146/2026 está en la primera página. El título de la circular de valor es `Tasa Judicial` con o sin cuatrimestre; las de la Ventanilla y las acordadas también dicen "tasa judicial". Los HTML reales del listado y de la 146/2026 están en `harness/fixtures/poder-judicial/`.
 - Filtros (spike 20/12), formulario `views-exposed-form-circulares-page-1`, método GET:
   - `title`: texto libre. Matchea **cualquier** palabra: `?title=tasa+judicial` también trae circulares que solo dicen "judicial". `?title=47%2F2026` trae la 047/2026 y la 147/2026. Siempre se filtra después por el título.
   - `created`: año. `?created=2026`.
@@ -50,6 +51,7 @@ CVE: 008000031618DF4D26C2
 https://validaciones.poderjudicial.gub.uy
 ```
 
+- El texto se saca con `pdftotext` (`poppler-utils`); la capa de texto es limpia en las circulares de 2025 y 2026 probadas.
 - Clasificar por la línea `REF:`. Validar que el monto en números coincida con el monto en letras.
 - Guardar el **CVE** como evidencia: permite verificar la autenticidad en `validaciones.poderjudicial.gub.uy`.
 
@@ -57,6 +59,7 @@ https://validaciones.poderjudicial.gub.uy
 - Las circulares de Testamentos y Legalizaciones (por ejemplo, la 76/2026) **no traen el monto en el texto**: solo comunican el decreto, que viene adjunto como imagen escaneada. El monto se saca del PDF de Presidencia (sección 3).
 - **La circular de setiembre–diciembre 2026 existía:** es la 088/2026, del 10/8/2026, y fija $ 742 (spike 20/12). La búsqueda anterior no la encontró. Igual, el harness tiene que tolerar una circular faltante: abrir un issue, dejar el valor en `unconfirmed` y contrastar con la AEU.
 - **La línea `REF:` no siempre trae el período.** La 146/2026 dice solo `REF: TASA JUDICIAL.-`; el período ("cuatrimestre enero – abril del año 2027") está en el cuerpo. Clasificar por `REF:` y sacar el período del cuerpo.
+- **La 062/2025 usa otra línea `REF:`** ("NUEVO VALOR DEL TIMBRE TASA JUDICIAL (CUATRIMESTRE MAYOAGOSTO - 2025)") y tiene una errata en "pesos uruguayoos". El adaptador pide "TASA JUDICIAL" en cualquier parte de la línea y acepta `urugua…` en el paréntesis.
 - **Erratas en las fechas del texto:** la 088/2026 dice "10 de agoto de 2026". No hay que exigir un parseo exacto de la fecha de la circular.
 - La 96/2026 trata del cobro por la Ventanilla Única (Resolución DGSA 1379/2026, del 31/8/2026), no del monto.
 - **El período que dice una circular puede estar mal.** La circular 4/2026 comunica el Decreto 3/026 "para el período comprendido entre el 1º de enero y el 30 de junio de 2026", pero el propio decreto dice que el art. 95 de la Ley 16.134 manda actualizar el impuesto judicial **una vez por año, con vigencia al 1º de enero** (RESULTANDO I, leído en IMPO el 20/12/2026). La vigencia se toma siempre de la ley o del decreto, nunca del texto de la circular. Si difieren, el harness lo anota en la evidencia del PR.

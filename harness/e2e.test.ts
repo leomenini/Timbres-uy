@@ -424,3 +424,127 @@ test('norms: IMPO login pages are listed; more than half of them stops the run w
   assert.match(a.err, /without access/)
   assert.deepEqual(await since(all, start), [])
 })
+
+// --- Circulars --------------------------------------------------------------------------------------------------
+
+const PJ = '/www.poderjudicial.gub.uy', PJ_LIST = `${PJ}/circulares?title=tasa+judicial&page=0`
+const PJ_NODE = `${PJ}/circulares/9012027-tasa-judicial`, PJ_PDF = `${PJ}/sites/default/files/2027-04/901-2027.pdf`
+const VENTANILLA = `${PJ}/circulares/9022027-tasa-judicial-desde-la-ventanilla-unica`
+const pjListing = (await fx('poder-judicial/circulares-tasa-judicial.html')).toString(), pjNode = (await fx('poder-judicial/circular-146-2026.html')).toString()
+const row = (n: string, path: string, title: string) => `<tr><td class="views-field views-field-title"><a href="/circulares/${path}" hreflang="es">${n} - ${title}</a></td></tr>`
+const listingWith = (...rows: string[]) => {
+  const at = pjListing.lastIndexOf('<tr>', pjListing.indexOf('/circulares/1462026-tasa-judicial"'))
+  return pjListing.slice(0, at) + rows.join('') + pjListing.slice(at)
+}
+const NEW_ROW = row('901/2027', '9012027-tasa-judicial', 'Tasa Judicial')
+const nodeOf = (amount = 766) => pjNode.replaceAll('146/2026', '901/2027').replaceAll('2026-12/146-2026.pdf', '2027-04/901-2027.pdf').replaceAll('$ 754', `$ ${amount}`)
+
+// A one-page PDF with the text layer of a circular; Helvetica and Latin-1 are enough.
+function miniPdf(lines: string[]) {
+  const stream = `BT /F1 11 Tf 14 TL 50 780 Td ${lines.map(l => `(${l.replace(/[\\()]/g, '\\$&')}) Tj T*`).join(' ')} ET`
+  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+    `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>']
+  let out = '%PDF-1.4\n'
+  const at = objs.map((o, i) => { const p = out.length; out += `${i + 1} 0 obj\n${o}\nendobj\n`; return p })
+  const xref = out.length
+  out += `xref\n0 6\n0000000000 65535 f \n${at.map(p => `${String(p).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`
+  return Buffer.from(out, 'latin1')
+}
+const circularPdf = (amount = 766, words = toWords(amount), period = 'mayo-agosto del año en curso', ref = 'TASA JUDICIAL - CUATRIMESTRE MAYO - AGOSTO/ 2027.-') => miniPdf([
+  'Validado por el PODER JUDICIAL', '30/04/2027', '', 'CIRCULAR Nº 901/2027', `REF: ${ref}`, '', 'Montevideo, 28 de abril de 2027.-', '',
+  'A LOS SEÑORES JERARCAS Y FUNCIONARIOS:', '', 'La Dirección General de los Servicios Administrativos cumple en librar la presente, de acuerdo a lo',
+  'establecido en el artículo 149 de la Ley n.º 16.462, a fin de poner en conocimiento que el valor de la "Tasa',
+  `Judicial" a regir para el cuatrimestre ${period} asciende a $ ${amount} (pesos uruguayos`, `${words}).`, '',
+  'https://validaciones.poderjudicial.gub.uy', 'CVE: 0080000318ABCDEF1234'])
+const pdfReply = (body: Buffer): Reply => ({ type: 'application/pdf', body })
+const html = (body: string): Reply => ({ type: 'text/html; charset=UTF-8', body })
+const pjRoute = (over: Record<string, Reply> = {}): Route => p => ({
+  [PJ_LIST]: html(listingWith(NEW_ROW, row('902/2027', '9022027-tasa-judicial-desde-la-ventanilla-unica', 'Tasa Judicial desde la Ventanilla Única'))),
+  [PJ_NODE]: html(nodeOf()), [PJ_PDF]: pdfReply(circularPdf()), ...over,
+})[p]
+
+// The baseline is pinned to the periods up to January-April 2027, so the value loaded next to the repo doesn't change the results.
+const circularsWorkspace = async (t: TestContext) => {
+  const dir = await workspace(t), file = join(dir, 'data/amounts/court-fee.yaml')
+  await writeFile(file, (await readFile(file, 'utf8')).split(/\n\n(?=  - from:)/).slice(0, 3).join('\n\n') + '\n')
+  return { dir, start: await changes(dir) }
+}
+const lastFee = async (dir: string) => (parse(await readFile(join(dir, 'data/amounts/court-fee.yaml'), 'utf8')).amounts as any[]).at(-1)
+
+test('circulars: a new circular is written as period, norm and fixture, valid; a rerun adds nothing', async t => {
+  const { dir, start } = await circularsWorkspace(t), r = await run(dir, pjRoute(), 'harness/circulars.ts')
+  assert.equal(r.code, 0, r.err)
+  assert.equal(r.out.split('\n')[0], 'Tasa judicial 2027-05-01 a 2027-08-31: $ 766 (circular 901/2027)')
+  assert.deepEqual(await since(dir, start), ['data/amounts/court-fee.yaml', 'data/norms.yaml', 'harness/fixtures/manifest.tsv', 'harness/fixtures/poder-judicial/901-2027.pdf'])
+  const fee = await lastFee(dir)
+  assert.deepEqual({ ...fee, evidence: undefined }, { from: '2027-05-01', to: '2027-08-31', amount: 766, source_norm: 'pj-circular-901-2027', status: 'sourced', evidence: undefined })
+  assert.equal(fee.evidence.validation_code, '0080000318ABCDEF1234')
+  assert.equal(fee.evidence.url, `https://www.poderjudicial.gub.uy/sites/default/files/2027-04/901-2027.pdf`)
+  assert.match(r.out, new RegExp(`\\| Monto \\| \\$ 754 \\| \\$ 766 \\(1,6 %\\) \\|[\\s\\S]*sha256: \`${fee.evidence.sha256}\`[\\s\\S]*0080000318ABCDEF1234[\\s\\S]*Limitación: la vigencia`))
+  const norm = (parse(await readFile(join(dir, 'data/norms.yaml'), 'utf8'), { schema: 'failsafe' }) as any[]).find(n => n.id === 'pj-circular-901-2027')
+  assert.deepEqual(norm, { id: 'pj-circular-901-2027', kind: 'circular', number: '901', year: '2027', date: '2027-04-28', title: 'Tasa Judicial',
+    url: 'https://www.poderjudicial.gub.uy/circulares/9012027-tasa-judicial', validation_code: '0080000318ABCDEF1234' })
+  await validate(dir)
+  assert.equal(r.hits.get(VENTANILLA), undefined)
+
+  const done = await changes(dir), again = await run(dir, pjRoute(), 'harness/circulars.ts')
+  assert.equal(again.code, 0, again.err)
+  assert.equal(again.out, '')
+  assert.match(again.err, /nothing new/)
+  assert.deepEqual(await changes(dir), done)
+})
+
+test('circulars, real page today: the last circular is listed and nothing changes', async t => {
+  const { dir, start } = await circularsWorkspace(t), r = await run(dir, () => html(pjListing), 'harness/circulars.ts')
+  assert.equal(r.code, 0, r.err)
+  assert.match(r.err, /nothing new \(146\/2026/)
+  assert.deepEqual(await since(dir, start), [])
+})
+
+test('circulars: figures and words that disagree, or a bajada that says another value, stop it with nothing written', async t => {
+  for (const [route, why] of [
+    [{ [PJ_PDF]: pdfReply(circularPdf(766, toWords(767))) }, /no coincide/],
+    [{ [PJ_PDF]: pdfReply(circularPdf(767)) }, /la bajada dice 766 y el PDF \$ 767/],
+    [{ [PJ_PDF]: pdfReply(circularPdf(766, toWords(766), 'mayo-diciembre del año en curso')) }, /not a four-month period/],
+    [{ [PJ_PDF]: pdfReply(circularPdf(766, toWords(766), 'mayo-agosto del año en curso', 'FERIA JUDICIAL')) }, /REF is not/],
+  ] as [Record<string, Reply>, RegExp][]) {
+    const { dir, start } = await circularsWorkspace(t), r = await run(dir, pjRoute(route), 'harness/circulars.ts')
+    assert.equal(r.code, 1, why.source)
+    assert.match(r.err, why)
+    assert.deepEqual(await since(dir, start), [])
+  }
+})
+
+test('circulars: a value out of the band or a period that does not follow is written as proposed, with the reason', async t => {
+  const { dir } = await circularsWorkspace(t), r = await run(dir, pjRoute({ [PJ_NODE]: html(nodeOf(900)), [PJ_PDF]: pdfReply(circularPdf(900, toWords(900), 'setiembre-diciembre del año en curso')) }), 'harness/circulars.ts')
+  assert.equal(r.code, 0, r.err)
+  assert.equal((await lastFee(dir)).status, 'proposed')
+  assert.match(r.out, /\*\*Chequeos que no pasaron\*\*\n- el período no sigue al anterior \(termina 2027-04-30\)\n- \$ 900 sale de la banda/)
+})
+
+test('circulars: a login or HTML page instead of the PDF, the PDF missing, a node for another circular: nothing written', async t => {
+  for (const [route, why] of [
+    [{ [PJ_PDF]: html('<title>Ingreso</title><form>login</form>') }, /not a PDF/],
+    [{ [PJ_PDF]: { status: 404, body: 'no' } }, /HTTP 404/],
+    [{ [PJ_NODE]: html(nodeOf().replaceAll('901/2027', '905/2027')) }, /is not circular 901\/2027/],
+    [{ [PJ_NODE]: html(nodeOf().replace('Adjuntos', 'Anexos').replace(/href="\/sites[^"]*"/, 'href="/x"')) }, /no PDF/],
+  ] as [Record<string, Reply>, RegExp][]) {
+    const { dir, start } = await circularsWorkspace(t), r = await run(dir, pjRoute(route), 'harness/circulars.ts')
+    assert.equal(r.code, 1, why.source)
+    assert.match(r.err, why)
+    assert.deepEqual(await since(dir, start), [])
+  }
+})
+
+test('circulars: a listing that was redesigned or no longer has the last circular fails loudly, never "nothing new"', async t => {
+  for (const [body, why] of [
+    ['<html><body><h1>Circulares</h1><div class="cards"><a href="/circulares/1462026-tasa-judicial">146/2026</a></div></body></html>', /page changed/],
+    [listingWith(NEW_ROW).replace(/<tr>(?:(?!<tr>)[\s\S])*?1462026-tasa-judicial[\s\S]*?<\/tr>/, ''), /not in the first 10 pages/],
+  ] as [string, RegExp][]) {
+    const { dir, start } = await circularsWorkspace(t), r = await run(dir, () => html(body), 'harness/circulars.ts')
+    assert.equal(r.code, 1, why.source)
+    assert.match(r.err, why)
+    assert.deepEqual(await since(dir, start), [])
+  }
+})
