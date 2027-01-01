@@ -33,7 +33,7 @@ data/                → source of truth in YAML: agencies, norms, levies, amoun
                        payments, exemptions, indices, procedures, sales-agents
 db/                  → schema.sql, load.ts (data → Postgres), export.sql/sheets.sql/export.ts (Postgres → JSON), tests
 web/                 → the static site: src/pages (/, /agentes-oficiales/, /sobre/), src/lib, src/scripts, src/styles
-harness/             → lib.ts (shared network, IMPO check, fixtures), fixture.ts (one document → fixture), ur.ts (UR adapter: IMPO table → data/ + fixture), decrees.ts (IMPO decrees: legalizations, court tax, BPC), expiry.ts (issue per levy about to run out of a value); fixtures/ holds official documents used as evidence and test input, indexed in manifest.tsv
+harness/             → lib.ts (shared network, IMPO check, fixtures), fixture.ts (one document → fixture), ur.ts (UR adapter: IMPO table → data/ + fixture), decrees.ts (IMPO decrees: legalizations, court tax, BPC), norms.ts (checks the IMPO norms and articles cited in data/norms.yaml for changes), expiry.ts (issue per levy about to run out of a value); fixtures/ holds official documents used as evidence and test input, indexed in manifest.tsv
 scripts/             → with-ephemeral-pg.sh (disposable Postgres)
 .github/workflows/   → ci.yml (typecheck, tests, export, build), harness.yml (one job per adapter: UR daily, decrees on the 1st and 16th → PR with evidence; daily expiry issues)
 docs/                → the detail (below); docs/printed-sheet/ holds the 2026 H2 printed sheet; docs/screenshots/ the README images
@@ -62,7 +62,7 @@ Docs (in Spanish), and when to read them:
   - `npm run dev` (local site) or `npm run build` (static files in `web/dist/`). Both read `out/data.json`, so run `npm run export` first.
 - **Run the tests:** `npm test` (database tests on a throwaway Postgres, plus `web/**/*.test.ts` and `harness/**/*.test.ts`; `harness/e2e.test.ts` runs each adapter's CLI against a local server with real and altered documents) and `npm run typecheck`. CI runs typecheck, tests, the export and the build on every PR.
 - **Fixtures:** `npm run harness:fixture <url>` saves one official document into `harness/fixtures/`, records it in the manifest and prints its `evidence` block.
-- **Harness:** `npm run harness:ur` looks for a new UR on IMPO; `npm run harness:decrees [year]` walks IMPO's decrees for the legalizations stamp, the court tax and the BPC. Each writes into `data/` with the decree as a fixture and prints the PR title and description. `npm run harness:expiry` lists the levies whose value ends within 7 days with nothing after it. `harness.yml` runs them, opens the PR and opens or closes one issue per expiring levy.
+- **Harness:** `npm run harness:ur` looks for a new UR on IMPO; `npm run harness:decrees [year]` walks IMPO's decrees for the legalizations stamp, the court tax and the BPC. Each writes into `data/` with the decree as a fixture and prints the PR title and description. `npm run harness:norms` rereads every IMPO norm and article that `data/norms.yaml` cites, rewrites the fixtures whose notes or text changed and checks that each excerpt still appears. `npm run harness:expiry` lists the levies whose value ends within 7 days with nothing after it. `harness.yml` runs them, opens the PR and opens or closes one issue per expiring levy.
 - **Deploy:** — (pending: phase 4)
 
 ## 5. Decisions (and why)
@@ -184,3 +184,4 @@ Mannered prose substitutes metaphor and flourish for direct statement. Instead o
 - Official lists come with their table headers: two "Nombre / Dirección" rows had been loaded as sales agents.
 - An adapter that finds nothing has to prove it read the page: otherwise a redesign looks like "nothing new" forever. The UR adapter checks that the last loaded month is still in the table.
 - A page's hash can change while its values don't (gub.uy rewrites its CSS links): detect changes by the extracted values, never by the page hash.
+- An old amount is a date, not just an error. The CJPPU historical table (`harness/fixtures/cjppu/valores-timbres-profesionales-historicos.pdf`, 2005 to 2025 by semester) tells which stamp group and which semester a value quoted elsewhere belongs to: the $ 140 on Maldonado's gub.uy birth page is the medical certificate (group 2) from 2023-H2 or 2024-H1. The $ 38 in art. 71 is the 2004 base, never a current value. CJPPU values changed every semester until 2025 and once a year since 2026 (Ley 20.410, art. 18; Decreto 244/025, art. 11).

@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
-import { cp, mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
+import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
@@ -323,14 +323,14 @@ test('decrees: IMPO down stops the run with nothing written', async t => {
 // --- One document as a fixture ----------------------------------------------------------------------------------
 
 test('fixture: a real article is saved with its manifest line; a login page or a fake PDF is refused', async t => {
-  const art = '/www.impo.com.uy/bases/leyes/16134-1990/95?json=true', pdf = '/www.poderjudicial.gub.uy/sites/default/files/2027-01/1-2027.pdf'
+  const art = '/www.impo.com.uy/bases/leyes/16134-1990/1?json=true', pdf = '/www.poderjudicial.gub.uy/sites/default/files/2027-01/1-2027.pdf'
   const ok = await workspace(t), r = await run(ok, p => p === art ? asImpo({ nombreNorma: 'LEY 16134', textoArticulo: 'El Poder Ejecutivo actualizará anualmente' }) : undefined,
-    'harness/fixture.ts', 'https://www.impo.com.uy/bases/leyes/16134-1990/95')
+    'harness/fixture.ts', 'https://www.impo.com.uy/bases/leyes/16134-1990/1')
   assert.equal(r.code, 0, r.err)
-  assert.match(r.out, /url: https:\/\/www\.impo\.com\.uy\/bases\/leyes\/16134-1990\/95\?json=true\n  sha256: [0-9a-f]{64}/)
-  assert.deepEqual([...(await changes(ok)).keys()].sort(), ['harness/fixtures/impo/ley-16134-1990-art95.json', 'harness/fixtures/manifest.tsv'])
+  assert.match(r.out, /url: https:\/\/www\.impo\.com\.uy\/bases\/leyes\/16134-1990\/1\?json=true\n  sha256: [0-9a-f]{64}/)
+  assert.deepEqual([...(await changes(ok)).keys()].sort(), ['harness/fixtures/impo/ley-16134-1990-art1.json', 'harness/fixtures/manifest.tsv'])
   for (const [url, route, why] of [
-    ['https://www.impo.com.uy/bases/leyes/16134-1990/95', () => LOGIN, /no access/],
+    ['https://www.impo.com.uy/bases/leyes/16134-1990/1', () => LOGIN, /no access/],
     ['https://www.poderjudicial.gub.uy/sites/default/files/2027-01/1-2027.pdf', (p: string) => p === pdf ? { type: 'text/html', body: '<html>Página no encontrada</html>' } : undefined, /not a PDF/],
   ] as [string, Route, RegExp][]) {
     const dir = await workspace(t), bad = await run(dir, route, 'harness/fixture.ts', url)
@@ -338,4 +338,83 @@ test('fixture: a real article is saved with its manifest line; a login page or a
     assert.match(bad.err, why)
     assert.equal((await changes(dir)).size, 0)
   }
+})
+
+// --- Norms ------------------------------------------------------------------------------------------------------
+
+const NORMS = `- id: law-17738
+  kind: law
+  url: https://www.impo.com.uy/bases/leyes/17738-2004
+  articles:
+    - article: "71"
+      url: https://www.impo.com.uy/bases/leyes/17738-2004/71
+      excerpt: "(Recursos).- Los recursos indirectos de la Caja estarán conformados por lo que ésta reciba en función de lo dispuesto en los literales siguientes"
+- id: law-15809
+  kind: law
+  url: https://www.impo.com.uy/bases/leyes/15809-1986
+  articles:
+    - article: "437"
+      url: https://www.impo.com.uy/bases/leyes/15809-1986/437
+      excerpt: "Este artículo dio nueva redacción a: Decreto Ley Nº 15.167 de 06/08/1981 artículo 83"
+- id: law-20000
+  kind: law
+  url: https://www.impo.com.uy/bases/leyes/20000-2027/1
+`
+const W17738 = '/www.impo.com.uy/bases/leyes/17738-2004?json=true', W15809 = '/www.impo.com.uy/bases/leyes/15809-1986?json=true'
+const A71 = '/www.impo.com.uy/bases/leyes/17738-2004/71?json=true', A437 = '/www.impo.com.uy/bases/leyes/15809-1986/437?json=true', N20000 = '/www.impo.com.uy/bases/leyes/20000-2027/1?json=true'
+const realImpo = async (p: string): Promise<Reply> => ({ type: 'application/json; charset=ISO-8859-1', body: await fx(`impo/${p}.json`) })
+const a71 = await realImpo('ley-17738-2004-art71'), whole17738 = await realImpo('ley-17738-2004'), a437 = await realImpo('ley-15809-1986-art437'), whole15809 = await realImpo('ley-15809-1986')
+const a71Json = await fxJson('impo/ley-17738-2004-art71.json')
+const newLaw = asImpo({ nombreNorma: 'LEY 20000', textoArticulo: 'Texto nuevo.', notasArticulo: '' })
+const normsRoute = (over: Record<string, Reply> = {}): Route => p => ({ [A71]: a71, [A437]: a437, [N20000]: newLaw, [W17738]: whole17738, [W15809]: whole15809, ...over })[p]
+const normsWorkspace = async (t: TestContext) => {
+  const dir = await workspace(t)
+  await writeFile(join(dir, 'data/norms.yaml'), NORMS)
+  return dir
+}
+
+test('norms: unchanged articles are left alone, a new one is saved as a fixture, a rerun adds nothing', async t => {
+  const dir = await normsWorkspace(t), r = await run(dir, normsRoute(), 'harness/norms.ts')
+  assert.equal(r.code, 0, r.err)
+  assert.equal(r.out.split('\n')[0], 'Normas: 0 cambios en IMPO, 1 fixtures nuevas')
+  assert.deepEqual([...(await changes(dir)).keys()].filter(k => k !== 'data/norms.yaml').sort(), [
+    'harness/fixtures/impo/ley-20000-2027-art1.json', 'harness/fixtures/manifest.tsv'])
+  const again = await run(dir, normsRoute(), 'harness/norms.ts')
+  assert.equal(again.code, 0, again.err)
+  assert.match(again.err, /nothing new \(5 checked\)/)
+  assert.equal(again.out, '')
+})
+
+test('norms: a new note is a change, highlighted, and only its fixture is rewritten; the same values with other bytes are not', async t => {
+  const dir = await normsWorkspace(t)
+  await run(dir, normsRoute(), 'harness/norms.ts')
+  const before = await changes(dir)
+  const note = a71Json.notasArticulo + '\r\nInciso A) <b>derogado por:</b> Ley Nº 20.000 de 01/01/2027 artículo 1.\r\n'
+  const r = await run(dir, normsRoute({ [A71]: asImpo({ ...a71Json, notasArticulo: note }), [A437]: { ...a437, body: Buffer.concat([Buffer.from(' '), a437.body as Buffer]) } }), 'harness/norms.ts')
+  assert.equal(r.code, 0, r.err)
+  assert.equal(r.out.split('\n')[0], 'Normas: 1 cambios en IMPO, 0 fixtures nuevas')
+  assert.match(r.out, /\*\*Resaltado\*\* .*17738-2004\/71/)
+  assert.match(r.out, /Nota nueva: .*derogado por: Ley Nº 20\.000/)
+  const after = await changes(dir)
+  const differ = [...after.keys()].filter(k => after.get(k) !== before.get(k))
+  assert.deepEqual(differ.sort(), ['harness/fixtures/impo/ley-17738-2004-art71.json', 'harness/fixtures/manifest.tsv'])
+})
+
+test('norms: an excerpt that disappeared fails the job after the changes are written', async t => {
+  const dir = await normsWorkspace(t)
+  const r = await run(dir, normsRoute({ [A71]: asImpo({ ...a71Json, textoArticulo: 'Artículo sustituido por completo.' }) }), 'harness/norms.ts')
+  assert.equal(r.code, 1)
+  assert.match(r.out, /## Extractos que ya no aparecen\n\n- `law-17738` art\. 71/)
+  assert.ok((await changes(dir)).has('harness/fixtures/impo/ley-17738-2004-art71.json'))
+})
+
+test('norms: IMPO login pages are listed; more than half of them stops the run with nothing written', async t => {
+  const some = await normsWorkspace(t), s = await run(some, normsRoute({ [N20000]: LOGIN }), 'harness/norms.ts')
+  assert.equal(s.code, 0, s.err)
+  assert.equal(s.out, '')
+  assert.match(s.err, /## Sin acceso\n\n- \[.*20000-2027\/1\]/)
+  const all = await normsWorkspace(t), a = await run(all, () => LOGIN, 'harness/norms.ts')
+  assert.equal(a.code, 1)
+  assert.match(a.err, /without access/)
+  assert.equal((await changes(all)).size, 1)
 })

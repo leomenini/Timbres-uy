@@ -108,6 +108,7 @@ Probado con `http://www.impo.com.uy/bases/constitucion/1967-1967?json=true`:
 - La norma completa es pesada: la Ley 17.738 entera son 204 KB y 152 artículos, y tardó 15 s.
 - **Por artículo sí funciona** (spike 20/12): `/bases/leyes/17738-2004/71?json=true` devuelve 13 KB en 3,6 s. Ojo: el formato es **plano, sin el array `articulos`**. Claves: `tipoNorma`, `nroNorma`, `anioNorma`, `nombreNorma`, `leyenda`, `urlTodaLaNorma`, `urlVerImagen`, `fechaPromulgacion`, `fechaPublicacion` (`dd/mm/aaaa`), `RNLD`, `referenciasNorma`, `urlReferenciasTodaLaNorma`, `tituloArticulo`, `nombreArticulo`, `textoArticulo`, `notasArticulo`, `urlReferenciasAlArticulo`. El adaptador necesita dos parsers, uno por forma.
 - **Norma inexistente, ley no publicada o par número–año equivocado: la misma respuesta** (spike 20/12). Status 200, `Content-Type: text/html`, `<title>Ingreso - IMPO` y el texto "Acceso no válido". Probado con `decretos/9999-2026`, `leyes/99999-2026`, `leyes/20549-2026` (la siguiente a la última publicada, la 20.548) y `leyes/20446-2026` (año equivocado). No se pueden distinguir. Regla: `Content-Type` `application/json` y cuerpo que parsea = existe; cualquier otra cosa = "sin acceso", se reintenta más tarde y nunca es un error.
+- `notasArticulo` (artículo) y `referenciasNorma` (norma) traen "Redacción dada por", "Derogado por" y "Reglamentado por". `harness:norms` las lee para avisar cuando una norma citada cambia.
 - Ley 10.062 (montepío, 1941): el JSON responde con texto actualizado, 70 artículos.
 - Hay dos bases: `leyes` (texto actualizado) y `leyes-originales` (texto promulgado). Para los popovers se usa `leyes`.
 
@@ -321,7 +322,7 @@ Adoptadas de la experiencia de Uruleyes con fuentes estatales uruguayas; se conf
 
 - **User-Agent descriptivo** con nombre del proyecto y URL de contacto, por ejemplo `TimbresUY/0.1 (+https://github.com/<repo>)`. **Nunca debe contener `bot`:** según Uruleyes, un firewall estatal cortaba la conexión HTTP/2 a cualquier User-Agent con esa palabra.
 - **Rechazos de clientes que no son navegador.** Según Uruleyes, desde octubre de 2026 el Parlamento devuelve 403 a cualquier User-Agent que no sea de navegador, y ellos pasaron a usar uno de navegador. No consultamos el Parlamento, pero si otra fuente hace lo mismo, se documenta acá y se decide en un issue; no se cambia el User-Agent en silencio.
-- **Timeout** de 30 s por request, con `AbortController`.
+- **Timeout** de 30 s por request, con `AbortController`. `harness:norms` le da 120 s a una ley entera: las más largas (16.170, 15.809, 16.736, 17.296) pasaban los 30 s.
 - **Reintentos:** hasta 3 con espera exponencial para errores de red, 5xx y 429. Un 4xx no se reintenta.
 - **Ritmo:** como máximo 1 request por segundo por fuente, y respeto de `robots.txt`. Spike 20/12: el de IMPO solo bloquea `/bases/avisos/...`, algunos PDF del Diario Oficial y carpetas de assets; `/bases/leyes`, `/bases/decretos` y `/valores` están permitidos. La Caja Notarial no tiene `robots.txt`.
 - **Tiempos de IMPO:** de 3 a 4 s por artículo en JSON y unos 15 s por una ley entera. El timeout de 30 s alcanza, pero no sobra.

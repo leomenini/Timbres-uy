@@ -79,7 +79,7 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 ### Núcleo compartido (27/12/2026)
 
 `harness/lib.ts`, lo que usan todos los adaptadores:
-- `get()`: las convenciones de red de `sources.md` (User-Agent, 1 request por segundo por host, timeout de 30 s, hasta 3 reintentos con espera creciente para errores de red, 5xx y 429; un 4xx no se reintenta). Devuelve los bytes, el `Content-Type`, el sha256 y la hora de captura.
+- `get()`: las convenciones de red de `sources.md` (User-Agent, 1 request por segundo por host, timeout de 30 s salvo que se pida otro, hasta 3 reintentos con espera creciente para errores de red, 5xx y 429; un 4xx no se reintenta). Devuelve los bytes, el `Content-Type`, el sha256 y la hora de captura.
 - `decode()`: decodifica según el charset declarado.
 - `impoJson()`: solo acepta un `Content-Type` JSON con un cuerpo que parsea; la página de login con 200 da `null` ("sin acceso").
 - `saveFixtures()`: escribe las fixtures y su línea del manifest, una por fixture. Se llama una vez, después de bajar y validar todo.
@@ -134,6 +134,10 @@ adaptador por fuente → foto del documento + sha256 → parseo → validación 
 - El workflow abre los que no están abiertos (compara el título exacto) y cierra los abiertos con ese prefijo que ya no aparecen, porque `main` tiene un período posterior. Es el único job con `issues: write`, y no guarda credenciales de git.
 - Al 27/12/2026 avisa 7 gravámenes que vencen el 31/12: los 5 del impuesto judicial, `notarial-montepio` y `wills-and-legalizations-stamp`.
 - Tests en `harness/expiry.test.ts`, contra `data/` real.
+
+### Adaptador de normas
+
+`harness/norms.ts`, con `npm run harness:norms`. En `harness.yml` corre los días 1 y 16. Vuelve a pedir a IMPO cada norma y artículo que cita `data/norms.yaml` (81 URL) y compara las notas (`notasArticulo`, `referenciasNorma`) y el texto con el fixture, por valores extraídos y no por hash. Si algo cambió reescribe el fixture y el PR lo describe, con las notas que dicen "Derogado", "Redacción dada" o "Reglamentado" primero. Los fixtures que faltan los guarda. Si un `excerpt` de `data/norms.yaml` ya no aparece en el texto ni en las notas, lo lista y el job falla. Las normas que IMPO responde con su login se listan como "sin acceso"; si son más de la mitad, el job falla sin escribir nada. Nunca toca `data/`: si `data/` cita el sha256 de un fixture que cambió, lo actualiza una persona.
 
 ### Pruebas de punta a punta (27/12/2026)
 

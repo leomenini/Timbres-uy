@@ -12,6 +12,7 @@
     "harness:ur": "node harness/ur.ts",
     "harness:fixture": "node harness/fixture.ts",
     "harness:decrees": "node harness/decrees.ts",
+    "harness:norms": "node harness/norms.ts",
     "harness:expiry": "node harness/expiry.ts",
     "load": "scripts/with-ephemeral-pg.sh node db/load.ts",
     "export": "scripts/with-ephemeral-pg.sh node db/export.ts",

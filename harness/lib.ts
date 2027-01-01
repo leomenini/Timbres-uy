@@ -11,7 +11,7 @@ export const UA = 'TimbresUY/0.1 (+https://github.com/leomenini/Timbres-uy)'
 const MANIFEST = 'harness/fixtures/manifest.tsv'
 
 export type Doc = { url: string; raw: Buffer; contentType: string; sha: string; fetchedAt: string }
-type Opts = { fetch?: typeof fetch; sleep?: (ms: number) => Promise<unknown>; gap?: number; tries?: number }
+type Opts = { fetch?: typeof fetch; sleep?: (ms: number) => Promise<unknown>; gap?: number; tries?: number; timeout?: number }
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 const lastHit = new Map<string, number>()
@@ -20,9 +20,9 @@ const lastHit = new Map<string, number>()
 const LOCAL = process.env.HARNESS_ORIGIN
 if (LOCAL && !/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(LOCAL)) throw new Error(`HARNESS_ORIGIN must be a local server, not ${LOCAL}`)
 
-// One request per second per host, 30 s timeout, up to 3 retries with a growing wait on network errors, 5xx and 429.
-// A 4xx is final. Node's fetch already decompresses gzip, so the hash is over the decoded bytes.
-export async function get(url: string, { fetch: f = fetch, sleep: wait = sleep, gap = 1000, tries = 3 }: Opts = {}): Promise<Doc> {
+// One request per second per host, 30 s timeout by default, up to 3 retries with a growing wait on network errors, 5xx
+// and 429. A 4xx is final. Node's fetch already decompresses gzip, so the hash is over the decoded bytes.
+export async function get(url: string, { fetch: f = fetch, sleep: wait = sleep, gap = 1000, tries = 3, timeout = 30_000 }: Opts = {}): Promise<Doc> {
   const u = new URL(url), host = u.host, target = LOCAL ? `${LOCAL}/${host}${u.pathname}${u.search}` : url
   if (LOCAL) gap = 0
   for (let attempt = 0; ; attempt++) {
@@ -31,7 +31,7 @@ export async function get(url: string, { fetch: f = fetch, sleep: wait = sleep, 
     lastHit.set(host, Date.now())
     let res: Response | undefined, err: unknown
     try {
-      res = await f(target, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(30_000) })
+      res = await f(target, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(timeout) })
     } catch (e) { err = e }
     if (res?.ok) {
       const raw = Buffer.from(await res.arrayBuffer())
@@ -49,7 +49,10 @@ export const decode = (d: Pick<Doc, 'raw' | 'contentType'>) =>
 // IMPO answers 200 with its login page for a norm that doesn't exist yet: only a JSON body that parses counts.
 export function impoJson(d: Doc) {
   if (!/application\/json/i.test(d.contentType)) return null
-  try { return JSON.parse(decode(d)) } catch { return null }
+  const text = decode(d)
+  try { return JSON.parse(text) } catch {}
+  // Some articles carry raw line breaks inside strings, which JSON forbids.
+  try { return JSON.parse(text.replace(/[\u0000-\u001f]/g, ' ')) } catch { return null }
 }
 
 // The manifest keeps one line per fixture: a rerun replaces it instead of adding another.
