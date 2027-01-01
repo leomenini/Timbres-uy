@@ -1,5 +1,7 @@
 # Arquitectura: por qué estático, qué alternativas hay y cuándo cambiar
 
+El diagrama de lo que corre hoy está en [`architecture.svg`](architecture.svg) y, interactivo, en `architecture.html` (abrirlo en el navegador; GitHub muestra el código). Se regenera con archify desde `architecture.archify.json`.
+
 Lo que separa una arquitectura de otra se reduce a dos preguntas:
 - ¿Cuándo y dónde se arma el HTML que ve la persona?
 - ¿Quién consulta la base de datos, y en qué momento?

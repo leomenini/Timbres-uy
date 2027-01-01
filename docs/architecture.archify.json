@@ -1,0 +1,528 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Timbres UY: how a stamp duty amount gets from the source to the site, today",
+  "locale": "en",
+  "output": "architecture.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/leomenini/Timbres-uy",
+   "provider": "github",
+   "link_mode": "web",
+   "revision": "5eb685978748476704320b9616ac086d6e3b8100"
+  }
+ },
+ "layout": {
+  "mode": "grid"
+ },
+ "components": [
+  {
+   "id": "impo",
+   "type": "external",
+   "icon": "globe",
+   "label": "IMPO",
+   "sublabel": "UR table, decrees, norms as JSON",
+   "row": 0,
+   "col": 0,
+   "detail": "Fetched at one request per second per host, 30 s timeout (120 s for a whole law), login pages refused.",
+   "sources": [
+    {
+     "path": "harness/lib.ts",
+     "line": 25
+    }
+   ]
+  },
+  {
+   "id": "others",
+   "type": "external",
+   "icon": "doc",
+   "label": "Other official sources",
+   "sublabel": "PJ, CJPPU, DGI, Caja Notarial, BPS",
+   "row": 1,
+   "col": 0,
+   "detail": "Poder Judicial, CJPPU, DGI, Caja Notarial and BPS. No adapter reads them yet: their documents are read by hand and saved as fixtures.",
+   "sources": [
+    {
+     "path": "harness/fixture.ts",
+     "line": 11
+    }
+   ]
+  },
+  {
+   "id": "maint",
+   "type": "external",
+   "icon": "person",
+   "label": "Maintainer",
+   "sublabel": "Reviews, merges, edits data/",
+   "row": 1,
+   "col": 2,
+   "detail": "Nothing reaches main without a person: the harness never merges or publishes.",
+   "sources": [
+    {
+     "path": ".github/workflows/harness.yml",
+     "line": 105
+    }
+   ]
+  },
+  {
+   "id": "adapters",
+   "type": "backend",
+   "icon": "bot",
+   "label": "Adapters",
+   "sublabel": "ur.ts, decrees.ts, norms.ts",
+   "row": 0,
+   "col": 1,
+   "detail": "ur.ts runs daily; decrees.ts and norms.ts on the 1st and 16th. ur.ts and decrees.ts write new values into data/ with their decree as a fixture. norms.ts rereads every cited norm and article and rewrites the fixtures whose notes or text changed.",
+   "sources": [
+    {
+     "path": ".github/workflows/harness.yml",
+     "line": 36,
+     "end_line": 38
+    },
+    {
+     "path": "harness/norms.ts",
+     "line": 114
+    }
+   ]
+  },
+  {
+   "id": "expiry",
+   "type": "backend",
+   "icon": "clock",
+   "label": "Expiry watch",
+   "sublabel": "expiry.ts, daily",
+   "row": 1,
+   "col": 1,
+   "detail": "A levy whose last value ends within 7 days with nothing after it gets one issue; the issue closes when main has the next value.",
+   "sources": [
+    {
+     "path": "harness/expiry.ts",
+     "line": 17
+    },
+    {
+     "path": ".github/workflows/harness.yml",
+     "line": 119
+    }
+   ]
+  },
+  {
+   "id": "fixturecli",
+   "type": "backend",
+   "icon": "terminal",
+   "label": "harness:fixture",
+   "sublabel": "Saves one official document",
+   "row": 2,
+   "col": 0,
+   "detail": "Downloads the document, refuses login pages and fake PDFs, records it in manifest.tsv and prints the evidence block for the YAML.",
+   "sources": [
+    {
+     "path": "harness/fixture.ts",
+     "line": 56
+    }
+   ]
+  },
+  {
+   "id": "pr",
+   "type": "cloud",
+   "icon": "edit",
+   "label": "Pull request",
+   "sublabel": "Draft when the checks fail",
+   "row": 0,
+   "col": 2,
+   "detail": "Opened only when data/ or harness/fixtures/ changed. If npm test or the export fail, it opens as a draft with the log and the job fails.",
+   "sources": [
+    {
+     "path": ".github/workflows/harness.yml",
+     "line": 79
+    },
+    {
+     "path": ".github/workflows/harness.yml",
+     "line": 105
+    }
+   ]
+  },
+  {
+   "id": "issues",
+   "type": "cloud",
+   "icon": "bell",
+   "label": "Issues",
+   "sublabel": "One per levy about to run out",
+   "row": 2,
+   "col": 1,
+   "sources": [
+    {
+     "path": ".github/workflows/harness.yml",
+     "line": 149
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "type": "database",
+   "icon": "doc",
+   "label": "data/ on main",
+   "sublabel": "YAML, the source of truth",
+   "row": 2,
+   "col": 2,
+   "detail": "Levies, amounts, brackets, rates, norms, exemptions, indices, procedures and sales agents.",
+   "sources": [
+    {
+     "path": "data/levies.yaml",
+     "line": 1
+    }
+   ]
+  },
+  {
+   "id": "fixtures",
+   "type": "database",
+   "icon": "bucket",
+   "label": "harness/fixtures/ on main",
+   "sublabel": "Official documents, manifest.tsv",
+   "row": 3,
+   "col": 2,
+   "detail": "The evidence behind each sourced value, and the input of the end-to-end tests.",
+   "sources": [
+    {
+     "path": "harness/lib.ts",
+     "line": 65
+    }
+   ]
+  },
+  {
+   "id": "ci",
+   "type": "security",
+   "icon": "filter",
+   "label": "ci.yml checks",
+   "sublabel": "Every push to main and every PR",
+   "row": 0,
+   "col": 3,
+   "detail": "typecheck, npm test (database, evidence, export, site, harness), npm run export, npm run build. Harness PRs don't trigger it: harness.yml runs the same checks before opening them.",
+   "sources": [
+    {
+     "path": ".github/workflows/ci.yml",
+     "line": 42,
+     "end_line": 45
+    },
+    {
+     "path": ".github/workflows/harness.yml",
+     "line": 84
+    }
+   ]
+  },
+  {
+   "id": "pg",
+   "type": "database",
+   "icon": "database",
+   "label": "PostgreSQL 17",
+   "sublabel": "Throwaway cluster, schema constraints",
+   "row": 1,
+   "col": 3,
+   "detail": "Started and removed by scripts/with-ephemeral-pg.sh. Rejects overlapping validity periods, sourced values without a norm and unknown keys.",
+   "sources": [
+    {
+     "path": "db/schema.sql",
+     "line": 61
+    },
+    {
+     "path": "scripts/with-ephemeral-pg.sh",
+     "line": 11
+    }
+   ]
+  },
+  {
+   "id": "json",
+   "type": "database",
+   "icon": "download",
+   "label": "out/data.json",
+   "sublabel": "Full histories, exact amounts",
+   "row": 2,
+   "col": 3,
+   "sources": [
+    {
+     "path": "db/export.ts",
+     "line": 17
+    }
+   ]
+  },
+  {
+   "id": "dist",
+   "type": "frontend",
+   "icon": "frontend",
+   "label": "web/dist/",
+   "sublabel": "Static site, built, not published",
+   "row": 3,
+   "col": 3,
+   "detail": "The Astro site reads out/data.json at build time; the browser picks the value in force for today (D-019). There is no deploy yet: hosting is decision D-006, still open.",
+   "sources": [
+    {
+     "path": "web/src/lib/data.ts",
+     "line": 4
+    },
+    {
+     "path": "web/src/lib/resolve.ts",
+     "line": 28
+    }
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "harnessrun",
+   "kind": "region",
+   "label": "harness.yml (GitHub Actions)",
+   "wraps": [
+    "adapters",
+    "expiry"
+   ]
+  },
+  {
+   "id": "mainbranch",
+   "kind": "security-group",
+   "label": "main branch",
+   "wraps": [
+    "data",
+    "fixtures"
+   ]
+  },
+  {
+   "id": "cirun",
+   "kind": "region",
+   "label": "ci.yml run",
+   "wraps": [
+    "ci",
+    "pg",
+    "json",
+    "dist"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "fetch",
+   "from": "impo",
+   "to": "adapters",
+   "label": "Fetch JSON",
+   "variant": "emphasis",
+   "citations": [
+    {
+     "path": "harness/lib.ts",
+     "line": 25
+    }
+   ]
+  },
+  {
+   "id": "openpr",
+   "from": "adapters",
+   "to": "pr",
+   "label": "Only on a change",
+   "variant": "emphasis",
+   "detail": "The adapter's output is the PR title and body. Same changes, same branch name, so a rerun doesn't open a second PR.",
+   "citations": [
+    {
+     "path": ".github/workflows/harness.yml",
+     "line": 62
+    },
+    {
+     "path": ".github/workflows/harness.yml",
+     "line": 92
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "from": "pr",
+   "to": "maint",
+   "label": "Review",
+   "citations": [
+    {
+     "path": ".github/workflows/harness.yml",
+     "line": 105
+    }
+   ]
+  },
+  {
+   "id": "byhand",
+   "from": "others",
+   "to": "maint",
+   "label": "Read by hand",
+   "variant": "dashed",
+   "citations": [
+    {
+     "path": "harness/fixture.ts",
+     "line": 11
+    }
+   ]
+  },
+  {
+   "id": "merge",
+   "from": "maint",
+   "to": "data",
+   "label": "Merge or push",
+   "variant": "emphasis",
+   "citations": [
+    {
+     "path": ".github/workflows/ci.yml",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "id": "save",
+   "from": "maint",
+   "to": "fixturecli",
+   "label": "Save the document",
+   "citations": [
+    {
+     "path": "harness/fixture.ts",
+     "line": 56
+    }
+   ]
+  },
+  {
+   "id": "writefx",
+   "from": "fixturecli",
+   "to": "fixtures",
+   "label": "File + manifest line",
+   "citations": [
+    {
+     "path": "harness/lib.ts",
+     "line": 65
+    }
+   ]
+  },
+  {
+   "id": "baseline",
+   "from": "fixtures",
+   "to": "adapters",
+   "label": "Baseline for norms.ts",
+   "variant": "dashed",
+   "citations": [
+    {
+     "path": "harness/norms.ts",
+     "line": 117
+    }
+   ]
+  },
+  {
+   "id": "readperiods",
+   "from": "data",
+   "to": "expiry",
+   "label": "Read periods",
+   "citations": [
+    {
+     "path": "harness/expiry.ts",
+     "line": 39
+    }
+   ]
+  },
+  {
+   "id": "openissue",
+   "from": "expiry",
+   "to": "issues",
+   "label": "Open or close",
+   "citations": [
+    {
+     "path": ".github/workflows/harness.yml",
+     "line": 149
+    }
+   ]
+  },
+  {
+   "id": "task",
+   "from": "issues",
+   "to": "maint",
+   "label": "Task",
+   "variant": "dashed",
+   "citations": [
+    {
+     "path": ".github/workflows/harness.yml",
+     "line": 149
+    }
+   ]
+  },
+  {
+   "id": "push",
+   "from": "data",
+   "to": "ci",
+   "label": "Push or PR",
+   "variant": "emphasis",
+   "citations": [
+    {
+     "path": ".github/workflows/ci.yml",
+     "line": 7,
+     "end_line": 8
+    }
+   ]
+  },
+  {
+   "id": "hashes",
+   "from": "fixtures",
+   "to": "ci",
+   "label": "Hashes and excerpts",
+   "citations": [
+    {
+     "path": "db/evidence.test.ts",
+     "line": 19
+    }
+   ]
+  },
+  {
+   "id": "load",
+   "from": "ci",
+   "to": "pg",
+   "label": "Load data/",
+   "variant": "emphasis",
+   "citations": [
+    {
+     "path": "db/load.ts",
+     "line": 199
+    }
+   ]
+  },
+  {
+   "id": "export",
+   "from": "pg",
+   "to": "json",
+   "label": "Export",
+   "variant": "emphasis",
+   "citations": [
+    {
+     "path": "db/export.ts",
+     "line": 17
+    }
+   ]
+  },
+  {
+   "id": "build",
+   "from": "json",
+   "to": "dist",
+   "label": "Astro build",
+   "variant": "emphasis",
+   "citations": [
+    {
+     "path": ".github/workflows/ci.yml",
+     "line": 45
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Harness PRs check themselves",
+   "items": [
+    "A PR opened with the Actions token doesn't trigger ci.yml, so harness.yml runs npm test and the export before opening it.",
+    "If they fail, the PR opens as a draft with the log and the job fails."
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Not published yet",
+   "items": [
+    "CI builds web/dist/ on every push, but there is no deploy: hosting (D-006) is still open.",
+    "When it is published, the browser will pick the value in force for the viewer's date (D-019)."
+   ]
+  }
+ ]
+}
