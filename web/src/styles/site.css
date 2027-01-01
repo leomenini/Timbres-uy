@@ -13,8 +13,10 @@
   --bg: #FFFFFF;
   --subtle: #F3F6F6;
   --pop: #FFFFFF;
-  --accent: #1F5F7A;
-  --accent-soft: #E6F0F3;
+  --accent: #1C5A88;
+  --accent-soft: #EAF4FA;
+  --mark: #16324F;
+  --mark-peel: #2B8FC4;
   --on-accent: #FFFFFF;
   --text: #15201F;
   --text-2: #43514F;
@@ -33,8 +35,10 @@
   --bg: #141818;
   --subtle: #1D2323;
   --pop: #212828;
-  --accent: #7CC3DC;
-  --accent-soft: #20363E;
+  --accent: #5DBBEB;
+  --accent-soft: rgba(93, 187, 235, .14);
+  --mark: #EAF4FA;
+  --mark-peel: #3FA9E0;
   --on-accent: #0E1B20;
   --text: #ECF1F0;
   --text-2: #C2CCCA;
@@ -88,7 +92,8 @@ h1 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); font-weight: 600; line-hei
 .topbar { border-bottom: 1px solid var(--line); }
 .topbar-inner { display: flex; align-items: center; gap: 36px; min-height: 60px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--text); font-size: 18px; text-decoration: none; }
-.brand-mark { display: inline-grid; color: var(--accent); font-size: 23px; }
+.brand-mark { width: 28px; height: 28px; fill: var(--mark); stroke: none; }
+.brand-peel { fill: var(--mark-peel); }
 .brand-name { font-weight: 650; }
 .nav { display: flex; align-self: stretch; gap: 24px; }
 .nav-link { display: flex; align-items: center; color: var(--text-2); font-weight: 500; text-decoration: none; }

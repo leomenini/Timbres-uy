@@ -14,6 +14,9 @@ const pages = [['?perfil=', 'Trámites'], ['agentes-oficiales/', 'Agentes oficia
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title ? `${title} · Timbres UY` : 'Timbres UY'}</title>
+  <link rel="icon" href={`${base}favicon.ico`} sizes="32x32">
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml">
+  <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
   <meta name="description" content="Qué timbres lleva cada trámite en Uruguay y cuánto cuestan hoy.">
   <script is:inline>
     (() => {
@@ -36,9 +39,11 @@ const pages = [['?perfil=', 'Trámites'], ['agentes-oficiales/', 'Agentes oficia
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a href={base} class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 3v17M8 20h8M4 7h16M4 7l-2.5 6h5zM20 7l-2.5 6h5zM1.5 13a2.5 2.5 0 0 0 5 0M17.5 13a2.5 2.5 0 0 0 5 0"/></svg>
-        </span>
+        <svg class="brand-mark" viewBox="8 8 96 96" aria-hidden="true">
+          <path fill-rule="evenodd" d="M17 8H95A9 9 0 0 1 104 17V44H8V17A9 9 0 0 1 17 8ZM19 16.5H34A2 2 0 0 1 36 18.5V33.5A2 2 0 0 1 34 35.5H19A2 2 0 0 1 17 33.5V18.5A2 2 0 0 1 19 16.5Z"/>
+          <path d="M8 49.5H104V56.06 C90.32 59.12 76.64 60.14 66.38 59.12 Q53.84 58.10 54.98 69.32 C56.12 79.52 54.98 91.76 51.56 104.00 H17A9 9 0 0 1 8 95Z"/>
+          <path class="brand-peel" d="M104.00 61.16 C91.46 64.22 77.78 65.24 67.52 64.22 Q60.11 63.71 60.68 70.34 C61.82 80.54 60.68 92.78 57.26 104.00 C75.50 92.78 91.46 78.50 104.00 61.16 Z"/>
+        </svg>
         <span class="brand-name">Timbres UY</span>
       </a>
       <nav class="nav" aria-label="Secciones">
