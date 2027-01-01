@@ -63,14 +63,20 @@ Not planned: the notarial montepío page is behind an affiliate login, so it sta
 
 ## Phase 4: Deploy and private beta
 
-- [ ] Decide the hosting (D-006)
-- [ ] `deploy.yml` publishes on push to `main`, only after `ci.yml` passes on that commit
+Procedure, costs and launch checklist: [`docs/deployment.md`](docs/deployment.md). Estimated cost: USD 0 per month on the free subdomain; about USD 10 per year with a .com (D-007).
+
+- [x] Decide the hosting (D-006): Cloudflare Pages, free plan, Direct Upload
+- [ ] Decide where the beta runs: a Cloudflare preview behind Access (private) or GitHub Pages (public link)
+- [ ] Cloudflare account, the `timbres-uy` Pages project, and an API token with only Cloudflare Pages: Edit (Leo)
+- [ ] GitHub environment `production`, restricted to `main`, with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+- [ ] `deploy.yml` publishes on push to `main`, only after `ci.yml` passes on that commit (`workflow_run`, actions pinned by SHA, never on PRs)
 - [ ] A free subdomain for the beta; the domain (D-007) can wait
 - [ ] `noindex` during the beta
 - [ ] A visible "beta, data under review" notice
 - [ ] Phase 2's "before anyone outside sees it" list is done
 - [ ] A few trusted gestores, lawyers and notaries test it with real cases; each error becomes an issue
-- [ ] Public launch: remove `noindex`, decide the domain (D-007)
+- [ ] Production launch: decide the domain (D-007) and add it in Pages, remove `noindex` and the beta notice, deploy to the production branch, and check the live site (checklist in `docs/deployment.md`)
+- [ ] Rollback tested once from the Pages dashboard
 
 ## Phase 5: First real cycle (2027-01-01)
 

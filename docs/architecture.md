@@ -204,7 +204,7 @@ En la arquitectura estática nada de esto ocurre durante una visita: la base sol
 
 ## Hosting
 
-**Sitio:** Cloudflare Pages o GitHub Pages, ambos gratis para este tráfico. La elección depende del dominio (D-006, D-007).
+**Sitio:** Cloudflare Pages, plan gratuito (D-006), como proyecto Direct Upload: `deploy.yml` construye en GitHub Actions y sube `web/dist/`. Dónde va la beta, los costos y el procedimiento de lanzamiento: `docs/deployment.md`. El dominio sigue abierto (D-007).
 
 **Postgres, cuando haga falta uno persistente** (opciones evaluadas el 7/10/2026):
 

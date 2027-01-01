@@ -22,7 +22,7 @@
 - **Database:** PostgreSQL 17, ephemeral (D-003): it only lives while CI or a local command runs, validates the data and generates the JSON. `scripts/with-ephemeral-pg.sh` runs it the same way locally and in CI, with no Docker.
 - **Where it runs (server, cloud):**
   - GitHub Actions: CI and the harness cron (`harness.yml`, daily; for now only the UR adapter).
-  - The static site on a CDN: Cloudflare Pages or GitHub Pages *(open, D-006)*. Domain not defined yet *(D-007)*.
+  - The static site on Cloudflare Pages, free plan, as a Direct Upload project (D-006). Where the beta runs is still open. Domain not defined yet *(D-007)*.
 - **External services and APIs:** official sources, no keys needed: IMPO (JSON via `?json=true`), Poder Judicial circulars, decrees on Presidencia, DGI, Caja Notarial, CJPPU and BPS; AEU as a secondary source. Formats and traps of each: `docs/sources.md`.
 
 ## 3. Structure
@@ -50,6 +50,7 @@ Docs (in Spanish), and when to read them:
 - `docs/architecture.md`: why static, hosting, the site's pages and data flow, and the harness design.
 - `docs/sales-agents.md`: where the official sales agents come from and how they are located. Read it before touching `data/sales-agents/`.
 - `docs/additions-review.md`: review of the rows added beyond the printed sheet.
+- `docs/deployment.md`: hosting, costs, the beta options, the one-time Cloudflare and GitHub setup, the rules for `deploy.yml` and the production launch checklist. Read it before touching deploy or hosting.
 - `docs/security-audit.md`: the December 2026 security audit and the status of each finding. Read it before touching CI, the loader or how the site renders links.
 
 ## 4. How to run it
@@ -65,7 +66,7 @@ Docs (in Spanish), and when to read them:
 - **Run the tests:** `npm test` (database tests on a throwaway Postgres, plus `web/**/*.test.ts` and `harness/**/*.test.ts`; `harness/e2e.test.ts` runs each adapter's CLI against a local server with real and altered documents) and `npm run typecheck`. CI runs typecheck, tests, the export and the build on every PR.
 - **Fixtures:** `npm run harness:fixture <url>` saves one official document into `harness/fixtures/`, records it in the manifest and prints its `evidence` block.
 - **Harness:** `npm run harness:ur` looks for a new UR on IMPO; `npm run harness:decrees [year]` walks IMPO's decrees for the legalizations stamp, the court tax and the BPC; `npm run harness:circulars` looks for a new court fee circular on the Poder Judicial site. Each writes into `data/` with the decree as a fixture and prints the PR title and description. `npm run harness:norms` rereads every IMPO norm and article that `data/norms.yaml` cites, rewrites the fixtures whose notes or text changed and checks that each excerpt still appears. `npm run harness:expiry` lists the levies whose value ends within 7 days with nothing after it. `harness.yml` runs them, opens the PR and opens or closes one issue per expiring levy.
-- **Deploy:** — (pending: phase 4)
+- **Deploy:** Cloudflare Pages through `deploy.yml` after `ci.yml` passes on `main` (phase 4, not built yet). Procedure and launch checklist: `docs/deployment.md`.
 
 ## 5. Decisions (and why)
 > One line per big decision. If you can't write the "why", revisit the decision.
@@ -86,6 +87,7 @@ Docs (in Spanish), and when to read them:
 | 2026-12-22 | The site, not the export, picks the value in force for today (D-019) | It uses the viewer's date, so it also covers stale copies (D-015); one piece of logic | The export computing it at build time; a fake `to` on unconfirmed values; CI failing by age |
 | 2026-12-25 | Status `sourced` instead of `verified`; the site is not legal advice (D-022) | Nobody on the project can confirm how the law applies; what CI can check is that each value comes from an identified official document | A human verification signature; bitemporal tables |
 | 2026-12-25 | Sheet notes become typed fields: applies, amount role, printed amount, review, exemptions, gaps, courts (D-020) | Free text can't be queried or tested, and the site couldn't tell a payment condition from an aside; a note repeated 3 times fails the load | A generic condition table; only a note kind |
+| 2027-01-01 | Production on Cloudflare Pages, free plan, Direct Upload (D-006) | $ 0 with unlimited static requests; the build needs the ephemeral Postgres, so it runs in Actions and only `web/dist/` is uploaded; same place as the DNS if the domain is bought there | GitHub Pages for production (subpath, 100 GB/month soft limit) |
 
 ## 6. Rules for the AI
 - Don't delete code without saying what you deleted and why.
@@ -170,7 +172,7 @@ Mannered prose substitutes metaphor and flourish for direct statement. Instead o
 ## 7. What I'm working on now
 - **Working on:** phase 2, the site: search with aliases, filters, cards with conditions, exemptions and gaps, UR and BPC charts, and the official sales agents map. Phase 1 (backend) closed on 2026-12-22.
 - **Next step:** the 2027-01-01 cycle. Most amounts change on that date; each new amount comes in as a PR with evidence, and until then the site marks them pending. Issues #6 to #12 (opened by the harness) track the 7 levies without a 2027 value; the decrees adapter covers 6 of them, and `notarial-montepio` is loaded by hand from the Caja Notarial table.
-- **Stuck on:** the 6 `registry-*` levies wait for an official DGR source (issue #4). Open decisions: D-006 (hosting), D-007 (domain).
+- **Stuck on:** the 6 `registry-*` levies wait for an official DGR source (issue #4). Open decisions: where the beta runs (D-006), D-007 (domain).
 - **Phases:** 0 and 1 (done) → 2 site (now) → 4 deploy → 5 first real cycle → 3 harness (UR adapter since 2026-12-25; decrees adapter, expiry watch and end-to-end tests since 2026-12-27, first run in Actions the same day; the other sources after January, whose documents are its tests).
 
 ## 8. Things I learned in this project

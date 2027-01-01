@@ -59,9 +59,13 @@ Los parsers son específicos por fuente y se validan contra los documentos reale
 
 Elegida: Astro (versión 7, la vigente al aceptarla). El sitio vive en `web/`, lee `out/data.json` en el build y resuelve el valor vigente en el navegador (D-019).
 
-## D-006 Hosting estático (Abierta)
+## D-006 Hosting estático (Aceptada, 1/1/2027)
 
-Las opciones son Cloudflare Pages y GitHub Pages. Depende del dominio: si el dominio se compra en Cloudflare, Pages queda en el mismo lugar que el DNS.
+El sitio de producción va en **Cloudflare Pages, plan gratuito**, como proyecto Direct Upload: se construye en GitHub Actions y se sube `web/dist/`. Cuesta $ 0 para este tráfico, los pedidos a archivos estáticos son ilimitados, y si el dominio se compra en Cloudflare, Pages queda en el mismo lugar que el DNS. El detalle, los costos y el procedimiento están en `docs/deployment.md`.
+
+Descartado para producción: GitHub Pages, que también es gratis, pero publica en un subdirectorio (`/Timbres-uy/`) y tiene un límite blando de 100 GB de tráfico por mes.
+
+Abierto: dónde va la beta. Hay dos opciones: un preview de Cloudflare protegido con Access (privado, recomendado) o GitHub Pages (público para quien tenga el enlace).
 
 ## D-007 Dominio (Abierta)
 
