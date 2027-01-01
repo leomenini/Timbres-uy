@@ -34,9 +34,9 @@ data/                → source of truth in YAML: agencies, norms, levies, amoun
                        payments, exemptions, indices, procedures, sales-agents
 db/                  → schema.sql, load.ts (data → Postgres), export.sql/sheets.sql/export.ts (Postgres → JSON), tests
 web/                 → the static site: src/pages (/, /agentes-oficiales/, /sobre/), src/lib, src/scripts, src/styles
-harness/             → lib.ts (shared network, IMPO check, fixtures), fixture.ts (one document → fixture), ur.ts (UR adapter: IMPO table → data/ + fixture), decrees.ts (IMPO decrees: legalizations, court tax, BPC), norms.ts (checks the IMPO norms and articles cited in data/norms.yaml for changes), expiry.ts (issue per levy about to run out of a value); fixtures/ holds official documents used as evidence and test input, indexed in manifest.tsv
+harness/             → lib.ts (shared network, IMPO check, fixtures), fixture.ts (one document → fixture), ur.ts (UR adapter: IMPO table → data/ + fixture), decrees.ts (IMPO decrees: legalizations, court tax, BPC), circulars.ts (Poder Judicial circulars: court fee, PDFs read with pdftotext), norms.ts (checks the IMPO norms and articles cited in data/norms.yaml for changes), expiry.ts (issue per levy about to run out of a value); fixtures/ holds official documents used as evidence and test input, indexed in manifest.tsv
 scripts/             → with-ephemeral-pg.sh (disposable Postgres)
-.github/workflows/   → ci.yml (typecheck, tests, export, build), harness.yml (one job per adapter: UR daily, decrees and norms on the 1st and 16th → PR with evidence, a draft if the checks fail; daily expiry issues)
+.github/workflows/   → ci.yml (typecheck, tests, export, build), harness.yml (one job per adapter: UR and circulars daily, decrees and norms on the 1st and 16th → PR with evidence, a draft if the checks fail; daily expiry issues)
 docs/                → the detail (below); docs/printed-sheet/ holds the 2026 H2 printed sheet; docs/screenshots/ and docs/demo.gif the README images; docs/architecture.html/.svg the diagram of what runs today, regenerated with archify from architecture.archify.json
 ```
 Proposed, not built yet: the other `harness/` adapters (one per source), `instances/<name>/` (a shop's own branding and contact, never what it sells) and `deploy.yml`.
@@ -55,7 +55,7 @@ Docs (in Spanish), and when to read them:
 ## 4. How to run it
 - **Install:**
   - Node 24 through `nvm` (`nvm install`, which reads `.nvmrc`). Debian 13 packages Node 20, which doesn't work.
-  - The PostgreSQL 17 binaries (Debian: `sudo apt install postgresql`, then `sudo systemctl disable --now postgresql`, since the system service isn't used).
+  - The PostgreSQL 17 binaries (Debian: `sudo apt install postgresql`, then `sudo systemctl disable --now postgresql`, since the system service isn't used), and `pdftotext` (`sudo apt install poppler-utils`) for the circulars adapter and its tests.
   - Then `npm ci`.
 - **Run locally:**
   - `npm run load`: throwaway Postgres, applies `db/schema.sql`, loads `data/` and prints what it loaded. If a constraint fails, it says which file and row.
@@ -63,7 +63,7 @@ Docs (in Spanish), and when to read them:
   - `npm run dev` (local site) or `npm run build` (static files in `web/dist/`). Both read `out/data.json`, so run `npm run export` first.
 - **Run the tests:** `npm test` (database tests on a throwaway Postgres, plus `web/**/*.test.ts` and `harness/**/*.test.ts`; `harness/e2e.test.ts` runs each adapter's CLI against a local server with real and altered documents) and `npm run typecheck`. CI runs typecheck, tests, the export and the build on every PR.
 - **Fixtures:** `npm run harness:fixture <url>` saves one official document into `harness/fixtures/`, records it in the manifest and prints its `evidence` block.
-- **Harness:** `npm run harness:ur` looks for a new UR on IMPO; `npm run harness:decrees [year]` walks IMPO's decrees for the legalizations stamp, the court tax and the BPC. Each writes into `data/` with the decree as a fixture and prints the PR title and description. `npm run harness:norms` rereads every IMPO norm and article that `data/norms.yaml` cites, rewrites the fixtures whose notes or text changed and checks that each excerpt still appears. `npm run harness:expiry` lists the levies whose value ends within 7 days with nothing after it. `harness.yml` runs them, opens the PR and opens or closes one issue per expiring levy.
+- **Harness:** `npm run harness:ur` looks for a new UR on IMPO; `npm run harness:decrees [year]` walks IMPO's decrees for the legalizations stamp, the court tax and the BPC; `npm run harness:circulars` looks for a new court fee circular on the Poder Judicial site. Each writes into `data/` with the decree as a fixture and prints the PR title and description. `npm run harness:norms` rereads every IMPO norm and article that `data/norms.yaml` cites, rewrites the fixtures whose notes or text changed and checks that each excerpt still appears. `npm run harness:expiry` lists the levies whose value ends within 7 days with nothing after it. `harness.yml` runs them, opens the PR and opens or closes one issue per expiring levy.
 - **Deploy:** — (pending: phase 4)
 
 ## 5. Decisions (and why)

@@ -51,7 +51,7 @@ Built:
 Next:
 
 - [ ] The first PR opened by the harness in GitHub Actions, reviewed and merged (December UR or a January decree)
-- [ ] Poder Judicial circulars adapter, for the court fee from 2027-05-01 (the circular usually comes out in late April)
+- [x] Poder Judicial circulars adapter for the court fee (daily; the next value is from 2027-05-01, its circular usually comes out in late April)
 - [ ] CJPPU and DGI adapter for the professional stamps, before November 2027 (compare extracted values, not the page hash)
 - [ ] BPS cross-check of the BPC
 - [x] An adapter failure opens an issue (one per adapter, closed when it passes again), not only a red job

@@ -37,6 +37,8 @@ jobs:
           - { adapter: ur, days: '' }
           - { adapter: decrees, days: '01 16' }
           - { adapter: norms, days: '01 16' }
+          # The court fee circular has no fixed date (29/4, 10/8, 14/12 in 2026); a quiet run is one request.
+          - { adapter: circulars, days: '' }
     env:
       PG_BIN: /usr/lib/postgresql/17/bin
       GH_TOKEN: ${{ github.token }}
@@ -58,6 +60,8 @@ jobs:
             echo "$ADAPTER runs on days $DAYS"; exit 0
           fi
           npm ci
+          # pdftotext reads the circulars' PDFs, in the adapter and in the tests before the PR.
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
           # A failed adapter may still have written values: keep its status, open the PR, fail the job at the end.
           status=0
           npm run --silent "harness:$ADAPTER" > "$RUNNER_TEMP/out.md" 2> "$RUNNER_TEMP/err.log" || status=$?

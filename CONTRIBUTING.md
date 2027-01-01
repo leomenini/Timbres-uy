@@ -6,10 +6,10 @@ The project rules, for people and for AI agents, are in [`AGENTS.md`](AGENTS.md)
 
 ## Set up
 
-You need Node 24 (`nvm install` reads `.nvmrc`) and the PostgreSQL 17 binaries. The system service is not used: every command starts a throwaway cluster and removes it when it ends.
+You need Node 24 (`nvm install` reads `.nvmrc`), the PostgreSQL 17 binaries and `pdftotext` (poppler-utils). The system service is not used: every command starts a throwaway cluster and removes it when it ends.
 
 ```bash
-sudo apt install postgresql && sudo systemctl disable --now postgresql   # Debian or Ubuntu
+sudo apt install postgresql poppler-utils && sudo systemctl disable --now postgresql   # Debian or Ubuntu
 nvm install && npm ci
 npm test                  # database, site and harness tests on a throwaway Postgres
 npm run export && npm run dev   # out/data.json, then the site on localhost
@@ -80,7 +80,7 @@ Extracto: "Cada ESCRITO O ACTA otorgado por un profesional en el ejercicio de su
 
 ### What the harness checks before opening a PR
 
-`harness.yml` runs the adapters on a schedule (the UR daily; the decrees and the norms check on the 1st and the 16th). When an adapter finds something new, it writes the value and its document, runs `npm test` and `npm run export`, and opens a PR with the evidence. It never merges. If the checks fail (for example, a law changed on IMPO and the data still cites the old document's hash), the PR opens as a draft with the log, and the job fails so the problem is visible. If the adapter itself fails, the workflow opens one issue for that adapter with the last lines of its log, comments on it when it fails again, and closes it once the adapter runs cleanly. A separate daily job opens one issue per levy about to run out of a value, and closes it once `main` has the next one.
+`harness.yml` runs the adapters on a schedule (the UR and the court fee circulars daily; the decrees and the norms check on the 1st and the 16th). When an adapter finds something new, it writes the value and its document, runs `npm test` and `npm run export`, and opens a PR with the evidence. It never merges. If the checks fail (for example, a law changed on IMPO and the data still cites the old document's hash), the PR opens as a draft with the log, and the job fails so the problem is visible. If the adapter itself fails, the workflow opens one issue for that adapter with the last lines of its log, comments on it when it fails again, and closes it once the adapter runs cleanly. A separate daily job opens one issue per levy about to run out of a value, and closes it once `main` has the next one.
 
 ## Tests
 

@@ -19,12 +19,12 @@ This is not an official source, and the site is not legal advice. `sourced` mean
 
 ## Quick start
 
-Needs Node 24 (through `nvm`) and the PostgreSQL 17 binaries. No Docker and no running database service.
+Needs Node 24 (through `nvm`), the PostgreSQL 17 binaries and `pdftotext` (poppler-utils). No Docker and no running database service.
 
 ```bash
 git clone https://github.com/leomenini/Timbres-uy.git && cd Timbres-uy
 nvm install
-sudo apt install postgresql && sudo systemctl disable --now postgresql
+sudo apt install postgresql poppler-utils && sudo systemctl disable --now postgresql
 npm ci
 ```
 
@@ -60,6 +60,7 @@ The interactive version of the diagram is [`docs/architecture.html`](docs/archit
 | `npm test` / `npm run typecheck` | Database, site and harness tests; type check |
 | `npm run harness:ur` | Look for a new UR on IMPO |
 | `npm run harness:decrees [year]` | Walk IMPO's decrees for the legalizations stamp, the court tax and the BPC |
+| `npm run harness:circulars` | Look for a new court fee circular on the Poder Judicial site |
 | `npm run harness:norms` | Reread every IMPO norm and article cited in `data/norms.yaml` and report changes |
 | `npm run harness:expiry [date]` | List the levies whose value ends within 7 days with nothing after it |
 | `npm run harness:fixture <url>` | Save one official document as evidence and print its `evidence` block |
