@@ -13,6 +13,7 @@ const FOLDERS: [RegExp, string][] = [
   [/^www\.poderjudicial\.gub\.uy\//, 'poder-judicial'],
   [/^medios\.presidencia\.gub\.uy\//, 'presidencia'],
   [/^www\.gub\.uy\/direccion-general-impositiva\//, 'dgi'],
+  [/^www\.gub\.uy\/tramites\//, 'gub-uy'],
   [/^portal\.dgr\.gub\.uy\//, 'dgr'],
   [/^www\.bps\.gub\.uy\//, 'bps'],
   [/^www\.cjppu\.org\.uy\//, 'cjppu'],
@@ -38,6 +39,8 @@ export function fixturePath(url: string, name?: string) {
   if (folder === 'impo' && impo && IMPO_KIND[impo[1]]) return `impo/${IMPO_KIND[impo[1]]}-${impo[2]}${impo[3] ? `-art${impo[3]}` : ''}.json`
   const pres = /\/legal\/(\d{4})\/decretos\/(\d{2})\/([\w-]+\.pdf)$/.exec(u.pathname)
   if (pres) return `presidencia/${pres[1]}-${pres[2]}-${pres[3]}`
+  const tramite = /^\/tramites\/([\w-]+)\/?$/.exec(u.pathname)
+  if (folder === 'gub-uy' && tramite && !u.search) return `gub-uy/tramite-${tramite[1]}.html`
   const last = u.pathname.split('/').pop() ?? ''
   if (folder !== 'impo' && /^[\w.-]+\.(pdf|html?)$/.test(last) && !u.search) return `${folder}/${last}`
   throw new Error(`no default name for ${url}: pass one, e.g. ${folder}/<name>.<ext>`)

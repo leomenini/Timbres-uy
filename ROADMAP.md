@@ -56,7 +56,7 @@ Next:
 - [ ] BPS cross-check of the BPC
 - [ ] An adapter failure opens an issue, not only a red job
 - [ ] The expiry watch also covers exemptions and payment methods with an end date
-- [ ] `www.gub.uy` accepted by `harness:fixture`, so procedure pages can be kept as evidence
+- [x] `www.gub.uy/tramites/` accepted by `harness:fixture`, so procedure pages can be kept as evidence
 
 Not planned: the notarial montepío page is behind an affiliate login, so it stays a manual load checked against the Caja Notarial's public table.
 

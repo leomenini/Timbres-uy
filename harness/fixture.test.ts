@@ -21,10 +21,12 @@ test('default paths follow the repo naming', () => {
   assert.equal(fixturePath('https://www.poderjudicial.gub.uy/sites/default/files/2026-12/146-2026.pdf'), 'poder-judicial/146-2026.pdf')
   assert.equal(fixturePath('https://medios.presidencia.gub.uy/legal/2026/decretos/07/mef_412.pdf'), 'presidencia/2026-07-mef_412.pdf')
   assert.equal(fixturePath('https://www.cjppu.org.uy/download.php?m=timgrs&i=102', 'cjppu/x.pdf'), 'cjppu/x.pdf')
+  assert.equal(fixturePath('https://www.gub.uy/tramites/inscripcion-nacimiento'), 'gub-uy/tramite-inscripcion-nacimiento.html')
 })
 
 test('private sources, the Diario Oficial and nameless URLs are refused', () => {
   assert.throws(() => fixturePath('https://www.aeu.org.uy/Herramientas/Valores-de-los-timbres-uc1012'), /not an official source/)
+  assert.throws(() => fixturePath('https://www.gub.uy/noticias/algo'), /not an official source/)
   assert.throws(() => fixturePath('https://www.impo.com.uy/diariooficial/2026/11/20/avisos.pdf'), /personal data/)
   assert.throws(() => fixturePath('https://www.cjppu.org.uy/download.php?m=timgrs&i=102'), /no default name/)
   assert.throws(() => fixturePath('https://www.cjppu.org.uy/download.php?m=timgrs&i=102', 'impo/x.pdf'), /must be cjppu/)
